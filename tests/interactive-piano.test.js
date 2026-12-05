@@ -28,7 +28,7 @@ test("Interactive Piano settings and controls retain their intended behaviour", 
   assert.match(source, /nameOf\(end\)/);
   assert.match(source, /if\(!configRef\.current\.shortcuts\)return/);
   assert.match(source, /if\(id\.startsWith\('key:'\)\)release\(id\)/);
-  assert.match(source, /config\.labels\?NAMES\[midi%12\]/);
+  assert.match(source, /config\.labels\?renderNoteName\(NAMES\[midi%12\]\)/);
   assert.doesNotMatch(source, /config\.labels\?nameOf\(midi\)/);
   assert.match(source, /expanded=\{open\} ariaControls="interactive-piano-customise-menu"/);
   assert.match(source, /id="interactive-piano-customise-menu"/);

@@ -14,3 +14,10 @@ maintenance/audio-review/
 
 # Reproducible paper audit reports; permanent inputs are test fixtures.
 digital-question-papers/audit/
+
+# Private classroom presentation sources and compiled media.
+/PowerPoints/
+/.class-powerpoints/
+
+# Local-only playback links to the synced Audio Concept Library.
+/.audio-library-preview/

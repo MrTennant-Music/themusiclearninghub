@@ -11,20 +11,21 @@
     viewport.setAttribute("content", `width=${DESKTOP_WIDTH}`);
   }
 
-  // Mobile's fixed viewport already fits the canvas. Desktop browser windows
-  // need an explicit whole-page scale when their layout viewport is narrower.
+  // The browser may already scale the canvas on a narrow touch viewport.
+  // Apply only the difference between that scale and the fit we need.
   function fitDesktopCanvas() {
-    const width = Math.max(1, Number(window.MLHLayoutViewport?.width || window.innerWidth) || DESKTOP_WIDTH);
-    const scale = Math.min(1, width / DESKTOP_WIDTH);
-    const zoom = window.MLHLayoutViewport?.zoom || 1;
-    const canvasWidth = zoom !== 1 ? Math.max(width, DESKTOP_WIDTH) : DESKTOP_WIDTH;
+    const viewport = window.MLHLayoutViewport;
+    const width = viewport?.width || window.innerWidth || DESKTOP_WIDTH;
+    const scale = Math.min(1, width / DESKTOP_WIDTH) / (viewport?.scale || 1);
+    const canvasWidth = Math.max(width, DESKTOP_WIDTH);
     const style = document.documentElement.style;
     style.setProperty("--mlh-desktop-layout-scale", String(scale));
-    style.setProperty("--mlh-layout-canvas-min-width", `${canvasWidth}px`);
-    style.setProperty("--mlh-layout-root-min-width", zoom > 1 ? `${width}px` : scale < 1 ? "0px" : `${DESKTOP_WIDTH}px`);
+    style.setProperty("--mlh-layout-canvas-width", scale === 1 ? "auto" : `${canvasWidth}px`);
+    style.setProperty("--mlh-layout-canvas-min-width", `${scale === 1 ? DESKTOP_WIDTH : canvasWidth}px`);
+    style.setProperty("--mlh-layout-root-min-width", canvasWidth * scale < DESKTOP_WIDTH ? "0px" : `${DESKTOP_WIDTH}px`);
   }
   fitDesktopCanvas();
-  window.addEventListener("resize", fitDesktopCanvas, { passive: true });
+  window.addEventListener(window.MLHLayoutViewport ? "mlh:viewportchange" : "resize", fitDesktopCanvas, { passive: true });
 
   /*
    * Older Hub pages still contain Tailwind breakpoint prefixes. Make every
@@ -56,6 +57,8 @@
 
   const root = new URL("./", script.src);
   const home = new URL("index.html", root);
+  const dictionary = new URL("music-dictionary/musicdictionary.html", root);
+  const dictionaryConcept = new URL("music-dictionary/musicdictionaryconcept.html", root);
   const internalBackKey = "mlh:internal-back";
   let internalDestination;
 
@@ -100,6 +103,10 @@
   function returnHomeFromBack(from) {
     const current = navigation.currentEntry;
     if (!from?.url || from.index <= current.index || isInternalBack(current.key)) return;
+    // Keep the original dictionary history entry when returning from a linked activity.
+    const destination = new URL(current.url);
+    if (destination.origin === root.origin &&
+        (destination.pathname === dictionary.pathname || destination.pathname === dictionaryConcept.pathname)) return;
     const origin = new URL(from.url);
     if (origin.origin !== root.origin || !origin.pathname.startsWith(root.pathname) || isHome(origin)) return;
 

@@ -10,7 +10,6 @@ const IGNORED_DIRECTORIES = new Set([
   "node_modules",
   "vendor",
 ]);
-const INTERACTIVE_EXAM_CANVAS_FIT = "digital-question-papers/exam-canvas-fit.js";
 const LEGACY_DESKTOP_VARIANT_LIMITS = {
   "accidentals.html": 13,
   "articulationmarkings.html": 33,
@@ -130,14 +129,14 @@ for (const file of productionFiles) {
   if (name === "desktop-layout.js" || name === "shared/hub-layout-viewport.js" || name === "scripts/desktop-layout-audit.js" || name === "tailwind.config.js") continue;
   const text = fs.readFileSync(file, "utf8");
   const isResponsiveHomepage = name === "index.html";
-  const isInteractiveExamCanvasFit = name === INTERACTIVE_EXAM_CANVAS_FIT;
   if (!isResponsiveHomepage && /@media[^{]*(?:min-width|max-width)/i.test(text)) {
     failures.push(`${name}: viewport-width media query found`);
   }
-  if (!isResponsiveHomepage && /(?:\d|\))\s*(?:vw|dvw|vmin|vmax)\b/i.test(text)) {
+  const sizingText = text.replace(/https?:\/\/[^\s"'<>]+/gi, "");
+  if (!isResponsiveHomepage && /(?:\d|\))\s*(?:vw|dvw|vmin|vmax)\b/i.test(sizingText)) {
     failures.push(`${name}: viewport-width sizing found`);
   }
-  if (!isInteractiveExamCanvasFit && /matchMedia[^\n]*(?:min-width|max-width)|\b(?:innerWidth|outerWidth|visualViewport)\b|screen\.width/i.test(text)) {
+  if (/matchMedia[^\n]*(?:min-width|max-width)|\b(?:innerWidth|outerWidth|visualViewport)\b|screen\.width/i.test(text)) {
     failures.push(`${name}: JavaScript viewport layout switch found`);
   }
   if (/hub-mobile\.js/.test(text)) {

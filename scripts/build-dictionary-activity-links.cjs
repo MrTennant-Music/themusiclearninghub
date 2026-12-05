@@ -65,7 +65,6 @@ const named=(names)=>D.concepts.filter(c=>names.includes(c.name.toLowerCase())).
 tool(named(['crescendo','diminuendo','forte','fortissimo','piano','pianissimo','mezzo forte','mezzo piano']).filter(id=>id!=='MC-0057'),'Dynamics','dynamics.html');
 tool(named(['adagio','andante','allegro','moderato']),'Tempo','tempo.html');
 tool(['MC-0021','MC-0053','MC-0060'],'Articulation Markings','articulationmarkings.html','H');
-tool(named(['ostinato / riff','pedal','inverted pedal','alberti bass','walking bass','ground bass','drum fill','syncopation']),'Composition Studio','chordgenerator.html');
 // Literacy suggestions follow the actual qualification content of each tool.
 tool(['MC-0015','MC-0019','MC-0017','MC-0018'],'Melodic Dictation','melodicdictation.html','N3');
 tool(['MC-0096'],'Melodic Dictation','melodicdictation.html','N4');

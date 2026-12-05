@@ -22,7 +22,7 @@ const { useEffect: useGenericEffect, useMemo: useGenericMemo, useRef: useGeneric
     dynamics: { title: "Dynamics", subtitle: "Interpret and apply dynamics in the music.", icon: "app-icons/dynamics-icon.svg", instructions: "Give the meaning or add the correct dynamic.", response: "mixed" },
     missingnotes: { title: "Melodic Dictation", subtitle: "Identify and complete melodic patterns.", icon: "app-icons/insert-missing-notes-icon.svg", instructions: "Complete each musical pattern in the blank bar.", response: "stave", large: true },
     practicequestions: { title: "Practice Questions", subtitle: "Complete exam-style questions combining multiple music literacy concepts.", icon: "app-icons/practice-app-icon.svg", instructions: "Complete the mixed music literacy questions below.", response: "mixed" },
-    "concept-recall": { title: "Concept Recall", subtitle: "Name as many musical concepts as you can under each category.", icon: "app-icons/concept-recall-icon.svg", instructions: "Write as many musical concepts as you can under each category.", response: "text" },
+    "concept-recall": { title: "Recall", subtitle: "Name as many musical concepts as you can under each category.", icon: "app-icons/concept-recall-icon.svg", instructions: "Write as many musical concepts as you can under each category.", response: "text" },
   };
   DEFINITIONS.crossword = { title: "Crosswords", subtitle: "Solve musical clues to complete the crossword.", icon: "app-icons/crosswords-grid-icon.svg", instructions: "Use the clues to complete the crossword. Ignore spaces and punctuation." };
   DEFINITIONS.wordsearch = { title: "Word Search", subtitle: "Find musical terms hidden in the letter grid.", icon: "app-icons/wordsearch-icon.svg", instructions: "Find the musical concepts in the grid." };
@@ -1587,7 +1587,7 @@ const { useEffect: useGenericEffect, useMemo: useGenericMemo, useRef: useGeneric
       </div>,
       onExit: returnToWorksheetActivity
     };
-    if (!concepts.length) return <div className="p-8 text-center"><p className="font-semibold">No concepts were available for this worksheet. Return to Concept Recall and choose at least one category.</p></div>;
+    if (!concepts.length) return <div className="p-8 text-center"><p className="font-semibold">No concepts were available for this worksheet. Return to Recall and choose at least one category.</p></div>;
     return <div className={window.MLH.shell.pageShellClass}>
       <window.MLH.AppHeader icon={DEF.icon} title="Create a worksheet" subtitle={CONFIG.subtitle ?? DEF.subtitle} />
       <div className={`${window.MLH.shell.pageContentClass} worksheet-page-content`}>

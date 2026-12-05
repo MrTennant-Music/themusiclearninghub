@@ -19,6 +19,7 @@ html {
   min-width: var(--mlh-layout-root-min-width, var(--mlh-desktop-layout-width));
   overflow-x: hidden;
   overflow-y: auto;
+  touch-action: pan-x pan-y;
   background-color: var(--mlh-page-background) !important;
 }
 
@@ -30,12 +31,10 @@ body {
   background-color: var(--mlh-page-background) !important;
 }
 
-html[data-mlh-page-zoomed-in] {
-  overflow-x: auto;
-}
-
-html[data-mlh-page-zoomed] body {
-  width: var(--mlh-layout-canvas-min-width);
+@media screen {
+  body {
+    width: var(--mlh-layout-canvas-width, auto);
+  }
 }
 
 /*

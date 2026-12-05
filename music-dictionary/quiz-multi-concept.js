@@ -9,6 +9,7 @@
   'use strict';
   const byId = new Map(dictionary.concepts.map(concept => [concept.id, concept]));
   const levels = ['N3', 'N4', 'N5', 'H', 'AH'];
+  const beatCountConcept = 'MC-0020';
   const rank = concept => dictionary.levels.indexOf(concept?.level);
   const option = id => ({id, conceptId: id, text: byId.get(id).name});
   const wording = text => text.trim().toLocaleLowerCase('en-GB');
@@ -27,7 +28,8 @@
     const correctOptionIds = selection
       ? correctIndices.map(index => selection.taggedIds[index])
       : question.answer.correctOptionIds;
-    const selected = correctOptionIds.map(option);
+    const selected = correctOptionIds.map(id => id === beatCountConcept && question.beatCountLabel
+      ? {...option(id), text: question.beatCountLabel} : option(id));
     const candidates = distractorCandidates.map(([id, ...scores]) => ({id, scores:correctIndices.map(index => scores[index])}));
     const used = new Set();
     const answerOrder = selected.map((_, index) => ({index, tie: random()})).sort((a, b) => a.tie - b.tie);
@@ -61,7 +63,13 @@
     });
     const strongest = featuresByCategory.filter(area => area.count > 0).sort((a, b) => b.count - a.count).slice(0, 3);
     const names = new Set(strongest.flatMap(area => area.features.map(feature => feature.id)));
-    const features = excerpt.features.filter(feature => names.has(feature.id));
+    const features = excerpt.features.filter(feature => names.has(feature.id)).map(feature => {
+      if (feature.id !== beatCountConcept || !excerpt.beatCountLabel) return feature;
+      const name = excerpt.beatCountLabel;
+      const beats = name.startsWith('3') ? '3' : '2 or 4';
+      const words = beats === '3' ? 'three' : 'two or four';
+      return {...feature, name, variants: [name, `${beats} beats per bar`, `${words} beats in the bar`, `${words} beats per bar`]};
+    });
     const areas = strongest.map(({category}) => {
       if (category === 'Timbre' && excerpt.level === 'N5') return 'Instruments/voices';
       return category === 'Styles' ? 'Style' : category;
@@ -87,6 +95,7 @@
       ...(isFeatures ? {} : {feedback:excerpt.recording}),
       evidence: [{source: 'Audio Concept Library'}],
       media: {kind: 'audio', src: './' + excerpt.relativeFile, ...(isFeatures ? {} : {recording:excerpt.recording})},
+      ...(excerpt.beatCountLabel ? {beatCountLabel:excerpt.beatCountLabel} : {}),
       answer
     };
   }
@@ -96,6 +105,8 @@
     const selectedLevel = config.assessmentLevel || config.level;
     return excerpts.flatMap(excerpt => {
       if (selectedLevel !== 'ALL' && excerpt.level !== selectedLevel) return [];
+      if (!excerpt.beatCountLabel && (excerpt.answerIds?.includes(beatCountConcept)
+        || excerpt.features?.some(feature => feature.id === beatCountConcept))) return [];
       const levelRank = levels.indexOf(excerpt.level);
       const formatEnabled = format => !config.formats || config.formats.includes(format);
       if (excerpt.features) {

@@ -17,6 +17,7 @@ test('Higher 2026 protects the independent complete printed score inventory',()=
  assert.deepEqual(actual.transpose.map(n=>n.pitch),source.editable.transposition);
  assert.deepEqual(actual.transposeIndices,source.editable.transposeIndices);
  assert.deepEqual(actual.missingIndices,source.editable.missingIndices);
+ assert.deepEqual(actual.missingIndices.map(index=>actual.bars[source.editable.missingBar-1].notes[index].pitch),source.editable.missingPitches);
  for(const [bar,slurs]of Object.entries(source.slurs))assert.deepEqual(actual.bars[bar-1].slurs,slurs);
  for(const [bar,notes]of Object.entries(source.accidentals))for(const [i,accidental]of Object.entries(notes))assert.equal(actual.bars[bar-1].notes[i].accidental,accidental);
  assert.equal(actual.missingRestIndex,source.editable.restIndex);

@@ -1,4 +1,4 @@
-/* Printable Concept Dictionary booklets. Uses the same saved content as the Dictionary. */
+/* Printable Dictionary booklets. Uses the same saved content as the Dictionary. */
 (function(root){
 'use strict';
 const keys=['N3','N4','N5','H','AH'];
@@ -238,11 +238,11 @@ function App(){
  React.useEffect(()=>{setBusy(true);const timer=setTimeout(generate,300);return()=>{clearTimeout(timer);generation.current++;};},[levels,views,includeContents]);
  function outputPdf(mode){if(!result||busy||!valid)return;try{const blob=new Blob([result.bytes],{type:'application/pdf'});if(mode==='print'){const printWindow=MLH.createPdfPrintWindow();MLH.openPdfBlobForPrint(blob,printWindow);}else{const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=result.title+' Concept Dictionary.pdf';link.click();setTimeout(()=>URL.revokeObjectURL(url),60000);}}catch(err){setError(err.message);}}
  const heading=(icon,label)=>h('h2',{className:'flex items-center gap-2 text-xl font-bold'},h('img',{src:icon,alt:'','aria-hidden':true,className:'h-6 w-6 object-contain'}),label);
- const actionClass='flex h-11 items-center justify-center gap-2 rounded-xl px-2.5 text-sm font-semibold disabled:opacity-60';
- const actionIcon=(src,className)=>h('img',{src,className,alt:''});
+ const actionClass='flex h-11 items-center justify-center gap-2 rounded-xl border border-black bg-black px-2.5 text-sm font-semibold text-white disabled:cursor-wait disabled:opacity-60';
+ const actionIcon=src=>h('img',{src,className:'h-5 w-5 object-contain invert',alt:'','aria-hidden':true});
  const actions=h('div',{className:'mt-6 grid grid-cols-2 gap-2 border-t border-stone-200 pt-4'},
-  h('button',{type:'button',className:actionClass+' border border-black bg-black text-white',disabled:busy||!result||!valid,onClick:()=>outputPdf('print')},actionIcon('ui-icons/worksheet.svg?v=20261103-worksheet-svg-2','h-4 w-4 invert'),'Print'),
-  h('button',{type:'button',className:actionClass+' border border-black bg-black text-white',disabled:busy||!result||!valid,onClick:()=>outputPdf('download')},actionIcon('ui-icons/download.svg','h-5 w-5 invert'),'Download'));
+  h('button',{type:'button',className:actionClass,disabled:busy||!result||!valid,onClick:()=>outputPdf('print')},actionIcon('ui-icons/worksheet.svg?v=20261103-worksheet-svg-2'),'Print'),
+  h('button',{type:'button',className:actionClass,disabled:busy||!result||!valid,onClick:()=>outputPdf('download')},actionIcon('ui-icons/download.svg'),'Download'));
  const settingsPanel=h('div',{className:'no-print mc-booklet-settings'},
   h('div',{className:'mb-6 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3'},heading('./app-icons/music-concepts-icon.svg?v=20261105-dictionary-icon','Concept Dictionary · '+levelTitle(D,levels)),h('p',{className:'mt-1 text-sm text-stone-600'},'Create a printable concept booklet.')),
   h('div',{className:'rounded-xl border border-stone-200 bg-stone-50 p-4'},heading('ui-icons/customise.svg','Customise'),h('p',{className:'mt-1 text-sm text-stone-600'},'Uses your Concept Dictionary view settings.'),

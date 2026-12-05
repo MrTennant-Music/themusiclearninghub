@@ -1,0 +1,197 @@
+.rs-player-1 {
+  --rs-fill: #dbeafe;
+  --rs-ink: #1e3a8a;
+  --rs-edge: #1d4ed8;
+}
+
+.rs-player-2 {
+  --rs-fill: #fee2e2;
+  --rs-ink: #7f1d1d;
+  --rs-edge: #b91c1c;
+}
+
+.rs-score {
+  position: relative;
+  min-width: 94px;
+  height: 64px;
+  padding-inline: 12px;
+  border: 1px solid color-mix(in srgb, var(--rs-edge) 24%, transparent);
+  border-radius: 12px;
+  background: var(--rs-fill);
+  color: var(--rs-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.rs-score[data-active="true"] { border-color: var(--rs-edge); }
+.rs-score .text-black { color: inherit; }
+.rs-score-subtitle { color: var(--rs-ink); }
+
+.rs-pile-gain { color: var(--rs-ink); }
+
+.hub-toolbar.rs-toolbar { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+.rs-toolbar .hub-toolbar-feedback { height: auto; }
+button.rs-primary {
+  min-width: 108px;
+  border-color: #111;
+  background: #111;
+  color: #fff;
+}
+
+.rs-types { display: grid; gap: 6px; }
+.rs-types > .hub-toggle-row { margin-bottom: 0; }
+.rs-type-notation { font-size: 24px; line-height: 1; }
+.rs-type-note { transform: translateY(6px); }
+
+.rs-status {
+  display: grid;
+  min-height: 44px;
+  place-content: center;
+  margin: 5px 0 12px;
+  color: #44403c;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: center;
+}
+.rs-feedback {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.rs-feedback span { color: var(--rs-ink, #000); }
+
+.rs-table {
+  display: grid;
+  grid-template-columns: 94px 266px 112px 266px 94px;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  padding: 32px;
+  border: 1px solid #e7e5e4;
+  border-radius: 16px;
+  background: #f5f5f4;
+}
+
+.rs-table > .rs-deck {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.rs-deck {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 5px;
+  color: #57534e;
+  font-size: 13px;
+  text-align: center;
+}
+
+.rs-deck .rs-deck-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 48px;
+  margin-bottom: 5px;
+  font-size: 22px;
+  border: 1px solid #a8a29e;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 3px 3px 0 #d6d3d1, 6px 6px 0 #e7e5e4;
+}
+
+.rs-deck strong {
+  color: #1c1917;
+  font-size: 28px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.rs-score, .rs-seat { grid-row: 1; }
+.rs-score.rs-player-1 { grid-column: 1; }
+.rs-score.rs-player-2 { grid-column: 5; }
+
+.rs-seat {
+  display: grid;
+  gap: 14px;
+}
+
+.rs-seat.rs-player-1 { grid-column: 2; }
+.rs-seat.rs-player-2 { grid-column: 4; }
+
+.rs-player-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.rs-player-controls button {
+  min-width: 0;
+  height: 54px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.rs-card {
+  display: grid;
+  height: 280px;
+  place-items: center;
+  padding: 18px;
+  border: 2px solid var(--rs-edge);
+  border-radius: 16px;
+  background: #fff;
+  color: #111;
+  box-shadow: 0 4px 12px rgb(0 0 0 / .07);
+  text-align: center;
+}
+
+.rs-card[data-empty="true"] {
+  border: 1px dashed #a8a29e;
+  background: #fafaf9;
+  box-shadow: none;
+}
+
+.rs-card-empty { color: #57534e; font-size: 14px; }
+
+.rs-card-name {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.08;
+}
+
+.rs-card-value {
+  font-size: 69px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.rs-notation,
+.rs-notation .mc-literacy-picture { width: 100%; }
+.rs-notation .mc-literacy-picture { padding: 0; }
+.rs-notation .mc-literacy-picture-scores .mc-literacy-score { height: 144px; }
+
+.rs-snap {
+  display: grid;
+  height: 54px;
+  place-items: center;
+  border: 1px solid var(--rs-edge);
+  border-radius: 12px;
+  background: var(--rs-fill);
+  color: var(--rs-ink);
+}
+.rs-snap:not(:disabled):hover { background: var(--rs-edge); color: #fff; }
+.rs-snap:disabled { opacity: .5; cursor: default; }
+.rs-snap:focus-visible { outline: 2px solid var(--rs-edge); outline-offset: 2px; }
+.rs-rules { margin: 14px 0 0; color: #57534e; font-size: 13px; text-align: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rs-card[data-fresh="true"] > :first-child { animation: rs-reveal 150ms ease-out; }
+}
+
+@keyframes rs-reveal {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}

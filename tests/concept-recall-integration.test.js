@@ -10,7 +10,7 @@ const index = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const shell = fs.readFileSync(path.join(root, "shared/hub-shell.js"), "utf8");
 
 [
-  "Concept Recall",
+  "Recall",
   "app-icons/concept-recall-icon.svg",
   "concept-recall-data.js",
   "concept-recall-core.js",
@@ -213,7 +213,7 @@ assert(page.includes('medalPopupOut .24s ease-in 2.36s forwards') && page.includ
 assert(page.includes("w-[154px]") && page.includes("gap-1.5") && page.includes("h-[18px] w-[18px]") && page.includes("mt-0.5"), "The medal pop-down should keep medal icons and times close together in a compact container");
 assert(!page.includes("medalTimeStyle") && page.includes('<strong className="tabular-nums text-black">{formatElapsed(result.elapsedMs)}</strong>'), "The Results time should remain black regardless of the medal earned");
 assert(page.includes("const scoreProgress = total > 0") && page.includes("background: rgba(22,163,74,.38)") && page.includes('height: `${scoreProgress}%`'), "The Score card should fill from bottom to top using the same green as the Note Naming Accuracy card");
-assert(page.includes("Concept Recall could not load") && page.includes('id="concept-load-retry"') && page.includes("window.location.reload()"), "A friendly reload panel should appear if Concept Recall cannot load");
+assert(page.includes("Recall could not load") && page.includes('id="concept-load-retry"') && page.includes("window.location.reload()"), "A friendly reload panel should appear if Concept Recall cannot load");
 assert(!page.includes("timerMinutes: 10, soundEffects: true, randomiseRows: false") && !page.includes("active={gameState !== \"ready\"}"), "Clearly unused legacy values should be removed from the Concept Recall page");
 assert(data.includes('hint: "Music based on a mode rather than a major or minor key."') && data.includes('hint: "A bass line that moves steadily, often one note per beat, commonly used in jazz."') && data.includes('hint: "Flexible tempo, with the performer subtly speeding up and slowing down for expression."') && data.includes('hint: "Rapid repeated notes on a percussion instrument, creating a sustained sound."'), "The approved Modal, Walking bass, Rubato and Rolls hints should be used");
 
@@ -230,11 +230,11 @@ assert(page.includes(": savedCustomise.showHints);") && page.includes("const [se
 assert(page.includes(": savedCategoriesAtLevel(savedCustomise, initialLevel, priorDefaults);") && page.includes("[activeLevel]: selectedCategories"), "Customise switches should persist when the page is refreshed");
 assert(page.includes("function applyLevel(level) {") && page.includes("const categories = standardCategoriesAtLevel(level);"), "Selecting a level from a Custom setup should restore that level's default category toggles");
 
-assert(index.includes('"Concept Recall": "app-icons/concept-recall-icon.svg"'), "The Concept Recall icon mapping is missing from index.html");
+assert(index.includes('"Recall": "app-icons/concept-recall-icon.svg"'), "The Concept Recall icon mapping is missing from index.html");
 assert(index.includes('href: "conceptrecall.html"'), "The Concept Recall card is missing from index.html");
 assert(index.includes('{ category: "Listening", apps: ['), "The Listening heading is missing from index.html");
 assert(index.indexOf('{ category: "Listening", apps: [') > index.indexOf('{ category: "Practice", apps: ['), "Listening must appear below Practice");
-assert.match(index, /title: "Concept Recall"[^\n]+disabled: \["N3", "N4"\]/, "The Hub should disable National 3 and National 4 for Concept Recall");
+assert.match(index, /title: "Recall"[^\n]+disabled: \["N3", "N4"\]/, "The Hub should disable National 3 and National 4 for Concept Recall");
 
 console.log("Concept Recall integration checks passed.");
 

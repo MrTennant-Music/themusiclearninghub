@@ -1,9 +1,16 @@
 const {useState,useRef,useEffect}=React;
 const NAMES=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+const FLAT_NAMES={1:'D♭',3:'E♭',6:'G♭',8:'A♭',10:'B♭'};
 const SHORTCUTS=['KeyA','KeyW','KeyS','KeyE','KeyD','KeyF','KeyT','KeyG','KeyY','KeyH','KeyU','KeyJ','KeyK','KeyO','KeyL','KeyP','Semicolon','Quote'];
 const KEY_LABELS=['A','W','S','E','D','F','T','G','Y','H','U','J','K','O','L','P',';',"'"];
 const shortcutOffset=()=>0;
 const nameOf=midi=>`${NAMES[midi%12]}${Math.floor(midi/12)-1}`;
+function renderNoteName(name) {
+  const [letter, accidental, octave] = name.split(/([♯♭])/);
+  if (!accidental) return name;
+  const symbol = accidental === '♯' ? 'sharp' : 'flat';
+  return <>{letter}<span className="piano-accidental" role="img" aria-label={symbol}>{window.BRAVURA_SYMBOLS[symbol]}</span>{octave}</>;
+}
 const PIANO_SETTINGS_KEY='mlh:interactive-piano:settings:v1';
 function readPianoSettings(){
   try{
@@ -58,8 +65,14 @@ function App(){
   function pointerMove(e){if(!pointers.current.has(e.pointerId))return;const key=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-midi]');const midi=key&&keyboard.current.contains(key)?Number(key.dataset.midi):null;if(pointers.current.get(e.pointerId)===midi)return;release(`pointer:${e.pointerId}`);pointers.current.set(e.pointerId,midi);if(midi!==null)press(`pointer:${e.pointerId}`,midi);}
   function pointerUp(e){pointers.current.delete(e.pointerId);release(`pointer:${e.pointerId}`);}
   const start=12*(config.octave+1),end=start+config.octaves*12,notes=Array.from({length:config.octaves*12+1},(_,i)=>start+i),whites=notes.filter(n=>!NAMES[n%12].includes('♯')),shortcutStart=start+shortcutOffset(config.octaves);
-  function keyButton(midi,black){const shortcutIndex=midi-shortcutStart,index=whites.filter(n=>n<midi).length,blackWidth=62.7/whites.length,leftBlack=notes.includes(midi-1)&&NAMES[(midi-1)%12].includes('♯'),rightBlack=notes.includes(midi+1)&&NAMES[(midi+1)%12].includes('♯'),labelPosition=50+(Number(leftBlack)-Number(rightBlack))*15.675;return <button key={midi} data-midi={midi} type="button" className={`piano-key ${black?'black':'white'} ${active.includes(midi)?'is-playing':''}`} style={black?{left:`${index/whites.length*100-blackWidth/2}%`,width:`${blackWidth}%`}:{'--piano-label-position':`${labelPosition}%`}} aria-label={nameOf(midi)} aria-pressed={active.includes(midi)} onKeyDown={e=>{if(['Space','Enter'].includes(e.code)){e.preventDefault();if(!e.repeat){keyboardClicks.current.add(midi);press(`focus:${midi}`,midi);}}}} onKeyUp={e=>{if(['Space','Enter'].includes(e.code)){e.preventDefault();release(`focus:${midi}`);setTimeout(()=>keyboardClicks.current.delete(midi),0);}}} onClick={e=>{if(e.detail!==0)return;if(keyboardClicks.current.delete(midi))return;const id=`activate:${midi}:${++activation.current}`;press(id,midi);setTimeout(()=>release(id),250);}} onBlur={()=>{keyboardClicks.current.delete(midi);release(`focus:${midi}`);}}>
-    <span>{config.labels?NAMES[midi%12]:'\u00a0'}</span>{config.shortcuts&&<kbd>{KEY_LABELS[shortcutIndex]||'\u00a0'}</kbd>}
+  function keyButton(midi,black){const shortcutIndex=midi-shortcutStart,index=whites.filter(n=>n<midi).length,blackWidth=62.7/whites.length,leftBlack=notes.includes(midi-1)&&NAMES[(midi-1)%12].includes('♯'),rightBlack=notes.includes(midi+1)&&NAMES[(midi+1)%12].includes('♯'),labelPosition=50+(Number(leftBlack)-Number(rightBlack))*15.675;
+    const flatName=FLAT_NAMES[midi%12];
+    const label=flatName?`${nameOf(midi)} or ${flatName}${Math.floor(midi/12)-1}`:nameOf(midi);
+    return <button key={midi} data-midi={midi} type="button" className={`piano-key ${black?'black':'white'} ${active.includes(midi)?'is-playing':''}`} style={black?{left:`${index/whites.length*100-blackWidth/2}%`,width:`${blackWidth}%`}:{'--piano-label-position':`${labelPosition}%`}} aria-label={label} aria-pressed={active.includes(midi)} onKeyDown={e=>{if(['Space','Enter'].includes(e.code)){e.preventDefault();if(!e.repeat){keyboardClicks.current.add(midi);press(`focus:${midi}`,midi);}}}} onKeyUp={e=>{if(['Space','Enter'].includes(e.code)){e.preventDefault();release(`focus:${midi}`);setTimeout(()=>keyboardClicks.current.delete(midi),0);}}} onClick={e=>{if(e.detail!==0)return;if(keyboardClicks.current.delete(midi))return;const id=`activate:${midi}:${++activation.current}`;press(id,midi);setTimeout(()=>release(id),250);}} onBlur={()=>{keyboardClicks.current.delete(midi);release(`focus:${midi}`);}}>
+    <span>
+      {config.labels?renderNoteName(NAMES[midi%12]):'\u00a0'}
+      {config.labels&&flatName&&<span className="piano-key-flat">{renderNoteName(flatName)}</span>}
+    </span>{config.shortcuts&&<kbd>{KEY_LABELS[shortcutIndex]||'\u00a0'}</kbd>}
   </button>;}
   return <div className={window.MLH.shell.pageShellClass}>
     <window.MLH.AppHeader icon="./app-icons/keyboard-icon.svg" title="Interactive Piano" subtitle="Play a piano keyboard with your mouse, touchscreen or computer keys." profileState={{piano:config,sustain,guide}} profileUsesSharedSettings={false} profileShowLabel={false}/>
@@ -74,7 +87,7 @@ function App(){
       </div>} feedback={<div className="piano-range"><button className="utility-button" aria-label="Lower octave" disabled={config.octave<=1} onClick={()=>shift(-1)}>←</button><span>{nameOf(start)} – {nameOf(end)}</span><button className="utility-button" aria-label="Higher octave" disabled={config.octave>=5} onClick={()=>shift(1)}>→</button></div>} right={<div className="utility-actions">{config.octaves===1&&<button className={`utility-button piano-guide-button ${guide?'primary':''}`} aria-label="Guide" title="Guide" aria-pressed={guide} onClick={()=>setGuide(v=>!v)}><img src="./ui-icons/guide.svg" alt="" aria-hidden="true"/></button>}<button className={`utility-button ${sustain?'primary':''}`} aria-pressed={sustain} onClick={()=>setSustain(v=>!v)}>Sustain</button></div>}/>
       <div className="piano-stage">
       <div ref={keyboard} className="piano-keyboard" data-mlh-pointer-surface="" data-octaves={config.octaves} role="group" aria-label="Piano keyboard" onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={pointerUp} onLostPointerCapture={pointerUp}>{whites.map(n=>keyButton(n,false))}{notes.filter(n=>NAMES[n%12].includes('♯')).map(n=>keyButton(n,true))}{config.octaves===1&&guide&&<img className="piano-hand-guide" src="./app-icons/piano-right-hand-guide.webp?v=d40c97d1350d" alt="Right hand fingering: thumb on C, index on D, middle on E, ring on F, pinky on G." draggable={false}/>}</div>
-      <div className="piano-playing" role="status" aria-live="polite" aria-atomic="true" aria-label="Notes being played">{active.length?[...active].sort((a,b)=>a-b).map(nameOf).join(' · '):'\u00a0'}</div>
+      <div className="piano-playing" role="status" aria-live="polite" aria-atomic="true" aria-label="Notes being played">{active.length?[...active].sort((a,b)=>a-b).map((midi,index)=><React.Fragment key={midi}>{index>0?' · ':''}{renderNoteName(nameOf(midi))}</React.Fragment>):'\u00a0'}</div>
       {error&&<p role="alert" className="utility-error">{error}</p>}
       </div>
     </main></div>

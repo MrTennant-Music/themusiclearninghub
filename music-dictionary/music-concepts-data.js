@@ -4324,9 +4324,11 @@
       "categories": [
         "Texture/structure/form"
       ],
-      "definition": "The principal musical theme on which a work or section is based. The term is used especially for the main theme of a fugue and for the first and second subjects in sonata form.",
+      "definition": "The subject is the main theme of a fugue. It is first stated by one voice, usually alone in the tonic key. The next voice introduces the answer, usually in the dominant key. The subject returns in later entries.",
       "features": [
-        "a distinctive main tune that returns or is developed."
+        "the opening theme heard on its own in one voice",
+        "the theme entering in another voice as the answer",
+        "later entries of the subject in different voices."
       ],
       "aliases": [],
       "reference": "Subject"

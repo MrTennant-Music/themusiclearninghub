@@ -1,0 +1,582 @@
+{
+  "n5-instruments-of-the-orchestra": {
+    "474": {"eraseBoxes": [], "artworkLabels": [[550, 98, "(a) Instrument"], [659, 98, "(b) Type"]], "fields": [
+      {"label": "Excerpt 1 (a) Instrument", "answer": "Xylophone", "options": ["Bass drum", "Cymbals", "Drumkit", "Glockenspiel", "Snare drum", "Tambourine", "Timpani", "Triangle", "Xylophone"], "box": [68, 20.351, 16.75, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 1 (b) Tuned or untuned", "answer": "Tuned", "options": ["Tuned", "Untuned"], "box": [85.75, 20.351, 11.5, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 2 (a) Instrument", "answer": "Drumkit", "options": ["Bass drum", "Cymbals", "Drumkit", "Glockenspiel", "Snare drum", "Tambourine", "Timpani", "Triangle", "Xylophone"], "box": [68, 27.418, 16.75, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 2 (b) Tuned or untuned", "answer": "Untuned", "options": ["Tuned", "Untuned"], "box": [85.75, 27.418, 11.5, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 3 (a) Instrument", "answer": "Timpani", "options": ["Bass drum", "Cymbals", "Drumkit", "Glockenspiel", "Snare drum", "Tambourine", "Timpani", "Triangle", "Xylophone"], "box": [68, 34.484, 16.75, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 3 (b) Tuned or untuned", "answer": "Tuned", "options": ["Tuned", "Untuned"], "box": [85.75, 34.484, 11.5, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 4 (a) Instrument", "answer": "Tambourine", "options": ["Bass drum", "Cymbals", "Drumkit", "Glockenspiel", "Snare drum", "Tambourine", "Timpani", "Triangle", "Xylophone"], "box": [68, 41.78, 16.75, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 4 (b) Tuned or untuned", "answer": "Untuned", "options": ["Tuned", "Untuned"], "box": [85.75, 41.78, 11.5, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 5 (a) Instrument", "answer": "Snare drum", "options": ["Bass drum", "Cymbals", "Drumkit", "Glockenspiel", "Snare drum", "Tambourine", "Timpani", "Triangle", "Xylophone"], "box": [68, 49.076, 16.75, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 5 (b) Tuned or untuned", "answer": "Untuned", "options": ["Tuned", "Untuned"], "box": [85.75, 49.076, 11.5, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 6 (a) Instrument", "answer": "Timpani", "options": ["Bass drum", "Cymbals", "Drumkit", "Glockenspiel", "Snare drum", "Tambourine", "Timpani", "Triangle", "Xylophone"], "box": [68, 56.157, 16.75, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 6 (b) Tuned or untuned", "answer": "Tuned", "options": ["Tuned", "Untuned"], "box": [85.75, 56.157, 11.5, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 7 (a) Instrument", "answer": "Glockenspiel", "options": ["Bass drum", "Cymbals", "Drumkit", "Glockenspiel", "Snare drum", "Tambourine", "Timpani", "Triangle", "Xylophone"], "box": [68, 63.25, 16.75, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 7 (b) Tuned or untuned", "answer": "Tuned", "options": ["Tuned", "Untuned"], "box": [85.75, 63.25, 11.5, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 8 (a) Instrument", "answer": "Bass drum", "options": ["Bass drum", "Cymbals", "Drumkit", "Glockenspiel", "Snare drum", "Tambourine", "Timpani", "Triangle", "Xylophone"], "box": [68, 70.344, 16.75, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 8 (b) Tuned or untuned", "answer": "Untuned", "options": ["Tuned", "Untuned"], "box": [85.75, 70.344, 11.5, 5.5], "optionPlaceholder": "Choose"}
+    ]},
+    "488": {"key": "492", "fields": [
+      {"label": "Excerpt 1 · Playing technique", "answer": "Blowing", "box": [16, 22.3, 22, 5.9]},
+      {"label": "Excerpt 1 · Family", "answer": "Woodwind", "box": [40, 22.3, 26.6, 5.9]},
+      {"label": "Excerpt 1 · Instrument", "answer": "Oboe", "box": [68.4, 22.3, 25.7, 5.9]},
+      {"label": "Excerpt 2 · Playing technique", "answer": "Hitting", "box": [16, 28.967, 22, 5.9]},
+      {"label": "Excerpt 2 · Family", "answer": "Percussion", "box": [40, 28.967, 26.6, 5.9]},
+      {"label": "Excerpt 2 · Instrument", "answer": "Xylophone", "box": [68.4, 28.967, 25.7, 5.9]},
+      {"label": "Excerpt 3 · Playing technique", "answer": "Arco / Bowing", "box": [16, 35.634, 22, 5.9]},
+      {"label": "Excerpt 3 · Family", "answer": "Strings", "box": [40, 35.634, 26.6, 5.9]},
+      {"label": "Excerpt 3 · Instrument", "answer": "Cello", "box": [68.4, 35.634, 25.7, 5.9]},
+      {"label": "Excerpt 4 · Playing technique", "answer": "Blowing", "box": [16, 42.301, 22, 5.9]},
+      {"label": "Excerpt 4 · Family", "answer": "Woodwind", "box": [40, 42.301, 26.6, 5.9]},
+      {"label": "Excerpt 4 · Instrument", "answer": "Bassoon", "box": [68.4, 42.301, 25.7, 5.9]},
+      {"label": "Excerpt 5 · Playing technique", "answer": "Blowing", "box": [16, 48.968, 22, 5.9]},
+      {"label": "Excerpt 5 · Family", "answer": "Brass", "box": [40, 48.968, 26.6, 5.9]},
+      {"label": "Excerpt 5 · Instrument", "answer": "Trombone", "box": [68.4, 48.968, 25.7, 5.9]},
+      {"label": "Excerpt 6 · Playing technique", "answer": "Arco / Bowing", "box": [16, 55.635, 22, 5.9]},
+      {"label": "Excerpt 6 · Family", "answer": "Strings", "box": [40, 55.635, 26.6, 5.9]},
+      {"label": "Excerpt 6 · Instrument", "answer": "Double bass", "box": [68.4, 55.635, 25.7, 5.9]},
+      {"label": "Excerpt 7 · Playing technique", "answer": "Blowing", "box": [16, 62.302, 22, 5.9]},
+      {"label": "Excerpt 7 · Family", "answer": "Woodwind", "box": [40, 62.302, 26.6, 5.9]},
+      {"label": "Excerpt 7 · Instrument", "answer": "Flute", "box": [68.4, 62.302, 25.7, 5.9]},
+      {"label": "Excerpt 8 · Playing technique", "answer": "Hitting", "box": [16, 68.969, 22, 5.9]},
+      {"label": "Excerpt 8 · Family", "answer": "Percussion", "box": [40, 68.969, 26.6, 5.9]},
+      {"label": "Excerpt 8 · Instrument", "answer": "Timpani", "box": [68.4, 68.969, 25.7, 5.9]},
+      {"label": "Excerpt 9 · Playing technique", "answer": "Arco / Bowing", "box": [16, 75.636, 22, 5.9]},
+      {"label": "Excerpt 9 · Family", "answer": "Strings", "box": [40, 75.636, 26.6, 5.9]},
+      {"label": "Excerpt 9 · Instrument", "answer": "Violin", "box": [68.4, 75.636, 25.7, 5.9]},
+      {"label": "Excerpt 10 · Playing technique", "answer": "Blowing", "box": [16, 82.303, 22, 5.9]},
+      {"label": "Excerpt 10 · Family", "answer": "Brass", "box": [40, 82.303, 26.6, 5.9]},
+      {"label": "Excerpt 10 · Instrument", "answer": "Trumpet", "box": [68.4, 82.303, 25.7, 5.9]}
+    ]}
+  },
+  "n5-jazz-and-popular-music": {
+    "625": {"key": "633", "audioBoxes": [[9.5, 24.3, 3.8, 6.3]], "fields": [
+      {"label": "Style", "answer": "Swing", "options": ["Swing", "Ragtime", "Blues"], "optionBoxes": [[58.702, 40.897, 8.276, 5.193], [58.702, 46.739, 8.276, 4.869], [58.702, 52.257, 8.276, 5.193]], "squareBoxes": true},
+      {"label": "Rhythm", "answer": "Syncopation", "options": ["Drum fill", "Compound time", "Syncopation"], "optionBoxes": [[58.702, 58.099, 8.276, 4.869], [58.702, 63.616, 8.276, 5.193], [58.702, 69.459, 8.276, 4.869]], "squareBoxes": true},
+      {"label": "Texture/structure", "answer": "Walking bass", "options": ["Riff", "Walking bass", "Middle 8"], "optionBoxes": [[58.702, 74.976, 8.276, 5.193], [58.702, 80.819, 8.276, 4.869], [58.702, 86.336, 8.276, 5.193]], "squareBoxes": true}
+    ]},
+    "626": {"key": "634", "audioBoxes": [[9.5, 24.3, 3.8, 6.3]], "eraseBoxes": [[26.918, 77.44, 55.313, 1.264]], "drawOptionBoxes": false, "fields": [
+      {"label": "Reason", "answer": "Piano and either vamp or syncopation", "box": [26.918, 74.54, 55.313, 6.2], "minAcceptedConcepts": 2, "acceptedConcepts": [{"id": "piano", "answers": ["piano"]}, {"id": "rhythm", "answers": ["vamp", "vamping", "syncopation", "syncopated"]}]},
+      {"label": "Style of music", "answer": "Ragtime", "options": ["Rock ’n’ roll", "Ragtime", "Gospel", "Blues"], "optionBoxes": [[17.752, 39.931, 4.741, 5.9], [17.752, 48.15, 4.741, 5.9], [17.752, 56.368, 4.741, 5.9], [17.752, 64.797, 4.741, 5.9]], "squareBoxes": true}
+    ]},
+    "627": {"key": "635", "audioBoxes": [[9.5, 24.3, 3.8, 6.3]], "eraseBoxes": [[14.498, 47.791, 28.427, 0.704], [14.498, 55.066, 28.427, 0.704], [28.228, 74.896, 29.483, 0.704]], "drawOptionBoxes": false, "fields": [
+      {"label": "Answer 1", "answer": "Riff / Ostinato", "box": [14.674, 45.643, 28.075, 5]},
+      {"label": "Answer 2", "answer": "Distortion", "box": [14.674, 52.918, 28.075, 5]},
+      {"label": "Answer 3", "answer": "Hi-hat / Hi-hat cymbal", "box": [28.404, 72.748, 29.131, 5]}
+    ]},
+    "621": {"eraseBoxes": [], "artworkLabels": [[531.0, 90, "(a) Effect"], [644.4, 90, "(b) Instrument"]], "fields": [
+      {"label": "Excerpt 1 (a) Effect", "answer": "Distortion", "options": ["Distortion", "Pitch bend", "Reverb"], "box": [67.25, 19.466, 13, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 1 (b) Instrument", "answer": "Electric guitar", "options": ["Acoustic guitar", "Bass guitar", "Drumkit", "Electric guitar", "Saxophone"], "box": [81.25, 19.466, 16.5, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 2 (a) Effect", "answer": "Reverb", "options": ["Distortion", "Pitch bend", "Reverb"], "box": [67.25, 26.616, 13, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 2 (b) Instrument", "answer": "Saxophone", "options": ["Acoustic guitar", "Bass guitar", "Drumkit", "Electric guitar", "Saxophone"], "box": [81.25, 26.616, 16.5, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 3 (a) Effect", "answer": "Distortion", "options": ["Distortion", "Pitch bend", "Reverb"], "box": [67.25, 33.766, 13, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 3 (b) Instrument", "answer": "Bass guitar", "options": ["Acoustic guitar", "Bass guitar", "Drumkit", "Electric guitar", "Saxophone"], "box": [81.25, 33.766, 16.5, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 4 (a) Effect", "answer": "Reverb", "options": ["Distortion", "Pitch bend", "Reverb"], "box": [67.25, 40.916, 13, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 4 (b) Instrument", "answer": "Drumkit", "options": ["Acoustic guitar", "Bass guitar", "Drumkit", "Electric guitar", "Saxophone"], "box": [81.25, 40.916, 16.5, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 5 (a) Effect", "answer": "Pitch bend", "options": ["Distortion", "Pitch bend", "Reverb"], "box": [67.25, 48.067, 13, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 5 (b) Instrument", "answer": "Acoustic guitar", "options": ["Acoustic guitar", "Bass guitar", "Drumkit", "Electric guitar", "Saxophone"], "box": [81.25, 48.067, 16.5, 5.5], "optionPlaceholder": "Choose"}
+    ]}
+  },
+  "ah-20th-century-music": {
+    "867": {"key": "868", "eraseBoxes": [[29.9, 61.2, 43.1, 19.3]], "fields": [
+      {"label": "Part (a) · Concepts", "answer": "Electronic dance music, Reverb, Diminution, Ritardando", "options": ["Ritardando", "Jazz funk", "Reverb", "Sprechgesang", "Melismatic", "Time changes", "Inverted pedal", "Electronic dance music", "Diminution", "Leitmotif"], "optionBoxes": [[43.472, 33.889, 1.945, 2.593], [62.083, 33.889, 1.945, 2.593], [43.472, 37.963, 1.945, 2.593], [62.083, 37.963, 1.945, 2.593], [43.472, 42.037, 1.945, 2.593], [62.083, 42.037, 1.945, 2.593], [43.472, 45.926, 1.945, 2.593], [62.083, 45.926, 1.945, 2.593], [43.472, 50.0, 1.945, 2.593], [62.083, 50.0, 1.945, 2.593]], "squareBoxes": true, "maxChoices": 4},
+      {"label": "Part (b) · Type of group", "answer": "String quartet", "box": [30.2, 91, 43, 4.6], "options": ["Brass band", "Piano trio", "String quartet", "Wind band"]}
+    ]},
+    "869": {"key": "870", "eraseBoxes": [[17.666, 78.792, 63.083, 0.625], [17.666, 90.673, 63.083, 0.625]], "drawOptionBoxes": false, "fields": [
+      {"label": "Part (b) · Concept", "answer": "Tritone", "options": ["Tritone", "Interrupted cadence", "Melodic minor scale", "Appoggiatura"], "optionBoxes": [[17.978, 40.126, 3.361, 4.377], [17.978, 46.796, 3.361, 4.377], [17.978, 53.258, 3.361, 4.377], [17.978, 59.928, 3.361, 4.377]], "squareBoxes": true},
+      {"label": "Part (c) · Playing technique", "answer": "Harmonics / Harmonic", "box": [18, 75.9, 69, 6], "options": ["Flutter-tonguing", "Harmonics", "Pizzicato", "Tremolando"]},
+      {"label": "Part (d) · Tonality", "answer": "Polytonality / Bitonality", "box": [18, 87.8, 69, 6], "options": ["Atonality", "Major", "Minor", "Polytonality"]}
+    ]},
+    "944": {"key": "946", "fields": [
+      {"label": "Excerpt 1", "answer": "Baroque", "box": [74.081, 16.309, 22.918999999999997, 5.1], "options": ["Renaissance", "Baroque", "Classical", "Romantic", "20th Century"]},
+      {"label": "Excerpt 2", "answer": "20th Century", "box": [74.081, 24.13, 22.918999999999997, 5.1], "options": ["Renaissance", "Baroque", "Classical", "Romantic", "20th Century"]},
+      {"label": "Excerpt 3", "answer": "Renaissance", "box": [74.081, 32.735, 22.918999999999997, 5.1], "options": ["Renaissance", "Baroque", "Classical", "Romantic", "20th Century"]},
+      {"label": "Excerpt 4", "answer": "Classical", "box": [74.081, 40.35, 22.918999999999997, 5.1], "options": ["Renaissance", "Baroque", "Classical", "Romantic", "20th Century"]},
+      {"label": "Excerpt 5", "answer": "20th Century", "box": [74.081, 47.976, 22.918999999999997, 5.1], "options": ["Renaissance", "Baroque", "Classical", "Romantic", "20th Century"]},
+      {"label": "Excerpt 6", "answer": "Romantic", "box": [74.081, 56.217, 22.918999999999997, 5.1], "options": ["Renaissance", "Baroque", "Classical", "Romantic", "20th Century"]},
+      {"label": "Excerpt 7", "answer": "Baroque", "box": [74.081, 64.821, 22.918999999999997, 5.1], "options": ["Renaissance", "Baroque", "Classical", "Romantic", "20th Century"]},
+      {"label": "Excerpt 8", "answer": "Classical", "box": [74.081, 72.15, 22.918999999999997, 5.1], "options": ["Renaissance", "Baroque", "Classical", "Romantic", "20th Century"]},
+      {"label": "Excerpt 9", "answer": "Romantic", "box": [74.081, 79.69900000000001, 22.918999999999997, 5.1], "options": ["Renaissance", "Baroque", "Classical", "Romantic", "20th Century"]},
+      {"label": "Excerpt 10", "answer": "Renaissance", "box": [74.081, 88.304, 22.918999999999997, 5.1], "options": ["Renaissance", "Baroque", "Classical", "Romantic", "20th Century"]}
+    ]},
+    "950": {"retainReview": true, "drawOptionBoxes": false, "eraseBoxes": [[0, 52.8, 100, 47.2]], "artworkLabels": [[194, 322, "Excerpt 1"], [526, 322, "Excerpt 2"]], "fields": [
+      {"label": "Excerpt 1", "box": [6, 62, 42, 30]},
+      {"label": "Excerpt 2", "box": [52, 62, 42, 30]}
+    ]}
+  },
+  "ah-classical-and-romantic-music": {
+    "871": {"key": "872", "eraseBoxes": [[16.8, 89.3, 74, 10.7]], "fields": [
+      {"label": "Concepts", "answer": "Con sordino, Triplets, Tritone, Antiphonal",
+       "options": ["Atonal", "Con sordino", "Antiphonal", "Stretto", "Passacaglia", "Triplets", "Harmonics", "Serial", "Tritone", "Obbligato"],
+       "optionBoxes": [[41.528, 44.63, 1.945, 2.593], [65.694, 44.63, 1.945, 2.593], [41.528, 51.481, 1.945, 2.593], [65.694, 51.481, 1.945, 2.593], [41.528, 58.148, 1.945, 2.593], [65.694, 58.148, 1.945, 2.593], [41.528, 65.0, 1.945, 2.593], [65.694, 65.0, 1.945, 2.593], [41.528, 72.037, 1.945, 2.593], [65.694, 72.037, 1.945, 2.593]],
+       "squareBoxes": true, "maxChoices": 4}
+    ]},
+    "873": {"key": "874", "eraseBoxes": [], "fields": [
+      {"label": "Concepts", "answer": "Appoggiatura, Augmented triad, 3 against 2, Lied",
+       "options": ["Coloratura", "Ballett", "Appoggiatura", "Leitmotiv", "Augmented triad", "Lied", "Trill", "Sprechgesang", "Oratorio", "3 against 2"],
+       "optionBoxes": [[37.222, 48.148, 1.945, 2.593], [79.306, 48.148, 1.945, 2.593], [37.222, 57.222, 1.945, 2.593], [79.306, 57.222, 1.945, 2.593], [37.222, 66.481, 1.945, 2.593], [79.306, 66.481, 1.945, 2.593], [37.222, 75.556, 1.945, 2.593], [79.306, 75.556, 1.945, 2.593], [37.222, 84.815, 1.945, 2.593], [79.306, 84.815, 1.945, 2.593]],
+       "squareBoxes": true, "maxChoices": 4}
+    ]},
+    "739": {"key": "787", "fields": [
+      {"label": "Excerpt 1", "answer": "Diminished 7th", "box": [70.039, 21.233, 26.961, 5.1], "options": ["Added 6th", "Dominant 7th", "Diminished 7th", "Augmented triad"]},
+      {"label": "Excerpt 2", "answer": "Added 6th", "box": [70.039, 28.354, 26.961, 5.1], "options": ["Added 6th", "Dominant 7th", "Diminished 7th", "Augmented triad"]},
+      {"label": "Excerpt 3", "answer": "Dominant 7th", "box": [70.416, 35.207, 26.584000000000003, 5.1], "options": ["Added 6th", "Dominant 7th", "Diminished 7th", "Augmented triad"]},
+      {"label": "Excerpt 4", "answer": "Diminished 7th", "box": [70.039, 42.595000000000006, 26.961, 5.1], "options": ["Added 6th", "Dominant 7th", "Diminished 7th", "Augmented triad"]},
+      {"label": "Excerpt 5", "answer": "Added 6th", "box": [70.039, 49.716, 26.961, 5.1], "options": ["Added 6th", "Dominant 7th", "Diminished 7th", "Augmented triad"]},
+      {"label": "Excerpt 6", "answer": "Augmented triad", "box": [70.097, 57.105000000000004, 26.903000000000006, 5.1], "options": ["Added 6th", "Dominant 7th", "Diminished 7th", "Augmented triad"]},
+      {"label": "Excerpt 7", "answer": "Added 6th", "box": [70.093, 63.958000000000006, 26.906999999999996, 5.1], "options": ["Added 6th", "Dominant 7th", "Diminished 7th", "Augmented triad"]}
+    ]},
+    "876": {"key": "855", "drawOptionBoxes": false, "eraseBoxes": [[10.4, 40.15, 44.5, 1.0], [10.9, 76.2, 74.3, 1.0]], "fields": [
+      {"label": "Excerpt 1", "answer": "Piano trio", "box": [10.65, 37.98, 44, 5.2]},
+      {"label": "Excerpt 2", "answer": "Consort", "box": [11, 74.2, 73.8, 5.2]}
+    ]}
+  },
+  "ah-renaissance-and-baroque-music": {
+    "653": {"key": "976", "title": "Listening Exercise", "clipLimit": 5, "fields": [
+      {"label": "Excerpt 1", "answer": "Appoggiatura", "options": ["Appoggiatura", "Mordent", "Acciaccatura", "Turn", "Trill"], "box": [80, 12, 17, 5.5]},
+      {"label": "Excerpt 2", "answer": "Turn", "options": ["Appoggiatura", "Mordent", "Acciaccatura", "Turn", "Trill"], "box": [80, 19, 17, 5.5]},
+      {"label": "Excerpt 3", "answer": "Trill", "options": ["Appoggiatura", "Mordent", "Acciaccatura", "Turn", "Trill"], "box": [80, 26, 17, 5.5]},
+      {"label": "Excerpt 4", "answer": "Acciaccatura", "options": ["Appoggiatura", "Mordent", "Acciaccatura", "Turn", "Trill"], "box": [80, 33, 17, 5.5]},
+      {"label": "Excerpt 5", "answer": "Turn", "options": ["Appoggiatura", "Mordent", "Acciaccatura", "Turn", "Trill"], "box": [80, 40, 17, 5.5]}
+    ]},
+    "888": {"key": "889", "eraseBoxes": [[32.5, 49.6, 37.5, 16.5]], "fields": [
+      {"label": "Part (a) · Concepts", "answer": "Recorder, Tierce de Picardie, Galliard, Binary",
+       "options": ["Recorder", "Answer", "Tierce de Picardie", "4/4", "Ballett", "Galliard", "Binary", "Time changes", "Passacaglia", "Motet"],
+       "optionBoxes": [[49.167, 33.148, 1.945, 2.593], [61.111, 33.148, 1.945, 2.593], [49.167, 35.741, 1.945, 2.593], [61.111, 35.741, 1.945, 2.593], [49.167, 38.333, 1.945, 2.593], [61.111, 38.333, 1.945, 2.593], [49.167, 41.111, 1.945, 2.593], [61.111, 41.111, 1.945, 2.593], [49.167, 43.704, 1.945, 2.593], [61.111, 43.704, 1.945, 2.593]],
+       "squareBoxes": true, "maxChoices": 4},
+      {"label": "Part (b) · Style of music", "answer": "Musique concrète / Musique concrete", "box": [34.8, 90.3, 27, 4.7]}
+    ]},
+    "881": {"key": "882", "fields": [
+      {"label": "Musical features", "answer": "Renaissance, Motet, Polyphonic, A cappella",
+       "options": ["Homophonic", "Renaissance", "Melismatic", "Plainchant", "Motet", "Polyphonic", "Descant", "Anthem", "A cappella", "Baroque"],
+       "optionBoxes": [[39.738, 33.256, 8.606, 12], [82.287, 33.256, 8.638, 12],
+                       [39.738, 45.256, 8.606, 12], [82.287, 45.256, 8.638, 12],
+                       [39.738, 57.256, 8.606, 12], [82.287, 57.256, 8.638, 12],
+                       [39.738, 69.256, 8.606, 12], [82.287, 69.256, 8.638, 12],
+                       [39.738, 81.256, 8.606, 12], [82.287, 81.256, 8.638, 12]],
+       "squareBoxes": true, "maxChoices": 4}
+    ]},
+    "890": {"key": "891", "eraseBoxes": [[29.3, 63.4, 34.7, 2.8]], "fields": [
+      {"label": "Part (a) · Concepts", "answer": "Madrigal, Syllabic, Time changes, Renaissance", "options": ["Mordent", "Renaissance", "Madrigal", "Chorale", "Melismatic", "Ayre/Air", "Syllabic", "Tierce de Picardie", "Time changes", "Lied"], "optionBoxes": [[44.5, 41, 1.9, 2.53], [61, 41, 1.9, 2.53], [44.5, 44.9, 1.9, 2.53], [61, 44.9, 1.9, 2.53], [44.5, 48.8, 1.9, 2.53], [61, 48.8, 1.9, 2.53], [44.5, 52.7, 1.9, 2.53], [61, 52.7, 1.9, 2.53], [44.5, 56.6, 1.9, 2.53], [61, 56.6, 1.9, 2.53]], "squareBoxes": true, "maxChoices": 4},
+      {"label": "Part (b) · Type of voice", "answer": "Countertenor / Counter tenor", "box": [29.8, 88, 22.5, 4.7], "options": ["Soprano", "Mezzo-soprano", "Alto", "Countertenor", "Tenor", "Baritone", "Bass"]}
+    ]},
+    "892": {"key": "893", "fields": [
+      {"label": "1. Opening tonality", "answer": "Major / Major tonality", "box": [14.2, 27.5, 32, 5.6]},
+      {"label": "3. Word setting", "answer": "Syllabic", "box": [14.2, 51, 32, 5.6]},
+      {"label": "Part (b) · Type of work", "answer": "Ayre / Air", "box": [16.8, 81.8, 68.6, 5.6]},
+      {"label": "4. Type of vocal work", "answer": "Ballett / Madrigal / Ballet", "box": [14.2, 62.8, 32, 5.6]},
+      {"label": "2. Cadence", "answer": "Perfect cadence / Perfect", "box": [14.2, 39.3, 32, 5.6]}
+    ]},
+    "970": {"key": "971", "fields": [
+      {"label": "1. Rhythmic feature", "answer": "Anacrusis", "box": [11.7, 22.8, 40.8, 5.2]},
+      {"label": "2. Texture", "answer": "Polyphonic / Polyphony", "box": [11.7, 37.7, 39.3, 5.2]},
+      {"label": "3. Style", "answer": "Motet", "box": [46.2, 47.5, 36.2, 5.2]},
+      {"label": "4. Harmonic feature", "answer": "Tierce de Picardie / Suspension", "box": [11.7, 61.4, 42, 5.2]},
+      {"label": "5. Tonality", "answer": "Minor / Minor tonality", "box": [65.9, 71.1, 24.8, 5.2]},
+      {"label": "6. How the voices interact", "answer": "Imitation", "options": ["Imitation", "Descant", "Unison", "Countermelody"],
+       "optionBoxes": [[13.83, 90.43, 6.3, 7.35], [32.51, 90.43, 6.3, 7.35], [51.19, 90.43, 6.3, 7.35], [69.86, 90.43, 6.3, 7.35]],
+       "squareBoxes": true}
+    ]},
+    "952": {"key": "954", "fields": [
+      {"label": "Excerpt 1", "answer": "Baroque", "options": ["Renaissance", "Baroque", "Classical", "20th Century"], "box": [71, 24, 26, 5.5]},
+      {"label": "Excerpt 2", "answer": "20th Century", "options": ["Renaissance", "Baroque", "Classical", "20th Century"], "box": [71, 31.5, 26, 5.5]},
+      {"label": "Excerpt 3", "answer": "Renaissance", "options": ["Renaissance", "Baroque", "Classical", "20th Century"], "box": [71, 38.5, 26, 5.5]},
+      {"label": "Excerpt 4", "answer": "Classical", "options": ["Renaissance", "Baroque", "Classical", "20th Century"], "box": [71, 46, 26, 5.5]}
+    ]}
+  },
+  "h-20th-century-music": {
+    "822": {"retainReview": true, "fields": [
+      {"label": "Lyric row 1", "box": [52.639, 47.185, 16.111, 2.476], "singleLine": true},
+      {"label": "Lyric row 2", "box": [52.639, 50.031, 16.111, 2.536], "singleLine": true},
+      {"label": "Lyric row 3", "box": [52.639, 52.938, 16.111, 2.536], "singleLine": true},
+      {"label": "Lyric row 4", "box": [52.639, 55.845, 16.111, 2.476], "singleLine": true},
+      {"label": "Lyric row 5", "box": [52.639, 58.691, 16.111, 2.536], "singleLine": true},
+      {"label": "Lyric row 6", "box": [52.639, 61.598, 16.111, 2.536], "singleLine": true},
+      {"label": "Lyric row 7", "box": [52.639, 64.505, 16.111, 2.536], "singleLine": true},
+      {"label": "Lyric row 8", "box": [52.639, 67.412, 16.111, 2.476], "singleLine": true},
+      {"label": "Lyric row 9", "box": [52.639, 70.258, 16.111, 2.536], "singleLine": true},
+      {"label": "Lyric row 10", "box": [52.639, 73.165, 16.111, 2.536], "singleLine": true},
+      {"label": "Lyric row 11", "box": [52.639, 76.072, 16.111, 2.536], "singleLine": true},
+      {"label": "Lyric row 12", "box": [52.639, 79.608, 16.111, 3.519], "singleLine": true},
+      {"label": "Lyric row 13", "box": [52.639, 84.126, 16.111, 2.476], "singleLine": true},
+      {"label": "Lyric row 14", "box": [52.639, 86.973, 16.111, 2.536], "singleLine": true},
+      {"label": "Lyric row 15", "box": [52.639, 89.879, 16.111, 2.536], "singleLine": true},
+      {"label": "Lyric row 16", "box": [52.639, 92.786, 16.111, 2.476], "singleLine": true},
+      {"label": "Lyric row 17", "box": [52.639, 95.633, 16.111, 2.536], "singleLine": true}
+    ]},
+    "573": {"key": "574", "drawOptionBoxes": true, "eraseBoxes": [[22.576, 78.547, 50.577, 18.314]], "fields": [
+      {"label": "Concepts", "answer": "Bassoon, Pizzicato, Tremolando", "options": ["Oboe", "Bassoon", "Sonata", "Tuba", "Pizzicato", "Tremolando", "Concerto grosso", "Double bass", "Ripieno"], "maxChoices": 3, "optionBoxes": [[41.829, 42.751, 1.873, 2.497], [69.615, 42.751, 1.873, 2.497], [41.829, 48.023, 1.873, 2.497], [69.615, 48.023, 1.873, 2.497], [41.829, 53.295, 1.873, 2.497], [69.615, 53.295, 1.873, 2.497], [41.829, 58.706, 1.873, 2.497], [69.615, 58.706, 1.873, 2.497], [41.829, 63.84, 1.873, 2.497]], "squareBoxes": true}
+    ]},
+    "803": {"key": "816", "fields": [
+      {"label": "Musical feature", "answer": "3 against 2", "options": ["Augmentation", "Diminution", "3 against 2", "Time changes"], "optionBoxes": [[6.11, 49.071, 5.63, 8.451], [6.11, 61.984, 5.63, 8.451], [6.11, 74.887, 5.63, 8.451], [6.11, 87.79, 5.63, 8.451]], "squareBoxes": true}
+    ]},
+    "817": {"key": "688", "drawOptionBoxes": true, "eraseBoxes": [[25.264, 76.176, 46.22, 22.711]], "fields": [
+      {"label": "Concepts", "answer": "Irregular time signatures, Mode, Acciaccatura, Ostinato", "options": ["Jazz funk", "Impressionist", "Acciaccatura", "Diminished 7th", "Ritornello", "Mode", "Minimalist", "Atonal", "Ostinato", "Irregular time signatures"], "maxChoices": 4, "optionBoxes": [[43.209, 43.851, 1.878, 2.508], [68.458, 43.851, 1.878, 2.508], [43.209, 48.728, 1.878, 2.508], [68.458, 48.728, 1.878, 2.508], [43.209, 53.605, 1.878, 2.508], [68.458, 53.605, 1.878, 2.508], [43.209, 58.202, 1.878, 2.508], [68.458, 58.202, 1.878, 2.508], [43.209, 62.94, 1.878, 2.508], [68.458, 62.94, 1.878, 2.508]], "squareBoxes": true}
+    ]},
+    "739": {"key": "787", "fields": [
+      {"label": "Excerpt 1", "answer": "Diminished 7th", "box": [70.039, 21.987, 26.961, 5.1], "options": ["Added 6th", "Dominant 7th", "Diminished 7th"]},
+      {"label": "Excerpt 2", "answer": "Added 6th", "box": [70.039, 29.108, 26.961, 5.1], "options": ["Added 6th", "Dominant 7th", "Diminished 7th"]},
+      {"label": "Excerpt 3", "answer": "Dominant 7th", "box": [70.093, 36.229000000000006, 26.906999999999996, 5.1], "options": ["Added 6th", "Dominant 7th", "Diminished 7th"]},
+      {"label": "Excerpt 4", "answer": "Diminished 7th", "box": [70.039, 43.35, 26.961, 5.1], "options": ["Added 6th", "Dominant 7th", "Diminished 7th"]},
+      {"label": "Excerpt 5", "answer": "Added 6th", "box": [70.039, 50.471000000000004, 26.961, 5.1], "options": ["Added 6th", "Dominant 7th", "Diminished 7th"]},
+      {"label": "Excerpt 6", "answer": "Dominant 7th", "box": [70.039, 57.592000000000006, 26.961, 5.1], "options": ["Added 6th", "Dominant 7th", "Diminished 7th"]},
+      {"label": "Excerpt 7", "answer": "Added 6th", "box": [70.093, 64.71300000000001, 26.906999999999996, 5.1], "options": ["Added 6th", "Dominant 7th", "Diminished 7th"]},
+      {"label": "Excerpt 8", "answer": "Diminished 7th", "box": [70.039, 71.834, 26.961, 5.1], "options": ["Added 6th", "Dominant 7th", "Diminished 7th"]},
+      {"label": "Excerpt 9", "answer": "Added 6th", "box": [70.039, 78.955, 26.961, 5.1], "options": ["Added 6th", "Dominant 7th", "Diminished 7th"]},
+      {"label": "Excerpt 10", "answer": "Dominant 7th", "box": [70.093, 86.075, 26.906999999999996, 5.1], "options": ["Added 6th", "Dominant 7th", "Diminished 7th"]}
+    ]},
+    "812": {"key": "820", "eraseBoxes": [[23.897, 40.203, 30.821, 0.831], [23.897, 52.662, 30.821, 0.831], [23.897, 65.121, 30.821, 0.831], [23.897, 77.581, 30.821, 0.831], [23.897, 90.04, 30.821, 0.831]], "drawOptionBoxes": false, "fields": [
+      {"label": "Answer 1", "answer": "Homophonic", "box": [24.105, 38.118, 30.405, 5]},
+      {"label": "Answer 2", "answer": "Diminished 7th / Diminished seventh", "box": [24.105, 50.577, 30.405, 5]},
+      {"label": "Answer 3", "answer": "Clarinet", "box": [24.105, 63.037, 30.405, 5]},
+      {"label": "Answer 4", "answer": "12⁄8", "box": [24.105, 75.496, 30.405, 5]},
+      {"label": "Answer 5", "answer": "Perfect / Perfect cadence", "box": [24.105, 87.955, 30.405, 5]}
+    ]},
+    "801": {"audioBoxes": [[6.688, 30.4, 6.3, 8.4], [6.688, 51.4, 6.3, 8.4], [6.688, 72.4, 6.3, 8.4]], "fields": [
+      {"answer": "Jazz funk", "box": [16.114, 32, 74.608, 5.2], "label": "Part (a)", "options": ["Electronic dance music", "Impressionism", "Jazz funk", "Minimalism", "Musique concrète", "Serialism"]},
+      {"answer": "Impressionist or Impressionism", "box": [16.114, 53, 74.608, 5.2], "label": "Part (b)", "options": ["Electronic dance music", "Impressionism", "Jazz funk", "Minimalism", "Musique concrète", "Serialism"]},
+      {"answer": "Musique concrète", "box": [16.114, 74, 74.608, 5.2], "label": "Part (c)", "options": ["Electronic dance music", "Impressionism", "Jazz funk", "Minimalism", "Musique concrète", "Serialism"]}
+    ]},
+    "815": {"fields": [
+      {"answer": "Plagal or Plagal cadence", "box": [6.114, 37.354, 85.571, 5.2], "label": "Part (a)", "options": ["Perfect cadence", "Imperfect cadence", "Plagal cadence", "Interrupted cadence"]},
+      {"answer": "Dominant 7th or Dominant seventh", "box": [6.114, 63.154, 85.571, 5.2], "label": "Part (b)", "options": ["Dominant 7th", "Diminished 7th", "Added 6th", "Augmented triad"]},
+      {"answer": "Irregular time signature or Time changes", "box": [6.114, 89.731, 85.571, 5.2], "label": "Part (c)", "options": ["Simple time", "Compound time", "Irregular time signature"]}
+    ]}
+  },
+  "h-baroque-and-early-music": {
+    "518": {"eraseBoxes": [[24.063, 41.372, 30.105, 0.463], [31.932, 53.678, 30.105, 0.463], [24.063, 65.896, 30.105, 0.463], [31.332, 78.158, 30.105, 0.463], [49.603, 84.378, 24.637, 0.463]], "drawOptionBoxes": false, "audioBoxes": [[47.15, 13.45, 6.054, 8.073], [62.08, 13.45, 6.054, 8.073]], "fields": [
+      {"answer": "Adagio", "box": [24.112, 37.714, 30.008, 4.63], "label": "Answer 1"},
+      {"answer": "Polyphonic/contrapuntal", "box": [31.98, 50.021, 30.008, 4.63], "label": "Answer 2"},
+      {"answer": "Minor", "box": [24.112, 62.239, 30.008, 4.63], "label": "Answer 3"},
+      {"answer": "Trill", "box": [31.38, 74.501, 30.008, 4.63], "label": "Answer 4"},
+      {"answer": "Perfect", "box": [49.652, 80.72, 24.54, 4.63], "label": "Answer 5"}
+    ]},
+    "510": {"key": "778", "fields": [
+      {"label": "Musical features", "answer": "Imitation, 4/4 time, Aria, Melismatic", "options": ["Imitation", "4/4 time", "Aria", "Ground bass", "Chorus", "Adagio", "Minor", "Melismatic"], "optionBoxes": [[6.63, 47.9, 4.843, 7.197], [47.831, 47.9, 4.843, 7.197], [6.63, 59.701, 4.843, 7.197], [47.831, 59.701, 4.843, 7.197], [6.63, 71.501, 4.843, 7.197], [47.831, 71.501, 4.843, 7.197], [6.63, 83.302, 4.843, 7.197], [47.831, 83.302, 4.843, 7.197]], "squareBoxes": true, "maxChoices": 4}
+    ]},
+    "512": {"audioBoxes": [[60.237, 3.416, 7.376, 9.834]], "key": "779", "fields": [
+      {"label": "Musical features", "answer": "Chorus, Tenor voice, Mass, Polyphonic", "options": ["Chorus", "Tenor voice", "A cappella", "Pedal", "Mass", "Polyphonic", "Oratorio", "Mordent"], "optionBoxes": [[6.63, 48.95, 4.843, 7.197], [47.831, 48.95, 4.843, 7.197], [6.63, 60.751, 4.843, 7.197], [47.831, 60.751, 4.843, 7.197], [6.63, 72.551, 4.843, 7.197], [47.831, 72.551, 4.843, 7.197], [6.63, 84.352, 4.843, 7.197], [47.831, 84.352, 4.843, 7.197]], "squareBoxes": true, "maxChoices": 4}
+    ]},
+    "573": {"key": "574", "drawOptionBoxes": true, "eraseBoxes": [[24.866, 75.374, 47.944, 23.003]], "fields": [
+      {"label": "Concepts", "answer": "Plainchant, A cappella, Modal, Moving by step", "options": ["Minor", "Polyphonic", "Plainchant", "Accompanied", "Voices in harmony", "Modal", "Major", "Moving by step", "A cappella", "Mass"], "maxChoices": 4, "optionBoxes": [[44.044, 42.056, 1.392, 1.857], [69.949, 42.056, 1.392, 1.857], [44.044, 47.007, 1.392, 1.857], [69.949, 47.007, 1.392, 1.857], [44.044, 51.958, 1.392, 1.857], [69.949, 51.958, 1.392, 1.857], [44.044, 57.013, 1.392, 1.857], [69.949, 57.013, 1.392, 1.857], [44.044, 61.964, 1.392, 1.857], [69.949, 61.964, 1.392, 1.857]], "squareBoxes": true}
+    ]},
+    "575": {"key": "576", "drawOptionBoxes": true, "eraseBoxes": [[24.237, 77.691, 49.07, 19.501]], "fields": [
+      {"label": "Concepts", "answer": "Mass, Polyphonic, Minor", "options": ["Minor", "Polyphonic", "Plainchant", "Opera", "Contrary motion", "Modal", "Major", "Mass", "A cappella"], "maxChoices": 3, "optionBoxes": [[43.689, 44.06, 1.577, 2.102], [70.065, 44.06, 1.577, 2.102], [43.689, 49.198, 1.577, 2.102], [70.065, 49.198, 1.577, 2.102], [43.689, 54.336, 1.577, 2.102], [70.065, 54.336, 1.577, 2.102], [43.689, 59.241, 1.577, 2.102], [70.065, 59.241, 1.577, 2.102], [43.689, 64.379, 1.577, 2.102]], "squareBoxes": true}
+    ]},
+    "659": {"key": "660", "drawOptionBoxes": true, "eraseBoxes": [[33.345, 65.303, 34.771, 18.144], [33.545, 98.3, 34.371, 0.712]], "fields": [
+      {"label": "Part (a) · Concepts", "answer": "Concerto grosso, Concertino, Basso continuo, Sequence", "options": ["Sequence", "Modal", "Plainchant", "Basso continuo", "Alberti bass", "Ground bass", "Concerto grosso", "Mass", "Passacaglia", "Concertino"], "maxChoices": 4, "optionBoxes": [[47.093, 38.087, 1.201, 1.601], [65.513, 38.087, 1.201, 1.601], [47.093, 42.089, 1.201, 1.601], [65.513, 42.089, 1.201, 1.601], [47.093, 46.18, 1.201, 1.601], [65.513, 46.18, 1.201, 1.601], [47.093, 50.272, 1.201, 1.601], [65.513, 50.272, 1.201, 1.601], [47.093, 54.274, 1.201, 1.601], [65.513, 54.274, 1.201, 1.601]], "squareBoxes": true},
+      {"label": "Part (b) · Structure/form", "answer": "Passacaglia", "box": [33.678, 94.564, 34.037, 4.714]}
+    ]},
+    "663": {"drawOptionBoxes": true, "artworkLabelSize": 12, "artworkLabels": [[144.0, 173, "Aria"], [209.52, 173, "Coloratura"], [275.04, 173, "Chorus"], [340.56, 173, "Obbligato"], [406.08, 160, "Basso"], [406.08, 173, "continuo"], [471.6, 173, "Recitative"], [537.12, 160, "Mezzo-"], [537.12, 173, "soprano"], [602.64, 173, "Soprano"], [668.16, 173, "Tenor"]], "eraseBoxes": [], "fields": [
+      {"label": "Excerpt 1", "answer": "Aria, Coloratura", "options": ["Aria", "Coloratura", "Chorus", "Obbligato", "Basso continuo", "Recitative", "Mezzo-soprano", "Soprano", "Tenor"], "maxChoices": 2, "optionBoxes": [[18.55, 34.157, 2.9, 3.86], [27.65, 34.157, 2.9, 3.86], [36.75, 34.157, 2.9, 3.86], [45.85, 34.157, 2.9, 3.86], [54.95, 34.157, 2.9, 3.86], [64.05, 34.157, 2.9, 3.86], [73.15, 34.157, 2.9, 3.86], [82.25, 34.157, 2.9, 3.86], [91.35, 34.157, 2.9, 3.86]], "squareBoxes": true},
+      {"label": "Excerpt 2", "answer": "Chorus, Obbligato", "options": ["Aria", "Coloratura", "Chorus", "Obbligato", "Basso continuo", "Recitative", "Mezzo-soprano", "Soprano", "Tenor"], "maxChoices": 2, "optionBoxes": [[18.55, 41.319, 2.9, 3.86], [27.65, 41.319, 2.9, 3.86], [36.75, 41.319, 2.9, 3.86], [45.85, 41.319, 2.9, 3.86], [54.95, 41.319, 2.9, 3.86], [64.05, 41.319, 2.9, 3.86], [73.15, 41.319, 2.9, 3.86], [82.25, 41.319, 2.9, 3.86], [91.35, 41.319, 2.9, 3.86]], "squareBoxes": true},
+      {"label": "Excerpt 3", "answer": "Obbligato, Basso continuo", "options": ["Aria", "Coloratura", "Chorus", "Obbligato", "Basso continuo", "Recitative", "Mezzo-soprano", "Soprano", "Tenor"], "maxChoices": 2, "optionBoxes": [[18.55, 48.481, 2.9, 3.86], [27.65, 48.481, 2.9, 3.86], [36.75, 48.481, 2.9, 3.86], [45.85, 48.481, 2.9, 3.86], [54.95, 48.481, 2.9, 3.86], [64.05, 48.481, 2.9, 3.86], [73.15, 48.481, 2.9, 3.86], [82.25, 48.481, 2.9, 3.86], [91.35, 48.481, 2.9, 3.86]], "squareBoxes": true},
+      {"label": "Excerpt 4", "answer": "Recitative, Mezzo-soprano", "options": ["Aria", "Coloratura", "Chorus", "Obbligato", "Basso continuo", "Recitative", "Mezzo-soprano", "Soprano", "Tenor"], "maxChoices": 2, "optionBoxes": [[18.55, 55.642, 2.9, 3.86], [27.65, 55.642, 2.9, 3.86], [36.75, 55.642, 2.9, 3.86], [45.85, 55.642, 2.9, 3.86], [54.95, 55.642, 2.9, 3.86], [64.05, 55.642, 2.9, 3.86], [73.15, 55.642, 2.9, 3.86], [82.25, 55.642, 2.9, 3.86], [91.35, 55.642, 2.9, 3.86]], "squareBoxes": true},
+      {"label": "Excerpt 5", "answer": "Coloratura, Soprano", "options": ["Aria", "Coloratura", "Chorus", "Obbligato", "Basso continuo", "Recitative", "Mezzo-soprano", "Soprano", "Tenor"], "maxChoices": 2, "optionBoxes": [[18.55, 62.804, 2.9, 3.86], [27.65, 62.804, 2.9, 3.86], [36.75, 62.804, 2.9, 3.86], [45.85, 62.804, 2.9, 3.86], [54.95, 62.804, 2.9, 3.86], [64.05, 62.804, 2.9, 3.86], [73.15, 62.804, 2.9, 3.86], [82.25, 62.804, 2.9, 3.86], [91.35, 62.804, 2.9, 3.86]], "squareBoxes": true},
+      {"label": "Excerpt 6", "answer": "Recitative, Tenor", "options": ["Aria", "Coloratura", "Chorus", "Obbligato", "Basso continuo", "Recitative", "Mezzo-soprano", "Soprano", "Tenor"], "maxChoices": 2, "optionBoxes": [[18.55, 69.966, 2.9, 3.86], [27.65, 69.966, 2.9, 3.86], [36.75, 69.966, 2.9, 3.86], [45.85, 69.966, 2.9, 3.86], [54.95, 69.966, 2.9, 3.86], [64.05, 69.966, 2.9, 3.86], [73.15, 69.966, 2.9, 3.86], [82.25, 69.966, 2.9, 3.86], [91.35, 69.966, 2.9, 3.86]], "squareBoxes": true}
+    ]},
+    "776": {"key": "777", "fields": [
+      {"label": "Excerpt 1", "answer": "Baroque, Minor tonality, Sequence, Concerto grosso, Basso continuo", "options": ["Baroque", "Symphony", "Mass", "Minor tonality", "Mode", "Mordent", "Sequence", "3 beats in a bar", "Compound time", "Anacrusis", "Concerto grosso", "Passacaglia", "Basso continuo", "Ground bass"], "optionBoxes": [[49.86, 32.127, 7.081, 4.094], [49.86, 36.577, 7.081, 4.094], [49.86, 41.027, 7.081, 4.094], [49.86, 45.477, 7.081, 4.094], [49.86, 49.927, 7.081, 4.094], [49.86, 54.377, 7.081, 4.094], [49.86, 58.827, 7.081, 4.094], [49.86, 63.277, 7.081, 4.094], [49.86, 67.727, 7.081, 4.094], [49.86, 72.177, 7.081, 4.094], [49.86, 76.627, 7.081, 4.094], [49.86, 81.077, 7.081, 4.094], [49.86, 85.527, 7.081, 4.094], [49.86, 89.977, 7.081, 4.094]], "squareBoxes": true, "maxChoices": 5, "scored": false},
+      {"label": "Excerpt 2", "answer": "Baroque, Minor tonality, Sequence, Concerto grosso, Basso continuo", "options": ["Baroque", "Symphony", "Mass", "Minor tonality", "Mode", "Mordent", "Sequence", "3 beats in a bar", "Compound time", "Anacrusis", "Concerto grosso", "Passacaglia", "Basso continuo", "Ground bass"], "optionBoxes": [[57.341, 32.127, 7.014, 4.094], [57.341, 36.577, 7.014, 4.094], [57.341, 41.027, 7.014, 4.094], [57.341, 45.477, 7.014, 4.094], [57.341, 49.927, 7.014, 4.094], [57.341, 54.377, 7.014, 4.094], [57.341, 58.827, 7.014, 4.094], [57.341, 63.277, 7.014, 4.094], [57.341, 67.727, 7.014, 4.094], [57.341, 72.177, 7.014, 4.094], [57.341, 76.627, 7.014, 4.094], [57.341, 81.077, 7.014, 4.094], [57.341, 85.527, 7.014, 4.094], [57.341, 89.977, 7.014, 4.094]], "squareBoxes": true, "maxChoices": 5, "scored": false},
+      {"label": "Common to both excerpts", "answer": "Baroque, Minor tonality, Sequence, Concerto grosso, Basso continuo", "options": ["Baroque", "Symphony", "Mass", "Minor tonality", "Mode", "Mordent", "Sequence", "3 beats in a bar", "Compound time", "Anacrusis", "Concerto grosso", "Passacaglia", "Basso continuo", "Ground bass"], "optionBoxes": [[64.755, 32.127, 7.214, 4.094], [64.755, 36.577, 7.214, 4.094], [64.755, 41.027, 7.214, 4.094], [64.755, 45.477, 7.214, 4.094], [64.755, 49.927, 7.214, 4.094], [64.755, 54.377, 7.214, 4.094], [64.755, 58.827, 7.214, 4.094], [64.755, 63.277, 7.214, 4.094], [64.755, 67.727, 7.214, 4.094], [64.755, 72.177, 7.214, 4.094], [64.755, 76.627, 7.214, 4.094], [64.755, 81.077, 7.214, 4.094], [64.755, 85.527, 7.214, 4.094], [64.755, 89.977, 7.214, 4.094]], "squareBoxes": true, "maxChoices": 5}
+    ]},
+    "784": {"audioBoxes": [[78, 24, 6.3, 8.366]], "key": "781", "fields": [
+      {"label": "Excerpt 1", "answer": "Mass, Syllabic, Sequence, Ostinato, Homophonic", "options": ["Mass", "Recitative", "Opera", "Plainchant", "Cluster", "Inverted pedal", "Syllabic", "Sequence", "Rubato", "Compound time", "Anacrusis", "Ostinato", "Homophonic", "Basso continuo"], "optionBoxes": [[49.735, 34.292, 6.797, 3.932], [49.735, 38.58, 6.797, 3.931], [49.735, 42.866, 6.797, 3.932], [49.735, 47.153, 6.797, 3.931], [49.735, 51.439, 6.797, 3.932], [49.735, 55.726, 6.797, 3.931], [49.735, 60.013, 6.797, 3.932], [49.735, 64.3, 6.797, 3.932], [49.735, 68.587, 6.797, 3.931], [49.735, 72.873, 6.797, 3.932], [49.735, 77.161, 6.797, 3.931], [49.735, 81.447, 6.797, 3.932], [49.735, 85.734, 6.797, 3.931], [49.735, 90.02, 6.797, 3.932]], "squareBoxes": true, "maxChoices": 5, "scored": false},
+      {"label": "Excerpt 2", "answer": "Mass, Syllabic, Sequence, Ostinato, Homophonic", "options": ["Mass", "Recitative", "Opera", "Plainchant", "Cluster", "Inverted pedal", "Syllabic", "Sequence", "Rubato", "Compound time", "Anacrusis", "Ostinato", "Homophonic", "Basso continuo"], "optionBoxes": [[56.932, 34.292, 6.797, 3.932], [56.932, 38.58, 6.797, 3.931], [56.932, 42.866, 6.797, 3.932], [56.932, 47.153, 6.797, 3.931], [56.932, 51.439, 6.797, 3.932], [56.932, 55.726, 6.797, 3.931], [56.932, 60.013, 6.797, 3.932], [56.932, 64.3, 6.797, 3.932], [56.932, 68.587, 6.797, 3.931], [56.932, 72.873, 6.797, 3.932], [56.932, 77.161, 6.797, 3.931], [56.932, 81.447, 6.797, 3.932], [56.932, 85.734, 6.797, 3.931], [56.932, 90.02, 6.797, 3.932]], "squareBoxes": true, "maxChoices": 5, "scored": false},
+      {"label": "Common to both excerpts", "answer": "Mass, Syllabic, Sequence, Ostinato, Homophonic", "options": ["Mass", "Recitative", "Opera", "Plainchant", "Cluster", "Inverted pedal", "Syllabic", "Sequence", "Rubato", "Compound time", "Anacrusis", "Ostinato", "Homophonic", "Basso continuo"], "optionBoxes": [[64.129, 34.292, 6.931, 3.932], [64.129, 38.58, 6.931, 3.931], [64.129, 42.866, 6.931, 3.932], [64.129, 47.153, 6.931, 3.931], [64.129, 51.439, 6.931, 3.932], [64.129, 55.726, 6.931, 3.931], [64.129, 60.013, 6.931, 3.932], [64.129, 64.3, 6.931, 3.932], [64.129, 68.587, 6.931, 3.931], [64.129, 72.873, 6.931, 3.932], [64.129, 77.161, 6.931, 3.931], [64.129, 81.447, 6.931, 3.932], [64.129, 85.734, 6.931, 3.931], [64.129, 90.02, 6.931, 3.932]], "squareBoxes": true, "maxChoices": 5}
+    ]},
+    "780": {"audioBoxes": [[6.688, 30.4, 6.3, 8.4], [6.688, 51.4, 6.3, 8.4], [6.688, 72.4, 6.3, 8.4]], "fields": [
+      {"answer": "Plainchant", "box": [16.114, 32, 74.608, 5.2], "label": "Part (a)", "options": ["Aria", "Madrigal", "Motet", "Oratorio", "Plainchant", "Recitative"]},
+      {"answer": "Oratorio", "box": [16.114, 53, 74.608, 5.2], "label": "Part (b)", "options": ["Aria", "Madrigal", "Motet", "Oratorio", "Plainchant", "Recitative"]},
+      {"answer": "Recitative", "box": [16.114, 74, 74.608, 5.2], "label": "Part (c)", "options": ["Aria", "Madrigal", "Motet", "Oratorio", "Plainchant", "Recitative"]}
+    ]}
+  },
+  "h-classical-and-romantic-music": {
+    "579": {"audioBoxes": [[79.028, 5.185, 5.833, 6.481]], "retainReview": true, "fields": [{"label": "Your answers", "box": [6.111, 66.481, 89.722, 20.0]}]},
+    "794": {"retainReview": true, "fields": [
+      {"label": "Lyric row 1", "box": [47.639, 26.949, 24.306, 3.519], "singleLine": true},
+      {"label": "Lyric row 2", "box": [47.639, 32.395, 24.306, 3.519], "singleLine": true},
+      {"label": "Lyric row 3", "box": [47.639, 36.627, 24.306, 3.519], "singleLine": true},
+      {"label": "Lyric row 4", "box": [47.639, 40.859, 24.306, 3.519], "singleLine": true},
+      {"label": "Lyric row 5", "box": [47.639, 45.091, 24.306, 3.519], "singleLine": true},
+      {"label": "Lyric row 6", "box": [47.639, 49.323, 24.306, 3.519], "singleLine": true},
+      {"label": "Lyric row 7", "box": [47.639, 53.523, 24.306, 3.519], "singleLine": true},
+      {"label": "Lyric row 8", "box": [47.639, 57.724, 24.306, 3.519], "singleLine": true},
+      {"label": "Lyric row 9", "box": [47.639, 61.956, 24.306, 3.519], "singleLine": true},
+      {"label": "Lyric row 10", "box": [47.639, 66.188, 24.306, 3.519], "singleLine": true},
+      {"label": "Lyric row 11", "box": [47.639, 70.42, 24.306, 3.519], "singleLine": true},
+      {"label": "Lyric row 12", "box": [47.639, 74.652, 24.306, 3.519], "singleLine": true},
+      {"label": "Lyric row 13", "box": [47.639, 78.884, 24.306, 3.519], "singleLine": true},
+      {"label": "Lyric row 14", "box": [47.639, 83.116, 24.306, 3.519], "singleLine": true},
+      {"label": "Lyric row 15", "box": [47.639, 87.317, 24.306, 3.519], "singleLine": true},
+      {"label": "Lyric row 16", "box": [47.639, 91.549, 24.306, 3.519], "singleLine": true}
+    ]},
+    "635": {"key": "806", "drawOptionBoxes": true, "eraseBoxes": [[25.195, 76.407, 48.083, 22.388]], "fields": [
+      {"label": "Concepts", "answer": "Lied, Interrupted cadence, Vamp, Strophic", "options": ["Da capo aria", "Recitative", "Through-composed", "Strophic", "Lied", "Alberti bass", "Interrupted cadence", "Vamp", "Accelerando", "Tierce de Picardie"], "maxChoices": 4, "optionBoxes": [[44.36, 42.259, 1.526, 2.035], [69.801, 42.259, 1.526, 2.035], [44.36, 47.348, 1.526, 2.035], [69.801, 47.348, 1.526, 2.035], [44.36, 52.323, 1.526, 2.035], [69.801, 52.323, 1.526, 2.035], [44.36, 57.298, 1.526, 2.035], [69.801, 57.298, 1.526, 2.035], [44.36, 62.273, 1.526, 2.035], [69.801, 62.273, 1.526, 2.035]], "squareBoxes": true}
+    ]},
+    "796": {"key": "797", "fields": [
+      {"label": "Scale", "answer": "Harmonic minor", "options": ["Pentatonic", "Harmonic minor", "Melodic minor", "Whole-tone"], "optionBoxes": [[6.63, 48.021, 5.63, 8.451], [6.63, 60.934, 5.63, 8.451], [6.63, 73.837, 5.63, 8.451], [6.63, 86.74, 5.63, 8.451]], "squareBoxes": true}
+    ]},
+    "803": {"audioBoxes": [[79.028, 5.185, 5.833, 6.481]], "key": "804", "fields": [
+      {"label": "Tonality", "answer": "Modal", "options": ["Modal", "Atonal", "Major", "Minor"], "optionBoxes": [[6.11, 49.071, 5.63, 8.451], [6.11, 61.984, 5.63, 8.451], [6.11, 74.887, 5.63, 8.451], [6.11, 87.79, 5.63, 8.451]], "squareBoxes": true}
+    ]},
+    "769": {"key": "770", "fields": [
+      {"label": "Excerpt 1 · Style", "answer": "Sonata", "box": [12.1, 31.9, 20.3, 6.5]},
+      {"label": "Excerpt 1 · Tonality", "answer": "Minor", "box": [33.35, 31.9, 20.3, 6.5]},
+      {"label": "Excerpt 1 · Tempo", "answer": "Allegro", "box": [54.6, 31.9, 20.3, 6.5]},
+      {"label": "Excerpt 1 · Timbre", "answer": "Piano", "box": [75.9, 31.9, 20.3, 6.5]},
+      {"label": "Excerpt 2 · Style", "answer": "String quartet", "box": [12.1, 44.68, 20.3, 6.5]},
+      {"label": "Excerpt 2 · Tonality", "answer": "Major", "box": [33.35, 44.68, 20.3, 6.5]},
+      {"label": "Excerpt 2 · Tempo", "answer": "Allegro", "box": [54.6, 44.68, 20.3, 6.5]},
+      {"label": "Excerpt 2 · Timbre", "answer": "Two violins, viola, cello", "box": [75.9, 44.68, 20.3, 6.5]},
+      {"label": "Excerpt 3 · Style", "answer": "Sonata", "box": [12.1, 57.46, 20.3, 6.5]},
+      {"label": "Excerpt 3 · Tonality", "answer": "Major", "box": [33.35, 57.46, 20.3, 6.5]},
+      {"label": "Excerpt 3 · Tempo", "answer": "Adagio", "box": [54.6, 57.46, 20.3, 6.5]},
+      {"label": "Excerpt 3 · Timbre", "answer": "Violin, piano", "box": [75.9, 57.46, 20.3, 6.5]},
+      {"label": "Excerpt 4 · Style", "answer": "Chamber music", "box": [12.1, 70.24, 20.3, 6.5]},
+      {"label": "Excerpt 4 · Tonality", "answer": "Major", "box": [33.35, 70.24, 20.3, 6.5]},
+      {"label": "Excerpt 4 · Tempo", "answer": "Andante", "box": [54.6, 70.24, 20.3, 6.5]},
+      {"label": "Excerpt 4 · Timbre", "answer": "Clarinets, horns, bassoons", "box": [75.9, 70.24, 20.3, 6.5]},
+      {"label": "Excerpt 5 · Style", "answer": "String quartet", "box": [12.1, 83.02, 20.3, 6.5]},
+      {"label": "Excerpt 5 · Tonality", "answer": "Minor", "box": [33.35, 83.02, 20.3, 6.5]},
+      {"label": "Excerpt 5 · Tempo", "answer": "Allegro", "box": [54.6, 83.02, 20.3, 6.5]},
+      {"label": "Excerpt 5 · Timbre", "answer": "Two violins, viola, cello", "box": [75.9, 83.02, 20.3, 6.5]}
+    ]},
+    "808": {"key": "809", "fields": [
+      {"label": "Excerpt 1", "answer": "Acciaccatura, Sequence, Compound time, Anacrusis, Coda, Sonata, Classical", "options": ["Acciaccatura", "Obbligato", "Vamp", "Sequence", "Compound time", "Cross rhythms", "Rubato", "Anacrusis", "Coda", "Cadenza", "Alberti bass", "String quartet", "Sonata", "Classical", "Concerto"], "optionBoxes": [[52.132, 31.779, 6.555, 3.984], [52.132, 35.961, 6.555, 3.983], [52.132, 40.142, 6.555, 3.984], [52.132, 44.323, 6.555, 3.984], [52.132, 48.504, 6.555, 3.983], [52.132, 52.685, 6.555, 3.984], [52.132, 56.866, 6.555, 3.984], [52.132, 61.048, 6.555, 3.983], [52.132, 65.228, 6.555, 3.984], [52.132, 69.41, 6.555, 3.984], [52.132, 73.591, 6.555, 3.983], [52.132, 77.772, 6.555, 3.984], [52.132, 81.953, 6.555, 3.984], [52.132, 86.135, 6.555, 3.983], [52.132, 90.315, 6.555, 3.984]], "squareBoxes": true, "maxChoices": 7, "scored": false},
+      {"label": "Excerpt 2", "answer": "Acciaccatura, Vamp, Sequence, Anacrusis, Sonata, Classical", "options": ["Acciaccatura", "Obbligato", "Vamp", "Sequence", "Compound time", "Cross rhythms", "Rubato", "Anacrusis", "Coda", "Cadenza", "Alberti bass", "String quartet", "Sonata", "Classical", "Concerto"], "optionBoxes": [[58.91, 31.779, 6.777, 3.984], [58.91, 35.961, 6.777, 3.983], [58.91, 40.142, 6.777, 3.984], [58.91, 44.323, 6.777, 3.984], [58.91, 48.504, 6.777, 3.983], [58.91, 52.685, 6.777, 3.984], [58.91, 56.866, 6.777, 3.984], [58.91, 61.048, 6.777, 3.983], [58.91, 65.228, 6.777, 3.984], [58.91, 69.41, 6.777, 3.984], [58.91, 73.591, 6.777, 3.983], [58.91, 77.772, 6.777, 3.984], [58.91, 81.953, 6.777, 3.984], [58.91, 86.135, 6.777, 3.983], [58.91, 90.315, 6.777, 3.984]], "squareBoxes": true, "maxChoices": 6, "scored": false},
+      {"label": "Common to both excerpts", "answer": "Acciaccatura, Sequence, Anacrusis, Sonata, Classical", "options": ["Acciaccatura", "Obbligato", "Vamp", "Sequence", "Compound time", "Cross rhythms", "Rubato", "Anacrusis", "Coda", "Cadenza", "Alberti bass", "String quartet", "Sonata", "Classical", "Concerto"], "optionBoxes": [[65.909, 31.779, 6.963, 3.984], [65.909, 35.961, 6.963, 3.983], [65.909, 40.142, 6.963, 3.984], [65.909, 44.323, 6.963, 3.984], [65.909, 48.504, 6.963, 3.983], [65.909, 52.685, 6.963, 3.984], [65.909, 56.866, 6.963, 3.984], [65.909, 61.048, 6.963, 3.983], [65.909, 65.228, 6.963, 3.984], [65.909, 69.41, 6.963, 3.984], [65.909, 73.591, 6.963, 3.983], [65.909, 77.772, 6.963, 3.984], [65.909, 81.953, 6.963, 3.984], [65.909, 86.135, 6.963, 3.983], [65.909, 90.315, 6.963, 3.984]], "squareBoxes": true, "maxChoices": 5}
+    ]},
+    "812": {"audioBoxes": [[44.722, 16.852, 5.833, 6.296], [69.444, 16.852, 5.833, 6.296]], "key": "813", "eraseBoxes": [[25.829, 38.646, 32.232, 0.531], [41.149, 51.733, 32.232, 0.531], [25.829, 64.82, 32.232, 0.531], [25.829, 77.907, 32.232, 0.531], [33.589, 90.994, 26.396, 0.531]], "drawOptionBoxes": false, "fields": [
+      {"label": "Answer 1", "answer": "Mordent", "box": [25.962, 36.412, 31.967, 5]},
+      {"label": "Answer 2", "answer": "Syncopation", "box": [41.282, 49.499, 31.967, 5]},
+      {"label": "Answer 3", "answer": "Cello", "box": [25.962, 62.586, 31.967, 5]},
+      {"label": "Answer 4", "answer": "Chromatic", "box": [25.962, 75.673, 31.967, 5]},
+      {"label": "Answer 5", "answer": "String quartet", "box": [33.721, 88.76, 26.131, 5]}
+    ]},
+    "818": {"key": "819", "fields": [
+      {"label": "Excerpt 1", "answer": "Syllabic, Modulation, Sequence, Rubato, Adagio, Anacrusis, Lied", "options": ["Syllabic", "Plagal cadence", "Modulation", "Sequence", "Rubato", "Adagio", "Anacrusis", "Allegro", "Alberti bass", "Ostinato", "Through-composed", "Aria", "Sonata", "Lied", "Recitative"], "optionBoxes": [[51.357, 32.868, 6.489, 3.937], [51.357, 37.014, 6.489, 3.936], [51.357, 41.16, 6.489, 3.937], [51.357, 45.306, 6.489, 3.937], [51.357, 49.452, 6.489, 3.936], [51.357, 53.598, 6.489, 3.937], [51.357, 57.745, 6.489, 3.937], [51.357, 61.891, 6.489, 3.936], [51.357, 66.037, 6.489, 3.937], [51.357, 70.183, 6.489, 3.937], [51.357, 74.329, 6.489, 3.936], [51.357, 78.475, 6.489, 3.937], [51.357, 82.622, 6.489, 3.937], [51.357, 86.768, 6.489, 3.936], [51.357, 90.914, 6.489, 3.937]], "squareBoxes": true, "maxChoices": 7, "scored": false},
+      {"label": "Excerpt 2", "answer": "Syllabic, Modulation, Sequence, Anacrusis, Allegro, Lied", "options": ["Syllabic", "Plagal cadence", "Modulation", "Sequence", "Rubato", "Adagio", "Anacrusis", "Allegro", "Alberti bass", "Ostinato", "Through-composed", "Aria", "Sonata", "Lied", "Recitative"], "optionBoxes": [[58.082, 32.868, 6.686, 3.937], [58.082, 37.014, 6.686, 3.936], [58.082, 41.16, 6.686, 3.937], [58.082, 45.306, 6.686, 3.937], [58.082, 49.452, 6.686, 3.936], [58.082, 53.598, 6.686, 3.937], [58.082, 57.745, 6.686, 3.937], [58.082, 61.891, 6.686, 3.936], [58.082, 66.037, 6.686, 3.937], [58.082, 70.183, 6.686, 3.937], [58.082, 74.329, 6.686, 3.936], [58.082, 78.475, 6.686, 3.937], [58.082, 82.622, 6.686, 3.937], [58.082, 86.768, 6.686, 3.936], [58.082, 90.914, 6.686, 3.937]], "squareBoxes": true, "maxChoices": 6, "scored": false},
+      {"label": "Common to both excerpts", "answer": "Syllabic, Modulation, Sequence, Anacrusis, Lied", "options": ["Syllabic", "Plagal cadence", "Modulation", "Sequence", "Rubato", "Adagio", "Anacrusis", "Allegro", "Alberti bass", "Ostinato", "Through-composed", "Aria", "Sonata", "Lied", "Recitative"], "optionBoxes": [[65.004, 32.868, 6.883, 3.937], [65.004, 37.014, 6.883, 3.936], [65.004, 41.16, 6.883, 3.937], [65.004, 45.306, 6.883, 3.937], [65.004, 49.452, 6.883, 3.936], [65.004, 53.598, 6.883, 3.937], [65.004, 57.745, 6.883, 3.937], [65.004, 61.891, 6.883, 3.936], [65.004, 66.037, 6.883, 3.937], [65.004, 70.183, 6.883, 3.937], [65.004, 74.329, 6.883, 3.936], [65.004, 78.475, 6.883, 3.937], [65.004, 82.622, 6.883, 3.937], [65.004, 86.768, 6.883, 3.936], [65.004, 90.914, 6.883, 3.937]], "squareBoxes": true, "maxChoices": 5}
+    ]},
+    "814": {"audioBoxes": [[5.833, 31.296, 5.833, 7.037], [5.833, 51.296, 5.833, 7.037], [5.833, 76.296, 5.833, 7.037]], "fields": [
+      {"answer": "Coloratura", "box": [12.639, 32.037, 78.472, 5.556], "label": "Part (a)", "options": ["Coloratura", "Melismatic", "Recitative", "Syllabic"]},
+      {"answer": "Lied", "box": [12.639, 52.037, 78.472, 5.556], "label": "Part (b)", "options": ["Aria", "Lied", "Opera", "Oratorio"]},
+      {"answer": "Tierce de Picardie", "box": [12.639, 77.037, 78.472, 5.556], "label": "Part (c)", "options": ["Added 6th", "Dominant 7th", "Tierce de Picardie", "Modulation"]}
+    ]}
+  },
+  "n5-elements-of-music": {
+    "270": {"key": "778", "fields": [
+      {"label": "Question 4", "answer": "F C Dm Bb", "options": ["F Dm Bb C", "F Bb C Dm", "F C Dm Bb"], "optionBoxes": [[79.98, 52.168, 3.146, 4.173], [79.98, 69.338, 3.146, 4.173], [79.98, 86.509, 3.146, 4.173]], "squareBoxes": true, "optionSeparator": " – "}
+    ], "audioBoxes": [[75, 30, 12, 8]]},
+    "780": {"key": "754", "fields": [
+      {"label": "Question 2", "answer": "Perfect cadence, Anacrusis", "options": ["Perfect cadence", "Whole-tone scale", "3 beats per bar", "Rallentando", "Minor tonality", "Anacrusis"], "optionBoxes": [[11.213, 28.824, 5.968, 8.184], [51.15, 28.824, 6.658, 8.184], [11.213, 37.008, 5.968, 8.184], [51.15, 37.008, 6.658, 8.184], [11.213, 45.192, 5.968, 8.184], [51.15, 45.192, 6.658, 8.184]], "squareBoxes": true, "maxChoices": 2},
+      {"label": "Question 3", "answer": "Trill", "box": [16, 78.5, 66, 7.5]}
+    ], "audioBoxes": [[3, 28.5, 7, 8], [3, 75, 7, 8]]},
+    "782": {"key": "785", "fields": [
+      {"label": "Question 7", "answer": "Accents", "options": ["Modulation", "Contrary motion", "Accelerando", "Accents"], "optionBoxes": [[16.559, 34.751, 5.748, 8.451], [16.559, 46.315, 5.748, 8.451], [16.559, 57.879, 5.748, 8.451], [16.559, 69.223, 5.748, 8.451]], "squareBoxes": true}
+    ], "audioBoxes": [[75, 23.5, 12, 8]]},
+    "783": {"key": "786", "fields": [
+      {"label": "Question 8", "answer": "Pedal, Andante", "options": ["Trill", "Chromatic", "Octave", "Pedal", "Andante", "Canon"], "optionBoxes": [[11.213, 28.824, 5.968, 8.184], [51.15, 28.824, 6.658, 8.184], [11.213, 37.008, 5.968, 8.184], [51.15, 37.008, 6.658, 8.184], [11.213, 45.192, 5.968, 8.184], [51.15, 45.192, 6.658, 8.184]], "squareBoxes": true, "maxChoices": 2}
+    ], "audioBoxes": [[3, 28.5, 7, 8]]},
+    "334": {"key": "643", "fields": [
+      {"label": "Excerpt 1", "answer": "Allegro", "box": [69.26899999999999, 19.512, 27.73100000000001, 5.1], "options": ["Adagio", "Andante", "Allegro"]},
+      {"label": "Excerpt 2", "answer": "Adagio", "box": [69.26899999999999, 26.637999999999998, 27.73100000000001, 5.1], "options": ["Adagio", "Andante", "Allegro"]},
+      {"label": "Excerpt 3", "answer": "Andante", "box": [69.26899999999999, 33.765, 27.73100000000001, 5.1], "options": ["Adagio", "Andante", "Allegro"]},
+      {"label": "Excerpt 4", "answer": "Allegro", "box": [69.26899999999999, 40.891000000000005, 27.73100000000001, 5.1], "options": ["Adagio", "Andante", "Allegro"]},
+      {"label": "Excerpt 5", "answer": "Adagio", "box": [69.26899999999999, 48.018, 27.73100000000001, 5.1], "options": ["Adagio", "Andante", "Allegro"]},
+      {"label": "Excerpt 6", "answer": "Allegro", "box": [69.26899999999999, 55.144000000000005, 27.73100000000001, 5.1], "options": ["Adagio", "Andante", "Allegro"]},
+      {"label": "Excerpt 7", "answer": "Adagio", "box": [69.26899999999999, 62.271, 27.73100000000001, 5.1], "options": ["Adagio", "Andante", "Allegro"]},
+      {"label": "Excerpt 8", "answer": "Allegro", "box": [69.26899999999999, 69.397, 27.73100000000001, 5.1], "options": ["Adagio", "Andante", "Allegro"]}
+    ]}
+  },
+  "n5-history-of-music": {
+    "743": {"key": "754", "fields": [
+      {"label": "Question 1", "answer": "Concerto, Cadenza", "options": ["Concerto", "Rubato", "Symphony", "Cross rhythms", "Coda", "Cadenza"], "optionBoxes": [[11.354, 28.824, 6.071, 8.184], [51.961, 28.824, 6.768, 8.184], [11.354, 37.008, 6.071, 8.184], [51.961, 37.008, 6.768, 8.184], [11.354, 45.192, 6.071, 8.184], [51.961, 45.192, 6.768, 8.184]], "squareBoxes": true, "maxChoices": 2},
+      {"label": "Question 2", "answer": "Piano, Alberti bass", "options": ["Harpsichord", "Trill", "Piano", "Ground bass", "Recorder", "Alberti bass"], "optionBoxes": [[11.354, 65.974, 6.071, 8.184], [51.961, 65.974, 6.768, 8.184], [11.354, 74.157, 6.071, 8.184], [51.961, 74.157, 6.768, 8.184], [11.354, 82.341, 6.071, 8.184], [51.961, 82.341, 6.768, 8.184]], "squareBoxes": true, "maxChoices": 2}
+    ]},
+    "752": {"key": "755", "fields": [
+      {"label": "Question 3", "answer": "Symphony", "box": [12, 33, 71, 7]},
+      {"label": "Question 4", "answer": "Cluster, Atonal", "options": ["Coda", "Cluster", "Imitation", "Concerto", "Atonal", "Minimalist"], "optionBoxes": [[11.213, 64.698, 5.968, 8.184], [51.15, 64.698, 6.658, 8.184], [11.213, 72.882, 5.968, 8.184], [51.15, 72.882, 6.658, 8.184], [11.213, 81.066, 5.968, 8.184], [51.15, 81.066, 6.658, 8.184]], "squareBoxes": true, "maxChoices": 2}
+    ]},
+    "753": {"key": "756", "fields": [
+      {"label": "Question 5", "answer": "Harpsichord", "box": [12, 34, 71, 7]},
+      {"label": "Question 6", "answer": "Broken chords, Rubato", "options": ["Baroque", "Classical", "Broken chords", "Cross rhythms", "Atonal", "Rubato"], "optionBoxes": [[11.213, 66.798, 5.968, 8.184], [51.15, 66.798, 6.658, 8.184], [11.213, 74.982, 5.968, 8.184], [51.15, 74.982, 6.658, 8.184], [11.213, 83.165, 5.968, 8.184], [51.15, 83.165, 6.658, 8.184]], "squareBoxes": true, "maxChoices": 2}
+    ]},
+    "746": {"key": "749", "fields": [
+      {"label": "Instrument", "answer": "Harpsichord", "options": ["Harpsichord", "Organ", "Piano"], "optionBoxes": [[55.234, 55.093, 5.538, 3.029], [55.234, 58.311, 5.538, 3.029], [55.234, 61.53, 5.538, 3.029]], "squareBoxes": true},
+      {"label": "Texture/structure", "answer": "Polyphonic", "options": ["Homophonic", "Polyphonic", "Ostinato"], "optionBoxes": [[55.234, 64.748, 5.538, 3.124], [55.234, 68.061, 5.538, 3.029], [55.234, 71.28, 5.538, 3.029]], "squareBoxes": true},
+      {"label": "Melody/harmony", "answer": "Minor tonality", "options": ["Atonal", "Chromatic", "Minor tonality"], "optionBoxes": [[55.234, 74.498, 5.538, 3.124], [55.234, 77.811, 5.538, 3.029], [55.234, 81.03, 5.538, 3.029]], "squareBoxes": true},
+      {"label": "Style/period", "answer": "Baroque", "options": ["Baroque", "Classical", "Romantic"], "optionBoxes": [[55.234, 84.248, 5.538, 3.124], [55.234, 87.561, 5.538, 3.029], [55.234, 90.78, 5.538, 3.029]], "squareBoxes": true}
+    ]},
+    "747": {"key": "750", "eraseBoxes": [[20.429, 78.08, 57.303, 0.567]], "drawOptionBoxes": false, "fields": [
+      {"label": "Reason", "answer": "Ostinato / Repetition / Use of ostinato / Use of repetition", "box": [20.55, 75.35, 57, 6.2], "acceptedConcepts": [{"id": "repetition", "answers": ["ostinato", "repetition", "repeated pattern"]}]},
+      {"label": "Style of music", "answer": "Minimalist", "options": ["Minimalist", "Ragtime", "Concerto", "Symphony"], "optionBoxes": [[11.989, 40.636, 5.106, 6.43], [11.989, 48.389, 5.106, 6.43], [11.989, 56.143, 5.106, 6.43], [11.989, 64.086, 5.106, 6.43]], "squareBoxes": true}
+    ]},
+    "732": {"eraseBoxes": [], "artworkLabels": [[515.7, 101, "(a) Form"], [601.2, 101, "(b) Solo"], [680.4, 101, "(c) Cadenza"]], "key": "734", "fields": [
+      {"label": "Excerpt 1 (a) Form", "answer": "Symphony", "options": ["Symphony", "Concerto"], "box": [66.5, 20.907, 10.25, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 1 (b) Solo", "answer": "N/A", "options": ["French horn", "Piano", "Violin", "N/A"], "box": [77.5, 20.907, 12, 5.5], "optionPlaceholder": "Choose", "scored": false},
+      {"label": "Excerpt 1 (c) Cadenza", "answer": "N/A", "options": ["Yes", "No", "N/A"], "box": [90.25, 20.907, 8.5, 5.5], "optionPlaceholder": "Choose", "scored": false},
+      {"label": "Excerpt 2 (a) Form", "answer": "Concerto", "options": ["Symphony", "Concerto"], "box": [66.5, 27.082, 10.25, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 2 (b) Solo", "answer": "Violin", "options": ["French horn", "Piano", "Violin", "N/A"], "box": [77.5, 27.082, 12, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 2 (c) Cadenza", "answer": "Yes", "options": ["Yes", "No", "N/A"], "box": [90.25, 27.082, 8.5, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 3 (a) Form", "answer": "Concerto", "options": ["Symphony", "Concerto"], "box": [66.5, 33.258, 10.25, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 3 (b) Solo", "answer": "French horn", "options": ["French horn", "Piano", "Violin", "N/A"], "box": [77.5, 33.258, 12, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 3 (c) Cadenza", "answer": "No", "options": ["Yes", "No", "N/A"], "box": [90.25, 33.258, 8.5, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 4 (a) Form", "answer": "Symphony", "options": ["Symphony", "Concerto"], "box": [66.5, 39.433, 10.25, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 4 (b) Solo", "answer": "N/A", "options": ["French horn", "Piano", "Violin", "N/A"], "box": [77.5, 39.433, 12, 5.5], "optionPlaceholder": "Choose", "scored": false},
+      {"label": "Excerpt 4 (c) Cadenza", "answer": "N/A", "options": ["Yes", "No", "N/A"], "box": [90.25, 39.433, 8.5, 5.5], "optionPlaceholder": "Choose", "scored": false},
+      {"label": "Excerpt 5 (a) Form", "answer": "Concerto", "options": ["Symphony", "Concerto"], "box": [66.5, 45.608, 10.25, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 5 (b) Solo", "answer": "Violin", "options": ["French horn", "Piano", "Violin", "N/A"], "box": [77.5, 45.608, 12, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 5 (c) Cadenza", "answer": "No", "options": ["Yes", "No", "N/A"], "box": [90.25, 45.608, 8.5, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 6 (a) Form", "answer": "Concerto", "options": ["Symphony", "Concerto"], "box": [66.5, 51.783, 10.25, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 6 (b) Solo", "answer": "French horn", "options": ["French horn", "Piano", "Violin", "N/A"], "box": [77.5, 51.783, 12, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 6 (c) Cadenza", "answer": "Yes", "options": ["Yes", "No", "N/A"], "box": [90.25, 51.783, 8.5, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 7 (a) Form", "answer": "Concerto", "options": ["Symphony", "Concerto"], "box": [66.5, 57.959, 10.25, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 7 (b) Solo", "answer": "Piano", "options": ["French horn", "Piano", "Violin", "N/A"], "box": [77.5, 57.959, 12, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 7 (c) Cadenza", "answer": "No", "options": ["Yes", "No", "N/A"], "box": [90.25, 57.959, 8.5, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 8 (a) Form", "answer": "Symphony", "options": ["Symphony", "Concerto"], "box": [66.5, 64.134, 10.25, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 8 (b) Solo", "answer": "N/A", "options": ["French horn", "Piano", "Violin", "N/A"], "box": [77.5, 64.134, 12, 5.5], "optionPlaceholder": "Choose", "scored": false},
+      {"label": "Excerpt 8 (c) Cadenza", "answer": "N/A", "options": ["Yes", "No", "N/A"], "box": [90.25, 64.134, 8.5, 5.5], "optionPlaceholder": "Choose", "scored": false}
+    ]},
+    "744": {"eraseBoxes": [], "artworkLabels": [[495.0, 131, "(a) Style / period"], [628.38, 131, "(b) Musical features"]], "fields": [
+      {"label": "Excerpt 1 (a) Style / period", "answer": "Minimalist", "options": ["Baroque", "Classical", "Concerto", "Minimalist", "Other"], "box": [62.5, 26.394, 12.5, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 1 (b) Musical features", "answer": "Ostinato, Sequence", "options": ["Aria", "Atonal", "Cluster", "Coda", "Cross rhythms", "Ground bass", "Major tonality", "Ostinato", "Piano", "Sequence"], "box": [75.65, 26.394, 23.25, 5.5], "optionPlaceholder": "Choose", "maxChoices": 2},
+      {"label": "Excerpt 2 (a) Style / period", "answer": "Baroque", "options": ["Baroque", "Classical", "Concerto", "Minimalist", "Other"], "box": [62.5, 40.569, 12.5, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 2 (b) Musical features", "answer": "Ground bass, Aria", "options": ["Aria", "Atonal", "Cluster", "Coda", "Cross rhythms", "Ground bass", "Major tonality", "Ostinato", "Piano", "Sequence"], "box": [75.65, 40.569, 23.25, 5.5], "optionPlaceholder": "Choose", "maxChoices": 2},
+      {"label": "Excerpt 3 (a) Style / period", "answer": "Concerto", "options": ["Baroque", "Classical", "Concerto", "Minimalist", "Other"], "box": [62.5, 54.743, 12.5, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 3 (b) Musical features", "answer": "Cross rhythms, Piano", "options": ["Aria", "Atonal", "Cluster", "Coda", "Cross rhythms", "Ground bass", "Major tonality", "Ostinato", "Piano", "Sequence"], "box": [75.65, 54.743, 23.25, 5.5], "optionPlaceholder": "Choose", "maxChoices": 2},
+      {"label": "Excerpt 4 (a) Style / period", "answer": "Classical", "options": ["Baroque", "Classical", "Concerto", "Minimalist", "Other"], "box": [62.5, 68.918, 12.5, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 4 (b) Musical features", "answer": "Coda, Major tonality", "options": ["Aria", "Atonal", "Cluster", "Coda", "Cross rhythms", "Ground bass", "Major tonality", "Ostinato", "Piano", "Sequence"], "box": [75.65, 68.918, 23.25, 5.5], "optionPlaceholder": "Choose", "maxChoices": 2},
+      {"label": "Excerpt 5 (a) Style / period", "answer": "Other", "options": ["Baroque", "Classical", "Concerto", "Minimalist", "Other"], "box": [62.5, 83.093, 12.5, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 5 (b) Musical features", "answer": "Atonal, Cluster", "options": ["Aria", "Atonal", "Cluster", "Coda", "Cross rhythms", "Ground bass", "Major tonality", "Ostinato", "Piano", "Sequence"], "box": [75.65, 83.093, 23.25, 5.5], "optionPlaceholder": "Choose", "maxChoices": 2}
+    ]}
+  },
+  "n5-scottish-music": {
+    "451": {"key": "457", "fields": [
+      {"label": "Question 1", "answer": "Jig", "options": ["Waltz", "Strathspey", "Reel", "Jig"], "optionBoxes": [[11.354, 26.284, 4.224, 6.136], [52.492, 26.284, 4.224, 6.136], [11.354, 32.42, 4.224, 6.136], [52.492, 32.42, 4.224, 6.136]], "squareBoxes": true},
+      {"label": "Question 2", "answer": "Strathspey", "options": ["Waltz", "Strathspey", "Reel", "Jig"], "optionBoxes": [[11.354, 50.829, 4.224, 6.136], [52.492, 50.829, 4.224, 6.136], [11.354, 56.966, 4.224, 6.136], [52.492, 56.966, 4.224, 6.136]], "squareBoxes": true},
+      {"label": "Question 3", "answer": "Reel", "options": ["Waltz", "Strathspey", "Reel", "Jig"], "optionBoxes": [[11.354, 75.375, 4.224, 6.136], [52.492, 75.375, 4.224, 6.136], [11.354, 81.512, 4.224, 6.136], [52.492, 81.512, 4.224, 6.136]], "squareBoxes": true}
+    ]},
+    "452": {"key": "455", "fields": [
+      {"label": "Question 4", "answer": "Waulking song", "options": ["Bothy ballad", "Waulking song", "Gaelic psalm", "Mouth music"], "optionBoxes": [[11.354, 26.284, 4.224, 6.136], [52.492, 26.284, 4.224, 6.136], [11.354, 32.42, 4.224, 6.136], [52.492, 32.42, 4.224, 6.136]], "squareBoxes": true},
+      {"label": "Question 5", "answer": "Mouth music", "options": ["Bothy ballad", "Waulking song", "Gaelic psalm", "Mouth music"], "optionBoxes": [[11.354, 50.829, 4.224, 6.136], [52.492, 50.829, 4.224, 6.136], [11.354, 56.966, 4.224, 6.136], [52.492, 56.966, 4.224, 6.136]], "squareBoxes": true},
+      {"label": "Question 6", "answer": "Compound time", "options": ["Scotch snap", "Drone", "Pibroch", "Compound time"], "optionBoxes": [[11.354, 75.375, 4.224, 6.136], [52.492, 75.375, 4.224, 6.136], [11.354, 81.512, 4.224, 6.136], [52.492, 81.512, 4.224, 6.136]], "squareBoxes": true}
+    ]},
+    "453": {"key": "456", "fields": [
+      {"label": "Question 7", "answer": "Drone", "options": ["Vamp", "Drone", "Pibroch", "Compound time"], "optionBoxes": [[13.083, 21.018, 3.976, 5.318], [51.744, 21.018, 3.976, 5.318], [13.083, 26.336, 3.976, 5.318], [51.744, 26.336, 3.976, 5.318]], "squareBoxes": true},
+      {"label": "Question 8", "answer": "Scotch snap", "options": ["Scotch snap", "Pentatonic scale", "Drone", "Vamp"], "optionBoxes": [[13.083, 42.289, 3.976, 5.318], [51.744, 42.289, 3.976, 5.318], [13.083, 47.606, 3.976, 5.318], [51.744, 47.606, 3.976, 5.318]], "squareBoxes": true},
+      {"label": "Question 9", "answer": "Pibroch", "options": ["Scots ballad", "Bothy ballad", "Pibroch", "Compound time"], "optionBoxes": [[13.083, 63.559, 3.976, 5.318], [51.744, 63.559, 3.976, 5.318], [13.083, 68.877, 3.976, 5.318], [51.744, 68.877, 3.976, 5.318]], "squareBoxes": true},
+      {"label": "Question 10", "answer": "Clarsach", "options": ["Fiddle", "Accordion", "Bagpipes", "Clarsach"], "optionBoxes": [[13.083, 84.829, 3.976, 5.318], [51.744, 84.829, 3.976, 5.318], [13.083, 90.147, 3.976, 5.318], [51.744, 90.147, 3.976, 5.318]], "squareBoxes": true}
+    ]},
+    "343": {"key": "498", "fields": [
+      {"label": "Group playing", "answer": "Scottish dance band", "options": ["Folk group", "Scottish dance band", "Celtic rock"], "optionBoxes": [[56.578, 59.424, 6.627, 3.488], [56.578, 63.377, 6.627, 3.488], [56.578, 67.33, 6.627, 3.488]], "squareBoxes": true},
+      {"label": "Type of dance", "answer": "Jig", "options": ["Reel", "Jig", "March"], "optionBoxes": [[56.578, 71.283, 6.627, 3.488], [56.578, 75.236, 6.627, 3.721], [56.578, 79.422, 6.627, 3.488]], "squareBoxes": true},
+      {"label": "Other feature", "answer": "Vamp", "options": ["Drone", "Scotch snap", "Vamp"], "optionBoxes": [[56.578, 83.375, 6.627, 3.488], [56.578, 87.328, 6.627, 3.488], [56.578, 91.281, 6.627, 3.488]], "squareBoxes": true}
+    ]},
+    "499": {"key": "500", "fields": [
+      {"label": "Group playing", "answer": "Scottish dance band", "options": ["Folk group", "Scottish dance band", "Celtic rock"], "optionBoxes": [[60.071, 58.562, 6.627, 3.488], [60.071, 62.515, 6.627, 3.488], [60.071, 66.468, 6.627, 3.488]], "squareBoxes": true},
+      {"label": "Type of dance", "answer": "Strathspey", "options": ["Waltz", "Jig", "Strathspey"], "optionBoxes": [[60.071, 70.421, 6.627, 3.488], [60.071, 74.374, 6.627, 3.721], [60.071, 78.559, 6.627, 3.488]], "squareBoxes": true},
+      {"label": "Other feature", "answer": "Scotch snap", "options": ["Drone", "Scotch snap", "Grace notes"], "optionBoxes": [[60.071, 82.512, 6.627, 3.488], [60.071, 86.466, 6.627, 3.488], [60.071, 90.419, 6.627, 3.488]], "squareBoxes": true}
+    ]},
+    "501": {"key": "502", "fields": [
+      {"label": "Style", "answer": "Pibroch", "options": ["Pibroch", "Waulking song", "Scots ballad"], "optionBoxes": [[57.691, 58.436, 6.628, 3.488], [57.691, 62.389, 6.628, 3.488], [57.691, 66.342, 6.628, 3.488]], "squareBoxes": true},
+      {"label": "Instrument", "answer": "Bagpipes", "options": ["Fiddle", "Bagpipes", "Accordion"], "optionBoxes": [[57.691, 70.295, 6.628, 3.488], [57.691, 74.248, 6.628, 3.721], [57.691, 78.434, 6.628, 3.488]], "squareBoxes": true},
+      {"label": "Other feature", "answer": "Grace notes", "options": ["Vamp", "Scotch snap", "Grace notes"], "optionBoxes": [[57.691, 82.387, 6.628, 3.488], [57.691, 86.34, 6.628, 3.488], [57.691, 90.293, 6.628, 3.488]], "squareBoxes": true}
+    ]}
+  },
+  "n5-vocal-music": {
+    "534": {"eraseBoxes": [[4.91, 60.257, 30.994, 0.481], [54.99, 68.505, 35.683, 0.481], [47.957, 76.667, 34.511, 0.481]], "drawOptionBoxes": false, "fields": [{"answer": "a cappella", "box": [4.972, 56.424, 30.869, 4.815], "label": "Answer 1"}, {"answer": "bothy ballad", "box": [55.053, 64.672, 35.558, 4.815], "label": "Answer 2"}, {"answer": "strophic", "box": [48.019, 72.834, 34.386, 4.815], "label": "Answer 3"}]},
+    "512": {"eraseBoxes": [], "artworkLabels": [[538, 94, "(a) Texture"], [647, 94, "(b) Accompaniment"]], "fields": [
+      {"label": "Excerpt 1 (a) Texture", "answer": "Harmony", "options": ["Unison", "Harmony"], "box": [68.5, 20.134, 12.5, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 1 (b) Accompaniment", "answer": "A cappella", "options": ["Accompanied", "A cappella"], "box": [82, 20.134, 15.75, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 2 (a) Texture", "answer": "Unison", "options": ["Unison", "Harmony"], "box": [68.5, 27.306, 12.5, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 2 (b) Accompaniment", "answer": "Accompanied", "options": ["Accompanied", "A cappella"], "box": [82, 27.306, 15.75, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 3 (a) Texture", "answer": "Unison", "options": ["Unison", "Harmony"], "box": [68.5, 34.479, 12.5, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 3 (b) Accompaniment", "answer": "A cappella", "options": ["Accompanied", "A cappella"], "box": [82, 34.479, 15.75, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 4 (a) Texture", "answer": "Harmony", "options": ["Unison", "Harmony"], "box": [68.5, 41.651, 12.5, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 4 (b) Accompaniment", "answer": "A cappella", "options": ["Accompanied", "A cappella"], "box": [82, 41.651, 15.75, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 5 (a) Texture", "answer": "Harmony", "options": ["Unison", "Harmony"], "box": [68.5, 48.824, 12.5, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 5 (b) Accompaniment", "answer": "Accompanied", "options": ["Accompanied", "A cappella"], "box": [82, 48.824, 15.75, 5.5], "optionPlaceholder": "Choose"}
+    ]},
+    "451": {"key": "538", "audioBoxes": [[6.2, 20.86, 5.75, 6.5], [6.2, 45.405, 5.75, 6.5], [6.2, 69.95, 5.75, 6.5]], "fields": [
+      {"label": "Question 1", "answer": "Alto", "options": ["Soprano", "Tenor", "Alto", "Baritone"], "optionBoxes": [[11.354, 26.284, 4.224, 6.136], [52.492, 26.284, 4.224, 6.136], [11.354, 32.42, 4.224, 6.136], [52.492, 32.42, 4.224, 6.136]], "squareBoxes": true},
+      {"label": "Question 2", "answer": "Descant", "options": ["Descant", "Homophonic", "A cappella", "Aria"], "optionBoxes": [[11.354, 50.829, 4.224, 6.136], [52.492, 50.829, 4.224, 6.136], [11.354, 56.966, 4.224, 6.136], [52.492, 56.966, 4.224, 6.136]], "squareBoxes": true},
+      {"label": "Question 3", "answer": "Aria, Tenor", "options": ["Aria", "Tenor", "Polyphonic", "Mezzo-soprano", "Descant", "Alto"], "optionBoxes": [[11.354, 75.375, 4.224, 6.136], [52.492, 75.375, 4.224, 6.136], [11.354, 81.512, 4.224, 6.136], [52.492, 81.512, 4.224, 6.136], [11.354, 87.648, 4.224, 6.136], [52.492, 87.648, 4.224, 6.136]], "squareBoxes": true, "maxChoices": 2}
+    ]},
+    "452": {"key": "539", "removeUnderlines": true, "fields": [
+      {"label": "Question 4 · Word setting", "answer": "Syllabic", "box": [16.1, 29.9, 71.2, 6]},
+      {"label": "Style", "answer": "Chorus", "options": ["Chorus", "Aria", "Latin American"], "optionBoxes": [[58.093, 61.907, 6.722, 3.45], [58.093, 65.599, 6.722, 3.39], [58.093, 69.231, 6.722, 3.874]], "squareBoxes": true},
+      {"label": "Texture", "answer": "Polyphonic", "options": ["A cappella", "Polyphonic", "Homophonic"], "optionBoxes": [[58.093, 73.348, 6.722, 3.511], [58.093, 77.101, 6.722, 3.39], [58.093, 80.733, 6.722, 3.874]], "squareBoxes": true},
+      {"label": "Other feature", "answer": "Descant", "options": ["Vamp", "Drone", "Descant"], "optionBoxes": [[58.093, 84.849, 6.722, 3.45], [58.093, 88.542, 6.722, 3.45], [58.093, 92.234, 6.722, 3.995]], "squareBoxes": true}
+    ]},
+    "453": {"key": "540", "eraseBoxes": [[24.339, 82.492, 66.185, 0.789]], "drawOptionBoxes": false, "fields": [
+      {"label": "Reason", "answer": "Solo voice with orchestra / Solo voice and orchestra / Opera", "box": [24.404, 79.422, 65.856, 6.491]},
+      {"label": "Style of music", "answer": "Aria", "options": ["Scots ballad", "African music", "Aria", "Reggae"], "optionBoxes": [[14.273, 35.214, 5.724, 7.631], [14.273, 45.916, 5.724, 7.631], [14.273, 55.915, 5.724, 7.631], [14.273, 66.002, 5.724, 7.631]], "squareBoxes": true}
+    ]},
+    "522": {"drawOptionBoxes": true, "artworkLabels": [[526.95, 100, "Aria"], [595.35, 100, "Opera"], [663.75, 100, "Chorus"]], "eraseBoxes": [[5.4, 42.5, 28, 45]], "fields": [
+      {"label": "Excerpt 1", "answer": "Opera, Aria", "options": ["Aria", "Opera", "Chorus"], "optionBoxes": [[71.5, 21.109, 3.375, 4.5], [81, 21.109, 3.375, 4.5], [90.5, 21.109, 3.375, 4.5]], "squareBoxes": true, "allThatApply": true},
+      {"label": "Excerpt 2", "answer": "Opera, Chorus", "options": ["Aria", "Opera", "Chorus"], "optionBoxes": [[71.5, 28.36, 3.375, 4.5], [81, 28.36, 3.375, 4.5], [90.5, 28.36, 3.375, 4.5]], "squareBoxes": true, "allThatApply": true},
+      {"label": "Excerpt 3", "answer": "Chorus", "options": ["Aria", "Opera", "Chorus"], "optionBoxes": [[71.5, 35.611, 3.375, 4.5], [81, 35.611, 3.375, 4.5], [90.5, 35.611, 3.375, 4.5]], "squareBoxes": true, "allThatApply": true},
+      {"label": "Excerpt 4", "answer": "Aria", "options": ["Aria", "Opera", "Chorus"], "optionBoxes": [[71.5, 42.862, 3.375, 4.5], [81, 42.862, 3.375, 4.5], [90.5, 42.862, 3.375, 4.5]], "squareBoxes": true, "allThatApply": true},
+      {"label": "Excerpt 5", "answer": "Chorus", "options": ["Aria", "Opera", "Chorus"], "optionBoxes": [[71.5, 50.113, 3.375, 4.5], [81, 50.113, 3.375, 4.5], [90.5, 50.113, 3.375, 4.5]], "squareBoxes": true, "allThatApply": true}
+    ]},
+    "536": {"key": "537", "eraseBoxes": [[41.339, 56.112, 29.422, 0.492], [8.409, 70.227, 29.422, 0.492], [8.409, 84.342, 29.422, 0.492]], "drawOptionBoxes": false, "fields": [
+      {"label": "Answer 1", "answer": "Homophonic", "box": [41.462, 53.858, 29.175, 5]},
+      {"label": "Answer 2", "answer": "Opera", "box": [8.532, 67.973, 29.175, 5]},
+      {"label": "Answer 3", "answer": "Chorus", "box": [8.532, 82.088, 29.175, 5]}
+    ]},
+    "531": {"eraseBoxes": [], "artworkLabels": [[537.3, 100, "(a) Melody"], [648.36, 100, "(b) Countermelody"]], "fields": [
+      {"label": "Excerpt 1 (a) Melody", "answer": "Guitar", "options": ["Flute", "Glockenspiel", "Guitar", "Piano", "Trumpet"], "box": [68, 20.593, 13.25, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 1 (b) Countermelody", "answer": "Flute", "options": ["Flute", "Glockenspiel", "Guitar", "Piano", "Trumpet"], "box": [82.5, 20.593, 15.1, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 2 (a) Melody", "answer": "Piano", "options": ["Flute", "Glockenspiel", "Guitar", "Piano", "Trumpet"], "box": [68, 28.488, 13.25, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 2 (b) Countermelody", "answer": "Flute", "options": ["Flute", "Glockenspiel", "Guitar", "Piano", "Trumpet"], "box": [82.5, 28.488, 15.1, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 3 (a) Melody", "answer": "Trumpet", "options": ["Flute", "Glockenspiel", "Guitar", "Piano", "Trumpet"], "box": [68, 36.381, 13.25, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 3 (b) Countermelody", "answer": "Piano", "options": ["Flute", "Glockenspiel", "Guitar", "Piano", "Trumpet"], "box": [82.5, 36.381, 15.1, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 4 (a) Melody", "answer": "Glockenspiel", "options": ["Flute", "Glockenspiel", "Guitar", "Piano", "Trumpet"], "box": [68, 44.276, 13.25, 5.5], "optionPlaceholder": "Choose"},
+      {"label": "Excerpt 4 (b) Countermelody", "answer": "Flute", "options": ["Flute", "Glockenspiel", "Guitar", "Piano", "Trumpet"], "box": [82.5, 44.276, 15.1, 5.5], "optionPlaceholder": "Choose"}
+    ]}
+  },
+  "n5-world-music": {
+    "343": {"key": "460", "eraseBoxes": [[32.277, 81.772, 45.997, 0.641]], "fields": [
+      {"label": "Reason", "answer": "Sitar / Tabla / Sitar and tabla / Tabla and sitar", "box": [32.397, 78.409, 45.757, 7.046]},
+      {"label": "Style of music", "answer": "Indian", "options": ["African music", "Indian", "Latin American", "Reggae"],
+       "optionBoxes": [[24.831, 42.7, 4.143, 5.444], [24.831, 51.267, 4.143, 5.444], [24.831, 59.834, 4.143, 5.444], [24.831, 68.401, 4.143, 5.444]], "squareBoxes": true}
+    ]},
+    "455": {"key": "458", "eraseBoxes": [[33.284, 81.975, 45.876, 0.72]], "fields": [
+      {"label": "Reason", "answer": "Compound time / Compound / 6⁄8 / 12⁄8 / The beat divides into 3 / The beat divides into three / Beat divides into 3 / Beat divides into three",
+       "box": [33.403, 78.777, 45.636, 7.116]},
+      {"label": "Style of music", "answer": "Jig", "options": ["Strathspey", "Jig", "Reel", "Waltz"],
+       "optionBoxes": [[25.847, 43.037, 4.138, 5.437], [25.847, 51.592, 4.138, 5.437], [25.847, 60.147, 4.138, 5.437], [25.847, 68.702, 4.138, 5.437]], "squareBoxes": true}
+    ]},
+    "456": {"key": "461", "eraseBoxes": [[32.918, 83.055, 46.158, 0.643]], "fields": [
+      {"label": "Reason", "answer": "Any two: male voice, solo or unaccompanied singing, strophic form, Scottish dialect, or a song about farming or work.",
+       "box": [33.038, 79.681, 45.917, 7.391], "minAcceptedConcepts": 2,
+       "acceptedConcepts": [
+         {"id": "male", "answers": ["male", "man", "he", "his"]},
+         {"id": "solo-song", "answers": ["solo", "unaccompanied", "singing", "sings", "song", "lyrics", "story", "a cappella"]},
+         {"id": "strophic", "answers": ["strophic", "same music each verse", "verse and chorus"]},
+         {"id": "scottish", "answers": ["scottish", "scots", "doric", "accent", "dialect", "north east", "aberdeen"]},
+         {"id": "work", "answers": ["farming", "farm", "work", "labour"]}
+       ]},
+      {"label": "Style of music", "answer": "Bothy ballad", "options": ["Steel band", "Gaelic psalm", "Bothy ballad", "Mouth music"],
+       "optionBoxes": [[25.506, 43.849, 4.158, 5.463], [25.506, 52.446, 4.158, 5.463], [25.506, 61.042, 4.158, 5.463], [25.506, 69.639, 4.158, 5.463]], "squareBoxes": true}
+    ]},
+    "451": {"key": "464", "fields": [
+      {"label": "Question 1", "answer": "African music", "options": ["African music", "Indian", "Reggae", "Latin American"], "optionBoxes": [[13.413, 24.798, 4.035, 6.646], [52.681, 24.798, 4.035, 6.646], [13.413, 31.444, 4.035, 6.646], [52.681, 31.444, 4.035, 6.646]], "squareBoxes": true},
+      {"label": "Question 2", "answer": "Sitar", "options": ["Castanets", "Bongo drums", "Pan pipes", "Sitar"], "optionBoxes": [[13.413, 54.205, 4.035, 6.646], [52.681, 54.205, 4.035, 6.646], [13.413, 60.85, 4.035, 6.646], [52.681, 60.85, 4.035, 6.646]], "squareBoxes": true},
+      {"label": "Question 3", "answer": "Guiro", "options": ["Tabla", "Guiro", "Sitar", "Pan pipes"], "optionBoxes": [[13.413, 84.068, 4.035, 6.646], [52.681, 84.068, 4.035, 6.646], [13.413, 90.714, 4.035, 6.646], [52.681, 90.714, 4.035, 6.646]], "squareBoxes": true}
+    ]},
+    "454": {"key": "466", "fields": [
+      {"label": "Question 7 · Instrument", "answer": "Bongo drums / Bongos / Bongo", "box": [16.1, 29.8, 63.2, 7]},
+      {"label": "Question 8 · Style of music", "answer": "Steel band", "options": ["Steel band", "Reggae", "Latin American"],
+       "optionBoxes": [[57.711, 62.54, 6.261, 3.387], [57.711, 66.289, 6.261, 3.387], [57.711, 70.039, 6.261, 3.447]], "squareBoxes": true},
+      {"label": "Question 8 · Family of instruments", "answer": "Percussion", "options": ["Strings", "Percussion", "Brass"],
+       "optionBoxes": [[57.711, 73.849, 6.261, 3.387], [57.711, 77.598, 6.261, 3.387], [57.711, 81.348, 6.261, 3.387]], "squareBoxes": true},
+      {"label": "Question 8 · Rhythm", "answer": "4 beats per bar", "options": ["3 beats per bar", "4 beats per bar", "Compound time"],
+       "optionBoxes": [[57.711, 85.097, 6.261, 3.387], [57.711, 88.847, 6.261, 3.387], [57.711, 92.596, 6.261, 3.447]], "squareBoxes": true}
+    ]}
+  }
+}

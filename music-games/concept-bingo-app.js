@@ -5,7 +5,7 @@
   const { useEffect, useLayoutEffect, useMemo, useRef, useState } = React;
   const B = window.MLHBingo, H = window.MLH;
   const params = new URLSearchParams(location.search);
-  const title = 'Concept Bingo';
+  const title = 'Bingo';
   const subtitle = 'Match definitions or recordings to musical concepts on your bingo card.';
   const appIcon = './app-icons/concept-bingo-icon.png';
   const poolsKey = 'mlh:bingo-pools:v1';
@@ -160,10 +160,10 @@
         button('Declare Winner', { disabled: !canDeclareWinner, onClick: onDeclareWinner }, 'black')));
   }
 
-  function Host({ pool, mode, renderToolbar, onQuit }) {
+  function Host({ pool, mode, shuffleDefinitions, renderToolbar, onReplay, onQuit }) {
     const { category } = clueModes[mode];
     const audio = Boolean(category);
-    const [deck] = useState(() => audio ? window.IGCore.shuffle(pool) : pool);
+    const [deck] = useState(() => (audio || shuffleDefinitions) ? window.IGCore.shuffle(pool) : pool);
     const [number, setNumber] = useState(0);
     const [drawnCount, setDrawnCount] = useState(0);
     const [played, setPlayed] = useState(() => new Set());
@@ -296,6 +296,7 @@
 
     const actions = h('div', { className: 'bingo-host-actions', hidden: checkingAnswers },
       button('Check Answers', { disabled: called.length === 0, onClick: openCheckAnswers }),
+      button('Play Again', { onClick: onReplay }),
       button('Quit', { onClick: onQuit }, 'black'));
 
     return h(React.Fragment, null,
@@ -377,7 +378,7 @@
     }
 
     return h('div', { className: H.shell.pageShellClass },
-      h(H.AppHeader, { icon: appIcon, title: 'Concept Bingo Pool Editor', profileShowQr: false }),
+      h(H.AppHeader, { icon: appIcon, title: 'Bingo Pool Editor', profileShowQr: false }),
       h('div', { className: H.shell.pageContentClass },
         h('main', { className: 'bingo-pool-editor ' + H.shell.mainShellClass },
           h('p', null, 'Choose 9 to 50 concepts per pool. Share the game’s QR code so pupils use the same pool.'),
@@ -435,6 +436,7 @@
       return Object.hasOwn(clueModes, requested) ? requested : 'definitions';
     });
     const [role, setRole] = useState(params.get('role') === 'play' ? 'play' : '');
+    const [hostRound, setHostRound] = useState(0);
     const [menu, setMenu] = useState('');
     const [savedPools] = useState(readPools);
     const [sharedPoolIds, setSharedPoolIds] = useState(() => params.has('bingoPool') ? B.decodePool(params.get('bingoPool')) : null);
@@ -497,6 +499,7 @@
       setMode(nextMode);
     }
     function quitGame() {
+      setHostRound(0);
       selectRole('');
       const url = new URL(location.href);
       if (url.searchParams.has('role')) {
@@ -580,11 +583,14 @@
               h('button', { type: 'button', disabled: !canStart, onClick: () => selectRole('play') },
                 h('span', { className: 'bingo-role-icon bingo-card-glyph', 'aria-hidden': true }),
                 h('strong', null, 'Play')))),
-          active && (hosting ? h(Host, { pool, mode, renderToolbar, onQuit: quitGame })
+          active && (hosting ? h(Host, {
+            key: hostRound, pool, mode, shuffleDefinitions: Boolean(collection) || hostRound > 0, renderToolbar,
+            onReplay: () => setHostRound(round => round + 1), onQuit: quitGame,
+          })
             : h(Player, { pool })))));
   }
 
   const editing = params.get('editor') === '1';
-  if (editing) document.title = 'Concept Bingo Pool Editor';
+  if (editing) document.title = 'Bingo Pool Editor';
   ReactDOM.createRoot(document.getElementById('root')).render(h(editing ? PoolEditor : App));
 })();

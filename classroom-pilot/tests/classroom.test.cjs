@@ -204,7 +204,7 @@ test('Concept Quizzes keep the collection and formats and mark the submitted ans
   for(const gameType of ['race','activity-race']){
    const result=await post({action:'create',activity,gameType});
    assert.equal(result.statusCode,400);
-   assert.equal(JSON.parse(result.body).error,'Concept Quizzes use Quiz mode.');
+   assert.equal(JSON.parse(result.body).error,'Quizzes use Quiz mode.');
   }
   assert.equal((await post({action:'create',activity,gameType:'quiz',count:1})).statusCode,200);
   const {p_data:room}=requests.at(-1);

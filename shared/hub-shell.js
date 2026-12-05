@@ -461,6 +461,22 @@
     );
   }
 
+  function MedalConfetti() {
+    return React.createElement("div", { className: "pointer-events-none absolute inset-0 z-20 overflow-visible", "aria-hidden": true },
+      Array.from({ length: 18 }, (_, index) => React.createElement("span", {
+        key: index,
+        className: "absolute block h-1.5 w-1 rounded-sm",
+        style: {
+          left: `${8 + ((index * 19) % 84)}%`,
+          top: "-8px",
+          backgroundColor: ["#facc15", "#38bdf8", "#fb7185", "#4ade80", "#a78bfa"][index % 5],
+          animation: `confettiDrop ${0.85 + (index % 5) * 0.12}s ease-out forwards`,
+          animationDelay: `${(index % 6) * 0.035}s`,
+        },
+      }))
+    );
+  }
+
   function ScoreStreakPanel({
     assets,
     correct,
@@ -607,11 +623,8 @@
           className: `${tile} ${popover === "score" ? active : ""}`,
         },
           React.createElement(ScoreTileFill, { percent: scoreDisplay?.fillPercent ?? accuracy, color: scoreDisplay?.fillColor }),
-          React.createElement("div", { className: "relative z-10 flex h-full flex-col items-center justify-center pt-[1px] text-center" },
-            React.createElement("div", { className: "text-[12px] font-bold uppercase leading-none tracking-[0.08em] text-black sm:text-[11px]" }, scoreDisplay?.label ?? "Score"),
-            React.createElement("div", { className: "mt-[3px] text-[20px] font-black leading-none tracking-tight text-black sm:text-[22px]" }, scoreDisplay?.value ?? `${correct}/${attempted}`),
-            React.createElement("div", { className: "mt-[3px] text-[11px] font-medium leading-none text-stone-500 sm:text-[12px]" }, scoreDisplay?.subtitle ?? `Accuracy: ${accuracy}%`)
-          ),
+          React.createElement(ScoreTileContent, { label: scoreDisplay?.label ?? "Score",
+            value: scoreDisplay?.value ?? `${correct}/${attempted}`, subtitle: scoreDisplay?.subtitle ?? `Accuracy: ${accuracy}%` }),
           scoreInteractive && popover === "score" && React.createElement("button", {
             type: "button",
             disabled: resetDisabled || MLH.classroomExercise,
@@ -636,19 +649,7 @@
               style: { backgroundColor: medalStyle.backgroundColor },
             })
           ),
-          effectiveMedalEligible && confettiKey > 0 && React.createElement("div", { key: confettiKey, className: "pointer-events-none absolute inset-0 z-20 overflow-visible" },
-            Array.from({ length: 18 }).map((_, index) => React.createElement("span", {
-              key: index,
-              className: "absolute block h-1.5 w-1 rounded-sm",
-              style: {
-                left: `${8 + ((index * 19) % 84)}%`,
-                top: "-8px",
-                backgroundColor: ["#facc15", "#38bdf8", "#fb7185", "#4ade80", "#a78bfa"][index % 5],
-                animation: `confettiDrop ${0.85 + (index % 5) * 0.12}s ease-out forwards`,
-                animationDelay: `${(index % 6) * 0.035}s`,
-              },
-            }))
-          ),
+          effectiveMedalEligible && confettiKey > 0 && React.createElement(MedalConfetti, { key: confettiKey }),
           React.createElement("div", { className: "relative z-10 flex h-full flex-col items-center justify-center pt-[1px] text-center" },
             React.createElement("div", { className: "text-[12px] font-bold uppercase leading-none tracking-[0.08em] text-black sm:text-[11px]" }, streakDisplay?.label ?? "Streak"),
             React.createElement("div", { className: "mt-[3px] text-[20px] font-black leading-none tracking-tight sm:text-[22px]", style: { color: medalStyle.color } }, streakDisplay?.value ?? streak),
@@ -684,6 +685,14 @@
     return raceStats ? window.ReactDOM.createPortal(panel, raceStats) : panel;
   }
 
+  function ScoreTileContent({ label, value, subtitle }) {
+    return React.createElement("div", { className: "relative z-10 flex h-full flex-col items-center justify-center pt-[1px] text-center" },
+      React.createElement("div", { className: "text-[12px] font-bold uppercase leading-none tracking-[0.08em] text-black sm:text-[11px]" }, label),
+      React.createElement("div", { className: "mt-[3px] text-[20px] font-black leading-none tracking-tight text-black sm:text-[22px]" }, value),
+      subtitle != null && React.createElement("div", { className: "mt-[3px] text-[11px] font-medium leading-none text-stone-500 sm:text-[12px]" }, subtitle)
+    );
+  }
+
   function ScoreTileFill({ percent, color }) {
     const fill = Math.max(0, Math.min(100, percent || 0));
     const background = color ?? (fill < 50 ? "rgba(220,38,38,.38)" : fill < 70 ? "rgba(255,120,0,.42)" : "rgba(22,163,74,.38)");
@@ -698,6 +707,8 @@
   MLH.ProfileQrOverlay = ProfileQrOverlay;
   MLH.FeedbackBadge = FeedbackBadge;
   MLH.ScoreTileFill = ScoreTileFill;
+  MLH.ScoreTileContent = ScoreTileContent;
+  MLH.MedalConfetti = MedalConfetti;
   MLH.ScoreStreakPanel = ScoreStreakPanel;
   MLH.advanceFeedbackPointerDown = advanceFeedbackPointerDown;
   window.MLH = MLH;

@@ -46,7 +46,8 @@ for concept in concepts:
                            for filename in concept['files']}
     for filename, metadata in concept['fileMeta'].items():
         audited = previous_meta.get((concept['path'], filename), {})
-        for field in ('title', 'artist', 'concepts'):
+        for field in ('title', 'artist', 'musicalTitle', 'performer', 'artwork', 'concepts',
+                      'originalFilename', 'previousFilename', 'reviewStatus', 'trim', 'beatCountLabel'):
             if field in audited:
                 metadata[field] = audited[field]
 target.write_text(json.dumps(dict(concepts=concepts), ensure_ascii=False, indent=2) + '\n')

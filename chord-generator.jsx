@@ -238,7 +238,7 @@ function CompositionEditor({initialProject,onProjectChange,sectionName,sectionCo
   const [openMenu,setOpenMenu] = useState(null);
   useEffect(()=>{if(customiseRequest)setOpenMenu('Customise');},[customiseRequest]);
   const menuAnchor = useRef(null);
-  const [fullscreen,setFullscreen] = useState(false);
+  const {fullscreen,windowExpanded,toggle:toggleWindowMode} = window.MLH.useCompositionWindowMode(studio);
   const [helpVisible,setHelpVisible]=useState(false);
   const helpDismissedByButton=useRef(false);
   useEffect(()=>{
@@ -251,15 +251,9 @@ function CompositionEditor({initialProject,onProjectChange,sectionName,sectionCo
     return()=>{document.removeEventListener('pointerdown',dismiss,true);document.removeEventListener('keydown',dismiss,true);document.removeEventListener('wheel',dismiss,true);document.removeEventListener('touchmove',dismiss,true);};
   },[helpVisible]);
 
-  useEffect(()=>{
-    const sync=()=>setFullscreen(document.fullscreenElement===studio.current);
-    document.addEventListener('fullscreenchange',sync);
-    return ()=>document.removeEventListener('fullscreenchange',sync);
-  },[]);
   async function toggleFullscreen(){
     try {
-      if(document.fullscreenElement===studio.current)await document.exitFullscreen();
-      else await studio.current.requestFullscreen();
+      await toggleWindowMode();
       setModal(null);
     }catch(e){setError(e.message);}
   }
@@ -851,7 +845,7 @@ function CompositionEditor({initialProject,onProjectChange,sectionName,sectionCo
   const safeName = project.title || 'Progression';
   return <div className={window.MLH.shell.pageShellClass}>
  <window.MLH.AppHeader icon="app-icons/composition-studio-icon.svg?v=shared-border-20261114" title="Composition Studio" subtitle="Create chords, melodies and drum patterns." profileUsesSharedSettings={false} profileShowLabel={false} profileShareUrl={compositionShareUrl(exportProject?exportProject(project):project)} profileState={{studioTab:tab,studioSustain:sustain,studioBassFilter:bassFilter,studioMelodyFilter:melodyFilter,studioVelocity:velocity}}>{sectionControls}</window.MLH.AppHeader>
- <div className={window.MLH.shell.pageContentClass}><main ref={studio} className={`${window.MLH.shell.mainShellClass} cg`}>
+ <div className={window.MLH.shell.pageContentClass}><main ref={studio} data-studio-window-expanded={windowExpanded || undefined} className={`${window.MLH.shell.mainShellClass} cg`}>
  <div className="toolbar composition-toolbar"><div className="row studio-menu-buttons" ref={menuAnchor}>
  <div className="hub-menu-anchor studio-menu-anchor"><button className="row" data-menu-trigger aria-expanded={openMenu==='File'} aria-controls="studio-file-menu" onClick={()=>setOpenMenu(openMenu==='File'?null:'File')}><img src="ui-icons/composition-file.svg?v=2" width="22" height="22" alt="" aria-hidden="true"/>File</button>{openMenu==='File'&&<window.MLH.MenuPanel title="File" variant="customise" dataMenuPanel className="studio-dropdown studio-file-dropdown"><window.MLH.StudioFileMenuContent onReset={()=>setModal('Reset')} onOpen={()=>{setOpenMenu(null);openFile.current.click();}} onScore={()=>{setOpenMenu(null);setModal('View Score');}} onPlan={()=>{setOpenMenu(null);setModal('View Performance Plan');}} onAudio={()=>{setOpenMenu(null);stop();setModal('Download Audio');}} onDownload={saveFile}/></window.MLH.MenuPanel>}</div>
  <div className="hub-menu-anchor studio-menu-anchor"><button className="row" data-menu-trigger aria-expanded={openMenu==='Customise'} aria-controls="studio-customise-menu" onClick={()=>setOpenMenu(openMenu==='Customise'?null:'Customise')}><img src="ui-icons/customise.svg" width="22" height="22" alt="" aria-hidden="true"/>Customise</button>{openMenu==='Customise'&&<window.MLH.MenuPanel title="Customise" variant="customise" dataMenuPanel className="studio-dropdown studio-customise-dropdown"><window.MLH.StudioCustomiseFields project={project} names={names} tempoDraft={tempoDraft} onTempoChange={setTempoDraft} onTempoCommit={commitTempo} onTap={tap} onKeyChange={(key,mode)=>transpose(key-project.key,mode)} onMetreChange={changeMetre} onBarsChange={bars=>{edit(p=>({...p,progressionBars:bars}));setSelected([0,0]);setEditorBar(0);}} onSwingChange={swing=>edit({swing})} onTemplateChange={chooseTemplate}/>

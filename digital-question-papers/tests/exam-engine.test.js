@@ -20,7 +20,6 @@ const examHtml = fs.readFileSync(require.resolve("../digitalquestionpapers.html"
 const examUiSource = fs.readFileSync(require.resolve("../exam-ui.js"), "utf8");
 const examAudioSource = fs.readFileSync(require.resolve("../exam-audio.js"), "utf8");
 const examStyles = fs.readFileSync(require.resolve("../styles.css"), "utf8");
-const examCanvasFitSource = fs.readFileSync(require.resolve("../exam-canvas-fit.js"), "utf8");
 
 const statusPaperId = "status-test-paper";
 storage.clearAll(statusPaperId);
@@ -85,10 +84,8 @@ assert.doesNotMatch(examHtml, /exam-mode-duration/, "The Exam Mode heading shoul
 assert.match(examUiSource, /document\.querySelector\("\[data-exam-mode-warning\] li"\)\.textContent = `Audio and \$\{paper\.estimatedMinutes\}-minute timer start immediately\.`;/, "Every qualification should display its paper-specific timer guidance.");
 assert.doesNotMatch(examHtml, /Work at your own pace, replay audio and move freely between questions\.|Complete the full paper under timed, one-sitting conditions\./, "The two mode buttons should not contain descriptive subtitles.");
 assert.match(examStyles, /\.question-header\s*\{[^}]*min-width:\s*0;/, "Question headers inside the paper should not inherit the page-wide 1280px minimum width.");
-assert.match(examHtml, /exam-canvas-fit\.js/, "Interactive papers should load their desktop-canvas fitting helper.");
-assert.match(examCanvasFitSource, /Math\.min\(1, visibleWidth \/ DESKTOP_WIDTH\)/, "Interactive papers should scale down only when the visible browser width is below 1280px.");
-assert.match(examStyles, /html\s*\{[^}]*min-width:\s*0;[^}]*overflow-x:\s*hidden;/, "The fitted Interactive Paper canvas should not leave a horizontal page scrollbar.");
-assert.match(examStyles, /\.exam-site\s*\{[^}]*zoom:\s*var\(--interactive-exam-scale\)/, "The complete Interactive Paper page should scale as one unchanged desktop canvas.");
+assert.match(examHtml, /styles\/desktop-layout\.css[\s\S]*desktop-layout\.js/, "Interactive papers should use the shared desktop canvas.");
+assert.doesNotMatch(examStyles, /\.exam-site\s*\{[^}]*zoom:/, "The screen paper should share the site-wide zoom.");
 assert.match(examStyles, /body\.exam-site\[data-pdf-feedback="true"\]\s*\{[^}]*zoom:\s*1;/, "Feedback PDF capture should retain the full unscaled desktop paper.");
 assert.match(examStyles, /\[data-subquestion="q3d"\] \.notation-clear-button\s*\{[^}]*margin-left:\s*24px;\s*\}/, "The rhythm-correction Clear control should remain separated from the answer buttons while using the shared Clear-button shape.");
 assert.match(examUiSource, /inlineNotationControls[\s\S]*inline-notation-controls[\s\S]*data-notation-container/, "Notation controls should support an inline position beside a question prompt.");

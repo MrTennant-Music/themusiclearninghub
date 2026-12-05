@@ -187,9 +187,6 @@ html body .ig-session .ig-player-top .ig-player-pill{box-sizing:border-box;displ
 .ig-start-overlay{position:absolute;inset:0;z-index:6;background:#000b;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 35px 66px}
 .ig-start-overlay>.ig-preview-heading{position:absolute;top:84px;left:35px;right:35px;text-align:center}
 .ig-start-overlay .ig-preview-title{text-align:center;color:#fff;font-size:48px;font-weight:600;line-height:1.2;margin:0}
-.ig-wordwall .ig-start-overlay>.ig-preview-play{position:absolute;inset:0;margin:auto;transform:none;display:grid;place-items:center;width:124px;height:124px;min-height:124px;border:1px solid #d6d3d1;border-radius:16px;background:#fff;padding:0;box-shadow:0 4px 12px #0003}
-.ig-wordwall .ig-start-overlay>.ig-preview-play:hover{background:#f5f5f4}
-.ig-start-overlay>.ig-preview-play .hub-playback-glyph{--hub-playback-size:88px;color:#000;line-height:1;transform:translateX(4px)}
 .ig-start-overlay .ig-preview-heading>.ig-preview-instruction{position:static;margin:8px 0 0!important;text-align:center;line-height:1.4}
 .ig-awaiting-play{pointer-events:none;user-select:none}
 .ig-awaiting-play *{animation-play-state:paused!important}

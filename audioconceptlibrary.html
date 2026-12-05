@@ -7,10 +7,10 @@
   <title>Concept Audio Library</title>
   <link rel="icon" type="image/svg+xml" href="app-icons/audio-concept-library-icon.svg?v=20261102-music-play" />
   <link rel="apple-touch-icon" href="app-icons/audio-concept-library-icon.svg?v=20261102-music-play" />
-  <script src="shared/hub-layout-viewport.js?v=3484916be3fb"></script>
-  <link rel="stylesheet" href="styles/desktop-layout.css?v=0a8d5c2fa45e" />
+  <script src="shared/hub-layout-viewport.js?v=4cfa2706b637"></script>
+  <link rel="stylesheet" href="styles/desktop-layout.css?v=269437dbd21d" />
   <link rel="stylesheet" href="./vendor/tailwind/site.css?v=ffa55bf40757" />
-  <script src="desktop-layout.js?v=2ba28152c0b9"></script>
+  <script src="desktop-layout.js?v=0dc0d18c3cdb"></script>
   <link rel="stylesheet" href="styles/hub-ui.css?v=80984190b487" />
   <script src="./vendor/react/react.production.min.js"></script>
   <script src="./vendor/react/react-dom.production.min.js"></script>
@@ -18,10 +18,11 @@
   <script src="shared/hub-shell.js?v=1521edc86b5d"></script>
   <script src="shared/hub-menu.js?v=a59a33bee51c"></script>
   <link rel="stylesheet" href="music-dictionary/music-concepts.css?v=e39d09253aa4" />
-  <link rel="stylesheet" href="styles/audio-concept-library.css?v=20261115-heading-size" />
-  <script src="music-dictionary/music-concepts-data.js?v=b95ba92f0056"></script>
-  <script src="audio-concept-library-artwork.js?v=be40091f4c51"></script>
-  <script defer src="audio-concept-library.js?v=cff34824b32e"></script>
+  <link rel="stylesheet" href="styles/audio-concept-library.css?v=d2548695fd57" />
+  <script src="music-dictionary/music-concepts-data.js?v=5b69b860d1ad"></script>
+  <script src="audio-concept-library-artwork.js?v=8a153488374f"></script>
+  <script src="music-dictionary/music-concepts-audio-timing.js?v=a3c79fd40887"></script>
+  <script defer src="audio-concept-library.js?v=23c784d0a31c"></script>
 <link rel="stylesheet" href="./styles/hub-touch.css?v=45815c4bffba" />
 <script src="./shared/hub-touch.js?v=43d579e0d082"></script>
 </head>
@@ -32,20 +33,64 @@
       <form id="library-filters" class="library-filters" role="search">
         <div class="library-toolbar-left">
           <div id="library-level-menu" class="hub-menu-anchor relative"></div>
-          <div id="library-back-control" hidden><button id="library-back" type="button" class="library-button">← Back</button></div>
+          <div id="library-back-control" hidden>
+            <button id="library-back" type="button" class="gap-2">
+              <img src="./ui-icons/next.svg" alt="" aria-hidden="true" class="h-[27.8px] w-[27.8px] rotate-180" />
+              <span>Back</span>
+            </button>
+          </div>
           <button id="library-favourites-button" type="button" disabled class="library-button library-favourites-button" aria-pressed="false" title="Show favourite excerpts"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.5 4.4 1 6.3-5.6-3-5.6 3 1-6.3L2.9 9.6l6.3-.9z"/></svg>Favourites</button>
         </div>
         <div class="library-toolbar-message">
           <h2 id="library-concept-title" hidden></h2>
+          <button id="library-open-all-excerpts" type="button" class="library-button" disabled>All Excerpts</button>
         </div>
         <p id="library-count" class="sr-only" role="status" aria-live="polite">Loading library…</p>
         <label class="library-search"><img src="ui-icons/search.svg" alt="" /><input id="library-search" type="search" aria-label="Search concepts, songs or artists" placeholder="Loading library…" autocomplete="off" disabled /></label>
         <input id="library-favourites" type="hidden" value="" />
         <select id="library-level" hidden aria-label="Level"><option value="">All Levels</option></select>
+        <div id="library-metadata-controls" hidden>
+          <select id="library-metadata-filter" aria-label="Filter by missing information">
+            <option value="">All excerpts</option>
+            <option value="image">Missing image</option>
+            <option value="artist">Missing artist</option>
+            <option value="title">Missing title</option>
+          </select>
+        </div>
       </form>
       <p class="library-access-note">To listen to or download excerpts, sign in with your Glow account when prompted.</p>
+      <audio id="library-preview-audio" preload="none" hidden></audio>
+      <p id="library-playback-status" class="library-playback-status" role="status" hidden></p>
+      <p id="library-review-status" class="library-playback-status" role="status" hidden></p>
       <div id="library-results"></div>
     </section>
+    <dialog id="library-rename-dialog" class="library-rename-dialog" aria-labelledby="library-rename-heading">
+      <form id="library-rename-form">
+        <h2 id="library-rename-heading">Edit Excerpt</h2>
+        <label>Title <input name="title" maxlength="500" required /></label>
+        <label>Artist <input name="artist" maxlength="500" /></label>
+        <fieldset class="library-trim">
+          <legend>Audio Trim</legend>
+          <audio id="library-trim-audio" controls preload="none" aria-label="Original recording"></audio>
+          <div class="library-trim-times">
+            <label>Start <input name="trimStart" inputmode="decimal" placeholder="0:00" /></label>
+            <label>End <input name="trimEnd" inputmode="decimal" placeholder="End of recording" /></label>
+            <button id="library-trim-set-start" type="button" class="library-button" disabled>Set Start at Playhead</button>
+            <button id="library-trim-set-end" type="button" class="library-button" disabled>Set End at Playhead</button>
+          </div>
+          <p>Enter seconds or minutes:seconds. Leave End blank to play to the end.</p>
+          <div class="library-trim-actions">
+            <button id="library-trim-preview" type="button" class="library-button" disabled>Preview Cut</button>
+            <button id="library-trim-reset" type="button" class="library-button">Reset Trim</button>
+          </div>
+        </fieldset>
+        <p id="library-rename-error" role="alert" hidden></p>
+        <div class="library-rename-actions">
+          <button class="library-button" id="library-rename-cancel" type="button">Cancel</button>
+          <button class="library-button library-review-save" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
     <p class="library-note">Every effort has been made to check the audio examples, but some excerpts may contain errors or may not clearly demonstrate the intended concept. If you notice an issue, please use the feedback link below and include the concept and recording title.</p>
     <noscript><p>Enable JavaScript to search the catalogue.</p></noscript>
   </main>

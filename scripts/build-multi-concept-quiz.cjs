@@ -130,6 +130,7 @@ function build(source) {
       rows.push({
         bytes, id, relativeFile, level: levels[levelRank], knownIds,
         recording: [metadata.title === 'Example' ? null : metadata.title, metadata.artist].filter(Boolean).join(' — ') || 'Audio Concept Library example',
+        ...(metadata.beatCountLabel ? {beatCountLabel: metadata.beatCountLabel} : {}),
         ...(isMusicalFeatures
           ? {features: answers.map(musicalFeature)}
           : {answerIds: answers.map(answer => answer.id), ...(variableSelection ? {tagCount:tags.length} : {})})

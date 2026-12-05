@@ -7,7 +7,9 @@ const root = path.resolve(__dirname, '..');
 const audioTiming = require('../music-dictionary/music-concepts-audio-timing.js');
 const { resolveSoundCloud } = require('./concept-soundcloud.cjs');
 const { searchAudioSource, resolveLibraryAudio } = require('./concept-audio-sources.cjs');
+const { numberedTitle, saveNumbering } = require('./audio-library-numbering.cjs');
 const origins = new Set(['http://127.0.0.1:8765', 'http://localhost:8765']);
+const libraryOrigins = new Set(['http://127.0.0.1:8015', 'http://localhost:8015']);
 const MAX_BYTES = 50 * 1024 * 1024;
 const plain = value => String(value || '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim().slice(0, 500);
 function browserManifest(data) {
@@ -69,19 +71,81 @@ async function downloadAudio(source, media) {
   const audio = await resolveLibraryAudio(source, media);
   return { ...audio, ext: audioFormat(audio.bytes) };
 }
+async function saveLibraryReview(cataloguePath, body) {
+  const catalogue = JSON.parse(await fs.readFile(cataloguePath, 'utf8'));
+  const concept = catalogue.concepts.find(item => item.path === body.path && item.files.includes(body.file));
+  if (!concept) throw Error('This excerpt is no longer in the Audio Library. Refresh the page.');
+  const metadata = concept.fileMeta[body.file];
+  const hasReusedNumber = /^Unnamed \d+\./.test(body.file) && metadata.previousFilename;
+  if ((body.originalFilename || hasReusedNumber) && body.originalFilename !== (metadata.originalFilename || body.file)) {
+    throw Error('This excerpt has moved. Refresh the page before editing it.');
+  }
+  if (body.action === 'delete') {
+    concept.files = concept.files.filter(file => file !== body.file);
+    delete concept.fileMeta[body.file];
+    if (numberedTitle.test(metadata.title || '')) {
+      await saveNumbering(path.dirname(cataloguePath), catalogue, [concept], { concept, file: body.file });
+      return { concept };
+    }
+  } else if (body.action === 'review') {
+    if (!['unreviewed', 'checked', 'verified'].includes(body.status)) throw Error('Choose a valid review status.');
+    if (body.status === 'unreviewed') delete metadata.reviewStatus;
+    else metadata.reviewStatus = body.status;
+  } else if (body.action === 'rename') {
+    if (typeof body.title !== 'string' || !body.title.trim() || body.title.length > 500 ||
+        typeof body.artist !== 'string' || body.artist.length > 500) throw Error('Enter a title and an optional artist, up to 500 characters each.');
+    if (body.trim) {
+      const trim = audioTiming.normalize(body.trim.startSeconds, body.trim.endSeconds);
+      const duration = metadata.duration;
+      if (Number.isFinite(duration) && (trim.startSeconds >= duration || trim.endSeconds > duration + 0.001)) {
+        throw Error('The cut must be within the original recording.');
+      }
+      if (trim.startSeconds || trim.endSeconds !== null) metadata.trim = trim;
+      else delete metadata.trim;
+    }
+    const wasNumbered = numberedTitle.test(metadata.title || '');
+    metadata.title = body.title.trim();
+    metadata.artist = body.artist.trim();
+    if (body.artistChanged === true) {
+      delete metadata.musicalTitle;
+      if (['portrait', 'photo', 'poster'].includes(metadata.artwork?.kind)) delete metadata.artwork;
+    }
+    if (wasNumbered || numberedTitle.test(metadata.title)) {
+      await saveNumbering(path.dirname(cataloguePath), catalogue, [concept]);
+      return { concept };
+    }
+  } else {
+    throw Error('Choose a valid review action.');
+  }
+  const temporaryPath = cataloguePath + '.tmp';
+  await fs.writeFile(temporaryPath, JSON.stringify(catalogue, null, 2) + '\n');
+  await fs.rename(temporaryPath, cataloguePath);
+  return body.action === 'delete' ? {} : { metadata };
+}
 function createAudioServer({ projectRoot = root, resolveAudio = downloadAudio, conceptIds = require('../music-dictionary/music-concepts-data.js').concepts.map(c => c.id) } = {}) {
   const known = new Set(conceptIds), manifestPath = path.join(projectRoot, 'music-dictionary/music-concepts-audio.json');
   let saving = Promise.resolve();
+  let savingLibrary = Promise.resolve();
+  const cataloguePath = path.join(projectRoot, 'audio-concept-library-data.json');
   const read = async () => { try { return JSON.parse(await fs.readFile(manifestPath, 'utf8')); } catch (error) { if (error.code === 'ENOENT') return { concepts: {} }; throw error; } };
   return http.createServer(async (req, res) => {
     const origin = req.headers.origin;
     const headers = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS' };
     const send = (status, data) => { res.writeHead(status, headers); res.end(JSON.stringify(data)); };
-    if (origin && !origins.has(origin)) return send(403, { error: 'Local editor access only.' });
-    if (origin) headers['Access-Control-Allow-Origin'] = origin;
     try {
-      if (req.method === 'OPTIONS') return send(204, {});
       const requestUrl = new URL(req.url, 'http://127.0.0.1:8766');
+      const libraryReview = requestUrl.pathname === '/library-review';
+      const allowedOrigins = libraryReview ? libraryOrigins : origins;
+      if (origin && !allowedOrigins.has(origin)) return send(403, { error: 'Local editor access only.' });
+      if (origin) headers['Access-Control-Allow-Origin'] = origin;
+      if (req.method === 'OPTIONS') return send(204, {});
+      if (req.method === 'POST' && libraryReview) {
+        if (!origin || req.headers['content-type'] !== 'application/json') return send(403, { error: 'Save from the local Audio Library.' });
+        const body = JSON.parse((await limitedBytes(req, 16 * 1024)).toString('utf8'));
+        const job = savingLibrary.then(() => saveLibraryReview(cataloguePath, body));
+        savingLibrary = job.catch(() => {});
+        return send(200, await job);
+      }
       if (req.method === 'GET' && requestUrl.pathname === '/audio/preview') {
         const audio = await downloadAudio(requestUrl.searchParams.get('sourceUrl'), { sourceFile: requestUrl.searchParams.get('sourceFile') });
         if (!audio.bytes && audio.metadata?.src) { res.writeHead(302, { ...headers, Location: audio.metadata.src }); return res.end(); }

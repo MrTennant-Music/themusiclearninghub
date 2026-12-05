@@ -469,8 +469,9 @@
 
       function setupDialogHtml() {
         return `
-              <dialog class="recorder-start-guide" aria-labelledby="recorderSetupTitle">
+              <dialog id="recorderSetupDialog" class="recorder-start-guide" aria-labelledby="recorderSetupTitle">
                 <h2 id="recorderSetupTitle" tabindex="-1" autofocus>Digital Performance Assessment</h2>
+                <button class="close-btn" type="button" data-close-dialog="recorderSetupDialog" aria-label="Close">×</button>
                 <p>Give each performance your full attention. The recorder keeps marks and feedback together, totals marks as you assess, and produces an individual assessment sheet ready to share with each pupil.</p>
                 <svg class="recorder-sheet-preview" viewBox="34 51 990 563" width="990" height="563" role="img" aria-label="Example piano assessment for Jamie Campbell playing Für Elise, with all six criteria rated, a mark of 8 out of 10 and written feedback.">
                   <svg x="338" y="54" width="382" height="69" viewBox="338 17 382 69" overflow="hidden">
@@ -613,7 +614,10 @@
                 <svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.68" stroke-linecap="round" aria-hidden="true"><path d="M7 16h18M16 7v18"/></svg>
                 Add Pupil
               </button>
-            ` : setupDialogHtml()}
+            ` : `
+              <button class="button utility-button primary recorder-open-setup" type="button" data-open-setup>Set Up</button>
+              ${setupDialogHtml()}
+            `}
           </main>
         `;
       }
@@ -1367,9 +1371,9 @@
         disposeFilterMenu?.();
         sheetPreviewObserver?.disconnect();
         app.innerHTML = `<div class="app-shell ${sheetMode ? "sheet-mode" : ""} ${sidebarClass}">${content}</div>`;
-        const setupDialog = app.querySelector(".recorder-start-guide");
+        const setupDialog = document.getElementById("recorderSetupDialog");
         if (setupDialog) {
-          setupDialog.addEventListener("cancel", event => event.preventDefault());
+          setupDialog.addEventListener("close", () => app.querySelector("[data-open-setup]")?.focus({preventScroll:true}));
           setupDialog.showModal();
         }
         const sheetPreview = app.querySelector(".recorder-sheet-preview");
@@ -1469,6 +1473,10 @@
         if (target.matches("[data-download-class-assessments]")) {
           if (assessmentExportSources("download").some(({klass}) => klass.pupils.length)) openClassExportDialog("download");
           else downloadAssessmentBackup();
+          return;
+        }
+        if (target.matches("[data-open-setup]")) {
+          document.getElementById("recorderSetupDialog").showModal();
           return;
         }
         if (target.matches("[data-import-assessments]")) {

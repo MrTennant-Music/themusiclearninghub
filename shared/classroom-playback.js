@@ -18,7 +18,7 @@
    await loadScript('./music-dictionary/music-concepts-revision-groups.js');
    await Promise.all(['quiz-collections.js','quiz-multi-concept.js','literacy-quiz-bank.js'].map(path=>loadScript('./music-dictionary/'+path)));
    if(!root.MusicDictionaryQuizCollections||!root.MusicDictionaryMultiConceptQuiz||!root.MLHMusicLiteracyQuiz){
-    throw Error('The Concept Quizzes question bank could not be loaded.');
+    throw Error('The Quizzes question bank could not be loaded.');
    }
    await root.MLHMusicLiteracyQuiz.ready;
    return {collections:root.MusicDictionaryQuizCollections,multi:root.MusicDictionaryMultiConceptQuiz,

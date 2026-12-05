@@ -56,7 +56,9 @@ body{margin:0;background:#fafaf9;color:#111} .cg{padding:24px!important} .cg but
 
 .cg .drum-step-labels,.cg .drum-steps{grid-template-columns:var(--drum-columns)}.cg .drum-step.beat-start:not(:first-child)::before{display:none}.cg .drum-beat-divider{position:relative;align-self:stretch;pointer-events:none}.cg .drum-beat-divider::before{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:1px;background:#d6d3d1}
 
-.cg:fullscreen{box-sizing:border-box;width:100%;height:100%;max-width:none;margin:0;border:0!important;border-radius:0!important;background:#fff;overflow-y:auto;overflow-x:hidden}.cg:fullscreen::backdrop{background:#fff}
+.cg:is(:fullscreen,[data-studio-window-expanded]){box-sizing:border-box;width:100%;height:100%;max-width:none;margin:0;border:0!important;border-radius:0!important;background:#fff;overflow-y:auto;overflow-x:hidden}.cg:fullscreen::backdrop{background:#fff}
+html:has(.cg[data-studio-window-expanded]){overflow:hidden}
+.cg[data-studio-window-expanded]{position:fixed;inset:0;z-index:800;width:auto;height:auto;min-height:0;overscroll-behavior:contain}
 
 .cg .fullscreen-toggle[aria-pressed=true] img{filter:none}
 
@@ -640,15 +642,15 @@ body>.hub-menu-panel-floating.studio-section-dropdown{z-index:1100}
 .performance-melody-notes{font-size:11px;color:#57534e;margin:10px 0 0;overflow-wrap:anywhere}
 
 /* Fullscreen editors give their spare height to the note grid. */
-.cg:fullscreen:has(>.note-editor-panel){display:flex;flex-direction:column}
-.cg:fullscreen>.composition-toolbar,.cg:fullscreen>.piano,.cg:fullscreen>.all-keyboard,.cg:fullscreen>p{flex-shrink:0}
-.cg:fullscreen>.note-editor-panel{display:flex;flex-direction:column;flex:1 0 300px;min-height:300px}
-.cg:fullscreen>.note-editor-panel>.composition-options{flex-shrink:0}
-.cg:fullscreen>.note-editor-panel>.melody-timeline-frame{flex:1;min-height:160px;display:flex;flex-direction:column}
-.cg:fullscreen>.note-editor-panel .melody-timeline-scroll{height:auto!important;flex:1;min-height:160px}
-.cg:fullscreen>.note-editor-panel .melody-timeline{height:100%;min-height:100%}
-.cg:fullscreen .accompaniment-editor-portal .sheet{padding:24px;align-items:stretch}
-.cg:fullscreen .accompaniment-editor-portal .sheet>.accompaniment-editor-dialog{flex:1;width:auto;max-width:none;height:100%;max-height:none;margin:0}
+.cg:is(:fullscreen,[data-studio-window-expanded]):has(>.note-editor-panel){display:flex;flex-direction:column}
+.cg:is(:fullscreen,[data-studio-window-expanded])>.composition-toolbar,.cg:is(:fullscreen,[data-studio-window-expanded])>.piano,.cg:is(:fullscreen,[data-studio-window-expanded])>.all-keyboard,.cg:is(:fullscreen,[data-studio-window-expanded])>p{flex-shrink:0}
+.cg:is(:fullscreen,[data-studio-window-expanded])>.note-editor-panel{display:flex;flex-direction:column;flex:1 0 300px;min-height:300px}
+.cg:is(:fullscreen,[data-studio-window-expanded])>.note-editor-panel>.composition-options{flex-shrink:0}
+.cg:is(:fullscreen,[data-studio-window-expanded])>.note-editor-panel>.melody-timeline-frame{flex:1;min-height:160px;display:flex;flex-direction:column}
+.cg:is(:fullscreen,[data-studio-window-expanded])>.note-editor-panel .melody-timeline-scroll{height:auto!important;flex:1;min-height:160px}
+.cg:is(:fullscreen,[data-studio-window-expanded])>.note-editor-panel .melody-timeline{height:100%;min-height:100%}
+.cg:is(:fullscreen,[data-studio-window-expanded]) .accompaniment-editor-portal .sheet{padding:24px;align-items:stretch}
+.cg:is(:fullscreen,[data-studio-window-expanded]) .accompaniment-editor-portal .sheet>.accompaniment-editor-dialog{flex:1;width:auto;max-width:none;height:100%;max-height:none;margin:0}
 
 .lyric-sheet-controls{flex-shrink:0;padding-top:18px}.lyric-sheet-controls .tabs{display:inline-flex}.lyric-sheet-controls>p{margin:10px 0 0;font-size:13px}
 .lyric-sheet-content{padding:24px 20px}.lyric-sheet-section{margin-top:28px}.lyric-section-heading{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d6d3d1;padding-bottom:12px;margin-bottom:12px}.lyric-section-heading h3{font-weight:700;font-size:19px;margin:0}.lyric-section-heading>span{color:#78716c;font-size:12px}
@@ -663,7 +665,7 @@ body>.hub-menu-panel-floating.studio-section-dropdown{z-index:1100}
 
 .cg .studio-view-only-note{text-align:center}.cg .all-chord-section+.all-chord-section{margin-top:24px}.cg .all-chord-section>h3{font-size:16px;font-weight:700;color:#1c1917;margin:0 0 12px}
 
-.cg.studio-all-sections .all-melody-panel .melody-timeline-scroll{height:auto!important}.cg.studio-all-sections:fullscreen .all-melody-panel .melody-timeline-scroll{height:auto!important}
+.cg.studio-all-sections .all-melody-panel .melody-timeline-scroll{height:auto!important}.cg.studio-all-sections:is(:fullscreen,[data-studio-window-expanded]) .all-melody-panel .melody-timeline-scroll{height:auto!important}
 
 .cg .studio-view-only-note{color:#a8a29e;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;text-align:center}
 

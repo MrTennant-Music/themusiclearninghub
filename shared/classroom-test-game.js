@@ -83,7 +83,7 @@
    (activities?.listeningSettings?.(activity)||(collectionQuiz&&activities.collectionSettings(activity)));
   const choiceActivity=activityRace?null:listeningOptions?root.MLH.classroomListening:accidentalSetup?adapters[0]:adapters.find(adapter=>adapter?.settings(activity));
   if(activityRace&&new URL(activity,'https://classroom.invalid').pathname==='/dominoes.html')root.MLHDominoes.hostedSet(activity);
-  if(conceptOptions&&mode!=='quiz')throw Error('Concept Quizzes use Quiz mode.');
+  if(conceptOptions&&mode!=='quiz')throw Error('Quizzes use Quiz mode.');
   if(listeningOptions&&mode!=='quiz')throw Error('Listening activities use Quiz mode.');
   const gameType=nativePractice?'shared':activityRace?'activity-race':mode;
   const concepts=gameType==='dominoes'?root.MLHDominoes.hostedSet(activity):null;
@@ -93,7 +93,7 @@
   }));
   const assignedNames=new Map(players.map(player=>[player.id,player.name]));
   const {quizRuntime,...savedGame}=snapshot??{};
-  const game=savedGame.gameType===gameType&&savedGame.activity===activity?savedGame:
+  let game=savedGame.gameType===gameType&&savedGame.activity===activity?savedGame:
    {host:true,activity,gameType,options,showC,total:count,targetStreak,players,capacity,phase:'lobby',index:0,allowNicknames:false};
   if(nativePractice)game.nativePractice=true;
   if(nativeStreak){game.nativeStreak=true;game.raceMinutes=settings.raceMinutes;}
@@ -101,10 +101,30 @@
   if(accidentalSetup)game.options=accidentalSetup.options;
   if(noteQuiz){game.options=noteQuiz.options;game.showC=noteQuiz.showC;}
   const accidentalQuiz=gameType==='quiz'?accidentalSetup:null;
-  const engine=buildEngine(game,noteQuiz?{...settings,...noteQuiz}:settings,choiceActivity,activityRace,previewOpen,concepts,listeningOptions,material,conceptOptions,quizRuntime,accidentalQuiz);
+  const makeEngine=(state,runtime)=>buildEngine(state,noteQuiz?{...settings,...noteQuiz}:settings,choiceActivity,activityRace,previewOpen,concepts,listeningOptions,material,conceptOptions,runtime,accidentalQuiz);
+  let engine=makeEngine(game,quizRuntime);
   return {
    snapshot:()=>engine.snapshot?{...game,quizRuntime:engine.snapshot()}:game,
    request(action,extra={},pupil=false){
+    if(action==='replay'&&pupil)throw Error('Only the teacher can restart the game.');
+    if(['replay','answer','finish','grid-finish','audio-ended','skip-excerpt','reveal','next'].includes(action)
+      &&(extra.replayRound??0)!==(game.replayRound??0))return engine.request('read',{},pupil);
+    if(action==='replay'){
+     if(game.phase==='lobby')throw Error('Start the game before playing again.');
+     const replayRound=(game.replayRound??0)+1;
+     if(gameType==='dominoes'&&game.phase==='finished'&&game.lineup){
+      game.replayRound=replayRound;
+      return engine.request('next');
+     }
+     const {seed,startedAt,stoppedAt,finishedAt,deadline,winner,winners,finishReason,lineup,dealt,...setup}=game;
+     const players=game.players.map(({id,name,symbol})=>({id,name,symbol,score:0,streak:0,highestStreak:0,answered:false,attempt:0}));
+     const nextGame={...setup,players,phase:'lobby',index:0,replayRound};
+     const nextEngine=makeEngine(nextGame);
+     const result=nextEngine.request('start');
+     game=nextGame;
+     engine=nextEngine;
+     return result;
+    }
     if(action!=='nicknames'&&action!=='rename')return engine.request(action,extra,pupil);
     if(game.phase!=='lobby')throw Error('Nicknames can only be changed before the game starts.');
     if(action==='nicknames'){
@@ -165,30 +185,31 @@
   }
   if(gameType==='dominoes'){
    const dominoes=root.MLHDominoes;
-   let lineup, dealt, startedAt, stoppedAt, bestElapsed;
    return {
-    request(action,extra={}){
+    request(action,extra={},pupil=false){
+     if(pupil)action='read';
      if(action==='end')return {closed:true};
      if(action==='remove'&&game.phase==='lobby')game.players=game.players.filter(player=>player.id!==extra.playerId);
      const now=Date.now();
      if(action==='start'&&game.phase==='lobby'&&game.players.length>=2){
-      lineup=concepts.slice(0,game.players.length-1);
+      game.lineup=concepts.slice(0,game.players.length-1);
      }else if(action==='next'&&game.phase==='finished'){
-      const shuffled=dominoes.shuffle(lineup);
-      lineup=shuffled.every((row,index)=>row.id===lineup[index].id)?[...shuffled.slice(1),shuffled[0]]:shuffled;
+      const shuffled=dominoes.shuffle(game.lineup);
+      game.lineup=shuffled.every((row,index)=>row.id===game.lineup[index].id)?[...shuffled.slice(1),shuffled[0]]:shuffled;
      }
-     if(lineup&&((action==='start'&&game.phase==='lobby')||(action==='next'&&game.phase==='finished'))){
-      dealt=dominoes.shuffle(dominoes.chain(lineup));
-      startedAt=now;
-      stoppedAt=null;
+     if(game.lineup&&((action==='start'&&game.phase==='lobby')||(action==='next'&&game.phase==='finished'))){
+      game.dealt=dominoes.shuffle(dominoes.chain(game.lineup));
+      game.startedAt=now;
+      game.stoppedAt=null;
       game.phase='playing';
      }
      if(action==='reveal'&&game.phase==='playing'){
-      stoppedAt=now;
-      bestElapsed=Math.min(bestElapsed??Infinity,stoppedAt-startedAt);
+      game.stoppedAt=now;
+      game.bestElapsed=Math.min(game.bestElapsed??Infinity,game.stoppedAt-game.startedAt);
       game.phase='finished';
      }
-     return {...game,startedAt,stoppedAt,bestElapsed,serverTime:now,testCards:dealt};
+     const {lineup,dealt,...round}=game;
+     return {...round,serverTime:now,testCards:dealt};
     },
    };
   }

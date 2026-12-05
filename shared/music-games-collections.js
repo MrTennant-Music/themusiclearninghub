@@ -16,7 +16,7 @@
   const allowed=new Set(eligible(scope,template).map(c=>c.id));
   if(isWordPuzzle(template)||template==='group-sort')for(const concept of literacyConcepts(scope,true))allowed.add(concept.id);
   if(new Set(ids).size!==ids.length||ids.some(id=>!allowed.has(id)))throw Error('Choose different concepts appropriate to this level.');
-  if(template!=='group-sort'&&customCards.length)throw Error('Custom cards are available for Concept Sort.');
+  if(template!=='group-sort'&&customCards.length)throw Error('Custom cards are available for Sort.');
   const custom=customCards.filter(card=>String(card.text||'').trim()).map(card=>({...card,text:String(card.text).trim()}));
   const count=ids.length+custom.length;
   if(!count)throw Error(template==='group-sort'?'Select at least one concept or add your own card.':'Select at least one concept.');
@@ -86,6 +86,7 @@
  }
  function sharedAvailability(collection, app){
   if(app==='bingo')return bingoConcepts(collection).length<9?'Needs at least 9 distinct concepts with definitions':'';
+  if(app==='dice'||app==='snakes')return bingoConcepts(collection).length?'':'Needs at least one supported concept with a definition';
   if(app==='dominoes')return dominoConcepts(null,collection).length<dominoMinCards-1?'Needs at least 9 distinct concepts with definitions':'';
   const words=isWordPuzzle(app);
   if(!words&&!['sort','charades','escape','quizzes','millionaire'].includes(app))return 'This activity does not support collections';
@@ -119,7 +120,7 @@
   }
   if(template!=='group-sort')throw Error('Choose a supported game.');
   const distinct=uniqueConcepts(chosen,concept=>C.canonical(concept.name));
-  if(distinct.length<2)throw Error('Choose at least two distinct, supported concepts for Concept Sort.');
+  if(distinct.length<2)throw Error('Choose at least two distinct, supported concepts for Sort.');
   const headings=distinct.slice(0,C.LIMITS.sortItems).map(concept=>{
    const categories=D.categories.filter((_,index)=>D.tables[concept.level][index].includes(concept.id));
    return {concept,categories:categories.length?categories:['Other']};

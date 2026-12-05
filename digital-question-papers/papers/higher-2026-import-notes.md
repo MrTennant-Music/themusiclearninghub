@@ -42,9 +42,10 @@ The official score page was rendered at 400 and 600 dpi. A close score crop was 
 ### Interactive answers confirmed from the official marking instructions
 
 - (a) bar 2 one octave lower in bass clef: B3 crotchet, A3 quaver tied to A3 quaver, G3 crotchet.
+  The marked transposition shows the two A3 quavers with individual flags and a tie above, as in the official marking instructions.
 - (b) bars 6 and 7: a sixth; any type of sixth or `6` is accepted.
 - (c) bars 10 and 11: D then G, V then I, or 5 then 1.
-- (d) bar 13: G4, B4, G4 and E4 quavers.
+- (d) bar 13: A4, B4, A4 and G4 quavers.
 - (e) bar 16: a quaver rest between the first two notes.
 - (f) bar 20: 3/4.
 
@@ -78,7 +79,7 @@ After a user identified the incorrect C notes in bar 7, the question-paper score
 - User-confirmed bar 19 rhythm is semiquaver-semiquaver-quaver, dotted-quaver rest, single semiquaver, semiquaver-semiquaver-quaver tied into semiquaver-semiquaver-quaver. The phrase slur entering bar 19 was subsequently removed; the A4 cross-bar tie remains.
 - User-confirmed bar 19 lyric placement begins `the way it's gon-na be` on the fourth sounding note: `the` follows the dotted-quaver rest, and the tied B4 carries no repeated syllable.
 - User-confirmed bar 20 ends with a single barline, not a double barline.
-- Following these corrections, the completed bar 13 answer remains `G4, B4, G4, E4` as shown in the official marking instructions.
+- A close crop of the official marking instructions (page 4) confirms the opening of bar 13 as A4, B4, A4, G4. The example uses four quavers under a horizontal beam and allows other beam groupings or separate flags.
 - Regression coverage now protects the exact pitch-and-rhythm signature of all 20 bars, both un-beamed tied-quaver pairs, all five internal ties, all ten cross-bar ties and the absence of the removed bar 18-to-19 phrase slur.
 
 ## Official marking decisions preserved

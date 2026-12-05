@@ -223,7 +223,7 @@
         : e('button', { type: 'button', className: 'charades-primary', ref: startRef, onClick: start, disabled: !deck.length }, 'Start');
 
     return e('div', { className: 'charades-page ' + H.shell.pageShellClass },
-      e(H.AppHeader, { icon: appIcon, title: 'Concept Charades', subtitle: 'In pairs or teams, guess as many concepts as you can before the time runs out.', profileState: { options }, profileUsesSharedSettings: false, profileShareDisabled: locked }),
+      e(H.AppHeader, { icon: appIcon, title: 'Charades', subtitle: 'In pairs or teams, guess as many concepts as you can before the time runs out.', profileState: { options }, profileUsesSharedSettings: false, profileShareDisabled: locked }),
       e('div', { className: 'charades-content ' + H.shell.pageContentClass },
       e('main', { className: 'charades-main ' + H.shell.mainShellClass + (locked ? ' is-active' : ''), ref: mainRef },
         e('div', { className: 'charades-toolbar' }, e(H.AppToolbar, {
@@ -260,7 +260,7 @@
           e('ol', { ref: resultsListRef, 'data-scroll-fade-panel': true, tabIndex: 0, 'aria-label': 'Concepts from your round', 'aria-live': 'off', onScroll: event => { const list = event.currentTarget; followResultsRef.current = list.scrollHeight - list.scrollTop - list.clientHeight < 24; } }, round.history.slice(0, revealed).map(item =>
             e('li', { key: item.id, className: 'charades-result' + (item.outcome === 'correct' ? ' is-correct' : ' is-skip') }, e('strong', null, item.name), e('span', { className: 'sr-only' }, { correct: 'Correct', skip: 'Skipped', time: 'Time ran out', ended: 'Round ended' }[item.outcome])))),
           e('button', { type: 'button', className: 'charades-primary', onClick: mainMenu }, 'Main Menu'))
-          : e('section', { className: 'charades-stage' + (locked ? ' is-playing' : ' is-ready') + (showPreview ? ' has-preview' : ''), 'aria-label': 'Concept Charades round' },
+          : e('section', { className: 'charades-stage' + (locked ? ' is-playing' : ' is-ready') + (showPreview ? ' has-preview' : ''), 'aria-label': 'Charades round' },
             (showPreview || locked) && e('button', { type: 'button', className: 'charades-edge charades-skip', disabled: phase !== 'playing' || Boolean(answerFeedback), onClick: () => respond('skip'), 'aria-label': 'Skip concept', 'aria-hidden': showPreview || undefined }, skipGlyph, e('span', null, 'Skip')),
             e('div', { className: 'charades-centre' }, centre),
             (showPreview || locked) && e('button', { type: 'button', className: 'charades-edge charades-correct', disabled: phase !== 'playing' || Boolean(answerFeedback), onClick: () => respond('correct'), 'aria-label': 'Correct concept', 'aria-hidden': showPreview || undefined }, icon('prtick'), e('span', null, 'Correct')))))));

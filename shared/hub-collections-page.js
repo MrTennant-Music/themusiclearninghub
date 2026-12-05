@@ -440,6 +440,8 @@
       renderLiteracyTable(current.literacyRows);
       get('collection-apps').replaceChildren(
         appCard('bingo', current, level, window.MLHGameCollections.sharedAvailability(current, 'bingo')),
+        appCard('dice', current, level, window.MLHGameCollections.sharedAvailability(current, 'dice')),
+        appCard('snakes', current, level, window.MLHGameCollections.sharedAvailability(current, 'snakes')),
         ...['crossword', 'wordsearch'].map(app => appCard(app, current, level))
       );
       return;

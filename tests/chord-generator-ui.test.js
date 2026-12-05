@@ -97,7 +97,8 @@ test('All and individual Studio use the same File and Customise fields with matc
  vm.runInNewContext(Babel.transform(fs.readFileSync(require.resolve('../composition-options.jsx'),'utf8'),{presets:['react']}).code,{window,React});
  const file=renderToStaticMarkup(React.createElement(window.MLH.StudioFileMenuContent));
  for(const label of ['Reset','Import','View Score','Download MIDI','Your session is saved automatically'])assert.ok(file.includes(label),label);
- for(const icon of ['restart.svg','folder.svg','download.svg','studio-score-menu-icon'])assert.ok(file.includes(icon),icon);
+ for(const icon of ['restart.svg','download.svg','studio-score-menu-icon'])assert.ok(file.includes(icon),icon);
+ assert.match(file, /src="ui-icons\/download\.svg"[^>]*style="transform:rotate\(180deg\)"[^>]*><span class="hub-toggle-label">Import<\/span>/);
  assert.ok(!file.includes('Download Project'));
  const fields=renderToStaticMarkup(React.createElement(window.MLH.StudioCustomiseFields,{project:core.asStudio({sections:[{chords:[{symbol:'-',beats:4}]}]}),names:core.names||['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'],tempoDraft:'',mixed:{key:true,metre:true,bars:true,tempo:true}}));
  for(const label of ['Key','Tempo','Metre','Bars','Template'])assert.ok(fields.includes(`aria-label="${label}"`),label);

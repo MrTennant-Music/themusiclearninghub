@@ -47,13 +47,13 @@ test('medal-earning activities show an accessible monochrome medal tag alongside
   });
   const tagsFor = title => renderTags(apps.find(app => app.title === title));
   assert.match(html, /\.activity-tag-medal-icon\s*\{\s*background:\s*#000;\s*mask:\s*url\("\.\/ui-icons\/bronze\.svg"\)/);
-  for (const title of ['Accidentals', 'Rhythm Identification', 'Concept Quizzes', 'Pitched', 'Crosswords']) {
+  for (const title of ['Accidentals', 'Rhythm Identification', 'Quizzes', 'Pitched', 'Crosswords']) {
     assert.match(tagsFor(title), /class="activity-tag" role="img" aria-label="Medals Available"[^>]*><span class="activity-tag-icon activity-tag-medal-icon" aria-hidden="true"/);
   }
   assert.match(tagsFor('Pitched'), /aria-label="Audio Questions"/);
-  assert.match(tagsFor('Crosswords'), /aria-label="Concept Collections"/);
-  assert.match(tagsFor('Concept Bingo'), /aria-label="Concept Collections"/);
-  for (const title of ['Concept Charades', 'Practice Questions', 'Digital Question Papers', 'Metronome']) {
+  assert.match(tagsFor('Crosswords'), /aria-label="Collections"/);
+  assert.match(tagsFor('Bingo'), /aria-label="Collections"/);
+  for (const title of ['Charades', 'Practice Questions', 'Digital Question Papers', 'Metronome']) {
     assert.doesNotMatch(tagsFor(title), /Medals Available/);
   }
 });
@@ -71,7 +71,7 @@ test('section filters give every app one section and keep papers in Listening', 
     if(['Tools','Performing','Composing'].includes(group.category))assert.deepEqual(sections,['tools']);
     if(['Pitch','Rhythm','Music Symbols','Practice'].includes(group.category))assert(sections.includes('literacy'),app.title);
   }
-  assert.deepEqual(counts,{listening:6,literacy:21,games:12,tools:8});
+  assert.deepEqual(counts,{listening:6,literacy:20,games:15,tools:8});
 });
 
 test('all Music Literacy concept links use an existing activity and the row qualification', () => {

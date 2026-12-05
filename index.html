@@ -19,7 +19,7 @@
 <meta name="application-name" content="Music Learning Hub">
 <meta name="msapplication-TileImage" content="./app-icons/app-icon-192x192.png">
 <meta name="msapplication-TileColor" content="#ffffff">
-<script src="./shared/hub-layout-viewport.js?v=3484916be3fb"></script>
+<script src="./shared/hub-layout-viewport.js?v=4cfa2706b637"></script>
 
 <style>
 :root {
@@ -38,8 +38,13 @@
 
 * { box-sizing: border-box; }
 :where(:focus-visible) { outline-color: var(--mlh-focus-color); }
-html { scroll-behavior: smooth; container-type: inline-size; }
-html[data-mlh-page-zoomed] { width: var(--mlh-browser-layout-width); }
+html { scroll-behavior: smooth; container-type: inline-size; touch-action: pan-x pan-y; }
+@media screen {
+  html[data-mlh-viewport-scaled] {
+    width: var(--mlh-browser-layout-width);
+    zoom: var(--mlh-browser-layout-scale);
+  }
+}
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
@@ -435,7 +440,7 @@ button.card-main:not([aria-disabled="true"]):active {
   border-radius: 14px;
 }
 .card-icon img { width: 100%; height: 100%; display: block; object-fit: contain; }
-.card h3 { margin: 0; line-height: 1.2; }
+.card-title { margin: 0; font-size: 1.17em; line-height: 1.2; }
 .card p { margin: 0; line-height: 1.3; color: var(--muted); }
 .activity-tags { white-space: nowrap; }
 .activity-tag-icon {
@@ -1058,7 +1063,7 @@ button.card-main:not([aria-disabled="true"]):active {
       <li>Added <strong>Digital Question Papers</strong> at Advanced Higher level.</li>
       <li>Expanded <strong>Practice Questions</strong> with exam-style literacy tasks, audio, marking feedback, worksheets and a full-screen score view for longer questions.</li>
       <li>Added <strong>Keyboard Note Identification</strong> from National 3 to Advanced Higher. Name highlighted keys or match written notes to keys, with level-specific options and printable worksheets.</li>
-      <li>Added <strong>Crosswords</strong>, <strong>Connections</strong>, <strong>Word Search</strong>, <strong>Concept Sort</strong> and <strong>Concept Charades</strong>, available from the Games section.</li>
+      <li>Added <strong>Crosswords</strong>, <strong>Connections</strong>, <strong>Word Search</strong>, <strong>Sort</strong> and <strong>Charades</strong>, available from the Games section.</li>
       <li>Added <strong>Composition Studio</strong> for creating and playing chord progressions, melodies and drum patterns.</li>
       <li>Added <strong>Digital Performance Assessment</strong> for recording performing assessments, feedback and marks.</li>
       <li>Added <strong>Interactive Piano</strong> for playing notes and chords with a mouse, touchscreen or computer keyboard.</li>
@@ -1108,11 +1113,11 @@ button.card-main:not([aria-disabled="true"]):active {
   </div>
 </div>
 
-<script src="./music-dictionary/music-concepts-data.js?v=b95ba92f0056"></script>
+<script src="./music-dictionary/music-concepts-data.js?v=5b69b860d1ad"></script>
 <script src="./shared/hub-achievements.js?v=9838eea220e9"></script>
 <script src="./shared/music-literacy-curriculum.js?v=e253dc05119d"></script>
 <script src="./music-dictionary/music-literacy-dictionary.js?v=78791bf1da4d"></script>
-<script src="./shared/hub-collections.js?v=09c35f0bd2ca"></script>
+<script src="./shared/hub-collections.js?v=36c6f6185053"></script>
 <script>
 const levels = [
   ["N3", "National 3"],
@@ -1129,10 +1134,10 @@ const appIcons = {
       "Stave Paper Generator": "app-icons/staff-paper-icon.svg?v=20261023-stave",
   "Digital Question Papers": "app-icons/exam-icon.svg",
   "Practice Questions": "app-icons/practice-app-icon.svg?v=14d0b2a52c0a",
-  "Concept Recall": "app-icons/concept-recall-icon.svg",
+  "Recall": "app-icons/concept-recall-icon.svg",
   "Concept Dictionary": "app-icons/music-concepts-icon.svg?v=20261105-dictionary-icon",
-  "Concept Quizzes": "app-icons/concept-quiz-icon.svg",
-  "Concept Collections": "app-icons/my-collections-icon.svg",
+  "Quizzes": "app-icons/concept-quiz-icon.svg",
+  "Collections": "app-icons/my-collections-icon.svg",
   "Concept Audio Library": "app-icons/audio-concept-library-icon.svg?v=20261102-music-play",
   "Name Randomiser": "app-icons/names-icon.svg",
   "Who Wants to Be a Millionaire?": "app-icons/millionaire-icon.svg",
@@ -1145,9 +1150,12 @@ const appIcons = {
   "Follow the Score": "app-icons/stopmusic-icon.svg?v=20261105-follow-playback-glyph",
   "Ear Training": "app-icons/aural-recognition-icon.svg?v=20261102-ear",
   "Family Fortunes": "app-icons/familyfortunes-icon.svg",
-  "Concept Sort": "app-icons/concept-sort-icon.svg",
-  "Concept Charades": "app-icons/concept-charades-icon.svg?v=speech-bubble-questions",
-  "Concept Bingo": "app-icons/concept-bingo-icon.png",
+  "Sort": "app-icons/concept-sort-icon.svg",
+  "Dice": "app-icons/roll-the-dice-icon.svg",
+  "Snakes and Ladders": "app-icons/snakes-and-ladders-icon.svg?v=4011e8f6751c",
+  "Rhythm Snap": "app-icons/rhythm-snap-icon.svg?v=95b9df4572c5",
+  "Charades": "app-icons/concept-charades-icon.svg?v=speech-bubble-questions",
+  "Bingo": "app-icons/concept-bingo-icon.png",
   "Crosswords": "app-icons/crosswords-grid-icon.svg",
   "Dominoes": "app-icons/dominoes-icon.svg",
   "Escape Room": "app-icons/music-escape.svg",
@@ -1203,19 +1211,22 @@ const appData = [
   { category: "Listening", apps: [
     { href: "auralrecognition.html", title: "Ear Training", desc: "Piano-led ear training for melody, harmony, rhythm and more.", keywords: "ear training aural recognition listening chords scales tonality harmonic devices", audio: true, medalEligible: true, disabled: [] },
     { href: "digital-question-papers/digitalquestionpapers.html", title: "Digital Question Papers", desc: "Complete interactive past papers with audio and feedback.", keywords: "interactive exam papers past paper national 5 higher advanced higher assessment audio feedback", audio: true, disabled: ["N3", "N4"] },
-    { href: "music-dictionary/musicdictionary.html", title: "Concept Dictionary", desc: "Explore musical concepts, definitions and examples.", keywords: "music concepts dictionary definitions reference styles melody harmony rhythm tempo texture structure form timbre", disabled: [] },
-    { href: "conceptquiz.html", title: "Concept Quizzes", desc: "Quick questions to strengthen your musical knowledge.", keywords: "concept quizzes collections custom quiz question bank definitions musical knowledge", audio: true, medalEligible: true, disabled: [] },
-    { href: "mycollections.html", title: "Concept Collections", desc: "Browse curated collections or create your own to use across activities.", keywords: "shared saved custom collections concept sort charades word search escape room millionaire quiz", audio: false, teacherOnly: true, disabled: [] },
-    { href: "audioconceptlibrary.html", title: "Concept Audio Library", desc: "Browse audio examples of music concepts.", keywords: "audio concept library examples listening teacher resources Glow OneDrive recordings", teacherOnly: true, disabled: [] }
+    { href: "music-dictionary/musicdictionary.html", title: "Concept Dictionary", sectionGroup: "Revise", desc: "Explore musical concepts, definitions and examples.", keywords: "concept dictionary music concepts dictionary definitions reference styles melody harmony rhythm tempo texture structure form timbre", disabled: [] },
+    { href: "conceptquiz.html", title: "Quizzes", desc: "Quick questions to strengthen your musical knowledge.", keywords: "concept quizzes collections custom quiz question bank definitions musical knowledge", audio: true, medalEligible: true, disabled: [] },
+    { href: "mycollections.html", title: "Collections", sectionGroup: "Resources", desc: "Browse curated concept collections or create your own to use across activities.", keywords: "concept collections shared saved custom collections concept sort charades word search escape room millionaire quiz", audio: false, teacherOnly: true, disabled: [] },
+    { href: "audioconceptlibrary.html", title: "Concept Audio Library", sectionGroup: "Resources", desc: "Browse audio examples of music concepts.", keywords: "concept audio library audio concept library examples listening teacher resources Glow OneDrive recordings", teacherOnly: true, disabled: [] }
   ]},
   { category: "Games", apps: [
     { href: "musicescape.html", title: "Escape Room", desc: "Solve the clues to find your way out.", keywords: "music escape lost score adventure room mystery piano rhythm listening", audio: true, medalEligible: true, disabled: [] },
-    { href: "conceptbingo.html", title: "Concept Bingo", desc: "Match definitions or recordings to musical concepts on your bingo card.", keywords: "concept bingo classroom teacher host listening styles instruments music literacy definitions", audio: true, disabled: [] },
-    { href: "conceptcharades.html", title: "Concept Charades", desc: "In pairs or teams, guess as many concepts as you can before the time runs out.", keywords: "concept charades heads up partner guessing timed music concepts", disabled: [] },
-    { href: "conceptrecall.html", title: "Concept Recall", desc: "Name as many musical concepts as you can under each category.", keywords: "concept recall revision timed quiz terminology definitions hints", audio: false, medalEligible: true, disabled: ["N3", "N4"] },
+    { href: "conceptbingo.html", title: "Bingo", sectionGroup: "Hosted", desc: "Match definitions or recordings to musical concepts on your bingo card.", keywords: "concept bingo classroom teacher host listening styles instruments music literacy definitions", audio: true, disabled: [] },
+    { href: "conceptcharades.html", title: "Charades", sectionGroup: "Multiplayer", desc: "In pairs or teams, guess as many concepts as you can before the time runs out.", keywords: "concept charades heads up partner guessing timed music concepts", disabled: [] },
+    { href: "conceptrecall.html", title: "Recall", desc: "Name as many musical concepts as you can under each category.", keywords: "concept recall revision timed quiz terminology definitions hints", audio: false, medalEligible: true, disabled: ["N3", "N4"] },
     { href: "pitched.html", title: "Pitched", desc: "Listen, remember and match the pitch.", keywords: "pitched dialed listening game pitch tone frequency memory", audio: true, medalEligible: true, disabled: [], direct: true },
-    { href: "familyfortunes/familyfortunes.html", title: "Family Fortunes", desc: "Name the most popular musical answers in this game-show challenge.", keywords: "family fortunes national 3 national 4 national 5 higher advanced higher game show quiz popular answers teams music concepts", audio: true, disabled: [] },
-    { href: "conceptsort.html", title: "Concept Sort", desc: "Sort musical concepts into their correct groups.", keywords: "concept sort sorting musical concepts groups collections", audio: true, medalEligible: true, disabled: [] },
+    { href: "familyfortunes/familyfortunes.html", title: "Family Fortunes", sectionGroup: "Hosted", desc: "Name the most popular musical answers in this game-show challenge.", keywords: "family fortunes national 3 national 4 national 5 higher advanced higher game show quiz popular answers teams music concepts", audio: true, disabled: [] },
+    { href: "conceptsort.html", title: "Sort", desc: "Sort musical concepts into their correct groups.", keywords: "concept sort sorting musical concepts groups collections", audio: true, medalEligible: true, disabled: [] },
+    { href: "rollthedice.html", title: "Dice", sectionGroup: "Multiplayer", desc: "Roll two dice and answer music questions to claim squares in a two-player game.", keywords: "dice board game music literacy concepts definitions revision two players collections", audio: true, disabled: [] },
+    { href: "snakesandladders.html", title: "Snakes and Ladders", sectionGroup: "Multiplayer", desc: "Roll the die and answer music questions in a two-player race to the finish.", keywords: "snakes ladders dice board game music literacy concepts definitions instruments styles higher revision two players collections", audio: true, disabled: [] },
+    { href: "rhythmsnap.html", title: "Rhythm Snap", sectionGroup: "Multiplayer", desc: "Match notes, rests, names and beat counts in a two-player game of Snap.", keywords: "rhythm snap cards matching duration note values rests beats music literacy two players", disabled: [] },
     { href: "crosswords.html", title: "Crosswords", desc: "Solve musical clues to complete the crossword.", keywords: "crossword crosswords musical concepts puzzle clues vocabulary", audio: false, medalEligible: true, disabled: [] },
     { href: "dominoes.html", title: "Dominoes", desc: "Match musical definitions to build a domino chain.", keywords: "dominoes domino cards concept definitions classroom collections", audio: true, medalEligible: true, disabled: [] },
     { href: "connections.html", title: "Connections", desc: "Find four groups of four related musical ideas.", keywords: "connections groups related music concepts puzzle sorting", audio: false, medalEligible: true, disabled: [] },
@@ -1336,7 +1347,7 @@ const activityTags = {
     description: "Answer questions about musical examples.",
   },
   collections: {
-    label: "Concept Collections",
+    label: "Collections",
     icon: '<img class="activity-tag-icon" src="./ui-icons/concept-collections.svg" alt="">',
     description: "Practise using curated or saved collections.",
   },
@@ -1382,25 +1393,42 @@ function renderActivityTags(app) {
   return tags ? ` <span class="activity-tags">${tags}</span>` : "";
 }
 
-function renderApps() {
-  appCategories.innerHTML = appData.map(group => `
-    <section class="category" data-category>
-      <div class="category-heading">
-        <h2 class="category-title"><span class="category-toggle"><span class="category-toggle-text">${group.category}</span></span></h2>
-      </div>
+function renderAppGrid(apps, category) {
+  return `
       <div class="grid">
-        ${[...group.apps].sort((a, b) => a.title.localeCompare(b.title, "en-GB", { sensitivity: "base", numeric: true })).map(app => `
-          <div class="card${app.comingSoon ? " coming-soon" : ""}" data-home-sections="${homeSectionsForApp(app, group.category).join(' ')}" data-title="${app.title}" data-keywords="${app.keywords}" data-href="${app.href}" data-disabled-levels="${app.disabled.join(',')}" data-direct="${app.direct === true}" data-external="${app.external === true}" data-coming-soon="${app.comingSoon === true}">
+        ${[...apps].sort((a, b) => a.title.localeCompare(b.title, "en-GB", { sensitivity: "base", numeric: true })).map(app => `
+          <div class="card${app.comingSoon ? " coming-soon" : ""}" data-home-sections="${homeSectionsForApp(app, category).join(' ')}" data-title="${app.title}" data-keywords="${app.keywords}" data-href="${app.href}" data-disabled-levels="${app.disabled.join(',')}" data-direct="${app.direct === true}" data-external="${app.external === true}" data-coming-soon="${app.comingSoon === true}">
             <button class="card-main" type="button" ${app.comingSoon ? 'disabled aria-disabled="true"' : app.direct === true ? "" : 'aria-expanded="false"'}>
               <div class="card-icon">${appIcons[app.title] ? `<img src="${appIcons[app.title]}" alt="" loading="lazy" />` : ""}</div>
-              <div><h3>${app.title}${renderActivityTags(app)}</h3><p>${app.desc}</p></div>
+              <div><h3 class="card-title">${app.title}${renderActivityTags(app)}</h3><p>${app.desc}</p></div>
               ${app.comingSoon ? '<span class="coming-soon-label">Coming soon</span>' : '<span class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px;display:block;"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'}
             </button>
             ${app.comingSoon || app.direct === true ? "" : `<div class="level-picker" aria-label="Choose level">
               ${levels.map(([key, label]) => `<button class="level-choice ${app.disabled.includes(key) ? "disabled" : ""}" type="button" data-level="${key}" ${app.disabled.includes(key) ? "disabled aria-disabled=\"true\"" : ""}><span class="level-choice-label">${label}</span></button>`).join("")}
             </div>`}
           </div>`).join("")}
+      </div>`;
+}
+
+function renderApps() {
+  const sectionGroups = {
+    Games: ["Individual", "Multiplayer", "Hosted"],
+    Listening: ["Revise", "Practice", "Resources"],
+  };
+  const groups = appData.flatMap(({ category, apps }) => {
+    const titles = sectionGroups[category];
+    if (!titles) return [{ category, title: category, apps }];
+    const defaultGroup = category === "Listening" ? "Practice" : "Individual";
+    return titles.map(title => ({
+      category, title, apps: apps.filter(app => (app.sectionGroup ?? defaultGroup) === title),
+    }));
+  });
+  appCategories.innerHTML = groups.map(({ category, title, apps }) => `
+    <section class="category" data-category="${category}">
+      <div class="category-heading">
+        <h2 class="category-title"><span class="category-toggle"><span class="category-toggle-text">${title}</span></span></h2>
       </div>
+      ${renderAppGrid(apps, category)}
     </section>`).join("");
 }
 
@@ -1509,7 +1537,8 @@ function toggleSearch() {
 function applyCardFilters() {
   const searchQuery = document.getElementById("activitySearch")?.value.trim().toLowerCase() || "";
   document.querySelectorAll(".card").forEach(card => {
-    const searchableText = `${card.dataset.title || ""} ${card.dataset.keywords || ""} ${card.querySelector(".card-main p")?.textContent || ""} ${card.closest("[data-category]")?.querySelector("h2")?.textContent || ""}`.toLowerCase();
+    const category = card.closest("[data-category]");
+    const searchableText = `${card.dataset.title || ""} ${card.dataset.keywords || ""} ${card.querySelector(".card-main p")?.textContent || ""} ${category?.dataset.category || ""} ${category?.querySelector("h2")?.textContent || ""}`.toLowerCase();
     const inSection = !activeHomeSection || card.dataset.homeSections.split(" ").includes(activeHomeSection);
     const shouldHide = searchQuery ? !searchableText.includes(searchQuery) : !inSection;
     card.classList.toggle("hidden", shouldHide);

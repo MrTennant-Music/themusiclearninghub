@@ -4,12 +4,14 @@ Run with Python 3. No network requests or image changes are made. New portraits
 must be reviewed and added to manifest.json before they can appear in the Hub.
 """
 from pathlib import Path
+from hashlib import sha256
 import json
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = ROOT / 'music-dictionary/library-portraits'
 manifest = json.loads((DIRECTORY / 'manifest.json').read_text())
-fields = ('src', 'kind', 'position', 'sourceUrl', 'credit', 'license')
+fields = ('src', 'kind', 'subject', 'alt', 'position', 'sourceUrl', 'credit', 'license')
 artists = {}
 for name, entry in manifest['artists'].items():
     if entry['kind'] == 'placeholder':
@@ -24,5 +26,19 @@ for name, entry in manifest['artists'].items():
     artists[name] = {key: value for key, value in entry.items() if key in fields}
 output = 'window.CONCEPT_AUDIO_ARTWORK = ' + json.dumps(
     {'artists': artists}, ensure_ascii=False, separators=(',', ':')) + ';\n'
-(ROOT / 'audio-concept-library-artwork.js').write_text(output)
+artwork_script = ROOT / 'audio-concept-library-artwork.js'
+artwork_script.write_bytes(output.encode('utf-8'))
+
+library_page = ROOT / 'audioconceptlibrary.html'
+html = library_page.read_text(encoding='utf-8')
+version = sha256(output.encode('utf-8')).hexdigest()[:12]
+updated_html, references = re.subn(
+    r'(?<=src="audio-concept-library-artwork\.js\?v=)[0-9a-f]+(?=")',
+    version,
+    html,
+)
+if references != 1:
+    raise ValueError('Expected one versioned artwork script in the audio library page')
+if updated_html != html:
+    library_page.write_text(updated_html, encoding='utf-8')
 print(f'Published artwork for {len(artists)} artist and musical credits')

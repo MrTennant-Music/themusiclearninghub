@@ -11,14 +11,16 @@
 
   const key = 'mlh:my-collections:v1';
   const applications = {
-    bingo: ['Concept Bingo', 'conceptbingo.html', 'app-icons/concept-bingo-icon.png'],
-    charades: ['Concept Charades', 'conceptcharades.html', 'app-icons/concept-charades-icon.svg'],
+    bingo: ['Bingo', 'conceptbingo.html', 'app-icons/concept-bingo-icon.png'],
+    charades: ['Charades', 'conceptcharades.html', 'app-icons/concept-charades-icon.svg'],
+    dice: ['Dice', 'rollthedice.html', 'app-icons/roll-the-dice-icon.svg'],
+    snakes: ['Snakes and Ladders', 'snakesandladders.html', 'app-icons/snakes-and-ladders-icon.svg'],
     escape: ['Escape Room', 'musicescape.html', 'app-icons/music-escape.svg'],
     crossword: ['Crosswords', 'crosswords.html', 'app-icons/crosswords-grid-icon.svg'],
     dominoes: ['Dominoes', 'dominoes.html', 'app-icons/dominoes-icon.svg'],
     wordsearch: ['Word Search', 'wordsearch.html', 'app-icons/wordsearch-icon.svg'],
     millionaire: ['Who Wants to Be a Millionaire?', 'whowantstobemillionaire/whowantstobeamillionaire.html', 'app-icons/millionaire-icon.svg'],
-    quizzes: ['Concept Quizzes', 'conceptquiz.html', 'app-icons/concept-quiz-icon.svg'],
+    quizzes: ['Quizzes', 'conceptquiz.html', 'app-icons/concept-quiz-icon.svg'],
   };
   const validId = value => typeof value === 'string' && /^[a-z0-9-]{1,110}$/i.test(value);
   const isWordPuzzle = app => app === 'crossword' || app === 'wordsearch';
@@ -257,7 +259,7 @@
       id: group.id, name: group.label, concepts: group.conceptIds, qualification: group.qualification,
       glyph: group.glyph, builtIn: true, level: group.curriculumLevel || level,
     })).filter(compatible).map(row => ({ ...row, launchLevel: launchLevel(app, row, highestLevel(row)) }));
-    if ((isWordPuzzle(app) || app === 'bingo') && games) {
+    if ((isWordPuzzle(app) || ['bingo', 'dice', 'snakes'].includes(app)) && games) {
       const exact = level !== 'ALL';
       const row = {
         id: exact ? 'music-literacy-' + level.toLowerCase() : 'music-literacy',
@@ -266,7 +268,7 @@
         glyph: './ui-icons/trebleclef.svg', builtIn: true, literacy: true,
         literacyLevel: exact ? level : null, launchLevel: exact ? level : levelCodes.at(-1),
       };
-      if (app !== 'bingo' || compatible(row)) hub.unshift(row);
+      if (isWordPuzzle(app) || compatible(row)) hub.unshift(row);
     }
     const personal = saved.filter(compatible).map(row => ({ ...row, launchLevel: highestLevel(row) }));
     return { hub, personal };

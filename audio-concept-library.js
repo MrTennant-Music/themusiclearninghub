@@ -5,12 +5,14 @@
   const h = React.createElement;
   const levelKeys = {'National 3':'N3','National 4':'N4','National 5':'N5','Higher':'H','Advanced Higher':'AH'};
   const headerRoot=ReactDOM.createRoot($('library-header'));
-  function renderHeader() { headerRoot.render(h(window.MLH.AppHeader, {
-    icon:'app-icons/audio-concept-library-icon.svg?v=20261102-music-play', title:'Concept Audio Library',
-    subtitle:'Browse audio examples of music concepts.',
-    profileUsesSharedSettings:false, profileShowLabel:false,
-    profileShareUrl:window.location.href,
-  })); }
+  function renderHeader() {
+    headerRoot.render(h(window.MLH.AppHeader, {
+      icon:'app-icons/audio-concept-library-icon.svg?v=20261102-music-play', title:'Concept Audio Library',
+      subtitle:'Browse audio examples of music concepts.',
+      profileUsesSharedSettings:false, profileShowLabel:false,
+      profileShareUrl:window.location.href,
+    }));
+  }
   renderHeader();
   const starPath='m12 3 2.8 5.7 6.3.9-4.5 4.4 1 6.3-5.6-3-5.6 3 1-6.3L2.9 9.6l6.3-.9z';
   const favouriteKey=(concept,file)=>concept.path+'/'+file;
@@ -66,8 +68,13 @@
   const conceptKey = value => value.toLocaleLowerCase().replace(/[^a-z0-9]/g,'');
   const dictionaryNames = new Map();
   for (const concept of window.MUSIC_CONCEPTS.concepts) {
-    for (const name of [concept.name, ...concept.aliases]) {
-      if (!dictionaryNames.has(conceptKey(name))) dictionaryNames.set(conceptKey(name),concept.name);
+    const key = conceptKey(concept.name);
+    if (!dictionaryNames.has(key)) dictionaryNames.set(key,concept.name);
+  }
+  for (const concept of window.MUSIC_CONCEPTS.concepts) {
+    for (const alias of concept.aliases) {
+      const key = conceptKey(alias);
+      if (!dictionaryNames.has(key)) dictionaryNames.set(key,concept.name);
     }
   }
   const conceptName = value => dictionaryNames.get(conceptKey(value)) || value;
@@ -86,17 +93,24 @@
     return items.map(item=>conceptName(item).replace(/^([34]|Three|Four) Beats [Ii]n [Tt]he Bar$/, (_,beats)=>`${beats} beats in the bar`)).join(', ');
   }
   const isExample = filename => /^(?:(?:[34] Beats in the Bar|Multiple Concepts) - )?Example(?: \(\d+\))?(?: - |$)/i.test(title(filename));
+  const originalFilename = (concept, file) => concept.fileMeta?.[file]?.originalFilename || file;
+  const savedExcerptKey = (concept,file) => 'source:' + favouriteKey(concept,originalFilename(concept,file));
   const movementLabel = value => value.replace(/\bmvt\./gi, 'm.');
   function excerptInfo(filename, concept) {
     const originalConcept=concepts.find(item=>item.path===concept.path) || concept;
     const metadata=originalConcept.fileMeta?.[filename];
-    const beatCount=title(filename).match(/^([234]) Beats in the Bar - /i)?.[1];
-    const displayConcepts = values => values.map(value => beatCount && /^2, 3 or 4 beats in the bar$/i.test(value) ? `${beatCount} beats in the bar` : value).join(', ');
+    const sourceName=originalFilename(originalConcept,filename);
+    const examples=()=>originalConcept.files.filter(file=>isExample(originalFilename(originalConcept,file)));
+    const beatCount=title(sourceName).match(/^([234]) Beats in the Bar - /i)?.[1];
+    const beatCountLabel = metadata?.beatCountLabel || (beatCount ? `${beatCount} beats in the bar` : '');
+    const displayConcepts = values => values.map(value =>
+      beatCountLabel && /^2, 3 or 4 beats in the bar$/i.test(value) ? beatCountLabel : value
+    ).join(', ');
     if (metadata && Array.isArray(metadata.concepts) && typeof metadata.title==='string') {
-      const heading=metadata.title==='Example' ? `Unnamed ${originalConcept.files.filter(isExample).indexOf(filename)+1}` : metadata.title;
-      return {heading:movementLabel(heading),artist:metadata.artist || '',subtitle:displayConcepts(metadata.concepts)};
+      const heading=metadata.title==='Example' ? `Unnamed ${examples().indexOf(filename)+1}` : metadata.title;
+      return {heading:movementLabel(heading),artist:metadata.artist || '',musicalTitle:metadata.musicalTitle,artwork:metadata.artwork,subtitle:displayConcepts(metadata.concepts)};
     }
-    let name=title(filename), subtitle=concept.concept;
+    let name=title(sourceName), subtitle=concept.concept;
     const beat=name.match(/^([234] Beats in the Bar) - /i);
     if (beat) { subtitle=beat[1]; name=name.slice(beat[0].length); }
     if (concept.concept==='Multiple Concepts') {
@@ -111,50 +125,143 @@
     }
     const parts=name.split(' - ');
     let heading=parts.length>1 ? parts.slice(1).join(' - ') : name;
-    const artist=!isExample(filename) && parts.length>1 && !/^Piano Demonstrations?$/i.test(parts[0]) ? parts[0] : ''; 
-    if (isExample(filename)) {
-      const original=concepts.find(item=>item.path===concept.path) || concept;
-      const examples=original.files.filter(isExample);
-      heading=`Unnamed ${examples.indexOf(filename)+1}`;
+    const artist=!isExample(sourceName) && parts.length>1 && !/^Piano Demonstrations?$/i.test(parts[0]) ? parts[0] : '';
+    if (isExample(sourceName)) {
+      heading=`Unnamed ${examples().indexOf(filename)+1}`;
     }
-    return {heading:movementLabel(heading || 'Example'), artist, subtitle:Array.isArray(metadata?.concepts) ? displayConcepts(metadata.concepts) : conceptSubtitle(subtitle)};
+    return {heading:movementLabel(heading || 'Example'), artist, artwork:metadata?.artwork, subtitle:Array.isArray(metadata?.concepts) ? displayConcepts(metadata.concepts) : conceptSubtitle(subtitle)};
   }
   // These credits name the source musical rather than a recording artist.
   const musicalCredits = new Set([
     '& Juliet', '42nd Street', 'Aladdin', 'All Shook Up', 'Annie',
-    'Beauty And The Beast', 'Billy Elliot', 'Cats', 'Chicago', 'Company', 'Elf',
+    'Beauty And The Beast', 'Billy Elliot', 'Carousel', 'Cats', 'Chicago', 'Company', 'Elf',
     'Fiddler on the Roof', 'Finian’s Rainbow', 'Frozen', 'Grease', 'Guys And Dolls',
     'Gypsy', 'Hairspray', 'Hamilton', 'Heathers', 'Jesus Christ Superstar',
     'Kiss of the Spider Woman', 'Legally Blonde', 'Legally Blonde The Musical',
-    'Les Miserables', 'Little Shop Of Horrors', 'Made In Dagenham', 'Mamma Mia!',
+    'Les Miserables', 'Les Misérables', 'Little Shop Of Horrors', 'Made In Dagenham', 'Mamma Mia!',
     'Mary Poppins Returns', 'Me And My Girl', 'Miss Saigon', "Monty Python's Spamalot",
     'My Fair Lady', 'Oliver!', 'Pippin', 'Puttin’ On The Ritz', 'Rent',
     'School Of Rock', 'Selections From Carousel', 'Shrek', 'Sister Act', 'Six',
     'Sweeney Todd', 'Tangled', 'The Lion King', 'The Phantom Of The Opera',
     'The Rink', 'The Sound Of Music', 'The Wizard Of Oz', 'West Side Story', 'Wicked',
   ].map(name=>name.toLocaleLowerCase()));
+  const unattributedCredits = new Set([
+    '-', '–', '—', 'anonymous', '[anonymous]', 'demo', 'uncredited', 'unknown', 'various artists',
+    'acoustic guitar magazine',
+    'family guy', 'nonesuch explorer series', 'smooth baritone voice',
+    "it's raining men", 'theme from mission impossible', 'twinkle twinkle little star',
+  ]);
   function isUnattributedArtist(artist) {
-    return !artist || /^Piano demonstrations?$/i.test(artist.trim());
+    const credit = artist.trim().toLocaleLowerCase();
+    return !credit || unattributedCredits.has(credit) ||
+      /\bdemonstrations?$/.test(credit) || /^trill example \d+$/.test(credit);
   }
   function publicSearchText(value) {
     return String(value || '').replace(/\bPiano demonstrations?\b/gi,' ');
   }
-  function artistLabel(artist) {
-    if (isUnattributedArtist(artist)) return '–';
-    if (/^\[?anonymous\]?$/i.test(artist.trim())) return '<em>Anonymous</em>';
-    return `<a class="library-artist-link" href="?artist=${encodeURIComponent(artist)}" data-library-artist="${escape(artist)}">${musicalCredits.has(artist.toLocaleLowerCase()) ? '<em>From</em> ' : ''}${escape(artist)}</a>`;
+  function artistLabel({artist, musicalTitle}, linkArtist) {
+    if (isUnattributedArtist(artist) && !musicalTitle) return '–';
+    const credit = `${musicalTitle || musicalCredits.has(artist.toLocaleLowerCase()) ? '<em>From</em> ' : ''}${escape(musicalTitle || artist)}`;
+    if (!linkArtist || artist.trim().toLocaleLowerCase() === 'traditional') return credit;
+    return `<a class="library-artist-link" href="?artist=${encodeURIComponent(artist)}" data-library-artist="${escape(artist)}">${credit}</a>`;
   }
-  function excerptLabel(filename, concept) {
-    const {heading,subtitle,artist}=excerptInfo(filename,concept);
-    const artwork = !isExample(filename) && window.CONCEPT_AUDIO_ARTWORK?.artists[artist];
-    const available = artwork && artwork.kind !== 'placeholder';
-    const poster = available && artwork.kind === 'poster';
-    const alt = available ? (poster ? 'Poster for ' : 'Portrait of ') + artist : '';
-    const image = `<img class="library-artwork${available ? poster ? ' library-artwork-poster' : '' : ' library-artwork-placeholder'}" src="${escape(available ? artwork.src : 'ui-icons/assessment-cover-quavers.svg')}" alt="${escape(alt)}" loading="lazy" decoding="async" data-library-artwork style="object-position:${escape(artwork?.position || '50% 35%')}" />`;
-    const imageCell = available && artwork.sourceUrl ? `<a class="library-artwork-wrap" href="${escape(artwork.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(alt+' — image source (opens in a new tab)')}" title="${escape(alt+' · '+(artwork.credit || 'Artist portrait')+' · '+(artwork.license || 'See image source for attribution'))}">${image}</a>` : `<span class="library-artwork-wrap">${image}</span>`;
-    const saved=favourites.has(favouriteKey(concept,filename));
-    const star=`<button type="button" class="library-favourite" data-favourite-key="${escape(favouriteKey(concept,filename))}" aria-pressed="${saved}" aria-label="${escape((saved?'Remove ':'Add ')+heading+(saved?' from':' to')+' favourites')}" title="${saved?'Remove from favourites':'Add to favourites'}"><svg viewBox="0 0 24 24" width="22" height="22" fill="${saved?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="${starPath}"/></svg></button>`;
-    return `<div class="library-excerpt-heading">${imageCell}<span class="library-excerpt-label"><a class="library-excerpt-link" href="${escape(fileUrl(concept,filename))}" target="_blank" rel="noopener noreferrer">${escape(heading || 'Example')}</a><span class="library-excerpt-concepts">${escape(subtitle)}</span></span>${star}</div>`;
+  const theatrePosters = new Map(Object.entries(window.CONCEPT_AUDIO_ARTWORK?.artists || {})
+    .filter(([, artwork]) => artwork.kind === 'poster')
+    .map(([name, artwork]) => [name.toLocaleLowerCase(), artwork]));
+  function excerptArtwork(artist, musicalTitle) {
+    if (musicalTitle) return theatrePosters.get(musicalTitle.toLocaleLowerCase());
+    return window.CONCEPT_AUDIO_ARTWORK?.artists[artist];
+  }
+  function isDemonstration(filename, artist) {
+    const fileCredit = title(filename)
+      .replace(/^(?:[234] Beats in the Bar|Multiple Concepts) - /i, '')
+      .split(' - ', 1)[0];
+    return /\b(?:demo|demonstrations?)\b/i.test(artist) ||
+      (!artist.trim() && /\b(?:demo|demonstrations?)$/i.test(fileCredit));
+  }
+  function usesQuaverArtwork(filename, heading, artist) {
+    const credit = artist.trim();
+    return (isExample(filename) && /^Unnamed \d+$/.test(heading)) || !credit ||
+      /^\[?(?:anonymous|traditional|unknown|uncredited)\]?$/i.test(credit) ||
+      /\bexample\s*\(?\d+\)?$/i.test(credit);
+  }
+  const quaverArtwork = 'ui-icons/assessment-cover-quavers.svg';
+  const scottishFlag = {src:'ui-icons/scotland-flag.svg',kind:'flag',alt:'Flag of Scotland'};
+  const indianFlag = {src:'ui-icons/india-flag.svg',kind:'flag',alt:'Flag of India'};
+  const latinAmericanFlagMap = {
+    src: 'music-dictionary/concept-photos/latin-america-flag-map.png',
+    kind: 'flag',
+    alt: 'Map of Latin America showing national flags',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Flag_map_of_Latin_America.svg',
+    credit: 'Flag map of Latin America by Henrykez via Wikimedia Commons',
+    license: 'CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)',
+  };
+  const plainchantArtwork = {
+    src: './music-dictionary/concept-photos/ave-maris-stella-manuscript.jpg',
+    alt: 'Opening lines of Ave maris stella in a Latin manuscript',
+    sourceUrl: 'https://openn.library.upenn.edu/Data/0023/html/lewis_t112.html',
+    credit: 'Free Library of Philadelphia, Lewis T112, via OPenn',
+    license: 'Public Domain Mark 1.0',
+    position: '50% 50%',
+  };
+  const unavailableArtwork = new Set();
+  function resolvedArtwork(filename, concept, info) {
+    const {heading,artist,musicalTitle,artwork:trackArtwork}=info;
+    const hasTrackArtwork = trackArtwork?.src && ['portrait','photo','poster','flag','illustration'].includes(trackArtwork.kind);
+    const sourceName=originalFilename(concept,filename);
+    const quaver = isDemonstration(sourceName,artist) ||
+      (isUnattributedArtist(artist) && !musicalTitle) ||
+      (!trackArtwork?.dictionaryOverride && usesQuaverArtwork(sourceName,heading,artist));
+    let artwork;
+    if (concept.concept === 'Mouth Music' || concept.path === '03. National 5/01. Styles/Waulking Song' ||
+      (concept.concept === 'Bothy Ballad' && artist.trim().toLowerCase() !== 'jimmy macbeath') ||
+      (concept.path === '03. National 5/01. Styles/Pibroch' && artist.trim().toLowerCase() !== 'jim mcgillivray')) {
+      artwork = scottishFlag;
+    } else if (concept.path === '03. National 5/01. Styles/Indian') {
+      if (!/^Unnamed \d+$/.test(heading)) artwork = indianFlag;
+    } else if (concept.path === '01. National 3/01. Styles/Latin American' && /^Unnamed \d+$/.test(heading)) {
+      artwork = latinAmericanFlagMap;
+    } else if (concept.path === '04. Higher/01. Styles/Plainchant' ||
+      (concept.path === '04. Higher/06. Multiple Concepts' && heading === 'Dies irae')) {
+      artwork = plainchantArtwork;
+    } else if (hasTrackArtwork && (concept.concept === 'Gaelic Psalm' ||
+      (['flag', 'photo', 'portrait'].includes(trackArtwork.kind) && trackArtwork.dictionaryOverride))) {
+      artwork = trackArtwork;
+    } else if (trackArtwork?.kind !== 'placeholder') {
+      if (!quaver) {
+        artwork = hasTrackArtwork ? trackArtwork : excerptArtwork(artist,musicalTitle);
+        if (!artwork?.src && concept.concept === 'Scottish') artwork = scottishFlag;
+      }
+      if (!artwork?.src) artwork = concept.fallbackArtwork;
+    }
+    if (!artwork?.src && concept.path === '03. National 5/05. Timbre/Clarsach') artwork = scottishFlag;
+    if (!artwork?.src && ['03. National 5/05. Timbre/Sitar', '03. National 5/05. Timbre/Tabla'].includes(concept.path)) {
+      artwork = indianFlag;
+    }
+    return artwork?.src && artwork.src !== quaverArtwork && !unavailableArtwork.has(artwork.src) ? artwork : null;
+  }
+  function matchesMetadataFilter(filter, filename, concept, info) {
+    if (filter==='image') return !resolvedArtwork(filename,concept,info);
+    if (filter==='artist') {
+      const credit=info.artist.trim();
+      const intentionallyUncredited=/^(?:\[?anonymous\]?|demo)$|\bdemonstrations?$/i.test(credit);
+      return !info.musicalTitle && !intentionallyUncredited && isUnattributedArtist(credit);
+    }
+    if (filter==='title') return /^Unnamed(?:\s+\d+)?$/i.test(info.heading.trim());
+    return true;
+  }
+  function excerptLabel(filename, concept, info, showFavourite) {
+    const {heading,subtitle,artist,musicalTitle}=info;
+    const artwork=resolvedArtwork(filename,concept,info);
+    const poster = artwork?.kind === 'poster';
+    const alt = artwork ? artwork.alt || (poster ? 'Poster for ' : 'Artwork for ') + (musicalTitle || artwork.subject || artist) : '';
+    const containArtwork = poster || artwork?.kind === 'flag' || artwork?.fit === 'contain';
+    const image = `<img class="library-artwork${artwork?.src ? '' : ' library-artwork-placeholder'}${containArtwork ? ' library-artwork-poster' : ''}" src="${escape(artwork?.src || quaverArtwork)}" alt="${escape(alt)}" loading="lazy" decoding="async" data-library-artwork style="object-position:${escape(artwork?.position || '50% 35%')}" />`;
+    const artworkCredit = [artwork?.credit, artwork?.license].filter(Boolean).join(' · ');
+    const imageCell = `<span class="library-artwork-wrap"${artworkCredit ? ` title="${escape(artworkCredit)}"` : ''}>${image}</span>`;
+    const saved=favourites.has(savedExcerptKey(concept,filename));
+    const star=`<button type="button" class="library-favourite" data-favourite-key="${escape(savedExcerptKey(concept,filename))}" aria-pressed="${saved}" aria-label="${escape((saved?'Remove ':'Add ')+heading+(saved?' from':' to')+' favourites')}" title="${saved?'Remove from favourites':'Add to favourites'}"><svg viewBox="0 0 24 24" width="22" height="22" fill="${saved?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="${starPath}"/></svg></button>`;
+    return `<div class="library-excerpt-heading">${imageCell}<span class="library-excerpt-label"><a class="library-excerpt-link" href="${escape(fileUrl(concept,filename))}" target="_blank" rel="noopener noreferrer">${escape(heading || 'Example')}</a><span class="library-excerpt-concepts">${escape(subtitle)}</span></span>${showFavourite ? star : ''}</div>`;
   }
   const fileUrl = (concept, file) => {
     const url = new URL('https://glowscotland-my.sharepoint.com/my');
@@ -168,9 +275,133 @@
     url.searchParams.set('SourceUrl',path);
     return url.href;
   };
+  const previewAudio = $('library-preview-audio');
+  let playingExcerpt = '';
+  let playRequest = 0;
+  let listTrim;
+  const previewSource = excerpt => '.audio-library-preview/'+excerpt.split('/').map(encodeURIComponent).join('/');
+  function stopAtTrimEnd(player, selectedTrim) {
+    let frame;
+    function enforceEnd() {
+      const end=selectedTrim()?.endSeconds;
+      if(Number.isFinite(end) && player.currentTime>=end) {
+        player.pause();
+        player.currentTime=end;
+      }
+    }
+    function checkFrame() {
+      enforceEnd();
+      if(!player.paused && Number.isFinite(selectedTrim()?.endSeconds)) frame=requestAnimationFrame(checkFrame);
+    }
+    player.addEventListener('play',()=>{
+      cancelAnimationFrame(frame);
+      checkFrame();
+    });
+    player.addEventListener('pause',()=>cancelAnimationFrame(frame));
+    player.addEventListener('timeupdate',enforceEnd);
+  }
+  stopAtTrimEnd(previewAudio,()=>listTrim);
+  function setPlayButton(button, playing) {
+    button.textContent=playing ? 'Pause' : 'Play';
+    button.setAttribute('aria-label',button.textContent+' '+button.dataset.excerptTitle);
+  }
+  function updatePlayButton() {
+    const button=$('preview-play-'+encodeURIComponent(playingExcerpt));
+    if(button) setPlayButton(button,!previewAudio.paused && !previewAudio.ended);
+  }
+  function playbackCell(item, preview) {
+    if(!preview) {
+      return `<a class="library-download" href="${escape(downloadUrl(item.concept,item.file))}" target="_blank" rel="noopener noreferrer" aria-label="${escape('Download '+item.info.heading)}"><img src="ui-icons/audio-library-download.svg" alt="" aria-hidden="true" /></a>`;
+    }
+    const excerpt=favouriteKey(item.concept,item.file);
+    const src=previewSource(excerpt);
+    const start=item.trim?.startSeconds ?? 0;
+    const end=item.trim?.endSeconds ?? '';
+    const label=playingExcerpt===excerpt && !previewAudio.paused && !previewAudio.ended ? 'Pause' : 'Play';
+    return `<button class="library-button library-play" type="button" id="${escape('preview-play-'+encodeURIComponent(excerpt))}" data-preview-excerpt="${escape(excerpt)}" data-preview-src="${escape(src)}" data-preview-start="${start}" data-preview-end="${end}" data-excerpt-title="${escape(item.info.heading)}" aria-label="${escape(label+' '+item.info.heading)}">${label}</button>`;
+  }
+  const libraryEditorUrl='http://127.0.0.1:8766/library-review';
+  const renameDialog=$('library-rename-dialog');
+  const renameForm=$('library-rename-form');
+  const trimAudio=$('library-trim-audio');
+  const timing=window.MusicConceptAudioTiming;
+  const trimControls=['library-trim-set-start','library-trim-set-end','library-trim-preview'].map($);
+  let renamingExcerpt;
+  let trimLoad, trimSource, previewCut;
+  stopAtTrimEnd(trimAudio,()=>previewCut);
+
+  function readTrim() {
+    const {trimStart,trimEnd}=renameForm.elements;
+    const cut=timing.normalize(timing.parse(trimStart.value),timing.parse(trimEnd.value,true));
+    const duration=Number.isFinite(trimAudio.duration) ? trimAudio.duration : renamingExcerpt.concept.fileMeta[renamingExcerpt.file].duration;
+    if(Number.isFinite(duration) && (cut.startSeconds>=duration || cut.endSeconds>duration+0.001)) {
+      throw Error('The cut must be within the original recording.');
+    }
+    return cut;
+  }
+  function trimMessage(message) {
+    const error=$('library-rename-error');
+    error.textContent=message;
+    error.hidden=!message;
+  }
+  async function loadTrimAudio(excerpt) {
+    const controller=new AbortController();
+    trimLoad=controller;
+    trimControls.forEach(button=>{button.disabled=true;});
+    try {
+      const response=await fetch(previewSource(favouriteKey(excerpt.concept,excerpt.file)),{signal:controller.signal});
+      if(!response.ok) throw Error();
+      const blob=await response.blob();
+      if(controller.signal.aborted) return;
+      trimSource=URL.createObjectURL(blob);
+      trimAudio.src=trimSource;
+      trimAudio.load();
+    } catch {
+      if(!controller.signal.aborted) trimMessage('The original audio could not be loaded.');
+    }
+  }
+  function reviewCells(item) {
+    const key=encodeURIComponent(favouriteKey(item.concept,item.file));
+    const heading=escape(item.info.heading);
+    return `<td class="library-review-cell library-review-mark"><input type="checkbox" data-review-check aria-label="Reviewed ${heading}"${item.reviewStatus==='checked' || item.reviewStatus==='verified' ? ' checked' : ''} /></td><td class="library-review-cell"><div class="library-row-actions">
+      <button type="button" class="library-button" id="library-edit-${escape(key)}" data-review-action="rename" aria-label="Edit ${heading}">Edit</button>
+      <button type="button" class="library-button library-review-delete" data-review-action="delete" aria-label="Delete ${heading}">Delete</button>
+    </div></td>`;
+  }
+  function reviewedExcerpt(row) {
+    const {reviewPath,reviewFile}=row.dataset;
+    const concept=concepts.find(entry=>entry.path===reviewPath);
+    return {concept,file:reviewFile,info:excerptInfo(reviewFile,concept)};
+  }
+  async function saveReview(excerpt, change) {
+    const {concept,file}=excerpt;
+    let response;
+    try {
+      response=await fetch(libraryEditorUrl,{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({path:concept.path,file,originalFilename:originalFilename(concept,file),...change}),
+      });
+    } catch {
+      throw Error('The local Audio Library editor is unavailable.');
+    }
+    const result=await response.json();
+    if(!response.ok) throw Error(result.error || 'The change could not be saved.');
+    if(result.concept) {
+      Object.assign(concept,result.concept);
+    } else if(change.action==='delete') {
+      concept.files=concept.files.filter(entry=>entry!==file);
+      delete concept.fileMeta[file];
+    } else {
+      concept.fileMeta[file]=result.metadata;
+    }
+  }
   let catalogueScrollPosition=0;
   let catalogueQuery='';
   const sharedSort=new URLSearchParams(window.location.search);
+  const metadataFilter=$('library-metadata-filter');
+  const openAllExcerpts=$('library-open-all-excerpts');
+  metadataFilter.value=sharedSort.get('missing') || '';
+  let reviewReturnLevel=null;
   let excerptSort={key:['name','artist','duration','size','level'].includes(sharedSort.get('sort')) ? sharedSort.get('sort') : 'name',direction:sharedSort.get('direction')==='-1' ? -1 : 1};
   const durationLabel = seconds => Number.isFinite(seconds) ? `${Math.floor(Math.round(seconds)/60)}:${String(Math.round(seconds)%60).padStart(2,'0')}` : '–';
   const sizeLabel = bytes => Number.isFinite(bytes) ? bytes>=1000000 ? `${(bytes/1000000).toFixed(2)} MB` : `${(bytes/1000).toFixed(1)} KB` : '–';
@@ -210,17 +441,33 @@
     const favouritesSelected=favouritesOnly && !selectedPath && !selectedArtist;
     const artistSelected=Boolean(selectedArtist && !selectedPath);
     const multipleSelected=selectedPath==='multiple-concepts';
+    const allExcerptsSelected=selectedPath==='all-excerpts';
+    const missing=allExcerptsSelected ? metadataFilter.value : '';
+    $('library-metadata-controls').hidden=!allExcerptsSelected;
+    if(openAllExcerpts) openAllExcerpts.hidden=detailView || favouritesOnly;
+    if(!allExcerptsSelected && playingExcerpt) {
+      ++playRequest;
+      previewAudio.pause();
+      playingExcerpt='';
+      $('library-playback-status').hidden=true;
+    }
+    const combinedList=allExcerptsSelected || multipleSelected || artistSelected || favouritesSelected;
     const terms=searchTerms(query);
-    const matches = concepts.filter(c => (multipleSelected ? c.category==='Multiple Concepts' : (selectedArtist || favouritesOnly) && !selectedPath ? true : c.category!=='Multiple Concepts') && (!level || c.level === level) && (!selectedPath || multipleSelected || c.path===selectedPath)).map(c => {
+    const matches = concepts.filter(c =>
+      (!level || c.level===level) &&
+      (!selectedPath || allExcerptsSelected || multipleSelected || c.path===selectedPath) &&
+      (multipleSelected ? c.category==='Multiple Concepts' : combinedList || c.category!=='Multiple Concepts')
+    ).map(c => {
       const conceptMatches = `${c.concept} ${c.level} ${c.category}`.toLocaleLowerCase().includes(query);
       const artistFiles=c.files.filter(f=>{
-        if(favouritesOnly && !favourites.has(favouriteKey(c,f))) return false;
+        if(favouritesOnly && !favourites.has(savedExcerptKey(c,f))) return false;
         if(selectedArtist && !sameArtist(excerptInfo(f,c).artist,selectedArtist)) return false;
+        if(missing && !matchesMetadataFilter(missing,f,c,excerptInfo(f,c))) return false;
         return true;
       });
       const files = !query || conceptMatches ? artistFiles : artistFiles.filter(f => {
         const info=excerptInfo(f,c);
-        const text=[title(f),info.heading,isUnattributedArtist(info.artist) ? '' : info.artist,info.subtitle].map(publicSearchText).join(' ').toLocaleLowerCase();
+        const text=[/^Unnamed \d+$/.test(title(f)) ? '' : title(f),info.heading,isUnattributedArtist(info.artist) ? '' : info.artist,info.musicalTitle,info.subtitle].map(publicSearchText).join(' ').toLocaleLowerCase();
         if(!multipleSelected) return text.includes(query);
         const tags=new Set((c.fileMeta?.[f]?.concepts || []).map(name=>conceptKey(conceptName(name))));
         return terms.every(term=>dictionaryNames.has(conceptKey(term)) ? tags.has(conceptKey(conceptName(term))) : text.includes(term));
@@ -228,8 +475,14 @@
       return {...c, files, conceptMatches};
     }).filter(c => (!(selectedArtist || favouritesOnly) || selectedPath || c.files.length) && (multipleSelected || c.path===selectedPath || !query || c.conceptMatches || c.files.length));
     matches.sort((a,b) => (!level ? Object.keys(levelKeys).indexOf(a.level)-Object.keys(levelKeys).indexOf(b.level) : 0) || conceptName(a.concept).localeCompare(conceptName(b.concept)) || a.path.localeCompare(b.path));
-    const selected = favouritesSelected ? {concept:'Favourites',files:matches.flatMap(c=>c.files)} : artistSelected ? {concept:selectedArtist,files:matches.flatMap(c=>c.files)} : multipleSelected ? {path:'multiple-concepts',concept:'Multiple Concepts',files:matches.flatMap(c=>c.files)} : matches.find(c => c.path === selectedPath);
-    const showLevels=(multipleSelected || artistSelected || favouritesSelected) && !level;
+    let selected = matches.find(c => c.path===selectedPath);
+    if(combinedList) {
+      const artistHeading=musicalCredits.has(selectedArtist.toLocaleLowerCase()) ? `From ${selectedArtist}` : selectedArtist;
+      const heading=allExcerptsSelected ? 'All Excerpts' : multipleSelected ? 'Multiple Concepts' : favouritesSelected ? 'Favourites' : artistHeading;
+      selected={path:selectedPath,concept:heading,files:matches.flatMap(c=>c.files)};
+    }
+    const showLevels=combinedList && !level;
+    if(!allExcerptsSelected) $('library-review-status').hidden=true;
     const pageUrl=new URL(window.location.href);
     pageUrl.searchParams.set('level',levelKeys[level] || 'ALL');
     if (selected?.path) pageUrl.searchParams.set('concept',selected.path);
@@ -248,9 +501,13 @@
     if(query) pageUrl.searchParams.set('search',$('library-search').value.trim());
     pageUrl.searchParams.set('sort',excerptSort.key);
     pageUrl.searchParams.set('direction',String(excerptSort.direction));
+    pageUrl.searchParams.delete('duplicates');
+    pageUrl.searchParams.delete('beat-count');
+    if(missing) pageUrl.searchParams.set('missing',missing);
+    else pageUrl.searchParams.delete('missing');
     window.history.replaceState(null,'',pageUrl);
     renderHeader();
-    $('library-level-menu').hidden=Boolean(selectedPath || selectedArtist);
+    $('library-level-menu').hidden=detailView && !allExcerptsSelected;
     $('library-back-control').hidden=!(selectedPath || selectedArtist);
     $('library-concept-title').hidden=!(selected || selectedArtist);
     $('library-concept-title').textContent=selected ? conceptName(selected.concept) : selectedArtist;
@@ -260,17 +517,24 @@
     $('library-search').setAttribute('title',multipleSelected ? 'Separate concepts with a comma or +, for example Swing, Syncopation' : '');
     $('library-search').setAttribute('aria-label',selected ? `Search ${conceptName(selected.concept)}` : 'Search concepts, songs or artists');
     if (selected) {
-      const files=(multipleSelected || artistSelected || favouritesSelected ? matches : [selected]).flatMap(concept=>concept.files.map(file=>({file,concept,...(concept.fileMeta?.[file] || {})}))).map((item,index)=>({...item,index}));
+      const files=(combinedList ? matches : [selected]).flatMap(concept=>concept.files.map(file=>({
+        file,concept,info:excerptInfo(file,concept),...(concept.fileMeta?.[file] || {}),
+      }))).map((item,index)=>{
+        const duration=allExcerptsSelected && item.trim
+          ? (item.trim.endSeconds ?? item.duration)-item.trim.startSeconds
+          : item.duration;
+        return {...item,index,duration};
+      });
       if (excerptSort.key) files.sort((a,b)=>{
         if (excerptSort.key==='name' || excerptSort.key==='artist') {
           const field=excerptSort.key==='name' ? 'heading' : 'artist';
-          const av=excerptInfo(a.file,a.concept)[field],bv=excerptInfo(b.file,b.concept)[field];
+          const av=a.info[field],bv=b.info[field];
           if (!av || !bv) return av ? -1 : bv ? 1 : a.index-b.index;
           return excerptSort.direction*av.localeCompare(bv,undefined,{numeric:true}) || a.index-b.index;
         }
         if (excerptSort.key==='level') {
           const order=Object.keys(levelKeys);
-          return excerptSort.direction*(order.indexOf(a.concept.level)-order.indexOf(b.concept.level)) || excerptInfo(a.file,a.concept).heading.localeCompare(excerptInfo(b.file,b.concept).heading,undefined,{numeric:true}) || a.index-b.index;
+          return excerptSort.direction*(order.indexOf(a.concept.level)-order.indexOf(b.concept.level)) || a.info.heading.localeCompare(b.info.heading,undefined,{numeric:true}) || a.index-b.index;
         }
         const av=a[excerptSort.key],bv=b[excerptSort.key];
         if (!Number.isFinite(av)) return Number.isFinite(bv) ? 1 : a.index-b.index;
@@ -278,7 +542,7 @@
         return excerptSort.direction*(av-bv) || a.index-b.index;
       });
       const columns=[['name','Title'],['artist','Artist'],['duration','Duration'],['size','Size'],...(showLevels ? [['level','Level']] : [])];
-      $('library-results').innerHTML = `<div class="mc-table-wrap"><table class="mc-table library-excerpt-table${showLevels ? ' library-excerpt-levels' : ''}"><caption class="sr-only">${escape(conceptName(selected.concept))} excerpts</caption><thead><tr><th scope="col" class="library-number-column"><span class="sr-only">Number</span></th>${columns.map(([key,label])=>`<th scope="col"${key==='level' ? ' class="library-level-heading"' : ''} aria-sort="${excerptSort.key===key ? excerptSort.direction===1 ? 'ascending' : 'descending' : 'none'}"><button type="button" data-excerpt-sort="${key}" aria-label="Sort by ${label}">${label}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${excerptSort.key===key ? excerptSort.direction===1 ? 'M12 19V5m-5 5 5-5 5 5' : 'M12 5v14m-5-5 5 5 5-5' : 'M8 19V5m-4 4 4-4 4 4m4-4v14m-4-4 4 4 4-4'}"/></svg></button></th>`).join('')}<th scope="col" class="library-download-heading">Download</th></tr></thead><tbody>${files.length ? files.map((item,index)=>`<tr><td class="library-number-column">${index+1}</td><td>${excerptLabel(item.file,item.concept)}</td><td>${artistLabel(excerptInfo(item.file,item.concept).artist)}</td><td>${durationLabel(item.duration)}</td><td>${sizeLabel(item.size)}</td>${showLevels ? `<td class="library-excerpt-level"><span class="mc-level-badge" title="${escape(item.concept.level)}" aria-label="${escape(item.concept.level)}">${escape(levelKeys[item.concept.level])}</span></td>` : ''}<td><a class="library-download" href="${escape(downloadUrl(item.concept,item.file))}" target="_blank" rel="noopener noreferrer" aria-label="${escape('Download '+excerptInfo(item.file,item.concept).heading)}"><img src="ui-icons/audio-library-download.svg" alt="" aria-hidden="true" /></a></td></tr>`).join('') : `<tr><td colspan="${showLevels ? 7 : 6}">${query ? artistSelected ? 'No matching excerpts for this artist. Try another search.' : multipleSelected && terms.length>1 ? 'No excerpts feature all these concepts. Remove a concept or try another search.' : 'No matching excerpts in this concept. Try another search.' : favouritesOnly ? 'No favourites here yet.' : 'No excerpts catalogued yet.'}</td></tr>`}</tbody></table></div>`;
+      $('library-results').innerHTML = `<div class="mc-table-wrap"><table class="mc-table library-excerpt-table${showLevels ? ' library-excerpt-levels' : ''}${allExcerptsSelected ? ' library-review-table' : ''}"><caption class="sr-only">${escape(conceptName(selected.concept))} excerpts</caption><thead><tr><th scope="col" class="library-number-column"><span class="sr-only">Number</span></th>${columns.map(([key,label])=>`<th scope="col"${key==='level' ? ' class="library-level-heading"' : ''} aria-sort="${excerptSort.key===key ? excerptSort.direction===1 ? 'ascending' : 'descending' : 'none'}"><button type="button" data-excerpt-sort="${key}" aria-label="Sort by ${label}">${label}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${excerptSort.key===key ? excerptSort.direction===1 ? 'M12 19V5m-5 5 5-5 5 5' : 'M12 5v14m-5-5 5 5 5-5' : 'M8 19V5m-4 4 4-4 4 4m4-4v14m-4-4 4 4 4-4'}"/></svg></button></th>`).join('')}<th scope="col" class="library-download-heading">${allExcerptsSelected ? 'Playback' : 'Download'}</th>${allExcerptsSelected ? '<th scope="col" class="library-review-heading">Review</th><th scope="col" class="library-review-heading">Actions</th>' : ''}</tr></thead><tbody>${files.length ? files.map((item,index)=>`<tr${allExcerptsSelected ? ` data-review-path="${escape(item.concept.path)}" data-review-file="${escape(item.file)}"` : ''}><td class="library-number-column">${index+1}</td><td>${excerptLabel(item.file,item.concept,item.info,!allExcerptsSelected)}</td><td>${artistLabel(item.info,!artistSelected)}</td><td>${durationLabel(item.duration)}</td><td>${sizeLabel(item.size)}</td>${showLevels ? `<td class="library-excerpt-level"><span class="mc-level-badge" title="${escape(item.concept.level)}" aria-label="${escape(item.concept.level)}">${escape(levelKeys[item.concept.level])}</span></td>` : ''}<td>${playbackCell(item,allExcerptsSelected)}</td>${allExcerptsSelected ? reviewCells(item) : ''}</tr>`).join('') : `<tr><td colspan="${(showLevels ? 7 : 6)+(allExcerptsSelected ? 2 : 0)}">${query ? artistSelected ? 'No matching excerpts for this artist. Try another search.' : multipleSelected && terms.length>1 ? 'No excerpts feature all these concepts. Remove a concept or try another search.' : 'No matching excerpts in this concept. Try another search.' : missing ? 'No excerpts match this filter.' : favouritesOnly ? 'No favourites here yet.' : 'No excerpts catalogued yet.'}</td></tr>`}</tbody></table></div>`;
       return;
     }
     const categories = ['Styles','Melody and Harmony','Rhythm and Tempo','Texture, Structure and Form','Timbre'];
@@ -301,14 +565,195 @@
       render();window.scrollTo({top:0,behavior:'instant'});
     }
   });
+  openAllExcerpts?.addEventListener('click',()=>{
+    catalogueScrollPosition=window.scrollY;
+    catalogueQuery=$('library-search').value;
+    reviewReturnLevel=$('library-level').value;
+    $('library-search').value='';
+    $('library-level').value='';
+    selectedPath='all-excerpts';
+    render();
+    metadataFilter.focus({preventScroll:true});
+    window.scrollTo({top:0,behavior:'instant'});
+  });
   $('library-filters').addEventListener('submit', e => e.preventDefault());
+  function setReviewMessage(message) {
+    const status=$('library-review-status');
+    status.textContent=message;
+    status.hidden=!message;
+  }
+  $('library-rename-cancel').addEventListener('click',()=>renameDialog.close());
+  renameDialog.addEventListener('cancel',event=>{
+    if(renameForm.querySelector('[type="submit"]').disabled) event.preventDefault();
+  });
+  renameDialog.addEventListener('close',()=>{
+    trimLoad?.abort();
+    previewCut=null;
+    trimAudio.pause();
+    trimAudio.removeAttribute('src');
+    trimAudio.load();
+    if(trimSource) URL.revokeObjectURL(trimSource);
+    trimSource=null;
+  });
+  trimAudio.addEventListener('loadedmetadata',()=>trimControls.forEach(button=>{button.disabled=false;}));
+  trimAudio.addEventListener('pause',()=>{
+    if(previewCut?.endSeconds!=null && trimAudio.currentTime>=previewCut.endSeconds) previewCut=null;
+  });
+  $('library-trim-set-start').addEventListener('click',()=>{
+    renameForm.elements.trimStart.value=timing.format(trimAudio.currentTime);
+    previewCut=null;
+    trimMessage('');
+  });
+  $('library-trim-set-end').addEventListener('click',()=>{
+    renameForm.elements.trimEnd.value=timing.format(trimAudio.currentTime);
+    previewCut=null;
+    trimMessage('');
+  });
+  $('library-trim-reset').addEventListener('click',()=>{
+    renameForm.elements.trimStart.value='0:00';
+    renameForm.elements.trimEnd.value='';
+    previewCut=null;
+    trimMessage('');
+  });
+  for(const field of [renameForm.elements.trimStart,renameForm.elements.trimEnd]) {
+    field.addEventListener('input',()=>{previewCut=null;});
+  }
+  $('library-trim-preview').addEventListener('click',async ()=>{
+    try {
+      previewCut=readTrim();
+      trimAudio.currentTime=previewCut.startSeconds;
+      trimMessage('');
+      await trimAudio.play();
+    } catch(e) {
+      trimMessage(e.message);
+    }
+  });
+  renameForm.addEventListener('submit',async event=>{
+    event.preventDefault();
+    const edit=renamingExcerpt;
+    const input=renameForm.elements;
+    const save=renameForm.querySelector('[type="submit"]');
+    const cancel=$('library-rename-cancel');
+    const artist=input.artist.value.trim();
+    save.disabled=cancel.disabled=true;
+    trimMessage('');
+    try {
+      await saveReview(edit,{action:'rename',title:input.title.value,artist,artistChanged:artist!==edit.info.artist,trim:readTrim()});
+      renameDialog.close();
+      render();
+      $('library-edit-'+encodeURIComponent(favouriteKey(edit.concept,edit.file)))?.focus();
+      setReviewMessage('');
+    } catch(e) {
+      trimMessage(e.message);
+    } finally {
+      save.disabled=cancel.disabled=false;
+    }
+  });
+  $('library-results').addEventListener('change',async event=>{
+    const control=event.target.closest('[data-review-check]');
+    if(!control) return;
+    const row=control.closest('tr');
+    const excerpt=reviewedExcerpt(row);
+    const status=control.checked ? 'verified' : 'unreviewed';
+    control.disabled=true;
+    try {
+      await saveReview(excerpt,{action:'review',status});
+      setReviewMessage('');
+    } catch(e) {
+      const saved=excerpt.concept.fileMeta[excerpt.file]?.reviewStatus;
+      control.checked=saved==='checked' || saved==='verified';
+      setReviewMessage(e.message);
+    } finally {
+      control.disabled=false;
+    }
+  });
+  for(const event of ['play','pause','ended']) previewAudio.addEventListener(event,updatePlayButton);
   $('library-results').addEventListener('error', event => {
     const image=event.target;
-    if (!image.hasAttribute?.('data-library-artwork') || image.src.endsWith('/ui-icons/assessment-cover-quavers.svg')) return;
-    image.className='library-artwork library-artwork-placeholder'; image.alt=''; image.src='ui-icons/assessment-cover-quavers.svg';
+    if (!image.hasAttribute?.('data-library-artwork') || image.getAttribute('src')===quaverArtwork) return;
+    unavailableArtwork.add(image.getAttribute('src'));
+    image.classList.remove('library-artwork-poster');
+    image.classList.add('library-artwork-placeholder');
+    image.alt='';
+    image.src=quaverArtwork;
   }, true);
-  $('library-filters').addEventListener('input', event => { if(event.target.id==='library-level') selectedPath=null; render(); });
-  $('library-results').addEventListener('click', event => {
+  $('library-filters').addEventListener('input', event => {
+    if(event.target.id==='library-level' && selectedPath!=='all-excerpts') selectedPath=null;
+    render();
+  });
+  $('library-results').addEventListener('click', async event => {
+    const action=event.target.closest('[data-review-action]');
+    if(action) {
+      const excerpt=reviewedExcerpt(action.closest('tr'));
+      const {concept,file,info}=excerpt;
+      if(action.dataset.reviewAction==='rename') {
+        renamingExcerpt=excerpt;
+        const trim=concept.fileMeta[file].trim;
+        ++playRequest;
+        previewAudio.pause();
+        updatePlayButton();
+        playingExcerpt='';
+        renameForm.elements.title.value=info.heading;
+        renameForm.elements.artist.value=info.artist;
+        renameForm.elements.trimStart.value=timing.format(trim?.startSeconds ?? 0);
+        renameForm.elements.trimEnd.value=trim?.endSeconds==null ? '' : timing.format(trim.endSeconds);
+        trimMessage('');
+        renameDialog.showModal();
+        void loadTrimAudio(excerpt);
+        renameForm.elements.title.select();
+        return;
+      }
+      const numbered=/^Unnamed \d+$/.test(concept.fileMeta[file]?.title || '');
+      const detail=numbered
+        ? ' The remaining Unnamed excerpts will be renumbered. The removed audio will be moved to Audio Concept Library Removed Excerpts in OneDrive.'
+        : ' The audio file stays in OneDrive.';
+      if(!window.confirm('Delete “'+info.heading+'” from the Audio Library catalogue?'+detail)) return;
+      action.disabled=true;
+      try {
+        await saveReview(excerpt,{action:'delete'});
+        if(playingExcerpt===favouriteKey(concept,file) || numbered && playingExcerpt.startsWith(concept.path+'/')) {
+          ++playRequest;
+          previewAudio.pause();
+          playingExcerpt='';
+        }
+        render();
+        setReviewMessage('');
+      } catch(e) {
+        action.disabled=false;
+        setReviewMessage(e.message);
+      }
+      return;
+    }
+    const play=event.target.closest('[data-preview-excerpt]');
+    if(play) {
+      const request=++playRequest;
+      const status=$('library-playback-status');
+      status.hidden=true;
+      const excerpt=play.dataset.previewExcerpt;
+      if(playingExcerpt===excerpt && !previewAudio.paused) {
+        previewAudio.pause();
+        return;
+      }
+      if(playingExcerpt!==excerpt) {
+        const previous=$('preview-play-'+encodeURIComponent(playingExcerpt));
+        if(previous) setPlayButton(previous,false);
+        playingExcerpt=excerpt;
+        listTrim={startSeconds:Number(play.dataset.previewStart),endSeconds:play.dataset.previewEnd ? Number(play.dataset.previewEnd) : null};
+        const fragment=listTrim.startSeconds || listTrim.endSeconds!==null ? '#t='+listTrim.startSeconds+(listTrim.endSeconds===null ? '' : ','+listTrim.endSeconds) : '';
+        previewAudio.src=play.dataset.previewSrc+fragment;
+      }
+      if(previewAudio.currentTime<listTrim.startSeconds ||
+         (listTrim.endSeconds!==null && previewAudio.currentTime>=listTrim.endSeconds)) {
+        previewAudio.currentTime=listTrim.startSeconds;
+      }
+      previewAudio.play().catch(() => {
+        if(request!==playRequest) return;
+        updatePlayButton();
+        status.textContent='Could not play '+play.dataset.excerptTitle+'.';
+        status.hidden=false;
+      });
+      return;
+    }
     const favourite=event.target.closest('[data-favourite-key]');
     if(favourite) {
       const key=favourite.dataset.favouriteKey;
@@ -350,6 +795,7 @@
       window.scrollTo({top:0,behavior:'instant'});
     }
   });
+  $('library-back').classList.add(...window.MLH.ToolbarButtonClass.split(' '));
   $('library-back').addEventListener('click', () => {
     if(artistHistory.length) {
       const previous=artistHistory.pop();selectedPath=previous.path;selectedArtist=previous.artist;
@@ -363,16 +809,36 @@
     }
     const previousPath=selectedPath;
     $('library-search').value=catalogueQuery;
+    if(previousPath==='all-excerpts' && reviewReturnLevel!==null) {
+      $('library-level').value=reviewReturnLevel;
+      reviewReturnLevel=null;
+    }
     selectedPath=null;render();
-    Array.from($('library-results').querySelectorAll('[data-concept-path]')).find(link=>link.dataset.conceptPath===previousPath)?.focus({preventScroll:true});
+    const returnControl=previousPath==='all-excerpts' ? openAllExcerpts :
+      Array.from($('library-results').querySelectorAll('[data-concept-path]')).find(link=>link.dataset.conceptPath===previousPath);
+    returnControl?.focus({preventScroll:true});
     window.scrollTo({top:catalogueScrollPosition,behavior:'instant'});
   });
-  fetch('audio-concept-library-data.json?v=2e677102ba8d', {cache:'reload'}).then(response => {
+  fetch('audio-concept-library-data.json?v=b4686ee5f039', {cache:'reload'}).then(response => {
     if (!response.ok) throw new Error('Catalogue unavailable');
     return response.json();
   }).then(data => {
     concepts=data.concepts;
-    if(selectedPath && selectedPath!=='multiple-concepts' && !concepts.some(c=>c.path===selectedPath)) selectedPath=null;
+    const artistAliases=new Map(Object.entries(data.artistAliases || {}).map(([name, artist])=>[name.toLocaleLowerCase(),artist]));
+    selectedArtist=artistAliases.get(selectedArtist.trim().toLocaleLowerCase()) || selectedArtist;
+    const oldFavourites=new Map(), renamedFavourites=new Map();
+    for(const concept of concepts) {
+      for(const file of concept.files) {
+        const key=savedExcerptKey(concept,file);
+        const {previousFilename:previous,musicalTitle}=concept.fileMeta?.[file] || {};
+        if(musicalTitle) musicalCredits.add(musicalTitle.toLocaleLowerCase());
+        if(!previous || !/^Unnamed \d+\./.test(file)) oldFavourites.set(favouriteKey(concept,file),key);
+        oldFavourites.set(favouriteKey(concept,originalFilename(concept,file)),key);
+        if(previous) renamedFavourites.set(favouriteKey(concept,previous),key);
+      }
+    }
+    favourites=new Set([...favourites].map(key=>renamedFavourites.get(key) || oldFavourites.get(key) || key));
+    if(selectedPath && !['multiple-concepts','all-excerpts'].includes(selectedPath) && !concepts.some(c=>c.path===selectedPath)) selectedPath=null;
     for (const [id, key] of [['library-level','level']]) {
       [...new Set(concepts.map(c=>c[key]))].forEach(value => $(id).add(new Option(value,value)));
     }
@@ -396,6 +862,7 @@
     $('library-search').value=params.get('search') || (selectedPath==='multiple-concepts' ? params.getAll('includes').map(conceptName).join(' + ') : '');
     $('library-favourites').value=new URLSearchParams(window.location.search).get('show')==='favourites' ? 'favourites' : '';
     $('library-favourites-button').disabled=false;
+    if(openAllExcerpts) openAllExcerpts.disabled=false;
     $('library-search').disabled=false;
     for (const [id, title, glyph] of [['library-level','Level','levels']]) {
       ReactDOM.createRoot($(id+'-menu')).render(h(FilterMenu,{id,title,glyph}));

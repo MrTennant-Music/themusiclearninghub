@@ -1,5 +1,17 @@
 const {useState,useRef,useEffect}=React;
 const S=window.StaffPaperCore;
+
+function PaperOptions({ label, options, value, onChange }) {
+  return <div>
+    <window.MLH.MenuSubheading>{label}</window.MLH.MenuSubheading>
+    <div className="staff-menu-options" role="group" aria-label={label}>
+      {options.map(([key, text]) => <button type="button" key={key}
+        className={window.MLH.ToolbarButtonClass} aria-pressed={value === key}
+        onClick={() => onChange(key)}>{text}</button>)}
+    </div>
+  </div>;
+}
+
 function App(){
   const [config,setConfig]=useState(()=>S.normalise(window.MLH.profileInitial('paper',S.defaults))),[open,setOpen]=useState(false),[error,setError]=useState('');
   const menu=useRef(null),countsByType=useRef(S.typeCounts(config));
@@ -14,11 +26,21 @@ function App(){
     <div className={window.MLH.shell.pageContentClass}><main className={window.MLH.shell.mainShellClass}>
       <window.MLH.AppToolbar className="staff-toolbar" left={<div className="staff-controls"><div ref={menu} className="hub-menu-anchor relative">
         <window.MLH.CustomiseButton icon={<img src="./ui-icons/customise.svg" alt="" className="h-[26px] w-[26px]"/>} onClick={()=>setOpen(v=>!v)} dataMenuTrigger expanded={open} ariaControls="staff-paper-customise-menu"/>
-        {open&&<window.MLH.MenuPanel id="staff-paper-customise-menu" title="Customise" variant="customise" dataMenuPanel>
-          <div className="staff-types" role="group" aria-label="Staff paper type">{['blank','piano'].map(type=><button type="button" key={type} className="utility-button" aria-pressed={data.config.type===type} onClick={()=>changeType(type)}>{type==='blank'?'Blank':'Piano'}</button>)}</div>
-          <label className="utility-setting">Paper size<select value={data.config.format} onChange={e=>change({format:e.target.value})}><option value="a4">A4</option><option value="letter">Letter</option></select></label>
-          <label className="utility-setting">Orientation<select value={data.config.orientation} onChange={e=>change({orientation:e.target.value})}><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
-          <label className="utility-setting">{data.config.type==='piano'?'Systems':'Staves'}<select value={data.config.count} onChange={e=>change({count:e.target.value})}>{Array.from({length:data.config.type==='piano'?5:13},(_,i)=><option key={i} value={i+4}>{i+4}</option>)}</select></label>
+        {open&&<window.MLH.MenuPanel id="staff-paper-customise-menu" title="Customise" variant="customise" className="staff-customise-menu" dataMenuPanel>
+          <PaperOptions label="Paper type" options={[['blank', 'Blank'], ['piano', 'Piano']]}
+            value={data.config.type} onChange={changeType} />
+          <PaperOptions label="Paper size" options={[['a4', 'A4'], ['letter', 'Letter']]}
+            value={data.config.format} onChange={format => change({ format })} />
+          <PaperOptions label="Orientation" options={[['portrait', 'Portrait'], ['landscape', 'Landscape']]}
+            value={data.config.orientation} onChange={orientation => change({ orientation })} />
+          <label className="hub-toggle-row staff-menu-count">
+            <span className="hub-toggle-label">{data.config.type === 'piano' ? 'Systems' : 'Staves'}</span>
+            <select value={data.config.count} onChange={event => change({ count: event.target.value })}>
+              {Array.from({ length: data.config.type === 'piano' ? 5 : 13 }, (_, index) => (
+                <option key={index + 4} value={index + 4}>{index + 4}</option>
+              ))}
+            </select>
+          </label>
         </window.MLH.MenuPanel>}
       </div></div>} feedback={<label className="staff-title">Title<input value={config.title} onChange={e=>change({title:e.target.value})} maxLength="80" placeholder="Optional"/></label>} right={<button className="utility-button primary" onClick={download}><img src="./ui-icons/download.svg" alt="" aria-hidden="true" className="h-5 w-5 object-contain invert"/>Download</button>}/>
       {error&&<p role="alert" className="utility-error">{error}</p>}

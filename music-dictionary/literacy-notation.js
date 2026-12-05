@@ -26,7 +26,7 @@
   const barSymbols = { '|': 'barlineSingle', '||': 'barlineFinal', '||>': 'barlineFinal', '|:': 'repeatLeft', ':|': 'repeatRight' };
   const standalone = { roman: 'I   IV   V', fine: 'Fine' };
 
-  function useInkFrame(viewBox, fitInk, content) {
+  function useInkFrame(viewBox, fitInk, content, minFrameHeight = 0) {
     const ref = React.useRef(null);
     React.useLayoutEffect(() => {
       const svg = ref.current;
@@ -36,17 +36,18 @@
         const ink = svg.getBBox();
         if (!ink.width || !ink.height) return;
         const padding = 4;
+        const verticalPadding = Math.max(padding, (minFrameHeight - ink.height) / 2);
         const left = Math.floor(ink.x - padding);
-        const top = Math.floor(ink.y - padding);
+        const top = Math.floor(ink.y - verticalPadding);
         const right = Math.ceil(ink.x + ink.width + padding);
-        const bottom = Math.ceil(ink.y + ink.height + padding);
+        const bottom = Math.ceil(ink.y + ink.height + verticalPadding);
         svg.setAttribute('viewBox', [left, top, right - left, bottom - top].join(' '));
       }
       fit();
       let current = true;
       document.fonts?.ready.then(() => { if (current) fit(); });
       return () => { current = false; };
-    }, [viewBox, fitInk, content]);
+    }, [viewBox, fitInk, content, minFrameHeight]);
     return ref;
   }
 
@@ -99,11 +100,11 @@
     return h('svg', { ref, className: 'mc-literacy-single-symbol', viewBox }, paths);
   }
 
-  function LiteracyPicture({ picture, fitInk = false, vectorSymbols = false }) {
+  function LiteracyPicture({ picture, fitInk = false, vectorSymbols = false, minScoreFrameHeight }) {
     const config = typeof picture === 'string' ? { symbols: picture } : picture;
     if (config.src) return h('img', { className: 'mc-literacy-closeup-image', src: config.src, alt: config.alt, width: 960, height: 480 });
     const { symbols, scores, signatures, arrow, staff, wide, closeup, labels, alt, largeSymbols, enlarged, brace,
-      dotOffset, ledgerShift, stemShift, noteShift, beamOverhang, symbolOffsetY, columns = 1 } = config;
+      dotOffset, ledgerShift, stemShift, stemShiftY, noteShift, beamOverhang, symbolOffsetY, columns = 1 } = config;
     const outline = glyphs[symbols] && root.BRAVURA_WORKSHEET_OUTLINES?.symbols[symbols];
     const symbolGroup = symbols?.split(' ');
     const canDrawGroup = vectorSymbols && symbolGroup?.length > 1
@@ -117,7 +118,7 @@
         scores.map((notation, index) => h('div', { key: index },
           Array.isArray(notation)
             ? h(GrandStaffPicture, { parts: notation, fitInk, brace })
-            : h(LiteracyScore, { notation, compact: true, staff, enlarged, dotOffset, ledgerShift, stemShift, noteShift, beamOverhang, fitInk }),
+            : h(LiteracyScore, { notation, compact: true, staff, enlarged, dotOffset, ledgerShift, stemShift, stemShiftY, noteShift, beamOverhang, fitInk, minFrameHeight: minScoreFrameHeight }),
           labels?.[index] && h('span', { className: 'mc-literacy-picture-label' }, labels[index]))))
       : signatures ? signatures.map((signature, index) => h(React.Fragment, { key: signature },
         index > 0 && arrow && h('span', null, '→'), h(TimeSignaturePicture, { signature, fitInk })))
@@ -128,7 +129,7 @@
         : h('span', { key: index }, standalone[symbol])));
   }
 
-  function drawScore(notation, { compact, staff, enlarged, dotOffset = 0, stemShift = 0, noteShift = 0, beamOverhang = 0, fitInk, ledgerShift = fitInk ? 2 : 0 }) {
+  function drawScore(notation, { compact, staff, enlarged, dotOffset = 0, stemShift = 0, stemShiftY = 0, noteShift = 0, beamOverhang = 0, fitInk, ledgerShift = fitInk ? 2 : 0 }) {
     const glyph = fitInk ? vectorGlyph : fontGlyph;
     const [clef, ...tokens] = notation.split(/\s+/);
     const lowerLine = middle + 2 * gap;
@@ -167,7 +168,9 @@
       const key = 'note-' + events.length;
       const aboveBeam = beamed && articulation && !articulation.endsWith('Below') ? articulation : null;
       if (pitches === 'r') {
-        graphics.push(glyph(key, rests[duration], x, duration === 'w' || duration === 'bar' ? middle - gap : middle));
+        const restY = duration === 'w' || duration === 'bar' ? middle - gap
+          : duration === 's' && staff !== 'none' ? middle - gap / 2 : middle;
+        graphics.push(glyph(key, rests[duration], noteX, restY));
       } else {
         const ledgerHeights = new Set();
         notes.forEach(({pitch, y}, index) => {
@@ -181,8 +184,8 @@
         });
         for (const y of ledgerHeights) ledgers.push(line(key + '-ledger-' + y, noteX - 4 + ledgerShift, y, noteX + 17 + ledgerShift, y));
         if (duration !== 'w' && !beamed) {
-          const end = up ? high - 31 : low + 31;
-          graphics.push(line(key + '-stem', stemX, up ? low : high, stemX, end, 1.2));
+          const end = (up ? high - 31 : low + 31) + stemShiftY;
+          graphics.push(line(key + '-stem', stemX, (up ? low : high) + stemShiftY, stemX, end, 1.2));
           if (duration === 'e' || duration === 's') graphics.push(glyph(key + '-flag', 'flag' + (duration === 'e' ? '8th' : '16th') + (up ? 'Up' : 'Down'), stemX, end));
         }
         if (articulation && !aboveBeam) {
@@ -191,7 +194,12 @@
           graphics.push(glyph(key + '-mark', articulation, noteX + 3, y, 32));
         }
       }
-      if (dotted) graphics.push(glyph(key + '-dot', 'augmentationDot', (pitches === 'r' ? x : noteX) + 15 + dotOffset, pitches === 'r' ? middle : low - (staff !== 'none' && low % gap === lowerLine % gap ? 5 : 0)));
+      if (dotted) {
+        const rest = pitches === 'r';
+        const dotOnLine = staff !== 'none' && (rest ? ['h', 'q', 'e'].includes(duration) : low % gap === lowerLine % gap);
+        const dotY = (rest ? middle : low) - (dotOnLine ? gap / 2 : 0);
+        graphics.push(glyph(key + '-dot', 'augmentationDot', noteX + 15 + dotOffset, dotY));
+      }
       const position = { x:noteX, stemX, low, high, duration, aboveBeam };
       events.push({ x:pitches === 'r' ? x : noteX, high, low });
       x += spacing;
@@ -323,9 +331,9 @@
     return { viewBox, staveEnd, stave, ledgers, graphics };
   }
 
-  function LiteracyScore({ notation, compact = false, staff = 'full', enlarged, dotOffset, ledgerShift, stemShift, noteShift, beamOverhang, fitInk }) {
-    const { viewBox, stave, ledgers, graphics } = drawScore(notation, { compact, staff, enlarged, dotOffset, ledgerShift, stemShift, noteShift, beamOverhang, fitInk });
-    const ref = useInkFrame(viewBox, fitInk, notation);
+  function LiteracyScore({ notation, compact = false, staff = 'full', enlarged, dotOffset, ledgerShift, stemShift, stemShiftY, noteShift, beamOverhang, fitInk, minFrameHeight }) {
+    const { viewBox, stave, ledgers, graphics } = drawScore(notation, { compact, staff, enlarged, dotOffset, ledgerShift, stemShift, stemShiftY, noteShift, beamOverhang, fitInk });
+    const ref = useInkFrame(viewBox, fitInk, notation, minFrameHeight);
     return h('svg', { ref, viewBox, className: 'mc-literacy-score', 'aria-hidden': true }, stave, ledgers, graphics);
   }
 

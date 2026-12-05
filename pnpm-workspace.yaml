@@ -1,2 +1,4 @@
 allowBuilds:
   sharp: false
+minimumReleaseAgeExclude:
+  - '@netlify/blobs@11.1.12'

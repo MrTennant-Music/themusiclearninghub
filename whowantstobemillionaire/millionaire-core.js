@@ -439,7 +439,7 @@
 
   function composeCollectionGame(bank, conceptIds, rng = Math.random) {
     const pool = shuffle(collectionQuestionPool(bank, conceptIds), rng);
-    if (pool.length < PRIZE_LADDER.length) throw Error('This collection needs 15 different questions. Add more concepts in Concept Collections.');
+    if (pool.length < PRIZE_LADDER.length) throw Error('This collection needs 15 different questions. Add more concepts in Collections.');
     const usedConcepts = new Map(), plan = answerLetterPlan(rng);
     const questions = plan.map((letter, index) => {
       const difficulty = difficultyForStage(index + 1);

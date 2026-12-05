@@ -65,8 +65,8 @@ assert.equal(mark("q4b", "Perfect 5th"), 0);
 assert.equal(mark("q4c", "D G"), 1);
 assert.equal(mark("q4c", "V I"), 1);
 assert.equal(mark("q4c", "D C"), 0);
-assert.equal(mark("q4d", "G4,B4,G4,E4"), 1);
-assert.equal(mark("q4d", "G4,A4,G4,E4"), 0);
+assert.equal(mark("q4d", "A4,B4,A4,G4"), 1);
+assert.equal(mark("q4d", "G4,B4,G4,E4"), 0);
 assert.equal(mark("q4e", "quaverRest"), 1);
 assert.equal(mark("q4e", "crotchetRest"), 0);
 assert.equal(mark("q4f", "3/4"), 1);
@@ -159,7 +159,7 @@ const expectedBars = [
   "D5:crotchet,R:crotchetRest,R:minimRest",
   "R:crotchetRest,D5:quaver,D5:quaver,D5:quaver,C5:crotchet,B4:quaver",
   "B4:crotchet,R:crotchetRest,B4:quaver,A4:semiquaver,A4:semiquaver,A4:dottedQuaver,G4:semiquaver",
-  "G4:quaver,B4:quaver,G4:quaver,E4:quaver,A4:quaver,B4:quaver,A4:semiquaver,G4:quaver,G4:semiquaver",
+  "A4:quaver,B4:quaver,A4:quaver,G4:quaver,A4:quaver,B4:quaver,A4:semiquaver,G4:quaver,G4:semiquaver",
   "A4:quaver,B4:quaver,A4:dottedQuaver,G4:semiquaver,A4:semiquaver,B4:semiquaver,A4:quaver,A4:semiquaver,G4:semiquaver,D5:quaver",
   "D5:semibreve",
   "D5:minim,R:quaverRest,E5:quaver,B4:quaver,D5:quaver",
@@ -218,7 +218,7 @@ const notationWrap = new FakeSvgNode("div");
 const notationContainer = { innerHTML: "", querySelector: () => notationWrap };
 const questionFour = paper.questions.find(question => question.id === "q4");
 assert.doesNotThrow(() => notation.renderSharedScore(notationContainer, questionFour, {
-  q4a: "B3,A3,A3,G3", q4b: "6th", q4c: "D G", q4d: "G4,B4,G4,E4", q4e: "quaverRest", q4f: "3/4",
+  q4a: "B3,A3,A3,G3", q4b: "6th", q4c: "D G", q4d: "A4,B4,A4,G4", q4e: "quaverRest", q4f: "3/4",
 }, null, { q4a: "correct", q4b: "correct", q4c: "correct", q4d: "correct", q4e: "correct", q4f: "correct" }));
 const score = notationWrap.children[0];
 assert.equal(score.attributes.viewBox, "0 0 920 1585");
@@ -234,7 +234,7 @@ const completeAnswers = {
   q1a: "Lied\nMordent\nRubato", q1b: "Oratorio", q1c: "Modal",
   q2a: "French horn", q2b: "Augmentation", q2c: "Clarinet", q2d: "Pizzicato", q2e: "Inverted pedal",
   q3a: "Melodic minor scale", q3b: "7/4", q3c: "Harmonics", q3d: "Musique concrète",
-  q4a: "B3,A3,A3,G3", q4b: "6th", q4c: "D G", q4d: "G4,B4,G4,E4", q4e: "quaverRest", q4f: "3/4",
+  q4a: "B3,A3,A3,G3", q4b: "6th", q4c: "D G", q4d: "A4,B4,A4,G4", q4e: "quaverRest", q4f: "3/4",
   q5a: "Arpeggio\nBasso continuo\nConcertino\nSequence", q6a: { final: q6Correct }, q7a: { c: q7Correct }, q8a: q8Correct,
 };
 assert.equal(marking.markPaper(paper, completeAnswers).score, 40);

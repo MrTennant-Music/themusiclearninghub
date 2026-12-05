@@ -40,7 +40,7 @@ exports.handler=async event=>{
  if(event.body?.length>4096)return reply(413,{error:'Request too large.'});
  try{
   const input=JSON.parse(event.body||'{}'),action=input.action;
-  if(!['check','create','join','read','start','audio-ended','skip-excerpt','answer','reveal','next','end','remove','finish','grid-finish','nicknames','rename'].includes(action))return reply(400,{error:'Unknown action.'});
+  if(!['check','create','join','read','start','replay','audio-ended','skip-excerpt','answer','reveal','next','end','remove','finish','grid-finish','nicknames','rename'].includes(action))return reply(400,{error:'Unknown action.'});
   let pin=String(input.pin||''),token=String(input.token||''),data={};
   if(action!=='check'&&action!=='create'&&!/^\d{6}$/.test(pin))return reply(400,{error:'Enter a six-digit game PIN.'});
   if(action==='create'&&shared.hostingDisabled(input.activity))return reply(400,{error:'This activity is available in Individual Practice.'});
@@ -59,7 +59,7 @@ exports.handler=async event=>{
   const legacyRaceAdapter=nativeActivity&&scoreRace&&(accidentalSetup||[accidentals,literacy].find(adapter=>adapter.settings(input.activity)));
   const nativeRace=nativeActivity&&(nativeStreak||input.gameType==='activity-race'||input.gameType==='race'&&!legacyRaceAdapter);
   const conceptOptions=nativeActivity&&conceptQuiz.settings(nativeActivity.activity);
-  if(conceptOptions&&input.gameType&&input.gameType!=='quiz')return reply(400,{error:'Concept Quizzes use Quiz mode.'});
+  if(conceptOptions&&input.gameType&&input.gameType!=='quiz')return reply(400,{error:'Quizzes use Quiz mode.'});
   let listeningOptions=nativeActivity&&!nativeRace&&!(accidentalSetup&&scoreRace)&&shared.listeningSettings(nativeActivity.activity);
   let collection=null,nativePractice=false;
   if(nativeActivity){
@@ -233,6 +233,7 @@ exports.handler=async event=>{
     data={answer:answer.id,pitch:answer.pitch,index:input.index};
    }
   }
+  if(Number.isSafeInteger(input.replayRound)&&input.replayRound>=0)data.replayRound=input.replayRound;
   if(nativeActivity&&typeof input.worksheetAvailable==='boolean')data.worksheetAvailable=input.worksheetAvailable;
   const hasAudio=action==='create'&&data.questions?.some(question=>question.score?.audio);
   const rpcAction=conceptOptions?'create-concept-quiz':hasAudio?(listeningOptions?.format==='melody'?'create-melodic-quiz':'create-listening'):action;
@@ -241,8 +242,11 @@ exports.handler=async event=>{
   if(!response.ok&&data.gameType==='activity-race'&&result.message==='Invalid game type.')return reply(503,{error:'This classroom server needs the activity Race update.'});
   if(!response.ok&&data.gameType==='rhythm-time-trial'&&result.message==='Invalid game type.')return reply(503,{error:'This classroom server needs the Rhythm Identification Time Trial update.'});
   if(!response.ok&&['create-listening','create-melodic-quiz'].includes(rpcAction)&&result.message==='Game not found or expired.')return reply(503,{error:'This classroom server needs the latest listening Quiz update.'});
-  if(!response.ok&&rpcAction==='create-concept-quiz'&&result.message==='Game not found or expired.')return reply(503,{error:'This classroom server needs the Concept Quizzes update.'});
-  if(!response.ok)return reply(400,{error:result.code==='23505'?'Please try creating the game again.':result.code==='P0001'?result.message:'Classroom service unavailable. Use individual practice.'});
+  if(!response.ok&&rpcAction==='create-concept-quiz'&&result.message==='Game not found or expired.')return reply(503,{error:'This classroom server needs an update to host Quizzes.'});
+  if(!response.ok){
+    const message=result.message==='Invalid Concept Quiz.'?'Invalid quiz.':result.message;
+    return reply(400,{error:result.code==='23505'?'Please try creating the game again.':result.code==='P0001'?message:'Classroom service unavailable. Use individual practice.'});
+  }
   if(result.question?.type==='accidental-placement'){
    if(result.phase==='review'){
     const correctId=accidentals.placementId(result.question.score.required[0]);

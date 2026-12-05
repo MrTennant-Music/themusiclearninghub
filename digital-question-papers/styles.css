@@ -30,16 +30,15 @@
   --amber-soft: #fffbeb;
   --red: #b91c1c;
   --shadow: 0 16px 42px rgba(28, 25, 23, .16);
-  --interactive-exam-scale: 1;
 }
 
 * { box-sizing: border-box; }
-html { min-width: 0; overflow-x: hidden; background: var(--bg); scroll-behavior: smooth; }
+html { background: var(--bg); scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--ui-font); }
-.exam-site { padding-top: 89px; zoom: var(--interactive-exam-scale); }
+.exam-site { padding-top: 89px; }
 /* A third label row needs another row of clearance below the fixed header. */
 .exam-site:not([data-exam-active="true"]):has(.exam-header-audio:not([hidden]) .audio-marker[data-marker-row="2"]) { padding-top: 111px; }
-body.exam-site[data-pdf-feedback="true"] { zoom: 1; }
+body.exam-site[data-pdf-feedback="true"] { zoom: 1; width: auto; }
 button, input, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
@@ -1168,7 +1167,7 @@ body[data-pdf-feedback="true"] [data-results-paper] .marked-question-card .answe
 @media print {
   @page { size: A4; margin: 15mm; }
   body.exam-site { zoom: 1 !important; }
-  html, body { background: #fff !important; color: #000 !important; }
+  html, body { min-width: 0; background: #fff !important; color: #000 !important; }
   body { padding: 0 !important; font-family: var(--ui-font) !important; font-size: 10.5pt; }
   .print-paper { font-family: var(--paper-font); }
   .exam-header, .exam-page-content, .exam-overlay, .exam-legal-attribution, body > footer, .site-footer { display: none !important; }

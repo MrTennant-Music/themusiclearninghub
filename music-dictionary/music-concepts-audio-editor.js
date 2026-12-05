@@ -55,11 +55,19 @@
     const seconds = Math.max(0, Math.floor(value || 0));
     return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
   }
-  function audioDetails(clip, sound) {
+  function audioArtist(clip) {
+    const credit = clip.artist || clip.credit || '';
+    return credit.match(/^"([^"]+)"/)?.[1] || credit;
+  }
+  function audioDetails(clip, conceptName) {
+    const artist = audioArtist(clip);
+    const defaultArtwork = './ui-icons/assessment-cover-quavers.svg';
+    if (artist === 'Demo') {
+      const title = clip.demoTitle || (clip.demoQualifier ? `${conceptName} (${clip.demoQualifier})` : conceptName);
+      return { title, artist, fallbackArtwork: defaultArtwork, artwork: defaultArtwork };
+    }
     let title = clip.title || clip.name || 'Audio example';
     title = title.replace(/\s*\(SoundCloud preview\)/gi, '').replace(/^\s*\[[^\]]*cover[^\]]*\]\s*/i, '').trim();
-    const credit = clip.artist || clip.credit || sound?.user?.username || '';
-    const artist = credit.match(/^"([^"]+)"/)?.[1] || credit;
     if (artist) {
       for (const separator of [' by ', ' — ', ' - ']) {
         const suffix = separator + artist;
@@ -76,24 +84,43 @@
     if (comma > 0 && artist.toLowerCase().includes(title.slice(0, comma).toLowerCase())) title = title.slice(comma + 2);
     const portrait = window.MUSIC_CONCEPT_COMPOSER_PORTRAITS?.composers[artist] || window.MUSIC_CONCEPT_ARTIST_PORTRAITS?.artists[artist];
     const poster = clip.poster?.src ? clip.poster : null;
-    const fallbackArtwork = clip.artworkFallback === 'scotland' ? './ui-icons/scotland-flag.svg' : './ui-icons/assessment-cover-quavers.svg';
-    return { title, artist, portrait, poster, fallbackArtwork, artwork: poster?.src || (portrait?.status === 'portrait' ? portrait.src : fallbackArtwork) };
+    const illustration = clip.artwork?.src ? clip.artwork : portrait?.illustration;
+    const flag = clip.artworkFlag || clip.artworkFallback;
+    const flagAlt = { scotland: 'Flag of Scotland', india: 'Flag of India', france: 'Flag of France' }[flag];
+    const fallbackArtwork = flagAlt ? `./ui-icons/${flag}-flag.svg` : defaultArtwork;
+    if (clip.artworkFlag && flagAlt) {
+      return { title, artist, flagAlt, fallbackArtwork: defaultArtwork, artwork: fallbackArtwork };
+    }
+    return { title, artist, portrait, poster, illustration, flagAlt, fallbackArtwork, artwork: poster?.src || illustration?.src || (portrait?.status === 'portrait' ? portrait.src : fallbackArtwork) };
   }
-  function AudioControls({ clip, sound, ready, playing, position, duration, muted, unavailable = false, onToggle, onSeek, onMute }) {
-    const details = audioDetails(clip, sound);
-    const artwork = details.poster || (details.portrait?.status === 'portrait' ? details.portrait : null);
-    const scottishFallback = clip.artworkFallback === 'scotland';
-    const artworkAlt = details.poster ? 'Poster for ' + clip.musicalTitle : 'Portrait of ' + details.artist;
+  function playerLink(value) {
+    if (!value) return undefined;
+    try {
+      const host = new URL(value, document.baseURI).hostname;
+      return /(^|\.)(soundcloud\.com|sndcdn\.com)$/.test(host) ? undefined : value;
+    } catch (_) { return undefined; }
+  }
+  function audioFallback(clip) {
+    const fallback = window.MUSIC_CONCEPT_AUDIO_FALLBACKS?.tracks[clip.sourceUrl];
+    return playerLink(fallback?.url) ? fallback : null;
+  }
+  function AudioControls({ clip, conceptName, ready, playing, position, duration, unavailable = false, onToggle, onSeek }) {
+    const details = audioDetails(clip, conceptName);
+    const artwork = details.poster || details.illustration || (details.portrait?.status === 'portrait' ? details.portrait : null);
+    const artworkLink = playerLink(artwork?.sourceUrl);
+    const recordingLink = playerLink(clip.sourceUrl);
+    const artworkCredit = artwork ? [artwork.credit, artwork.license].filter(Boolean).join(' · ') : undefined;
+    const { flagAlt } = details;
+    const artworkAlt = artwork?.alt || (details.poster ? 'Poster for ' + clip.musicalTitle : 'Portrait of ' + details.artist);
     return h('div', { className: 'mc-audio-panel', role: 'group', 'aria-label': details.title },
       h('div', { className: 'mc-audio-track' },
-        h(artwork ? 'a' : 'div', { className: 'mc-audio-artwork-wrap', ...(artwork ? { href: artwork.sourceUrl, target: '_blank', rel: 'noopener noreferrer', title: artworkAlt + ' · ' + artwork.credit + ' · ' + artwork.license, 'aria-label': artworkAlt + ' — image source (opens in a new tab)' } : {}) },
-          h('img', { className: 'mc-audio-artwork' + (artwork ? (details.poster ? ' mc-audio-artwork-poster' : '') : scottishFallback ? ' mc-audio-artwork-flag' : ' mc-audio-artwork-placeholder'), src: details.artwork, alt: artwork ? artworkAlt : scottishFallback ? 'Flag of Scotland' : 'Music example', style: { objectPosition: artwork?.position, ...((details.poster || (!artwork && scottishFallback)) ? { objectFit: 'contain', background: '#fafaf9' } : {}) }, onError: event => { event.currentTarget.onerror = null; event.currentTarget.classList.remove('mc-audio-artwork-poster'); event.currentTarget.classList.add(scottishFallback ? 'mc-audio-artwork-flag' : 'mc-audio-artwork-placeholder'); event.currentTarget.src = details.fallbackArtwork; event.currentTarget.alt = scottishFallback ? 'Flag of Scotland' : 'Music example'; if (scottishFallback) { event.currentTarget.style.objectFit = 'contain'; event.currentTarget.style.background = '#fafaf9'; } } }),
+        h(artworkLink ? 'a' : 'div', { className: 'mc-audio-artwork-wrap', title: artworkCredit, ...(artworkLink ? { href: artworkLink, target: '_blank', rel: 'noopener noreferrer', 'aria-label': artworkAlt + ' — image source (opens in a new tab)' } : {}) },
+          h('img', { className: 'mc-audio-artwork' + (artwork ? (details.poster ? ' mc-audio-artwork-poster' : '') : flagAlt ? ' mc-audio-artwork-flag' : ' mc-audio-artwork-placeholder'), src: details.artwork, alt: artwork ? artworkAlt : flagAlt || 'Music example', style: { objectPosition: artwork?.position, ...((details.poster || (!artwork && flagAlt)) ? { objectFit: 'contain', background: '#fafaf9' } : {}) }, onError: event => { event.currentTarget.onerror = null; event.currentTarget.classList.remove('mc-audio-artwork-poster'); event.currentTarget.classList.add(flagAlt ? 'mc-audio-artwork-flag' : 'mc-audio-artwork-placeholder'); event.currentTarget.src = details.fallbackArtwork; event.currentTarget.alt = flagAlt || 'Music example'; if (flagAlt) { event.currentTarget.style.objectFit = 'contain'; event.currentTarget.style.background = '#fafaf9'; } } }),
           playing && h('span', { className: 'mc-audio-waves', 'aria-hidden': true }, [0, 1, 2, 3, 4].map(index => h('i', { key: index })))),
         h('div', { className: 'mc-audio-track-text' },
-          h(clip.sourceUrl ? 'a' : 'span', { className: 'mc-audio-track-title', href: clip.sourceUrl || undefined, target: clip.sourceUrl ? '_blank' : undefined, rel: clip.sourceUrl ? 'noopener noreferrer' : undefined, title: details.title }, details.title),
-          (clip.musicalTitle || details.artist) && h('span', { className: 'mc-audio-track-artist', title: clip.musicalTitle ? 'From ' + clip.musicalTitle : details.artist }, clip.musicalTitle ? [h('em', { key: 'from' }, 'From'), ' ' + clip.musicalTitle] : details.artist === 'Demo' ? h('em', null, 'Demo') : details.artist)),
-        clip.provider === 'soundcloud' && h('a', { className: 'mc-sc-source', href: clip.sourceUrl, target: '_blank', rel: 'noopener noreferrer', title: 'Open on SoundCloud', 'aria-label': 'Open ' + details.title + ' on SoundCloud' }, h('img', { src: './ui-icons/soundcloud.svg', alt: 'SoundCloud' }))),
-      unavailable && window.MUSIC_CONCEPT_AUDIO_FALLBACKS?.tracks[clip.sourceUrl] ? h(AudioFallback, { clip, error: 'Audio unavailable here.' }) : h('div', { className: 'mc-audio-controls' },
+          h(recordingLink ? 'a' : 'span', { className: 'mc-audio-track-title', href: recordingLink, target: recordingLink ? '_blank' : undefined, rel: recordingLink ? 'noopener noreferrer' : undefined, title: details.title }, details.title),
+          (clip.musicalTitle || details.artist) && h('span', { className: 'mc-audio-track-artist', title: clip.musicalTitle ? 'From ' + clip.musicalTitle : details.artist }, clip.musicalTitle ? [h('em', { key: 'from' }, 'From'), ' ' + clip.musicalTitle] : details.artist === 'Demo' ? h('em', null, 'Demo') : details.artist))),
+      unavailable && audioFallback(clip) ? h(AudioFallback, { clip, error: 'Audio unavailable here.' }) : h('div', { className: 'mc-audio-controls' },
         h('button', { type: 'button', className: 'mc-audio-play-toggle', disabled: !ready, 'aria-label': (playing ? 'Pause ' : 'Play ') + details.title, onClick: event => {
           if (!false) {
             const button = event.currentTarget;
@@ -109,11 +136,10 @@
           onToggle();
         } }, h('svg', { viewBox: '0 0 24 24', width: 20, height: 20, fill: 'currentColor', 'aria-hidden': true, focusable: 'false' }, h('path', { d: playing ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M6 3.5v17l15-8.5z' }))),
         h('input', { type: 'range', min: 0, max: duration || 1, step: 0.1, value: Math.min(position, duration || 1), disabled: !ready, 'aria-label': 'Playback position for ' + details.title, 'aria-valuetext': audioClock(position) + ' of ' + audioClock(duration), onChange: event => onSeek(Number(event.target.value)) }),
-        h('span', { className: 'mc-audio-time' }, audioClock(position) + ' / ' + audioClock(duration)),
-        h('button', { type: 'button', disabled: !ready, className: 'mc-audio-mute-toggle', 'aria-label': (muted ? 'Unmute ' : 'Mute ') + details.title, 'aria-pressed': muted, onClick: onMute }, h('img', { src: './ui-icons/audio-svgrepo-com.svg?v=20260722-smaller15', alt: '', 'aria-hidden': true }))));
+        h('span', { className: 'mc-audio-time' }, audioClock(position) + ' / ' + audioClock(duration))));
   }
   function AudioFallback({ clip, error }) {
-    const fallback = window.MUSIC_CONCEPT_AUDIO_FALLBACKS?.tracks[clip.sourceUrl];
+    const fallback = audioFallback(clip);
     if (!error || !fallback) return null;
     return h('div', { className: 'mc-audio-fallback', role: 'status' },
       h('a', { href: fallback.url, target: '_blank', rel: 'noopener noreferrer', title: (fallback.matchType === 'demonstration' ? 'Alternative demonstration: ' : 'Alternative recording: ') + fallback.title + ' — ' + fallback.channel, 'aria-label': 'Listen to ' + fallback.title + ' on YouTube (opens in a new tab)' },
@@ -122,82 +148,52 @@
         h('svg', { viewBox: '0 0 24 24', width: 16, height: 16, fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, 'aria-hidden': true, focusable: 'false' },
           h('path', { d: 'M14 3h7v7M21 3 10 14M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5', strokeLinecap: 'round', strokeLinejoin: 'round' }))));
   }
-  function SoundCloudSectionPlayer({ clip }) {
-    const frame = React.useRef(null), api = React.useRef(null), playbackWait = React.useRef(null), failPlayback = React.useRef(null);
-    const [error, setError] = React.useState(''), [ready, setReady] = React.useState(false);
-    const [playing, setPlaying] = React.useState(false), [position, setPosition] = React.useState(0);
-    const [duration, setDuration] = React.useState(0), [muted, setMuted] = React.useState(false);
-    const [sound, setSound] = React.useState(null);
-    const start = clip.startSeconds || 0, end = clip.endSeconds ?? null;
-    React.useLayoutEffect(() => {
-      if (!window.SC?.Widget) { setError('SoundCloud could not load.'); return; }
-      const widget = window.SC.Widget(frame.current), events = window.SC.Widget.Events;
-      api.current = widget;
-      let disposed = false, stopped = false, invalid = false;
-      let loadWait;
-      const clearPlaybackWait = () => { clearTimeout(playbackWait.current); playbackWait.current = null; };
-      const loaded = () => widget.getDuration(milliseconds => {
-        if (disposed) return;
-        widget.getCurrentSound(value => { if (!disposed) setSound(value); });
-        const total = milliseconds / 1000;
-        if (start >= total || end !== null && end > total) { invalid = true; setError('The selected section goes beyond the end of this track.'); return; }
-        clearTimeout(loadWait);
-        setDuration((end ?? total) - start); setReady(true); setError('');
-        // Seek on the first actual play event. Seeking while loading can make
-        // SoundCloud report a play event before the pupil has pressed Play.
-      });
-      const play = () => {
-        if (invalid) { widget.pause(); return; }
-        document.querySelectorAll('audio').forEach(other => window.MLH.fadeOutAudio(other));
-        document.dispatchEvent(new CustomEvent('mc-audio-play', { detail: widget }));
-        const restart = stopped; stopped = false; setPlaying(true);
-        widget.getPosition(value => { if (!disposed && (restart || value < start * 1000 || end !== null && value >= end * 1000)) widget.seekTo(start * 1000); });
-      };
-      const pause = () => { clearPlaybackWait(); if (!disposed) setPlaying(false); };
-      const progress = event => {
-        if (stopped || disposed) return;
-        if (event.currentPosition > start * 1000 + 100) clearPlaybackWait();
-        if (end !== null && event.currentPosition >= end * 1000) { stopped = true; widget.pause(); widget.seekTo(start * 1000); setPosition(0); }
-        else if (event.currentPosition < start * 1000 - 200) widget.seekTo(start * 1000);
-        else setPosition(Math.max(0, event.currentPosition / 1000 - start));
-      };
-      const finish = () => { clearPlaybackWait(); stopped = true; setPlaying(false); setPosition(0); widget.seekTo(start * 1000); };
-      const failed = () => { if (!disposed) { clearTimeout(loadWait); clearPlaybackWait(); setError('This track is unavailable here.'); setPlaying(false); setReady(false); widget.pause(); } };
-      failPlayback.current = failed;
-      loadWait = setTimeout(failed, 15000);
-      const otherPlay = event => { if (event.detail !== widget) window.MLH.fadeOutWidgetAudio(widget); };
-      const bindings = [[events.READY, loaded], [events.PLAY, play], [events.PAUSE, pause], [events.PLAY_PROGRESS, progress], [events.SEEK, progress], [events.FINISH, finish], [events.ERROR, failed]];
-      bindings.forEach(([event, callback]) => widget.bind(event, callback));
-      document.addEventListener('mc-audio-play', otherPlay);
-      return () => { disposed = true; clearTimeout(loadWait); clearPlaybackWait(); failPlayback.current = null; window.MLH.fadeOutWidgetAudio(widget); bindings.forEach(([event]) => widget.unbind(event)); document.removeEventListener('mc-audio-play', otherPlay); api.current = null; };
-    }, [clip.embedUrl, start, end]);
-    return h('div', { className: 'mc-audio-player' },
-      h('iframe', { ref: frame, className: 'mc-sc-audio-engine', src: clip.embedUrl, title: 'SoundCloud playback: ' + clip.name, tabIndex: -1, 'aria-hidden': true, width: 300, height: 166, allow: 'autoplay; encrypted-media', referrerPolicy: 'strict-origin-when-cross-origin' }),
-      h(AudioControls, { clip, sound, ready, playing, position, duration, muted, unavailable: Boolean(error),
-        onToggle: () => {
-          clearTimeout(playbackWait.current);
-          if (!playing) playbackWait.current = setTimeout(() => failPlayback.current?.(), 10000);
-          if (playing) window.MLH.fadeOutWidgetAudio(api.current);
-          else api.current?.play();
-        },
-        onSeek: value => { setPosition(value); api.current?.seekTo((start + value) * 1000); },
-        onMute: () => { api.current?.setVolume(muted ? 100 : 0); setMuted(!muted); } }),
-      error && !window.MUSIC_CONCEPT_AUDIO_FALLBACKS?.tracks[clip.sourceUrl] && h('p', { className: 'mc-audio-error', role: 'alert' }, error));
-  }
-  function NativeSectionPlayer({ clip }) {
+  function NativeSectionPlayer({ clip, conceptName }) {
     const player = React.useRef(null), stopped = React.useRef(false);
     const [error, setError] = React.useState(''), [ready, setReady] = React.useState(false);
     const [playing, setPlaying] = React.useState(false), [position, setPosition] = React.useState(0);
-    const [duration, setDuration] = React.useState(0), [muted, setMuted] = React.useState(false);
+    const [duration, setDuration] = React.useState(0);
+    const [bufferedSource, setBufferedSource] = React.useState(null);
     const start = clip.startSeconds || 0, end = clip.endSeconds ?? null;
-    React.useEffect(() => { const audio = player.current; return () => { void window.MLH.fadeOutAudio(audio); }; }, []);
+    const local = clip.provider === 'local';
+    React.useEffect(() => {
+      const audio = player.current;
+      const controller = new AbortController();
+      let objectUrl;
+      if (local) {
+        // Preview servers can ignore byte ranges. A complete clip can seek independently of HTTP.
+        fetch(clip.src, { signal: controller.signal }).then(response => {
+          if (!response.ok) throw Error('Audio unavailable');
+          return response.blob();
+        }).then(blob => {
+          if (controller.signal.aborted) return;
+          objectUrl = URL.createObjectURL(blob);
+          setBufferedSource(objectUrl);
+        }).catch(() => {
+          if (!controller.signal.aborted) setError('This audio is unavailable.');
+        });
+      }
+      return () => {
+        controller.abort();
+        void window.MLH.fadeOutAudio(audio).finally(() => {
+          if (objectUrl) URL.revokeObjectURL(objectUrl);
+        });
+      };
+    }, [clip.src, local]);
     const valid = () => {
       const audio = player.current;
       if (!Number.isFinite(audio.duration)) return false;
       if (start >= audio.duration || end !== null && end > audio.duration) { setError('The selected section goes beyond the end of this track.'); setReady(false); audio.pause(); return false; }
       return true;
     };
-    const reset = () => { stopped.current = true; const audio=player.current; void window.MLH.fadeOutAudio(audio).then(()=>{audio.currentTime=start;}); setPosition(0); setPlaying(false); };
+    const reset = () => {
+      if (stopped.current) return;
+      stopped.current = true;
+      const audio = player.current;
+      void window.MLH.fadeOutAudio(audio).then(() => { if (stopped.current) audio.currentTime = start; });
+      setPosition(0);
+      setPlaying(false);
+    };
     const toggle = () => {
       const audio = player.current;
       if (!audio.paused) { void window.MLH.fadeOutAudio(audio); return; }
@@ -206,18 +202,26 @@
       audio.play().catch(() => setError('This audio could not be played. Please try again.'));
     };
     return h('div', { className: 'mc-audio-player' },
-      h('audio', { ref: player, className: 'mc-native-audio-engine', src: clip.src, preload: 'metadata', 'aria-hidden': true,
+      h('audio', { ref: player, className: 'mc-native-audio-engine', src: local ? bufferedSource || undefined : clip.src, preload: 'metadata', 'aria-hidden': true,
         onLoadedMetadata: () => { if (valid()) { setDuration((end ?? player.current.duration) - start); setReady(true); setError(''); player.current.currentTime = start; } },
         onPlay: () => { const audio = player.current; if (!valid()) return; document.dispatchEvent(new CustomEvent('mc-audio-play')); document.querySelectorAll('audio').forEach(other => { if (other !== audio) void window.MLH.fadeOutAudio(other); }); stopped.current = false; setPlaying(true); },
         onPause: () => setPlaying(false),
         onEnded: reset,
         onError: () => { setError('This audio is unavailable.'); setReady(false); setPlaying(false); },
-        onTimeUpdate: () => { const audio = player.current; if (end !== null && audio.currentTime >= end) reset(); else { if (!audio.paused && audio.currentTime < start) audio.currentTime = start; setPosition(Math.max(0, audio.currentTime - start)); } }
+        onTimeUpdate: () => {
+          const audio = player.current;
+          if (audio.seeking || stopped.current) return;
+          if (!audio.paused && end !== null && audio.currentTime >= end) { reset(); return; }
+          setPosition(Math.max(0, audio.currentTime - start));
+        }
       }),
-      h(AudioControls, { clip, ready, playing, position, duration, muted, unavailable: Boolean(error), onToggle: toggle,
-        onSeek: value => { player.current.currentTime = start + value; stopped.current = false; setPosition(value); },
-        onMute: () => { player.current.muted = !muted; setMuted(!muted); } }),
-      error && !window.MUSIC_CONCEPT_AUDIO_FALLBACKS?.tracks[clip.sourceUrl] && h('p', { className: 'mc-audio-error', role: 'alert' }, error));
+      h(AudioControls, { clip, conceptName, ready, playing, position, duration, unavailable: Boolean(error), onToggle: toggle,
+        onSeek: value => {
+          stopped.current = false;
+          player.current.currentTime = start + Math.min(value, duration);
+          setPosition(value);
+        } }),
+      error && !audioFallback(clip) && h('p', { className: 'mc-audio-error', role: 'alert' }, error));
   }
   function AudioSectionEditor({clip,busy,onSave}) {
     const [start,setStart]=React.useState(T.format(clip.startSeconds || 0)),[end,setEnd]=React.useState(clip.endSeconds==null?'':T.format(clip.endSeconds));
@@ -235,7 +239,7 @@
     const [match, setMatch] = React.useState(null);
     React.useEffect(() => {
       let active = true;
-      if (!libraryCatalogue) libraryCatalogue = fetch('./audio-concept-library-data.json?v=2e677102ba8d').then(response => {
+      if (!libraryCatalogue) libraryCatalogue = fetch('./audio-concept-library-data.json?v=bccf58322bc1').then(response => {
         if (!response.ok) throw Error('Library unavailable');
         return response.json();
       }).catch(() => { libraryCatalogue = null; return null; });
@@ -250,11 +254,14 @@
     }, [concept.id]);
     if (match?.id !== concept.id) return null;
     return h('p', { className: 'mc-more-audio-examples' }, 'Listen to more examples ',
-      h('a', { href: './audioconceptlibrary.html?' + new URLSearchParams({ concept: match.path }), 'aria-label': 'More ' + concept.name + ' examples in Concept Audio Library' }, 'here'), '.');
+      h('a', { href: './audioconceptlibrary.html?' + new URLSearchParams({ concept: match.path }), 'aria-label': 'More ' + concept.name + ' examples in Audio Library' }, 'here'), '.');
   }
 
   function AudioExamples({ concept, showMoreExamples = true }) {
     const [clips, setClips] = React.useState(() => window.MUSIC_CONCEPT_AUDIO?.concepts[concept.id] || []);
+    const playableClips = clips
+      .filter(clip => playerLink(clip.src))
+      .sort((first, second) => Number(audioArtist(second) === 'Demo') - Number(audioArtist(first) === 'Demo'));
     const [open, setOpen] = React.useState(false), [busy, setBusy] = React.useState(false);
     const [message, setMessage] = React.useState(''), [error, setError] = React.useState('');
     const busyRef = React.useRef(false);
@@ -294,12 +301,12 @@
       } catch (err) { setError(err.message); throw err; }
       finally { busyRef.current = false; setBusy(false); }
     }
-    if (!localEditor && !clips.length) return null;
+    if (!localEditor && !playableClips.length) return null;
     return h('section', { className: 'mc-audio-examples', 'aria-labelledby': 'mc-audio-examples-title' },
       h('div', { className: 'mc-audio-heading' }, h('h2', { id: 'mc-audio-examples-title', className: 'mc-section-heading' }, h('img', { src: './ui-icons/audio-svgrepo-com.svg?v=20260722-smaller15', alt: '', 'aria-hidden': true, className: 'mc-view-glyph' }), 'Audio Examples'),
         localEditor && h('button', { type: 'button', className: 'mc-audio-edit-button', disabled: busy, onClick: edit }, busy ? 'Please wait…' : 'Add audio')),
-      clips.length ? h('div', { className: 'mc-audio-row', tabIndex: 0, 'aria-label': 'Saved audio examples' }, clips.map(clip => h('div', { className: 'mc-audio-card' + (localEditor ? '' : ' mc-audio-card-playback'), key: clip.id },
-        h(clip.provider === 'soundcloud' ? SoundCloudSectionPlayer : NativeSectionPlayer, { key: clip.id + ':' + (clip.startSeconds || 0) + ':' + clip.endSeconds, clip }),
+      playableClips.length ? h('div', { className: 'mc-audio-row', tabIndex: 0, 'aria-label': 'Saved audio examples' }, playableClips.map(clip => h('div', { className: 'mc-audio-card' + (localEditor ? '' : ' mc-audio-card-playback'), key: clip.id },
+        h(NativeSectionPlayer, { key: clip.src + ':' + clip.id + ':' + (clip.startSeconds || 0) + ':' + clip.endSeconds, clip, conceptName: concept.name }),
         localEditor && (clip.startSeconds || clip.endSeconds != null) && h('p', { className: 'mc-audio-section-caption' }, 'Section: ' + T.format(clip.startSeconds || 0) + '–' + (clip.endSeconds == null ? 'end' : T.format(clip.endSeconds))),
         localEditor && h(AudioSectionEditor, { clip, busy, onSave: save }),
         localEditor && h('button', { type: 'button', className: 'mc-audio-remove', disabled: busy, 'aria-label': 'Remove ' + clip.name, onClick: () => save({ remove: clip.id }).catch(() => {}) }, 'Remove audio')))) : h('p', { className: 'mc-audio-empty' }, 'No examples added yet.'),
@@ -307,7 +314,7 @@
       message && h('p', { className: 'mc-audio-status', role: 'status' }, message),
       error && !open && h('p', { className: 'mc-audio-error', role: 'alert' }, error),
       open && h(window.IGMediaBank, { Modal: AudioModal, query: concept.name + ' music', type: 'audio', autoFocus: true, scrollFades: true,
-        sources: [{ key: 'commons', label: 'Wikimedia Commons' }, { key: 'ccmixter', label: 'ccMixter' }, { key: 'archive', label: 'Internet Archive' }, { key: 'soundcloud', label: 'SoundCloud' }],
+        sources: [{ key: 'commons', label: 'Wikimedia Commons' }, { key: 'ccmixter', label: 'ccMixter' }, { key: 'archive', label: 'Internet Archive' }],
         searchSource: async (source, query, offset, signal) => {
           const response = await fetch(endpoint + '/search?' + new URLSearchParams({ source, q: query, offset: String(offset) }), { signal, cache: 'no-store' });
           const data = await response.json();

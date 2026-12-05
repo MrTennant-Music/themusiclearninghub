@@ -10746,7 +10746,7 @@
           "kind": "repository",
           "path": "audio-concept-library-data.json",
           "locator": "01. National 3/05. Timbre/Bowing/04. Felix Mendelssohn - Violin Concerto - Bowing.m4a",
-          "supportingText": "Bowing · Felix Mendelssohn - Violin Concerto - Bowing",
+          "supportingText": "Bowing · Violin Concerto in E Minor, Op. 64, MWV O 14: I. Allegro molto appassionato — Felix Mendelssohn",
           "verification": "Copied byte-for-byte from the synced library; SHA-256 and local playback checked separately. Library assignment retained; full teacher listening review pending."
         }
       ],
@@ -10759,7 +10759,7 @@
       "media": {
         "kind": "audio",
         "src": "./audio/concept-library/01.%20National%203/05.%20Timbre/Bowing/04.%20Felix%20Mendelssohn%20-%20Violin%20Concerto%20-%20Bowing.m4a",
-        "recording": "Felix Mendelssohn - Violin Concerto - Bowing",
+        "recording": "Violin Concerto in E Minor, Op. 64, MWV O 14: I. Allegro molto appassionato — Felix Mendelssohn",
         "duration": 44.245,
         "sha256": "a09c37671c505b244d1e2fd02cce0c93e5a8d14b3149adf56484d71823cbbea1",
         "libraryPath": "01. National 3/05. Timbre/Bowing/04. Felix Mendelssohn - Violin Concerto - Bowing.m4a"
@@ -10776,7 +10776,7 @@
         "teacherReview": "pending",
         "listeningFocusReview": "2026-11-12"
       },
-      "contentSha256": "0cbf150155b46b3e4ee3c1269ab24bb71ec66c334c8d81e22bac4e7e0b21c20e"
+      "contentSha256": "4b9dce91f552bfb7d9eeacc1d7969a906c82dd5b06d0bb580983e980d523caec"
     },
     {
       "id": "AQ-N3-MC0047-01",
@@ -16695,7 +16695,7 @@
           "kind": "repository",
           "path": "audio-concept-library-data.json",
           "locator": "02. National 4/01. Styles/Mouth Music/03. Brian O Headhra And Fionnag Nicchoinnich - Puirt A Beul - Mouth Music.m4a",
-          "supportingText": "Mouth music · Brian O Headhra And Fionnag Nicchoinnich - Puirt A Beul - Mouth Music",
+          "supportingText": "Mouth music · Mouth music 04",
           "verification": "Copied byte-for-byte from the synced library; SHA-256 and local playback checked separately. Library assignment retained; full teacher listening review pending."
         }
       ],
@@ -16708,7 +16708,7 @@
       "media": {
         "kind": "audio",
         "src": "./audio/concept-library/02.%20National%204/01.%20Styles/Mouth%20Music/03.%20Brian%20O%20Headhra%20And%20Fionnag%20Nicchoinnich%20-%20Puirt%20A%20Beul%20-%20Mouth%20Music.m4a",
-        "recording": "Brian O Headhra And Fionnag Nicchoinnich - Puirt A Beul - Mouth Music",
+        "recording": "Mouth music 04",
         "duration": 45.016,
         "sha256": "4018b497ff27cc613051276acc867ecfa288c1c0a46d7bc961ff38610b333adb",
         "libraryPath": "02. National 4/01. Styles/Mouth Music/03. Brian O Headhra And Fionnag Nicchoinnich - Puirt A Beul - Mouth Music.m4a"
@@ -16720,7 +16720,7 @@
         "distractors": "Concept names at this qualification or earlier; equivalent, parent/member and compatible Dictionary concepts, recording-title concepts and shared-recording tags excluded.",
         "teacherReview": "pending"
       },
-      "contentSha256": "46c621b1fd6fd8c54ac8db65e08834b1089ac49c110c4fbfb95685c5cfefa814"
+      "contentSha256": "b8d8453b3a3aecbe8ec00cfd5ea8e9937dad08fa142fb735a5d63abba97642be"
     },
     {
       "id": "AQ-N4-MC0072-03",
@@ -20157,7 +20157,7 @@
       "senseId": "course-listening-context",
       "objectiveId": "AQ-N4-MC0087-01-O01",
       "objective": "Identify Ornament by listening to a library recording.",
-      "factGroupId": "MC-0087-audio-27743924b970a905",
+      "factGroupId": "MC-0087-audio-bd9ee922a4c10091",
       "relatedFactGroupIds": [],
       "format": "multiple-choice",
       "modality": "audio",
@@ -20207,9 +20207,9 @@
         {
           "kind": "repository",
           "path": "audio-concept-library-data.json",
-          "locator": "03. National 5/02. Melody and Harmony/Trill/01. Ludwig van Beethoven - Waldstein Sonata - III - Trill.m4a",
-          "supportingText": "Ornament · Ludwig van Beethoven - Waldstein Sonata - III - Trill",
-          "verification": "Existing Trill library recording selected for the National 4 Ornament audio question at the teacher’s request; file checksum verified."
+          "locator": "03. National 5/02. Melody and Harmony/Trill/06. Giuseppe Tartini - Devil's Trill Sonata - Trill.m4a",
+          "supportingText": "Ornament · Giuseppe Tartini - Devil's Trill Sonata - Trill",
+          "verification": "Replacement from the Concept Audio Library, selected for its audible trill."
         }
       ],
       "dictionaryLink": "music-dictionary/musicdictionaryconcept.html?concept=MC-0087&level=N4",
@@ -20220,11 +20220,11 @@
       },
       "media": {
         "kind": "audio",
-        "src": "./audio/concept-library/03.%20National%205/02.%20Melody%20and%20Harmony/Trill/01.%20Ludwig%20van%20Beethoven%20-%20Waldstein%20Sonata%20-%20III%20-%20Trill.m4a",
-        "recording": "Ludwig van Beethoven - Waldstein Sonata - III - Trill",
-        "duration": 14.025,
-        "sha256": "27743924b970a9050d1f978a92fe82d6ebeb43a13f2c1e9c7907a97ce8c4f868",
-        "libraryPath": "03. National 5/02. Melody and Harmony/Trill/01. Ludwig van Beethoven - Waldstein Sonata - III - Trill.m4a"
+        "src": "./audio/concept-library/03.%20National%205/02.%20Melody%20and%20Harmony/Trill/06.%20Giuseppe%20Tartini%20-%20Devil's%20Trill%20Sonata%20-%20Trill.m4a",
+        "recording": "Giuseppe Tartini - Devil's Trill Sonata - Trill",
+        "duration": 6.223,
+        "sha256": "bd9ee922a4c100910b3f9d051608a71e0e11096ca5b8493bd40b14b237551c2b",
+        "libraryPath": "03. National 5/02. Melody and Harmony/Trill/06. Giuseppe Tartini - Devil's Trill Sonata - Trill.m4a"
       },
       "relatedConceptIds": [
         "MC-0086",
@@ -20241,10 +20241,10 @@
         "audioExcerpt": {
           "date": "2026-11-14",
           "reason": "Teacher requested trill examples for all National 4 Ornament audio questions.",
-          "sourceLibraryPath": "03. National 5/02. Melody and Harmony/Trill/01. Ludwig van Beethoven - Waldstein Sonata - III - Trill.m4a"
+          "sourceLibraryPath": "03. National 5/02. Melody and Harmony/Trill/06. Giuseppe Tartini - Devil's Trill Sonata - Trill.m4a"
         }
       },
-      "contentSha256": "f1305b2a12a7c7f2b22a2d9e05c2b02fbc3c90caeafee694d6d980a1df7ecacc"
+      "contentSha256": "ce977aae7a08b0b6dfda426a64ded52152cbe0eb268fc23aacf85ca1f07bb125"
     },
     {
       "id": "AQ-N4-MC0087-02",
@@ -29831,7 +29831,7 @@
           "kind": "repository",
           "path": "audio-concept-library-data.json",
           "locator": "02. National 4/05. Timbre/Muted/03. Trombone Demonstration - Straight Mute Demonstration - Muted.m4a",
-          "supportingText": "Muted · Trombone Demonstration - Straight Mute Demonstration - Muted",
+          "supportingText": "Muted · Muted 04",
           "verification": "Copied byte-for-byte from the synced library; SHA-256 and local playback checked separately. Library assignment retained; full teacher listening review pending."
         }
       ],
@@ -29844,7 +29844,7 @@
       "media": {
         "kind": "audio",
         "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Muted/03.%20Trombone%20Demonstration%20-%20Straight%20Mute%20Demonstration%20-%20Muted.m4a",
-        "recording": "Trombone Demonstration - Straight Mute Demonstration - Muted",
+        "recording": "Muted 04",
         "duration": 4.273,
         "sha256": "3c9e98aa563c63c55baae7497b3fe26c70756afc9cf95c8bed3d6a4a23490430",
         "libraryPath": "02. National 4/05. Timbre/Muted/03. Trombone Demonstration - Straight Mute Demonstration - Muted.m4a"
@@ -29862,7 +29862,7 @@
         "listeningFocusReview": "2026-11-12",
         "n3TeacherStyleReview": "2026-11-13"
       },
-      "contentSha256": "cc1e3b5586f7f46fec7e9cdd2e62f224c228e83de692d7baf14244c3529b5f6d"
+      "contentSha256": "da0f31bb5afd53b7848499bc79984a6b34de825af922fd3f5c1bfe83dffb5e50"
     },
     {
       "id": "AQ-N4-MC0130-01",
@@ -34577,7 +34577,7 @@
           "kind": "repository",
           "path": "audio-concept-library-data.json",
           "locator": "03. National 5/01. Styles/Classical/08. Franz Anton Hoffmeister - Flute - Classical.m4a",
-          "supportingText": "Classical · Franz Anton Hoffmeister - Flute - Classical",
+          "supportingText": "Classical · Flute Concerto No. 6 in D Major, Op. 6: I. Allegro — François Devienne",
           "verification": "Copied byte-for-byte from the synced library; SHA-256 and local playback checked separately. Library assignment retained; full teacher listening review pending."
         }
       ],
@@ -34590,7 +34590,7 @@
       "media": {
         "kind": "audio",
         "src": "./audio/concept-library/03.%20National%205/01.%20Styles/Classical/08.%20Franz%20Anton%20Hoffmeister%20-%20Flute%20-%20Classical.m4a",
-        "recording": "Franz Anton Hoffmeister - Flute - Classical",
+        "recording": "Flute Concerto No. 6 in D Major, Op. 6: I. Allegro — François Devienne",
         "duration": 59.99,
         "sha256": "98c81f6ff9bbfc4c9b7ce51037d778c04c2d557981cdfd3c10f1e56fc5c8d45f",
         "libraryPath": "03. National 5/01. Styles/Classical/08. Franz Anton Hoffmeister - Flute - Classical.m4a"
@@ -34609,7 +34609,7 @@
         "listeningFocusReview": "2026-11-12",
         "n3TeacherStyleReview": "2026-11-13"
       },
-      "contentSha256": "a9fa6eb4949eb6a695d4fae06323fea1ae6378ee4fdf8f22133a1f92556d07a2"
+      "contentSha256": "9a17135abd2b55184cc9bfade88cb5ff73adee74ca1f6d2fb3b6aa09ba6aecfc"
     },
     {
       "id": "AQ-N5-MC0149-01",
@@ -34752,7 +34752,7 @@
           "kind": "repository",
           "path": "audio-concept-library-data.json",
           "locator": "03. National 5/01. Styles/Gaelic Psalm/11. Example - Gaelic Psalm.m4a",
-          "supportingText": "Gaelic psalm · Example - Gaelic Psalm",
+          "supportingText": "Gaelic psalm · Gaelic psalm 01",
           "verification": "Copied byte-for-byte from the synced library; SHA-256 and local playback checked separately. Library assignment retained; full teacher listening review pending."
         }
       ],
@@ -34765,7 +34765,7 @@
       "media": {
         "kind": "audio",
         "src": "./audio/concept-library/03.%20National%205/01.%20Styles/Gaelic%20Psalm/11.%20Example%20-%20Gaelic%20Psalm.m4a",
-        "recording": "Example - Gaelic Psalm",
+        "recording": "Gaelic psalm 01",
         "duration": 45.244,
         "sha256": "b7c3623e111cd52cd739ec8a16baf4e66fdb7de7d5510779828a888be908a507",
         "libraryPath": "03. National 5/01. Styles/Gaelic Psalm/11. Example - Gaelic Psalm.m4a"
@@ -34779,7 +34779,7 @@
         "listeningFocusReview": "2026-11-12",
         "n3TeacherStyleReview": "2026-11-13"
       },
-      "contentSha256": "b5b4e58b2380a5694765ef335be154eb4612d6d54f8ec22c2595186b84c2f7e3"
+      "contentSha256": "f556088c5edff3687b64751dcbafbc10683996bc8c4cf9d6b40eb0812fa1076e"
     },
     {
       "id": "AQ-N5-MC0149-03",
@@ -40435,7 +40435,7 @@
       "senseId": "dictionary-context",
       "objectiveId": "AQ-N5-MC0174-01-O01",
       "objective": "Identify Trill by listening to a library recording.",
-      "factGroupId": "MC-0174-audio-27743924b970a905",
+      "factGroupId": "MC-0174-audio-bd9ee922a4c10091",
       "relatedFactGroupIds": [],
       "format": "multiple-choice",
       "modality": "audio",
@@ -40485,9 +40485,9 @@
         {
           "kind": "repository",
           "path": "audio-concept-library-data.json",
-          "locator": "03. National 5/02. Melody and Harmony/Trill/01. Ludwig van Beethoven - Waldstein Sonata - III - Trill.m4a",
-          "supportingText": "Trill · Ludwig van Beethoven - Waldstein Sonata - III - Trill",
-          "verification": "Copied byte-for-byte from the synced library; SHA-256 and local playback checked separately. Library assignment retained; full teacher listening review pending."
+          "locator": "03. National 5/02. Melody and Harmony/Trill/06. Giuseppe Tartini - Devil's Trill Sonata - Trill.m4a",
+          "supportingText": "Trill · Giuseppe Tartini - Devil's Trill Sonata - Trill",
+          "verification": "Replacement from the Concept Audio Library, selected for its audible trill."
         }
       ],
       "dictionaryLink": "music-dictionary/musicdictionaryconcept.html?concept=MC-0174&level=N5",
@@ -40498,11 +40498,11 @@
       },
       "media": {
         "kind": "audio",
-        "src": "./audio/concept-library/03.%20National%205/02.%20Melody%20and%20Harmony/Trill/01.%20Ludwig%20van%20Beethoven%20-%20Waldstein%20Sonata%20-%20III%20-%20Trill.m4a",
-        "recording": "Ludwig van Beethoven - Waldstein Sonata - III - Trill",
-        "duration": 14.025,
-        "sha256": "27743924b970a9050d1f978a92fe82d6ebeb43a13f2c1e9c7907a97ce8c4f868",
-        "libraryPath": "03. National 5/02. Melody and Harmony/Trill/01. Ludwig van Beethoven - Waldstein Sonata - III - Trill.m4a"
+        "src": "./audio/concept-library/03.%20National%205/02.%20Melody%20and%20Harmony/Trill/06.%20Giuseppe%20Tartini%20-%20Devil's%20Trill%20Sonata%20-%20Trill.m4a",
+        "recording": "Giuseppe Tartini - Devil's Trill Sonata - Trill",
+        "duration": 6.223,
+        "sha256": "bd9ee922a4c100910b3f9d051608a71e0e11096ca5b8493bd40b14b237551c2b",
+        "libraryPath": "03. National 5/02. Melody and Harmony/Trill/06. Giuseppe Tartini - Devil's Trill Sonata - Trill.m4a"
       },
       "relatedConceptIds": [
         "MC-0170",
@@ -40518,7 +40518,7 @@
         "n3TeacherStyleReview": "2026-11-13",
         "n4TeacherStyleReview": "2026-11-14"
       },
-      "contentSha256": "4a5a8ad8ab0e09d817af775d55f735ac09a587efc77665fa35c0aedd056aa348"
+      "contentSha256": "e903fe27e8a4c5c611cd44c0385da11db5b89379bf85f1dc33268e81b44ec478"
     },
     {
       "id": "AQ-N5-MC0174-02",
@@ -47001,7 +47001,7 @@
           "kind": "repository",
           "path": "audio-concept-library-data.json",
           "locator": "03. National 5/05. Timbre/Con Sordino/01. French Horn Demonstration - Straight Mute Demonstration - Con Sordino.m4a",
-          "supportingText": "Con sordino · French Horn Demonstration - Straight Mute Demonstration - Con Sordino",
+          "supportingText": "Con sordino · Con sordino 03",
           "verification": "Copied byte-for-byte from the synced library; SHA-256 and local playback checked separately. Library assignment retained; full teacher listening review pending."
         }
       ],
@@ -47014,7 +47014,7 @@
       "media": {
         "kind": "audio",
         "src": "./audio/concept-library/03.%20National%205/05.%20Timbre/Con%20Sordino/01.%20French%20Horn%20Demonstration%20-%20Straight%20Mute%20Demonstration%20-%20Con%20Sordino.m4a",
-        "recording": "French Horn Demonstration - Straight Mute Demonstration - Con Sordino",
+        "recording": "Con sordino 03",
         "duration": 7.338,
         "sha256": "5dcc3f1a7d096bcc1c4d6b17a483d93e7e39cc01e36dc53931617d7ecb7f817d",
         "libraryPath": "03. National 5/05. Timbre/Con Sordino/01. French Horn Demonstration - Straight Mute Demonstration - Con Sordino.m4a"
@@ -47033,7 +47033,7 @@
         "listeningFocusReview": "2026-11-12",
         "n3TeacherStyleReview": "2026-11-13"
       },
-      "contentSha256": "6031629ec0f4bb36f0c88d292c177ee1b166c96dc72056df3345cdb3be820f85"
+      "contentSha256": "f84562b8c3abefe9ead51a5eafe0deb532c2fa7733c7b574ffd5aa4480e3a4f0"
     },
     {
       "id": "AQ-N5-MC0200-02",
@@ -47350,7 +47350,7 @@
           "kind": "repository",
           "path": "audio-concept-library-data.json",
           "locator": "03. National 5/05. Timbre/Flutter-Tonguing/02. Clarinet Demonstration - Flutter-Tonguing Demonstration - Flutter-Tonguing.m4a",
-          "supportingText": "Flutter-tonguing · Clarinet Demonstration - Flutter-Tonguing Demonstration - Flutter-Tonguing",
+          "supportingText": "Flutter-tonguing · Flutter-tonguing 03",
           "verification": "Copied byte-for-byte from the synced library; SHA-256 and local playback checked separately. Library assignment retained; full teacher listening review pending."
         }
       ],
@@ -47363,7 +47363,7 @@
       "media": {
         "kind": "audio",
         "src": "./audio/concept-library/03.%20National%205/05.%20Timbre/Flutter-Tonguing/02.%20Clarinet%20Demonstration%20-%20Flutter-Tonguing%20Demonstration%20-%20Flutter-Tonguing.m4a",
-        "recording": "Clarinet Demonstration - Flutter-Tonguing Demonstration - Flutter-Tonguing",
+        "recording": "Flutter-tonguing 03",
         "duration": 5.666,
         "sha256": "d400ce1f4ab2fc4e87af1aa7cbe1b66b2c72d1327f7ec6d46e15e6fc08d5adf5",
         "libraryPath": "03. National 5/05. Timbre/Flutter-Tonguing/02. Clarinet Demonstration - Flutter-Tonguing Demonstration - Flutter-Tonguing.m4a"
@@ -47376,7 +47376,7 @@
         "teacherReview": "pending",
         "listeningFocusReview": "2026-11-12"
       },
-      "contentSha256": "d26be39f1ea74fbe9077e8dd2e9724347e3def5c972d8d0bf370563e328b4a03"
+      "contentSha256": "0c11fb2a140c5537e774a952056e524ffc71e006aebcbff2f78b8c75f768edb4"
     },
     {
       "id": "AQ-N5-MC0201-03",
@@ -48995,7 +48995,7 @@
           "kind": "repository",
           "path": "audio-concept-library-data.json",
           "locator": "03. National 5/05. Timbre/Pizzicato/04. Cello Demonstration - Pizzicato Notes And Chords - Pizzicato.m4a",
-          "supportingText": "Pizzicato · Cello Demonstration - Pizzicato Notes And Chords - Pizzicato",
+          "supportingText": "Pizzicato · Pizzicato 01",
           "verification": "Copied byte-for-byte from the synced library; SHA-256 and local playback checked separately. Library assignment retained; full teacher listening review pending."
         }
       ],
@@ -49008,7 +49008,7 @@
       "media": {
         "kind": "audio",
         "src": "./audio/concept-library/03.%20National%205/05.%20Timbre/Pizzicato/04.%20Cello%20Demonstration%20-%20Pizzicato%20Notes%20And%20Chords%20-%20Pizzicato.m4a",
-        "recording": "Cello Demonstration - Pizzicato Notes And Chords - Pizzicato",
+        "recording": "Pizzicato 01",
         "duration": 42.052,
         "sha256": "5de717e2732b51c22658a8d1c6056d26cdd011971b884695c2d99e85f0cdb7f1",
         "libraryPath": "03. National 5/05. Timbre/Pizzicato/04. Cello Demonstration - Pizzicato Notes And Chords - Pizzicato.m4a"
@@ -49028,7 +49028,7 @@
         "n3TeacherStyleReview": "2026-11-13",
         "n4TeacherStyleReview": "2026-11-14"
       },
-      "contentSha256": "b2ea3ec9d890e00f87411efacb7316afc383bb517cd76e36af7c812e5ec713ca"
+      "contentSha256": "d7a71cd24ab3a29db6bffda9b4ec716f107086658c23427a1182fbc60556fc3e"
     },
     {
       "id": "AQ-N5-MC0208-01",
@@ -68849,7 +68849,7 @@
     },
     {
       "conceptId": "MC-0174",
-      "recording": "audio/concept-library/03. National 5/02. Melody and Harmony/Trill/01. Ludwig van Beethoven - Waldstein Sonata - III - Trill.m4a",
+      "recording": "audio/concept-library/03. National 5/02. Melody and Harmony/Trill/06. Giuseppe Tartini - Devil's Trill Sonata - Trill.m4a",
       "note": "The topic has fewer than four distinct eligible concepts; options include another concept from the same or an earlier qualification."
     },
     {
@@ -74968,7 +74968,7 @@
     {
       "id": "AQ-N5-MC0148-03",
       "from": "8ac2549c84fd1a17163560380697e15b80acc189758e3cfaf6506abae757547a",
-      "to": "a9fa6eb4949eb6a695d4fae06323fea1ae6378ee4fdf8f22133a1f92556d07a2",
+      "to": "9a17135abd2b55184cc9bfade88cb5ff73adee74ca1f6d2fb3b6aa09ba6aecfc",
       "previous": {
         "prompt": "Listen to this excerpt and tick one box to describe what you hear.",
         "feedback": "Classical: A style from about 1750 to 1810, often with clear melodies and balanced musical phrases.",
@@ -76009,7 +76009,7 @@
     {
       "id": "AQ-N5-MC0200-01",
       "from": "3dfa3ad58b08f1cf28b58b3683286d8b77737be3cbc8aea2e034736c821e3ab3",
-      "to": "6031629ec0f4bb36f0c88d292c177ee1b166c96dc72056df3345cdb3be820f85",
+      "to": "f84562b8c3abefe9ead51a5eafe0deb532c2fa7733c7b574ffd5aa4480e3a4f0",
       "previous": {
         "prompt": "Listen to this excerpt and tick one box to describe what you hear.",
         "feedback": "Con sordino: A player is instructed to use a mute, changing or softening the instrument’s tone.",
@@ -76276,7 +76276,7 @@
     {
       "id": "AQ-N5-MC0207-03",
       "from": "b9fc2587c456036827dddd7422563d818219dcd30fe86da33167e1bfe8dbb166",
-      "to": "b2ea3ec9d890e00f87411efacb7316afc383bb517cd76e36af7c812e5ec713ca",
+      "to": "d7a71cd24ab3a29db6bffda9b4ec716f107086658c23427a1182fbc60556fc3e",
       "previous": {
         "prompt": "Listen to this excerpt and tick one box to describe what you hear.",
         "feedback": "Pizzicato: A string player pulls and releases the strings with a finger instead of using the bow.",
@@ -87952,7 +87952,7 @@
     {
       "id": "AQ-N3-MC0046-03",
       "from": "0972b1c754c43e8754a18708a15d9274155eb27a3d03e5560254728b63b98ead",
-      "to": "0cbf150155b46b3e4ee3c1269ab24bb71ec66c334c8d81e22bac4e7e0b21c20e",
+      "to": "4b9dce91f552bfb7d9eeacc1d7969a906c82dd5b06d0bb580983e980d523caec",
       "previous": {
         "prompt": "Listen to this excerpt and tick one box to describe what you hear.",
         "feedback": "Bowing: The player draws a stick fitted with horsehair across a string to make it vibrate.",
@@ -100472,7 +100472,7 @@
     {
       "id": "AQ-N4-MC0129-03",
       "from": "6ae32a4af1335b805bd557adc229e79811847e95bcd9fbae702e506a67cbcb9f",
-      "to": "cc1e3b5586f7f46fec7e9cdd2e62f224c228e83de692d7baf14244c3529b5f6d",
+      "to": "da0f31bb5afd53b7848499bc79984a6b34de825af922fd3f5c1bfe83dffb5e50",
       "previous": {
         "prompt": "Listen to this excerpt and tick one box to describe what you hear.",
         "feedback": "Muted: A device is fitted to an instrument to soften or change its tone.",
@@ -103920,7 +103920,7 @@
     {
       "id": "AQ-N5-MC0148-03",
       "from": "42b2ba8d40ad8b6c74ec77d83b0335d17effe15b194499f48dc850644ef478d0",
-      "to": "a9fa6eb4949eb6a695d4fae06323fea1ae6378ee4fdf8f22133a1f92556d07a2",
+      "to": "9a17135abd2b55184cc9bfade88cb5ff73adee74ca1f6d2fb3b6aa09ba6aecfc",
       "previous": {
         "prompt": "Listen to this excerpt and tick one box to describe what you hear.",
         "feedback": "Classical: A style from about 1750 to 1810, often with clear melodies and balanced musical phrases.",
@@ -104054,7 +104054,7 @@
     {
       "id": "AQ-N5-MC0149-02",
       "from": "f3a7c7646692207387ead86e8be16f3a5fb0b13f3086c393a5a5446e6fcb3626",
-      "to": "b5b4e58b2380a5694765ef335be154eb4612d6d54f8ec22c2595186b84c2f7e3",
+      "to": "f556088c5edff3687b64751dcbafbc10683996bc8c4cf9d6b40eb0812fa1076e",
       "previous": {
         "prompt": "Listen to this excerpt and name the style.",
         "feedback": "Gaelic psalm: A religious song in Gaelic, led by one singer and answered by the group.",
@@ -113077,7 +113077,7 @@
     {
       "id": "AQ-N5-MC0200-01",
       "from": "7d76d5fc7fdd37c52871b0d9195277b31f04048ee0b2c36bb8fcbe86a93aba24",
-      "to": "6031629ec0f4bb36f0c88d292c177ee1b166c96dc72056df3345cdb3be820f85",
+      "to": "f84562b8c3abefe9ead51a5eafe0deb532c2fa7733c7b574ffd5aa4480e3a4f0",
       "previous": {
         "prompt": "Listen to this excerpt and tick one box to describe what you hear.",
         "feedback": "Con sordino means with a mute. The mute changes or softens the instrument’s tone.",
@@ -113337,7 +113337,7 @@
     {
       "id": "AQ-N5-MC0201-02",
       "from": "d9bca0afebc51fb92e3d35f59c3954a4eac70a6291b880fda2e32f519a97b2a5",
-      "to": "d26be39f1ea74fbe9077e8dd2e9724347e3def5c972d8d0bf370563e328b4a03",
+      "to": "0c11fb2a140c5537e774a952056e524ffc71e006aebcbff2f78b8c75f768edb4",
       "previous": {
         "prompt": "Listen to this excerpt and name the articulation or playing technique.",
         "feedback": "Flutter-tonguing: Rolling the tongue while blowing to make a fluttering sound.",
@@ -114553,7 +114553,7 @@
     {
       "id": "AQ-N5-MC0207-03",
       "from": "89308e80f913681f81bbc97d8d501f973240adf63f17bc5414ecd0bd55068863",
-      "to": "b2ea3ec9d890e00f87411efacb7316afc383bb517cd76e36af7c812e5ec713ca",
+      "to": "d7a71cd24ab3a29db6bffda9b4ec716f107086658c23427a1182fbc60556fc3e",
       "previous": {
         "prompt": "Listen to this excerpt and tick one box to describe what you hear.",
         "feedback": "Pizzicato means plucking the strings instead of using the bow.",
@@ -136254,7 +136254,7 @@
     {
       "id": "AQ-N3-MC0046-03",
       "from": "de3ff3aae2dfe529021d0422c7a334a67186ad702f76314b5838dd6d5df02a93",
-      "to": "0cbf150155b46b3e4ee3c1269ab24bb71ec66c334c8d81e22bac4e7e0b21c20e",
+      "to": "4b9dce91f552bfb7d9eeacc1d7969a906c82dd5b06d0bb580983e980d523caec",
       "sourceMetadataOnly": true,
       "previous": {
         "evidence": [
@@ -138630,7 +138630,7 @@
     {
       "id": "AQ-N4-MC0072-02",
       "from": "e3162efbc4c994348228cfc02179760a72f4c870bf9bcc6b51f28dd895b68111",
-      "to": "46c621b1fd6fd8c54ac8db65e08834b1089ac49c110c4fbfb95685c5cfefa814",
+      "to": "b8d8453b3a3aecbe8ec00cfd5ea8e9937dad08fa142fb735a5d63abba97642be",
       "sourceMetadataOnly": true,
       "previous": {
         "evidence": [
@@ -143854,7 +143854,7 @@
     {
       "id": "AQ-N4-MC0129-03",
       "from": "9437e8fd198ff7f150cd02447eaea69dd461ce44c86a9a79d2184146934bc6b8",
-      "to": "cc1e3b5586f7f46fec7e9cdd2e62f224c228e83de692d7baf14244c3529b5f6d",
+      "to": "da0f31bb5afd53b7848499bc79984a6b34de825af922fd3f5c1bfe83dffb5e50",
       "sourceMetadataOnly": true,
       "previous": {
         "evidence": [
@@ -145740,7 +145740,7 @@
     {
       "id": "AQ-N5-MC0148-03",
       "from": "1262133307babccc57289bd2fd7aff24c0ef5a7cad33d428f067733de5be6b03",
-      "to": "a9fa6eb4949eb6a695d4fae06323fea1ae6378ee4fdf8f22133a1f92556d07a2",
+      "to": "9a17135abd2b55184cc9bfade88cb5ff73adee74ca1f6d2fb3b6aa09ba6aecfc",
       "sourceMetadataOnly": true,
       "previous": {
         "evidence": [
@@ -145808,7 +145808,7 @@
     {
       "id": "AQ-N5-MC0149-02",
       "from": "01e68d0d074cd342d115a82db6621e1c66105282dbe4d62dc71c463e3e688b93",
-      "to": "b5b4e58b2380a5694765ef335be154eb4612d6d54f8ec22c2595186b84c2f7e3",
+      "to": "f556088c5edff3687b64751dcbafbc10683996bc8c4cf9d6b40eb0812fa1076e",
       "sourceMetadataOnly": true,
       "previous": {
         "evidence": [
@@ -150651,7 +150651,7 @@
     {
       "id": "AQ-N5-MC0200-01",
       "from": "5333027cfdad74e715b462d95e9fa4bb725bb6b8d94e733e7bc9b6d4eddd4f88",
-      "to": "6031629ec0f4bb36f0c88d292c177ee1b166c96dc72056df3345cdb3be820f85",
+      "to": "f84562b8c3abefe9ead51a5eafe0deb532c2fa7733c7b574ffd5aa4480e3a4f0",
       "sourceMetadataOnly": true,
       "previous": {
         "evidence": [
@@ -150787,7 +150787,7 @@
     {
       "id": "AQ-N5-MC0201-02",
       "from": "2013e0ee0e8e23a4f6da7065747cb0f1138d2c4883f06030145b3e412a9665de",
-      "to": "d26be39f1ea74fbe9077e8dd2e9724347e3def5c972d8d0bf370563e328b4a03",
+      "to": "0c11fb2a140c5537e774a952056e524ffc71e006aebcbff2f78b8c75f768edb4",
       "sourceMetadataOnly": true,
       "previous": {
         "evidence": [
@@ -151440,7 +151440,7 @@
     {
       "id": "AQ-N5-MC0207-03",
       "from": "11c37479eecc503377271e0c5c5af170545ee1c8e26ed255c393ed7ee3df0548",
-      "to": "b2ea3ec9d890e00f87411efacb7316afc383bb517cd76e36af7c812e5ec713ca",
+      "to": "d7a71cd24ab3a29db6bffda9b4ec716f107086658c23427a1182fbc60556fc3e",
       "sourceMetadataOnly": true,
       "previous": {
         "evidence": [
@@ -162587,7 +162587,7 @@
     {
       "id": "AQ-N3-MC0046-03",
       "from": "78314d00b4d8355b1219b73cd45729b52c7a30d45d79d0e42bff7975a1753ff7",
-      "to": "0cbf150155b46b3e4ee3c1269ab24bb71ec66c334c8d81e22bac4e7e0b21c20e",
+      "to": "4b9dce91f552bfb7d9eeacc1d7969a906c82dd5b06d0bb580983e980d523caec",
       "sourceMetadataOnly": true,
       "previous": {
         "evidence": [
@@ -164419,7 +164419,7 @@
     {
       "id": "AQ-N4-MC0072-02",
       "from": "14b9abc91d96d75e3f0f688fc8f742ec8f7ab5343ae4918e3d0f86c3e457757a",
-      "to": "46c621b1fd6fd8c54ac8db65e08834b1089ac49c110c4fbfb95685c5cfefa814",
+      "to": "b8d8453b3a3aecbe8ec00cfd5ea8e9937dad08fa142fb735a5d63abba97642be",
       "sourceMetadataOnly": true,
       "previous": {
         "evidence": [
@@ -168475,7 +168475,7 @@
     {
       "id": "AQ-N4-MC0129-03",
       "from": "32e01e9f32d67a5eddb6aa48da786a0f0289a38f501a047dd62e80dd5917c561",
-      "to": "cc1e3b5586f7f46fec7e9cdd2e62f224c228e83de692d7baf14244c3529b5f6d",
+      "to": "da0f31bb5afd53b7848499bc79984a6b34de825af922fd3f5c1bfe83dffb5e50",
       "sourceMetadataOnly": true,
       "previous": {
         "evidence": [
@@ -169929,7 +169929,7 @@
     {
       "id": "AQ-N5-MC0148-03",
       "from": "a9ce53ed5988ace2dad8cbdd8d0342429a0467bcc247e20d7cef3a824561e743",
-      "to": "a9fa6eb4949eb6a695d4fae06323fea1ae6378ee4fdf8f22133a1f92556d07a2",
+      "to": "9a17135abd2b55184cc9bfade88cb5ff73adee74ca1f6d2fb3b6aa09ba6aecfc",
       "sourceMetadataOnly": true,
       "previous": {
         "evidence": [
@@ -169981,7 +169981,7 @@
     {
       "id": "AQ-N5-MC0149-02",
       "from": "3c15a7cd3c39bb1b9f67af094b7210c7dfc8aeffd611df9bad41e293677690d1",
-      "to": "b5b4e58b2380a5694765ef335be154eb4612d6d54f8ec22c2595186b84c2f7e3",
+      "to": "f556088c5edff3687b64751dcbafbc10683996bc8c4cf9d6b40eb0812fa1076e",
       "sourceMetadataOnly": true,
       "previous": {
         "evidence": [
@@ -173728,7 +173728,7 @@
     {
       "id": "AQ-N5-MC0200-01",
       "from": "7fb1d837851cabb47d5d88b4a1a272d6cc7f09c745969592dca686cf29b57521",
-      "to": "6031629ec0f4bb36f0c88d292c177ee1b166c96dc72056df3345cdb3be820f85",
+      "to": "f84562b8c3abefe9ead51a5eafe0deb532c2fa7733c7b574ffd5aa4480e3a4f0",
       "sourceMetadataOnly": true,
       "previous": {
         "evidence": [
@@ -173832,7 +173832,7 @@
     {
       "id": "AQ-N5-MC0201-02",
       "from": "9de6d4e17c41c0bd86992f79aad90eeb26de0e959420dec77b8cf772ba430baa",
-      "to": "d26be39f1ea74fbe9077e8dd2e9724347e3def5c972d8d0bf370563e328b4a03",
+      "to": "0c11fb2a140c5537e774a952056e524ffc71e006aebcbff2f78b8c75f768edb4",
       "sourceMetadataOnly": true,
       "previous": {
         "evidence": [
@@ -174333,7 +174333,7 @@
     {
       "id": "AQ-N5-MC0207-03",
       "from": "e344a4af2cf66249df36a619f1755de9013bd4e3f4bc82a2245d036cbdf57ff5",
-      "to": "b2ea3ec9d890e00f87411efacb7316afc383bb517cd76e36af7c812e5ec713ca",
+      "to": "d7a71cd24ab3a29db6bffda9b4ec716f107086658c23427a1182fbc60556fc3e",
       "sourceMetadataOnly": true,
       "previous": {
         "evidence": [
@@ -181376,7 +181376,7 @@
     {
       "id": "AQ-N3-MC0046-03",
       "from": "3f475a4da63fdf17adc18a0dbab0b2a90ad72b81f19c6dd5dcfd5b946c0d6fe1",
-      "to": "0cbf150155b46b3e4ee3c1269ab24bb71ec66c334c8d81e22bac4e7e0b21c20e",
+      "to": "4b9dce91f552bfb7d9eeacc1d7969a906c82dd5b06d0bb580983e980d523caec",
       "previous": {
         "prompt": "Listen to this excerpt and tick one box to identify how the instrument is played.",
         "feedback": "Bowing moves a bow across the strings to make a sound.",
@@ -187884,7 +187884,7 @@
     {
       "id": "AQ-N4-MC0129-03",
       "from": "7ea94bed0513237faaf19a3410f39a3b9921f1366d0837f88d51ef834f9aec5b",
-      "to": "cc1e3b5586f7f46fec7e9cdd2e62f224c228e83de692d7baf14244c3529b5f6d",
+      "to": "da0f31bb5afd53b7848499bc79984a6b34de825af922fd3f5c1bfe83dffb5e50",
       "previous": {
         "prompt": "Listen to this excerpt and tick one box to identify the effect on the instrument’s sound.",
         "feedback": "A mute softens or changes an instrument’s tone.",
@@ -189683,7 +189683,7 @@
     {
       "id": "AQ-N5-MC0148-03",
       "from": "c4ec7d8735912f4b6a0612ed4a4a32124299002875ad59b5383d7c6fb6988d29",
-      "to": "a9fa6eb4949eb6a695d4fae06323fea1ae6378ee4fdf8f22133a1f92556d07a2",
+      "to": "9a17135abd2b55184cc9bfade88cb5ff73adee74ca1f6d2fb3b6aa09ba6aecfc",
       "previous": {
         "prompt": "Listen to this excerpt and tick one box to identify the style or type of music.",
         "feedback": "Classical: A style from about 1750 to 1810, often with clear melodies and balanced musical phrases.",
@@ -189769,7 +189769,7 @@
     {
       "id": "AQ-N5-MC0149-02",
       "from": "fc848cae5f3c8c488337cdb608304d2425bb75aa42c849eecc0545f401a0058f",
-      "to": "b5b4e58b2380a5694765ef335be154eb4612d6d54f8ec22c2595186b84c2f7e3",
+      "to": "f556088c5edff3687b64751dcbafbc10683996bc8c4cf9d6b40eb0812fa1076e",
       "previous": {
         "prompt": "Listen to this excerpt and name the style or type of music.",
         "feedback": "Gaelic psalm: A religious song in Gaelic, led by one singer and answered by the group.",
@@ -194192,7 +194192,7 @@
     {
       "id": "AQ-N5-MC0200-01",
       "from": "b6a05eb188c52a659826f4558c6037811c1011dedc39460a4a6f27d3ea573daa",
-      "to": "6031629ec0f4bb36f0c88d292c177ee1b166c96dc72056df3345cdb3be820f85",
+      "to": "f84562b8c3abefe9ead51a5eafe0deb532c2fa7733c7b574ffd5aa4480e3a4f0",
       "previous": {
         "prompt": "Listen to this excerpt and tick one box to identify the effect on the instrument’s sound.",
         "feedback": "Con sordino means with a mute. The mute changes or softens the instrument’s tone.",
@@ -194844,7 +194844,7 @@
     {
       "id": "AQ-N5-MC0207-03",
       "from": "d11d9bf1164aa044b5d397780e93cfc59b39b70db476458de8cbcf9e5cfa8a0e",
-      "to": "b2ea3ec9d890e00f87411efacb7316afc383bb517cd76e36af7c812e5ec713ca",
+      "to": "d7a71cd24ab3a29db6bffda9b4ec716f107086658c23427a1182fbc60556fc3e",
       "previous": {
         "prompt": "Listen to this excerpt and tick one box to identify the playing technique.",
         "feedback": "Pizzicato means plucking the strings instead of using the bow.",
@@ -206354,7 +206354,7 @@
     {
       "id": "AQ-N4-MC0129-03",
       "from": "330a87a55fd2d39d4d8fe3a2cd14a609ee92570ea3992534a8b2784eedbf1f5f",
-      "to": "cc1e3b5586f7f46fec7e9cdd2e62f224c228e83de692d7baf14244c3529b5f6d",
+      "to": "da0f31bb5afd53b7848499bc79984a6b34de825af922fd3f5c1bfe83dffb5e50",
       "previous": {
         "prompt": "Listen to this excerpt and tick one box to identify what you hear.",
         "feedback": "A mute softens or changes an instrument’s tone.",
@@ -207901,7 +207901,7 @@
     {
       "id": "AQ-N4-MC0129-03",
       "from": "c0162cda7724b0ad5ad8080a6ccea60f423ebafbd925effcdac5c48a0f7e2973",
-      "to": "cc1e3b5586f7f46fec7e9cdd2e62f224c228e83de692d7baf14244c3529b5f6d",
+      "to": "da0f31bb5afd53b7848499bc79984a6b34de825af922fd3f5c1bfe83dffb5e50",
       "teacherAuthorizedCorrection": true,
       "previous": {
         "prompt": "Listen to this excerpt and tick one box to identify what you hear. It is the english meaning of con sordino; when a performer uses a device to soften or alter the sound of their instrument.",
@@ -211040,7 +211040,7 @@
     {
       "id": "AQ-N5-MC0207-03",
       "from": "b08a18d76e8eefbe7cdf43ef8ad0b039cfd169797bae890274639c1d2bbf103c",
-      "to": "b2ea3ec9d890e00f87411efacb7316afc383bb517cd76e36af7c812e5ec713ca",
+      "to": "d7a71cd24ab3a29db6bffda9b4ec716f107086658c23427a1182fbc60556fc3e",
       "previous": {
         "prompt": "Listen to this excerpt and tick one box to identify the playing technique.",
         "feedback": "Pizzicato means plucking the strings instead of using the bow.",
@@ -218677,7 +218677,7 @@
     {
       "id": "AQ-N3-MC0046-03",
       "from": "9f2a3b15e892794f6872aa3fc3f262acf95f671b57209e551a1e1d5aa6abf736",
-      "to": "0cbf150155b46b3e4ee3c1269ab24bb71ec66c334c8d81e22bac4e7e0b21c20e",
+      "to": "4b9dce91f552bfb7d9eeacc1d7969a906c82dd5b06d0bb580983e980d523caec",
       "sourceMetadataOnly": true,
       "teacherAuthorizedCorrection": true,
       "previousFieldHashes": {
@@ -219517,7 +219517,7 @@
     {
       "id": "AQ-N4-MC0072-02",
       "from": "147bb3ac4bf7259b28055abe621e517f95ba8aaff3f017b20c17b175053ecdc8",
-      "to": "46c621b1fd6fd8c54ac8db65e08834b1089ac49c110c4fbfb95685c5cfefa814",
+      "to": "b8d8453b3a3aecbe8ec00cfd5ea8e9937dad08fa142fb735a5d63abba97642be",
       "sourceMetadataOnly": true,
       "teacherAuthorizedCorrection": true,
       "previousFieldHashes": {
@@ -221341,7 +221341,7 @@
     {
       "id": "AQ-N4-MC0129-03",
       "from": "70cdae6bcb76799e3dff12e68eae0f948e7a527e5a8ac7547abb2ac03760452a",
-      "to": "cc1e3b5586f7f46fec7e9cdd2e62f224c228e83de692d7baf14244c3529b5f6d",
+      "to": "da0f31bb5afd53b7848499bc79984a6b34de825af922fd3f5c1bfe83dffb5e50",
       "sourceMetadataOnly": true,
       "teacherAuthorizedCorrection": true,
       "previousFieldHashes": {
@@ -222001,7 +222001,7 @@
     {
       "id": "AQ-N5-MC0148-03",
       "from": "dd88aaf1a678fac7b03aa639046740a8d0e85d75eadd161892f4feb9987469e4",
-      "to": "a9fa6eb4949eb6a695d4fae06323fea1ae6378ee4fdf8f22133a1f92556d07a2",
+      "to": "9a17135abd2b55184cc9bfade88cb5ff73adee74ca1f6d2fb3b6aa09ba6aecfc",
       "sourceMetadataOnly": true,
       "teacherAuthorizedCorrection": true,
       "previousFieldHashes": {
@@ -222025,7 +222025,7 @@
     {
       "id": "AQ-N5-MC0149-02",
       "from": "aa7b605f8862aa4500b3231b17d770c618a4ef2e1cc734ac22fe4fb6d157de03",
-      "to": "b5b4e58b2380a5694765ef335be154eb4612d6d54f8ec22c2595186b84c2f7e3",
+      "to": "f556088c5edff3687b64751dcbafbc10683996bc8c4cf9d6b40eb0812fa1076e",
       "sourceMetadataOnly": true,
       "teacherAuthorizedCorrection": true,
       "previousFieldHashes": {
@@ -223848,7 +223848,7 @@
     {
       "id": "AQ-N5-MC0200-01",
       "from": "efb342cc6f14596499c7019c507b5de02e71c6139787620fe81e2a0246f9cbe9",
-      "to": "6031629ec0f4bb36f0c88d292c177ee1b166c96dc72056df3345cdb3be820f85",
+      "to": "f84562b8c3abefe9ead51a5eafe0deb532c2fa7733c7b574ffd5aa4480e3a4f0",
       "sourceMetadataOnly": true,
       "teacherAuthorizedCorrection": true,
       "previousFieldHashes": {
@@ -223896,7 +223896,7 @@
     {
       "id": "AQ-N5-MC0201-02",
       "from": "1fa104e27bdbcf9e6a2755abfa732a78d0c8fdfca3be298fdacc0a376574f00e",
-      "to": "d26be39f1ea74fbe9077e8dd2e9724347e3def5c972d8d0bf370563e328b4a03",
+      "to": "0c11fb2a140c5537e774a952056e524ffc71e006aebcbff2f78b8c75f768edb4",
       "sourceMetadataOnly": true,
       "teacherAuthorizedCorrection": true,
       "previousFieldHashes": {
@@ -224130,7 +224130,7 @@
     {
       "id": "AQ-N5-MC0207-03",
       "from": "db5930454dc72945ab3fca8a2ccad303a070caf9234de6ef78b0b94ad3b7c2be",
-      "to": "b2ea3ec9d890e00f87411efacb7316afc383bb517cd76e36af7c812e5ec713ca",
+      "to": "d7a71cd24ab3a29db6bffda9b4ec716f107086658c23427a1182fbc60556fc3e",
       "sourceMetadataOnly": true,
       "teacherAuthorizedCorrection": true,
       "previousFieldHashes": {
@@ -228306,7 +228306,7 @@
     {
       "id": "AQ-N3-MC0046-03",
       "from": "784971c2dcb137d846ee58c73e4f59d16a6810580b707d646efdb13634efe5b4",
-      "to": "0cbf150155b46b3e4ee3c1269ab24bb71ec66c334c8d81e22bac4e7e0b21c20e",
+      "to": "4b9dce91f552bfb7d9eeacc1d7969a906c82dd5b06d0bb580983e980d523caec",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -229006,7 +229006,7 @@
     {
       "id": "AQ-N4-MC0072-02",
       "from": "e869cb59d1ccac52b5cea303275308f0fa6b58d41be1821474f9a85166a94487",
-      "to": "46c621b1fd6fd8c54ac8db65e08834b1089ac49c110c4fbfb95685c5cfefa814",
+      "to": "b8d8453b3a3aecbe8ec00cfd5ea8e9937dad08fa142fb735a5d63abba97642be",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -230526,7 +230526,7 @@
     {
       "id": "AQ-N4-MC0129-03",
       "from": "ed39626b8b5a2e68322ae6bebe70bae9ace225c6f7bf0772fd340013010b66ff",
-      "to": "cc1e3b5586f7f46fec7e9cdd2e62f224c228e83de692d7baf14244c3529b5f6d",
+      "to": "da0f31bb5afd53b7848499bc79984a6b34de825af922fd3f5c1bfe83dffb5e50",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -231076,7 +231076,7 @@
     {
       "id": "AQ-N5-MC0148-03",
       "from": "6af68203dee620902054ba7af808dc9187fb2ac85a2a69c360b25842979fdcaf",
-      "to": "a9fa6eb4949eb6a695d4fae06323fea1ae6378ee4fdf8f22133a1f92556d07a2",
+      "to": "9a17135abd2b55184cc9bfade88cb5ff73adee74ca1f6d2fb3b6aa09ba6aecfc",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -231096,7 +231096,7 @@
     {
       "id": "AQ-N5-MC0149-02",
       "from": "029fc760aa110ff7881deff872475167ff03df063c89b08d8bbabbe2ac2d7178",
-      "to": "b5b4e58b2380a5694765ef335be154eb4612d6d54f8ec22c2595186b84c2f7e3",
+      "to": "f556088c5edff3687b64751dcbafbc10683996bc8c4cf9d6b40eb0812fa1076e",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -232544,7 +232544,7 @@
     {
       "id": "AQ-N5-MC0200-01",
       "from": "9413e30b4a523c1b4929dfa6edaa7c9fbfa06cb81aeb5fb2914754fe4bf46faf",
-      "to": "6031629ec0f4bb36f0c88d292c177ee1b166c96dc72056df3345cdb3be820f85",
+      "to": "f84562b8c3abefe9ead51a5eafe0deb532c2fa7733c7b574ffd5aa4480e3a4f0",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -232584,7 +232584,7 @@
     {
       "id": "AQ-N5-MC0201-02",
       "from": "97970747b50af049c6bf380ceaffda1f4baecbeed4e09d040bf4f53497dd9250",
-      "to": "d26be39f1ea74fbe9077e8dd2e9724347e3def5c972d8d0bf370563e328b4a03",
+      "to": "0c11fb2a140c5537e774a952056e524ffc71e006aebcbff2f78b8c75f768edb4",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -232781,7 +232781,7 @@
     {
       "id": "AQ-N5-MC0207-03",
       "from": "28cece77b9b657cff87721f569ef8ea5d0464ded2249641134fcbd578f8090ca",
-      "to": "b2ea3ec9d890e00f87411efacb7316afc383bb517cd76e36af7c812e5ec713ca",
+      "to": "d7a71cd24ab3a29db6bffda9b4ec716f107086658c23427a1182fbc60556fc3e",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -236498,7 +236498,7 @@
     {
       "id": "AQ-N3-MC0046-03",
       "from": "4319d39beb09dba74d4a611bdeeef426a0aa6a3dffaf364eaee7586aefba6579",
-      "to": "0cbf150155b46b3e4ee3c1269ab24bb71ec66c334c8d81e22bac4e7e0b21c20e",
+      "to": "4b9dce91f552bfb7d9eeacc1d7969a906c82dd5b06d0bb580983e980d523caec",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -237198,7 +237198,7 @@
     {
       "id": "AQ-N4-MC0072-02",
       "from": "f10ef87428cfc2c4e914412bc2ffe5a56f8a53b65bd2e3c4792be0dd46a512e9",
-      "to": "46c621b1fd6fd8c54ac8db65e08834b1089ac49c110c4fbfb95685c5cfefa814",
+      "to": "b8d8453b3a3aecbe8ec00cfd5ea8e9937dad08fa142fb735a5d63abba97642be",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -238718,7 +238718,7 @@
     {
       "id": "AQ-N4-MC0129-03",
       "from": "59e1c63337f55856e3ba12088acf610b9e9592c9855cf9171f40d1adf3483c1f",
-      "to": "cc1e3b5586f7f46fec7e9cdd2e62f224c228e83de692d7baf14244c3529b5f6d",
+      "to": "da0f31bb5afd53b7848499bc79984a6b34de825af922fd3f5c1bfe83dffb5e50",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -239268,7 +239268,7 @@
     {
       "id": "AQ-N5-MC0148-03",
       "from": "24e9a56eae7216a952a663fb691c6711087dc7bbbf9a1ca5452d0baa40dc5c69",
-      "to": "a9fa6eb4949eb6a695d4fae06323fea1ae6378ee4fdf8f22133a1f92556d07a2",
+      "to": "9a17135abd2b55184cc9bfade88cb5ff73adee74ca1f6d2fb3b6aa09ba6aecfc",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -239288,7 +239288,7 @@
     {
       "id": "AQ-N5-MC0149-02",
       "from": "9c62882019d29b54b293824573ea00fb3d6431e4659e3ab5f951d2841a45c3e7",
-      "to": "b5b4e58b2380a5694765ef335be154eb4612d6d54f8ec22c2595186b84c2f7e3",
+      "to": "f556088c5edff3687b64751dcbafbc10683996bc8c4cf9d6b40eb0812fa1076e",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -240736,7 +240736,7 @@
     {
       "id": "AQ-N5-MC0200-01",
       "from": "7a6675ee7cb42d393d00faeb0452ba30fbe7635197a8c7b35637cd578fdb5c82",
-      "to": "6031629ec0f4bb36f0c88d292c177ee1b166c96dc72056df3345cdb3be820f85",
+      "to": "f84562b8c3abefe9ead51a5eafe0deb532c2fa7733c7b574ffd5aa4480e3a4f0",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -240776,7 +240776,7 @@
     {
       "id": "AQ-N5-MC0201-02",
       "from": "79d349fb6dc4e4a3084522272b7622c5ab420747a8591826dc5e0f40867c7e76",
-      "to": "d26be39f1ea74fbe9077e8dd2e9724347e3def5c972d8d0bf370563e328b4a03",
+      "to": "0c11fb2a140c5537e774a952056e524ffc71e006aebcbff2f78b8c75f768edb4",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -240973,7 +240973,7 @@
     {
       "id": "AQ-N5-MC0207-03",
       "from": "e03e4682305ae267ce579557810a4249f852bb8025ca7af746a22269d472f4ab",
-      "to": "b2ea3ec9d890e00f87411efacb7316afc383bb517cd76e36af7c812e5ec713ca",
+      "to": "d7a71cd24ab3a29db6bffda9b4ec716f107086658c23427a1182fbc60556fc3e",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -243619,7 +243619,7 @@
     {
       "id": "AQ-N5-MC0148-03",
       "from": "6a4c06ea73912e56e30b93f85f9302bf86a179a2cddeab5d46520df0a474094d",
-      "to": "a9fa6eb4949eb6a695d4fae06323fea1ae6378ee4fdf8f22133a1f92556d07a2",
+      "to": "9a17135abd2b55184cc9bfade88cb5ff73adee74ca1f6d2fb3b6aa09ba6aecfc",
       "previous": {
         "prompt": "Listen to this excerpt and tick one box to identify what you hear.",
         "feedback": "Classical: A style from about 1750 to 1810, often with clear melodies and balanced musical phrases.",
@@ -247186,7 +247186,7 @@
     {
       "id": "AQ-N5-MC0207-03",
       "from": "b377f4fee0c6d12aea598427d201d173baedc3b5468997d118adefed185322f1",
-      "to": "b2ea3ec9d890e00f87411efacb7316afc383bb517cd76e36af7c812e5ec713ca",
+      "to": "d7a71cd24ab3a29db6bffda9b4ec716f107086658c23427a1182fbc60556fc3e",
       "previous": {
         "prompt": "Listen to this excerpt and tick one box to identify the playing technique.",
         "feedback": "Pizzicato means plucking the strings instead of using the bow.",
@@ -255196,7 +255196,7 @@
     {
       "id": "AQ-N3-MC0046-03",
       "from": "ec6c44e20911b3fed96b976f2aed1ebac84d0ace3f9be5f169f1243216e913f0",
-      "to": "0cbf150155b46b3e4ee3c1269ab24bb71ec66c334c8d81e22bac4e7e0b21c20e",
+      "to": "4b9dce91f552bfb7d9eeacc1d7969a906c82dd5b06d0bb580983e980d523caec",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -255896,7 +255896,7 @@
     {
       "id": "AQ-N4-MC0072-02",
       "from": "c7d001c583e5c3006138060112374e18c436406f1bd47fab30c1d5d658cc2936",
-      "to": "46c621b1fd6fd8c54ac8db65e08834b1089ac49c110c4fbfb95685c5cfefa814",
+      "to": "b8d8453b3a3aecbe8ec00cfd5ea8e9937dad08fa142fb735a5d63abba97642be",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -257416,7 +257416,7 @@
     {
       "id": "AQ-N4-MC0129-03",
       "from": "b0ee60fbf1204b0e0d36a1740426ea8b902f5ef51d0cddcc0df31d84fa70e921",
-      "to": "cc1e3b5586f7f46fec7e9cdd2e62f224c228e83de692d7baf14244c3529b5f6d",
+      "to": "da0f31bb5afd53b7848499bc79984a6b34de825af922fd3f5c1bfe83dffb5e50",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -257966,7 +257966,7 @@
     {
       "id": "AQ-N5-MC0148-03",
       "from": "3f108c034d06f6b9d3086f77d3016790787ead2fbf910e7cd132307eb5a69453",
-      "to": "a9fa6eb4949eb6a695d4fae06323fea1ae6378ee4fdf8f22133a1f92556d07a2",
+      "to": "9a17135abd2b55184cc9bfade88cb5ff73adee74ca1f6d2fb3b6aa09ba6aecfc",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -257986,7 +257986,7 @@
     {
       "id": "AQ-N5-MC0149-02",
       "from": "793daec2a247a1832470c752877be47bc22c1017b4648f66716f453a2a035443",
-      "to": "b5b4e58b2380a5694765ef335be154eb4612d6d54f8ec22c2595186b84c2f7e3",
+      "to": "f556088c5edff3687b64751dcbafbc10683996bc8c4cf9d6b40eb0812fa1076e",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -259396,7 +259396,7 @@
     {
       "id": "AQ-N5-MC0200-01",
       "from": "46ae8f6a6df694ddb70468725ec7ee1e45154f3e42157fb5adb63d4193d11a0a",
-      "to": "6031629ec0f4bb36f0c88d292c177ee1b166c96dc72056df3345cdb3be820f85",
+      "to": "f84562b8c3abefe9ead51a5eafe0deb532c2fa7733c7b574ffd5aa4480e3a4f0",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -259436,7 +259436,7 @@
     {
       "id": "AQ-N5-MC0201-02",
       "from": "5fb5b2ddfd0c4d1cb58cb700ee85e26e04b1e2e7cf9852e7ad1204c878f1e728",
-      "to": "d26be39f1ea74fbe9077e8dd2e9724347e3def5c972d8d0bf370563e328b4a03",
+      "to": "0c11fb2a140c5537e774a952056e524ffc71e006aebcbff2f78b8c75f768edb4",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -259626,7 +259626,7 @@
     {
       "id": "AQ-N5-MC0207-03",
       "from": "ffea0f114511493bf59e431864558fea07ebc56223df4a9a63ac9fda54cee74f",
-      "to": "b2ea3ec9d890e00f87411efacb7316afc383bb517cd76e36af7c812e5ec713ca",
+      "to": "d7a71cd24ab3a29db6bffda9b4ec716f107086658c23427a1182fbc60556fc3e",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -261871,6 +261871,980 @@
       "previous": {},
       "previousFieldHashes": {
         "evidence": "095ea664f436b09bdc1f4e79ba7c8b84406a28a2447146e9b8314148171eb3f7"
+      }
+    },
+    {
+      "id": "AQ-N4-MC0087-01",
+      "from": "12f18e7aeaec0184c4d7944e53268cf20bbb3a08241b68b66db791d07249e27d",
+      "to": "ce977aae7a08b0b6dfda426a64ded52152cbe0eb268fc23aacf85ca1f07bb125",
+      "previous": {
+        "prompt": "Listen to this excerpt and tick one box to describe what you hear.",
+        "feedback": "Ornament: Extra notes that decorate a melody.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ornament",
+            "conceptId": "MC-0087",
+            "editorialRationale": "Library assigns this recording to the target concept."
+          },
+          {
+            "id": "b",
+            "text": "Octave",
+            "conceptId": "MC-0086",
+            "editorialRationale": "Different concept at the target qualification or earlier; known overlapping terms and recording tags excluded. Listening review is still required to confirm absence."
+          },
+          {
+            "id": "c",
+            "text": "Minor tonality",
+            "conceptId": "MC-0085",
+            "editorialRationale": "Different concept at the target qualification or earlier; known overlapping terms and recording tags excluded. Listening review is still required to confirm absence."
+          },
+          {
+            "id": "d",
+            "text": "Change of key",
+            "conceptId": "MC-0081",
+            "editorialRationale": "Different concept at the target qualification or earlier; known overlapping terms and recording tags excluded. Listening review is still required to confirm absence."
+          }
+        ],
+        "answer": {
+          "correctOptionIds": [
+            "a"
+          ]
+        },
+        "evidence": [
+          {
+            "kind": "repository",
+            "path": "music-dictionary/music-concepts-data.js",
+            "locator": "/concepts/84/definition",
+            "line": 1262,
+            "sourceSha256": "00b70bbfe9fb16ee092641eec0e2ac767f2cf19f96bfdb1163af6a7c69126ba5",
+            "supportingText": "A decorative note or group of notes added to a melody. Ornaments such as grace notes, trills and mordents add expression, rhythmic detail or melodic interest without changing the basic outline of the tune. Common examples include grace notes, trills, acciaccaturas, mordents, turns and appoggiaturas.",
+            "verification": "Checked against local extended definition and corresponding short definition/listening cues; no recording audition or independent specialist certification."
+          },
+          {
+            "kind": "repository",
+            "path": "audio-concept-library-data.json",
+            "locator": "02. National 4/02. Melody and Harmony/Ornament/01. Adolphe Adam - Giselle - Ornament.m4a",
+            "supportingText": "Ornament · Adolphe Adam - Giselle - Ornament",
+            "verification": "Copied byte-for-byte from the synced library; SHA-256 and local playback checked separately. Library assignment retained; full teacher listening review pending."
+          }
+        ],
+        "media": {
+          "kind": "audio",
+          "src": "./audio/concept-library/02.%20National%204/02.%20Melody%20and%20Harmony/Ornament/01.%20Adolphe%20Adam%20-%20Giselle%20-%20Ornament.m4a",
+          "recording": "Adolphe Adam - Giselle - Ornament",
+          "duration": 8.163,
+          "sha256": "dacbaf0162ac4ab03a68fd0ffde451523fe24d982a0707c85976aca2aa0b91fc",
+          "libraryPath": "02. National 4/02. Melody and Harmony/Ornament/01. Adolphe Adam - Giselle - Ornament.m4a"
+        },
+        "factGroupId": "MC-0087-audio-dacbaf0162ac4ab0"
+      },
+      "sourceMetadataOnly": true,
+      "userRequestedAudioReplacement": true,
+      "previousFieldHashes": {
+        "media": "2309e1731a4731649b484e4eaade05927436210384ab9939bd91c56ed806b644",
+        "factGroupId": "5cf8864a55c44513a9c8cfbd109a608262cda69d988bec1792dd9113aac8433c",
+        "evidence": "e7db0fd265867f3cf0b63e3fab00b59933813ebed83b370e7f87b1ce47e898f6"
+      }
+    },
+    {
+      "id": "AQ-N4-MC0087-01",
+      "from": "f23f63b68111f6e9f02193b53dab78db49c2629985671ef247c0f436b7e9dfd4",
+      "to": "ce977aae7a08b0b6dfda426a64ded52152cbe0eb268fc23aacf85ca1f07bb125",
+      "sourceMetadataOnly": true,
+      "previous": {
+        "evidence": [
+          {
+            "kind": "repository",
+            "path": "music-dictionary/music-concepts-data.js",
+            "locator": "/concepts/84/definition",
+            "line": 1262,
+            "sourceSha256": "00b70bbfe9fb16ee092641eec0e2ac767f2cf19f96bfdb1163af6a7c69126ba5",
+            "supportingText": "A decorative note or group of notes added to a melody. Ornaments such as grace notes, trills and mordents add expression, rhythmic detail or melodic interest without changing the basic outline of the tune. Common examples include grace notes, trills, acciaccaturas, mordents, turns and appoggiaturas.",
+            "verification": "Checked against local extended definition and corresponding short definition/listening cues; no recording audition or independent specialist certification."
+          },
+          {
+            "kind": "repository",
+            "path": "audio-concept-library-data.json",
+            "locator": "02. National 4/02. Melody and Harmony/Ornament/01. Adolphe Adam - Giselle - Ornament.m4a",
+            "supportingText": "Ornament · Adolphe Adam - Giselle - Ornament",
+            "verification": "Copied byte-for-byte from the synced library; SHA-256 and local playback checked separately. Library assignment retained; full teacher listening review pending."
+          }
+        ],
+        "media": {
+          "kind": "audio",
+          "src": "./audio/concept-library/02.%20National%204/02.%20Melody%20and%20Harmony/Ornament/01.%20Adolphe%20Adam%20-%20Giselle%20-%20Ornament.m4a",
+          "recording": "Adolphe Adam - Giselle - Ornament",
+          "duration": 8.163,
+          "sha256": "dacbaf0162ac4ab03a68fd0ffde451523fe24d982a0707c85976aca2aa0b91fc",
+          "libraryPath": "02. National 4/02. Melody and Harmony/Ornament/01. Adolphe Adam - Giselle - Ornament.m4a"
+        },
+        "factGroupId": "MC-0087-audio-dacbaf0162ac4ab0"
+      },
+      "userRequestedAudioReplacement": true,
+      "previousFieldHashes": {
+        "media": "2309e1731a4731649b484e4eaade05927436210384ab9939bd91c56ed806b644",
+        "factGroupId": "5cf8864a55c44513a9c8cfbd109a608262cda69d988bec1792dd9113aac8433c",
+        "evidence": "e7db0fd265867f3cf0b63e3fab00b59933813ebed83b370e7f87b1ce47e898f6"
+      }
+    },
+    {
+      "id": "AQ-N4-MC0087-01",
+      "from": "1e540784c2c565dd383522a48699e74b0b74c596301a55e4675ec7cb03781b94",
+      "to": "ce977aae7a08b0b6dfda426a64ded52152cbe0eb268fc23aacf85ca1f07bb125",
+      "sourceMetadataOnly": true,
+      "previous": {
+        "evidence": [
+          {
+            "kind": "repository",
+            "path": "music-dictionary/music-concepts-data.js",
+            "locator": "/concepts/83/definition",
+            "line": 1262,
+            "sourceSha256": "abf4e88201394afb0c40982d754e2d5a6f252081975133f6356736c4cac99855",
+            "supportingText": "A decorative note or group of notes added to a melody. Ornaments such as grace notes, trills and mordents add expression, rhythmic detail or melodic interest without changing the basic outline of the tune. Common examples include grace notes, trills, acciaccaturas, mordents, turns and appoggiaturas.",
+            "verification": "Checked against local extended definition and corresponding short definition/listening cues; no recording audition or independent specialist certification."
+          },
+          {
+            "kind": "repository",
+            "path": "audio-concept-library-data.json",
+            "locator": "02. National 4/02. Melody and Harmony/Ornament/01. Adolphe Adam - Giselle - Ornament.m4a",
+            "supportingText": "Ornament · Adolphe Adam - Giselle - Ornament",
+            "verification": "Copied byte-for-byte from the synced library; SHA-256 and local playback checked separately. Library assignment retained; full teacher listening review pending."
+          }
+        ],
+        "media": {
+          "kind": "audio",
+          "src": "./audio/concept-library/02.%20National%204/02.%20Melody%20and%20Harmony/Ornament/01.%20Adolphe%20Adam%20-%20Giselle%20-%20Ornament.m4a",
+          "recording": "Adolphe Adam - Giselle - Ornament",
+          "duration": 8.163,
+          "sha256": "dacbaf0162ac4ab03a68fd0ffde451523fe24d982a0707c85976aca2aa0b91fc",
+          "libraryPath": "02. National 4/02. Melody and Harmony/Ornament/01. Adolphe Adam - Giselle - Ornament.m4a"
+        },
+        "factGroupId": "MC-0087-audio-dacbaf0162ac4ab0"
+      },
+      "userRequestedAudioReplacement": true,
+      "previousFieldHashes": {
+        "media": "2309e1731a4731649b484e4eaade05927436210384ab9939bd91c56ed806b644",
+        "factGroupId": "5cf8864a55c44513a9c8cfbd109a608262cda69d988bec1792dd9113aac8433c",
+        "evidence": "e7db0fd265867f3cf0b63e3fab00b59933813ebed83b370e7f87b1ce47e898f6"
+      }
+    },
+    {
+      "id": "AQ-N4-MC0087-01",
+      "from": "18a18feb35a8f6f6dfd5c4a88fb86bfcbd4530477c3890eb8d4f659833263468",
+      "to": "ce977aae7a08b0b6dfda426a64ded52152cbe0eb268fc23aacf85ca1f07bb125",
+      "previous": {
+        "prompt": "Listen to this excerpt and tick one box to identify the ornament.",
+        "feedback": "An ornament adds extra notes to decorate a melody.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ornament",
+            "conceptId": "MC-0087",
+            "editorialRationale": "Library assigns this recording to the target concept."
+          },
+          {
+            "id": "b",
+            "text": "Octave",
+            "conceptId": "MC-0086",
+            "editorialRationale": "Different concept at the target qualification or earlier; known overlapping terms and recording tags excluded. Listening review is still required to confirm absence."
+          },
+          {
+            "id": "c",
+            "text": "Minor tonality",
+            "conceptId": "MC-0085",
+            "editorialRationale": "Different concept at the target qualification or earlier; known overlapping terms and recording tags excluded. Listening review is still required to confirm absence."
+          },
+          {
+            "id": "d",
+            "text": "Change of key",
+            "conceptId": "MC-0081",
+            "editorialRationale": "Different concept at the target qualification or earlier; known overlapping terms and recording tags excluded. Listening review is still required to confirm absence."
+          }
+        ],
+        "answer": {
+          "correctOptionIds": [
+            "a"
+          ]
+        },
+        "media": {
+          "kind": "audio",
+          "src": "./audio/concept-library/02.%20National%204/02.%20Melody%20and%20Harmony/Ornament/01.%20Adolphe%20Adam%20-%20Giselle%20-%20Ornament.m4a",
+          "recording": "Adolphe Adam - Giselle - Ornament",
+          "duration": 8.163,
+          "sha256": "dacbaf0162ac4ab03a68fd0ffde451523fe24d982a0707c85976aca2aa0b91fc",
+          "libraryPath": "02. National 4/02. Melody and Harmony/Ornament/01. Adolphe Adam - Giselle - Ornament.m4a"
+        },
+        "factGroupId": "MC-0087-audio-dacbaf0162ac4ab0",
+        "evidence": [
+          {
+            "kind": "repository",
+            "path": "music-dictionary/music-concepts-data.js",
+            "locator": "/concepts/83/definition",
+            "line": 1262,
+            "sourceSha256": "de224c4cffec24bf86efee8beadf71c1f3b8ad676a1438d6f5039b7f149c20a4",
+            "supportingText": "A decorative note or group of notes added to a melody. Ornaments such as grace notes, trills and mordents add expression, rhythmic detail or melodic interest without changing the basic outline of the tune. Common examples include grace notes, trills, acciaccaturas, mordents, turns and appoggiaturas.",
+            "verification": "Checked against local extended definition and corresponding short definition/listening cues; no recording audition or independent specialist certification."
+          },
+          {
+            "kind": "repository",
+            "path": "audio-concept-library-data.json",
+            "locator": "02. National 4/02. Melody and Harmony/Ornament/01. Adolphe Adam - Giselle - Ornament.m4a",
+            "supportingText": "Ornament · Adolphe Adam - Giselle - Ornament",
+            "verification": "Copied byte-for-byte from the synced library; SHA-256 and local playback checked separately. Library assignment retained; full teacher listening review pending."
+          }
+        ]
+      },
+      "userRequestedAudioReplacement": true,
+      "previousFieldHashes": {
+        "media": "2309e1731a4731649b484e4eaade05927436210384ab9939bd91c56ed806b644",
+        "factGroupId": "5cf8864a55c44513a9c8cfbd109a608262cda69d988bec1792dd9113aac8433c",
+        "evidence": "e7db0fd265867f3cf0b63e3fab00b59933813ebed83b370e7f87b1ce47e898f6"
+      }
+    },
+    {
+      "id": "AQ-N4-MC0087-01",
+      "from": "1ffe85d6c6e9b774a82599f2d8d7e9e2e337710eae2ee57f3ce7d20eb773fd17",
+      "to": "ce977aae7a08b0b6dfda426a64ded52152cbe0eb268fc23aacf85ca1f07bb125",
+      "userRequestedAudioReplacement": true,
+      "previous": {
+        "media": {
+          "kind": "audio",
+          "src": "./audio/concept-library/02.%20National%204/02.%20Melody%20and%20Harmony/Ornament/01.%20Adolphe%20Adam%20-%20Giselle%20-%20Ornament.m4a",
+          "recording": "Adolphe Adam - Giselle - Ornament",
+          "duration": 8.163,
+          "sha256": "dacbaf0162ac4ab03a68fd0ffde451523fe24d982a0707c85976aca2aa0b91fc",
+          "libraryPath": "02. National 4/02. Melody and Harmony/Ornament/01. Adolphe Adam - Giselle - Ornament.m4a"
+        },
+        "factGroupId": "MC-0087-audio-dacbaf0162ac4ab0",
+        "evidence": [
+          {
+            "kind": "repository",
+            "path": "music-dictionary/music-concepts-data.js",
+            "locator": "/concepts/83/definition",
+            "line": 1262,
+            "sourceSha256": "de224c4cffec24bf86efee8beadf71c1f3b8ad676a1438d6f5039b7f149c20a4",
+            "supportingText": "A decorative note or group of notes added to a melody. Ornaments such as grace notes, trills and mordents add expression, rhythmic detail or melodic interest without changing the basic outline of the tune. Common examples include grace notes, trills, acciaccaturas, mordents, turns and appoggiaturas.",
+            "verification": "Checked against local extended definition and corresponding short definition/listening cues; no recording audition or independent specialist certification."
+          },
+          {
+            "kind": "repository",
+            "path": "audio-concept-library-data.json",
+            "locator": "02. National 4/02. Melody and Harmony/Ornament/01. Adolphe Adam - Giselle - Ornament.m4a",
+            "supportingText": "Ornament · Adolphe Adam - Giselle - Ornament",
+            "verification": "Copied byte-for-byte from the synced library; SHA-256 and local playback checked separately. Library assignment retained; full teacher listening review pending."
+          }
+        ]
+      },
+      "previousFieldHashes": {
+        "media": "2309e1731a4731649b484e4eaade05927436210384ab9939bd91c56ed806b644",
+        "factGroupId": "5cf8864a55c44513a9c8cfbd109a608262cda69d988bec1792dd9113aac8433c",
+        "evidence": "e7db0fd265867f3cf0b63e3fab00b59933813ebed83b370e7f87b1ce47e898f6"
+      }
+    },
+    {
+      "id": "AQ-N4-MC0087-01",
+      "from": "ed0ceb77245cfb106206979a19b519756f4945efb79cc7ba948b290d78066b54",
+      "to": "ce977aae7a08b0b6dfda426a64ded52152cbe0eb268fc23aacf85ca1f07bb125",
+      "previous": {
+        "prompt": "Listen to this excerpt and tick one box to identify what you hear.",
+        "feedback": "An ornament adds extra notes to decorate a melody.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ornament",
+            "conceptId": "MC-0087",
+            "editorialRationale": "Library assigns this recording to the target concept."
+          },
+          {
+            "id": "b",
+            "text": "Octave",
+            "conceptId": "MC-0086",
+            "editorialRationale": "Different concept at the target qualification or earlier; known overlapping terms and recording tags excluded. Listening review is still required to confirm absence."
+          },
+          {
+            "id": "c",
+            "text": "Minor tonality",
+            "conceptId": "MC-0085",
+            "editorialRationale": "Different concept at the target qualification or earlier; known overlapping terms and recording tags excluded. Listening review is still required to confirm absence."
+          },
+          {
+            "id": "d",
+            "text": "Change of key",
+            "conceptId": "MC-0081",
+            "editorialRationale": "Different concept at the target qualification or earlier; known overlapping terms and recording tags excluded. Listening review is still required to confirm absence."
+          }
+        ],
+        "answer": {
+          "correctOptionIds": [
+            "a"
+          ]
+        }
+      },
+      "previousFieldHashes": {
+        "media": "2309e1731a4731649b484e4eaade05927436210384ab9939bd91c56ed806b644",
+        "factGroupId": "5cf8864a55c44513a9c8cfbd109a608262cda69d988bec1792dd9113aac8433c",
+        "evidence": "c98378107d239e6ba760221ea95f2049838ea9c71b5ce428b15f511da9bcbcf8"
+      },
+      "userRequestedAudioReplacement": true
+    },
+    {
+      "id": "AQ-N4-MC0087-01",
+      "from": "5353e96efe80338c9a1a789d6785a746c842fca020f75f1098fe2747a59eda81",
+      "to": "ce977aae7a08b0b6dfda426a64ded52152cbe0eb268fc23aacf85ca1f07bb125",
+      "sourceMetadataOnly": true,
+      "teacherAuthorizedCorrection": true,
+      "previousFieldHashes": {
+        "media": "2309e1731a4731649b484e4eaade05927436210384ab9939bd91c56ed806b644",
+        "factGroupId": "5cf8864a55c44513a9c8cfbd109a608262cda69d988bec1792dd9113aac8433c",
+        "evidence": "0eac6eda352dfc0979cb10f4b9b280e5841d3497d43f96daf1ddac1ba3e1c50f"
+      },
+      "previous": {},
+      "userRequestedAudioReplacement": true
+    },
+    {
+      "id": "AQ-N4-MC0087-01",
+      "from": "7cd25d9673877e7f52c2f65aed4fc3bb132bd821fb0a382bdbd84c65101d0c8f",
+      "to": "ce977aae7a08b0b6dfda426a64ded52152cbe0eb268fc23aacf85ca1f07bb125",
+      "sourceMetadataOnly": true,
+      "previous": {},
+      "previousFieldHashes": {
+        "media": "2309e1731a4731649b484e4eaade05927436210384ab9939bd91c56ed806b644",
+        "factGroupId": "5cf8864a55c44513a9c8cfbd109a608262cda69d988bec1792dd9113aac8433c",
+        "evidence": "626e321aabfe368695675bf92b626556ac41d0a27028ad992123e7dc39a2610d"
+      },
+      "userRequestedAudioReplacement": true
+    },
+    {
+      "id": "AQ-N4-MC0087-01",
+      "from": "9198209e2cebf1dfa1f28df37175a7f0e496e718246b3a90c1976c2c54a04eac",
+      "to": "ce977aae7a08b0b6dfda426a64ded52152cbe0eb268fc23aacf85ca1f07bb125",
+      "sourceMetadataOnly": true,
+      "previous": {},
+      "previousFieldHashes": {
+        "media": "2309e1731a4731649b484e4eaade05927436210384ab9939bd91c56ed806b644",
+        "factGroupId": "5cf8864a55c44513a9c8cfbd109a608262cda69d988bec1792dd9113aac8433c",
+        "evidence": "872799f36b8d78bbd86e38b2b26788934450d16ab3d4c1e96ad6a024f9029dbf"
+      },
+      "userRequestedAudioReplacement": true
+    },
+    {
+      "id": "AQ-N4-MC0087-01",
+      "from": "88619bd824a1b3d166e546ab16c652e6411259e4e82d7a02f35039e8cbb34ef6",
+      "to": "ce977aae7a08b0b6dfda426a64ded52152cbe0eb268fc23aacf85ca1f07bb125",
+      "sourceMetadataOnly": true,
+      "previous": {},
+      "previousFieldHashes": {
+        "media": "2309e1731a4731649b484e4eaade05927436210384ab9939bd91c56ed806b644",
+        "factGroupId": "5cf8864a55c44513a9c8cfbd109a608262cda69d988bec1792dd9113aac8433c",
+        "evidence": "c98378107d239e6ba760221ea95f2049838ea9c71b5ce428b15f511da9bcbcf8"
+      },
+      "userRequestedAudioReplacement": true
+    },
+    {
+      "id": "AQ-N4-MC0087-01",
+      "from": "f1305b2a12a7c7f2b22a2d9e05c2b02fbc3c90caeafee694d6d980a1df7ecacc",
+      "to": "ce977aae7a08b0b6dfda426a64ded52152cbe0eb268fc23aacf85ca1f07bb125",
+      "sourceMetadataOnly": true,
+      "previous": {},
+      "previousFieldHashes": {
+        "media": "2309e1731a4731649b484e4eaade05927436210384ab9939bd91c56ed806b644",
+        "factGroupId": "5cf8864a55c44513a9c8cfbd109a608262cda69d988bec1792dd9113aac8433c",
+        "evidence": "e7db0fd265867f3cf0b63e3fab00b59933813ebed83b370e7f87b1ce47e898f6"
+      }
+    },
+    {
+      "id": "AQ-N5-MC0174-01",
+      "from": "6657867c52f53581cbb12430f6c719a3821f858dc61ba44f2e4090c2c2c20066",
+      "to": "e903fe27e8a4c5c611cd44c0385da11db5b89379bf85f1dc33268e81b44ec478",
+      "previous": {
+        "prompt": "Listen to this excerpt and tick one box to describe what you hear.",
+        "feedback": "Trill: Quickly going back and forth between a note and the next note above it.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Grace note",
+            "conceptId": "MC-0164",
+            "editorialRationale": "Different concept at the target qualification or earlier; known overlapping terms and recording tags excluded. Listening review is still required to confirm absence."
+          },
+          {
+            "id": "b",
+            "text": "Imperfect cadence",
+            "conceptId": "MC-0165",
+            "editorialRationale": "Different concept at the target qualification or earlier; known overlapping terms and recording tags excluded. Listening review is still required to confirm absence."
+          },
+          {
+            "id": "c",
+            "text": "Trill",
+            "conceptId": "MC-0174",
+            "editorialRationale": "Library assigns this recording to the target concept."
+          },
+          {
+            "id": "d",
+            "text": "Inverted pedal",
+            "conceptId": "MC-0166",
+            "editorialRationale": "Different concept at the target qualification or earlier; known overlapping terms and recording tags excluded. Listening review is still required to confirm absence."
+          }
+        ],
+        "answer": {
+          "correctOptionIds": [
+            "c"
+          ]
+        },
+        "evidence": [
+          {
+            "kind": "repository",
+            "path": "music-dictionary/music-concepts-data.js",
+            "locator": "/concepts/170/definition",
+            "line": 2515,
+            "sourceSha256": "00b70bbfe9fb16ee092641eec0e2ac767f2cf19f96bfdb1163af6a7c69126ba5",
+            "supportingText": "A rapid repeated alternation between a main note and the note immediately above it in the scale. It is an ornament indicated by tr., a wavy line or both. A trill is often used to signal the end of a concerto cadenza.",
+            "verification": "Checked against current local Dictionary wording and its short definition. No audio recording was auditioned; not independently certified."
+          },
+          {
+            "kind": "repository",
+            "path": "audio-concept-library-data.json",
+            "locator": "03. National 5/02. Melody and Harmony/Trill/01. Ludwig van Beethoven - Waldstein Sonata - III - Trill.m4a",
+            "supportingText": "Trill · Ludwig van Beethoven - Waldstein Sonata - III - Trill",
+            "verification": "Copied byte-for-byte from the synced library; SHA-256 and local playback checked separately. Library assignment retained; full teacher listening review pending."
+          }
+        ],
+        "media": {
+          "kind": "audio",
+          "src": "./audio/concept-library/03.%20National%205/02.%20Melody%20and%20Harmony/Trill/01.%20Ludwig%20van%20Beethoven%20-%20Waldstein%20Sonata%20-%20III%20-%20Trill.m4a",
+          "recording": "Ludwig van Beethoven - Waldstein Sonata - III - Trill",
+          "duration": 14.025,
+          "sha256": "27743924b970a9050d1f978a92fe82d6ebeb43a13f2c1e9c7907a97ce8c4f868",
+          "libraryPath": "03. National 5/02. Melody and Harmony/Trill/01. Ludwig van Beethoven - Waldstein Sonata - III - Trill.m4a"
+        }
+      },
+      "sourceMetadataOnly": true,
+      "userRequestedAudioReplacement": true,
+      "previousFieldHashes": {
+        "media": "2309e1731a4731649b484e4eaade05927436210384ab9939bd91c56ed806b644",
+        "factGroupId": "7b113dd6eec517275d3e116e3b254898205dc69a817493304cc041eab5526f3a",
+        "evidence": "e9a6bfc34f38fe34c910c0f8c5cb0a6844a1dbe6b9a7e23a41a4c9278bee49e8"
+      }
+    },
+    {
+      "id": "AQ-N5-MC0174-01",
+      "from": "04f6851a3304d89cca4ce098b7a5a5098046e2c8a6c03fd97de85864585d4664",
+      "to": "e903fe27e8a4c5c611cd44c0385da11db5b89379bf85f1dc33268e81b44ec478",
+      "sourceMetadataOnly": true,
+      "previous": {
+        "evidence": [
+          {
+            "kind": "repository",
+            "path": "music-dictionary/music-concepts-data.js",
+            "locator": "/concepts/170/definition",
+            "line": 2515,
+            "sourceSha256": "00b70bbfe9fb16ee092641eec0e2ac767f2cf19f96bfdb1163af6a7c69126ba5",
+            "supportingText": "A rapid repeated alternation between a main note and the note immediately above it in the scale. It is an ornament indicated by tr., a wavy line or both. A trill is often used to signal the end of a concerto cadenza.",
+            "verification": "Checked against current local Dictionary wording and its short definition. No audio recording was auditioned; not independently certified."
+          },
+          {
+            "kind": "repository",
+            "path": "audio-concept-library-data.json",
+            "locator": "03. National 5/02. Melody and Harmony/Trill/01. Ludwig van Beethoven - Waldstein Sonata - III - Trill.m4a",
+            "supportingText": "Trill · Ludwig van Beethoven - Waldstein Sonata - III - Trill",
+            "verification": "Copied byte-for-byte from the synced library; SHA-256 and local playback checked separately. Library assignment retained; full teacher listening review pending."
+          }
+        ],
+        "media": {
+          "kind": "audio",
+          "src": "./audio/concept-library/03.%20National%205/02.%20Melody%20and%20Harmony/Trill/01.%20Ludwig%20van%20Beethoven%20-%20Waldstein%20Sonata%20-%20III%20-%20Trill.m4a",
+          "recording": "Ludwig van Beethoven - Waldstein Sonata - III - Trill",
+          "duration": 14.025,
+          "sha256": "27743924b970a9050d1f978a92fe82d6ebeb43a13f2c1e9c7907a97ce8c4f868",
+          "libraryPath": "03. National 5/02. Melody and Harmony/Trill/01. Ludwig van Beethoven - Waldstein Sonata - III - Trill.m4a"
+        }
+      },
+      "userRequestedAudioReplacement": true,
+      "previousFieldHashes": {
+        "media": "2309e1731a4731649b484e4eaade05927436210384ab9939bd91c56ed806b644",
+        "factGroupId": "7b113dd6eec517275d3e116e3b254898205dc69a817493304cc041eab5526f3a",
+        "evidence": "e9a6bfc34f38fe34c910c0f8c5cb0a6844a1dbe6b9a7e23a41a4c9278bee49e8"
+      }
+    },
+    {
+      "id": "AQ-N5-MC0174-01",
+      "from": "c5129d76e10649bf581f4fdcc2faedbe115546d6c83c1a9f8efdde334c900cb4",
+      "to": "e903fe27e8a4c5c611cd44c0385da11db5b89379bf85f1dc33268e81b44ec478",
+      "sourceMetadataOnly": true,
+      "previous": {
+        "evidence": [
+          {
+            "kind": "repository",
+            "path": "music-dictionary/music-concepts-data.js",
+            "locator": "/concepts/169/definition",
+            "line": 2515,
+            "sourceSha256": "abf4e88201394afb0c40982d754e2d5a6f252081975133f6356736c4cac99855",
+            "supportingText": "A rapid repeated alternation between a main note and the note immediately above it in the scale. It is an ornament indicated by tr., a wavy line or both. A trill is often used to signal the end of a concerto cadenza.",
+            "verification": "Checked against current local Dictionary wording and its short definition. No audio recording was auditioned; not independently certified."
+          },
+          {
+            "kind": "repository",
+            "path": "audio-concept-library-data.json",
+            "locator": "03. National 5/02. Melody and Harmony/Trill/01. Ludwig van Beethoven - Waldstein Sonata - III - Trill.m4a",
+            "supportingText": "Trill · Ludwig van Beethoven - Waldstein Sonata - III - Trill",
+            "verification": "Copied byte-for-byte from the synced library; SHA-256 and local playback checked separately. Library assignment retained; full teacher listening review pending."
+          }
+        ]
+      },
+      "userRequestedAudioReplacement": true,
+      "previousFieldHashes": {
+        "media": "2309e1731a4731649b484e4eaade05927436210384ab9939bd91c56ed806b644",
+        "factGroupId": "7b113dd6eec517275d3e116e3b254898205dc69a817493304cc041eab5526f3a",
+        "evidence": "e9a6bfc34f38fe34c910c0f8c5cb0a6844a1dbe6b9a7e23a41a4c9278bee49e8"
+      }
+    },
+    {
+      "id": "AQ-N5-MC0174-01",
+      "from": "648af4afd75fb0b43a00261c2cc830df2760a447f3674c1d893ae51ebf8c3df3",
+      "to": "e903fe27e8a4c5c611cd44c0385da11db5b89379bf85f1dc33268e81b44ec478",
+      "previous": {
+        "prompt": "Listen to this excerpt and tick one box to identify the ornament.",
+        "feedback": "A trill rapidly alternates a main note with the neighbouring note above.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Grace note",
+            "conceptId": "MC-0164",
+            "editorialRationale": "Different concept at the target qualification or earlier; known overlapping terms and recording tags excluded. Listening review is still required to confirm absence."
+          },
+          {
+            "id": "b",
+            "text": "Imperfect cadence",
+            "conceptId": "MC-0165",
+            "editorialRationale": "Different concept at the target qualification or earlier; known overlapping terms and recording tags excluded. Listening review is still required to confirm absence."
+          },
+          {
+            "id": "c",
+            "text": "Trill",
+            "conceptId": "MC-0174",
+            "editorialRationale": "Library assigns this recording to the target concept."
+          },
+          {
+            "id": "d",
+            "text": "Inverted pedal",
+            "conceptId": "MC-0166",
+            "editorialRationale": "Different concept at the target qualification or earlier; known overlapping terms and recording tags excluded. Listening review is still required to confirm absence."
+          }
+        ],
+        "answer": {
+          "correctOptionIds": [
+            "c"
+          ]
+        }
+      },
+      "previousFieldHashes": {
+        "media": "2309e1731a4731649b484e4eaade05927436210384ab9939bd91c56ed806b644",
+        "factGroupId": "7b113dd6eec517275d3e116e3b254898205dc69a817493304cc041eab5526f3a",
+        "evidence": "b4883fda12050306a9a742d948b9dd5eecffc48ec87b0ddc046ee204022f167e"
+      },
+      "userRequestedAudioReplacement": true
+    },
+    {
+      "id": "AQ-N5-MC0174-01",
+      "from": "fd3af413b91f0bbbd732765396b16a9d66d1a85ae15b1f509e559bb4681b6537",
+      "to": "e903fe27e8a4c5c611cd44c0385da11db5b89379bf85f1dc33268e81b44ec478",
+      "previous": {
+        "prompt": "Listen to this excerpt and tick one box to identify what you hear.",
+        "feedback": "A trill rapidly alternates a main note with the neighbouring note above.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Grace note",
+            "conceptId": "MC-0164",
+            "editorialRationale": "Different concept at the target qualification or earlier; known overlapping terms and recording tags excluded. Listening review is still required to confirm absence."
+          },
+          {
+            "id": "b",
+            "text": "Imperfect cadence",
+            "conceptId": "MC-0165",
+            "editorialRationale": "Different concept at the target qualification or earlier; known overlapping terms and recording tags excluded. Listening review is still required to confirm absence."
+          },
+          {
+            "id": "c",
+            "text": "Trill",
+            "conceptId": "MC-0174",
+            "editorialRationale": "Library assigns this recording to the target concept."
+          },
+          {
+            "id": "d",
+            "text": "Inverted pedal",
+            "conceptId": "MC-0166",
+            "editorialRationale": "Different concept at the target qualification or earlier; known overlapping terms and recording tags excluded. Listening review is still required to confirm absence."
+          }
+        ],
+        "answer": {
+          "correctOptionIds": [
+            "c"
+          ]
+        }
+      },
+      "previousFieldHashes": {
+        "media": "2309e1731a4731649b484e4eaade05927436210384ab9939bd91c56ed806b644",
+        "factGroupId": "7b113dd6eec517275d3e116e3b254898205dc69a817493304cc041eab5526f3a",
+        "evidence": "b4883fda12050306a9a742d948b9dd5eecffc48ec87b0ddc046ee204022f167e"
+      },
+      "userRequestedAudioReplacement": true
+    },
+    {
+      "id": "AQ-N5-MC0174-01",
+      "from": "9bb879a9025efa4f38e079c1aa81a46a6fb59b2a0e73bb847bce3549f2e17239",
+      "to": "e903fe27e8a4c5c611cd44c0385da11db5b89379bf85f1dc33268e81b44ec478",
+      "sourceMetadataOnly": true,
+      "teacherAuthorizedCorrection": true,
+      "previousFieldHashes": {
+        "media": "2309e1731a4731649b484e4eaade05927436210384ab9939bd91c56ed806b644",
+        "factGroupId": "7b113dd6eec517275d3e116e3b254898205dc69a817493304cc041eab5526f3a",
+        "evidence": "c4b7aa9dd9cd7647c68f8ff9eef21d7ded5a628e9f01bf232ecea543b7b5a579"
+      },
+      "previous": {},
+      "userRequestedAudioReplacement": true
+    },
+    {
+      "id": "AQ-N5-MC0174-01",
+      "from": "251aa445b4128e65ea61e2657cd4ed327b09aa04429a632e058f8288a834d9bc",
+      "to": "e903fe27e8a4c5c611cd44c0385da11db5b89379bf85f1dc33268e81b44ec478",
+      "sourceMetadataOnly": true,
+      "previous": {},
+      "previousFieldHashes": {
+        "media": "2309e1731a4731649b484e4eaade05927436210384ab9939bd91c56ed806b644",
+        "factGroupId": "7b113dd6eec517275d3e116e3b254898205dc69a817493304cc041eab5526f3a",
+        "evidence": "9754c00e201294282524a593dbf78de6d5f891f8904a59fcfb917d47fa8bd22d"
+      },
+      "userRequestedAudioReplacement": true
+    },
+    {
+      "id": "AQ-N5-MC0174-01",
+      "from": "8b10bc430457b444c07dc77ba03d84547e85a8e81c4e1a231b7c46b04e368a8f",
+      "to": "e903fe27e8a4c5c611cd44c0385da11db5b89379bf85f1dc33268e81b44ec478",
+      "sourceMetadataOnly": true,
+      "previous": {},
+      "previousFieldHashes": {
+        "media": "2309e1731a4731649b484e4eaade05927436210384ab9939bd91c56ed806b644",
+        "factGroupId": "7b113dd6eec517275d3e116e3b254898205dc69a817493304cc041eab5526f3a",
+        "evidence": "e55c6cdcb58f57be44f901ae13ca07271f03411eff84660123fbd950f29a9f9a"
+      },
+      "userRequestedAudioReplacement": true
+    },
+    {
+      "id": "AQ-N5-MC0174-01",
+      "from": "c7bf5eff23f742e431dec1ce40da41100d7f532a16750114da6c47923fb29ffe",
+      "to": "e903fe27e8a4c5c611cd44c0385da11db5b89379bf85f1dc33268e81b44ec478",
+      "sourceMetadataOnly": true,
+      "previous": {},
+      "previousFieldHashes": {
+        "media": "2309e1731a4731649b484e4eaade05927436210384ab9939bd91c56ed806b644",
+        "factGroupId": "7b113dd6eec517275d3e116e3b254898205dc69a817493304cc041eab5526f3a",
+        "evidence": "b4883fda12050306a9a742d948b9dd5eecffc48ec87b0ddc046ee204022f167e"
+      },
+      "userRequestedAudioReplacement": true
+    },
+    {
+      "id": "AQ-N5-MC0174-01",
+      "from": "4a5a8ad8ab0e09d817af775d55f735ac09a587efc77665fa35c0aedd056aa348",
+      "to": "e903fe27e8a4c5c611cd44c0385da11db5b89379bf85f1dc33268e81b44ec478",
+      "sourceMetadataOnly": true,
+      "previous": {},
+      "previousFieldHashes": {
+        "media": "2309e1731a4731649b484e4eaade05927436210384ab9939bd91c56ed806b644",
+        "factGroupId": "7b113dd6eec517275d3e116e3b254898205dc69a817493304cc041eab5526f3a",
+        "evidence": "e9a6bfc34f38fe34c910c0f8c5cb0a6844a1dbe6b9a7e23a41a4c9278bee49e8"
+      }
+    },
+    {
+      "id": "AQ-N3-MC0046-03",
+      "from": "0cbf150155b46b3e4ee3c1269ab24bb71ec66c334c8d81e22bac4e7e0b21c20e",
+      "to": "4b9dce91f552bfb7d9eeacc1d7969a906c82dd5b06d0bb580983e980d523caec",
+      "previous": {
+        "prompt": "Listen to this excerpt and tick one box to identify how the instrument is played.",
+        "feedback": "Bowing moves a bow across the strings to make a sound.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Blowing",
+            "conceptId": "MC-0053",
+            "editorialRationale": "Different concept at the target qualification or earlier; known overlapping terms and recording tags excluded. Listening review is still required to confirm absence."
+          },
+          {
+            "id": "b",
+            "text": "Strumming",
+            "conceptId": "MC-0064",
+            "editorialRationale": "Different concept at the target qualification or earlier; known overlapping terms and recording tags excluded. Listening review is still required to confirm absence."
+          },
+          {
+            "id": "c",
+            "text": "Bowing",
+            "conceptId": "MC-0046",
+            "editorialRationale": "Library assigns this recording to the target concept."
+          },
+          {
+            "id": "d",
+            "text": "Striking / hitting",
+            "conceptId": "MC-0062",
+            "editorialRationale": "Different concept at the target qualification or earlier; known overlapping terms and recording tags excluded. Listening review is still required to confirm absence."
+          }
+        ],
+        "answer": {
+          "correctOptionIds": [
+            "c"
+          ]
+        }
+      }
+    },
+    {
+      "id": "AQ-N5-MC0148-03",
+      "from": "a9fa6eb4949eb6a695d4fae06323fea1ae6378ee4fdf8f22133a1f92556d07a2",
+      "to": "9a17135abd2b55184cc9bfade88cb5ff73adee74ca1f6d2fb3b6aa09ba6aecfc",
+      "previous": {
+        "prompt": "Listen to this excerpt and tick one box to identify the period the music is from.",
+        "feedback": "Classical: A style from about 1750 to 1810, often with clear melodies and balanced musical phrases.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Baroque",
+            "conceptId": "MC-0070",
+            "editorialRationale": "Related musical category at this level or earlier; recording tags and compatible concepts excluded."
+          },
+          {
+            "id": "b",
+            "text": "Gospel",
+            "conceptId": "MC-0150",
+            "editorialRationale": "Different concept at the target qualification or earlier; known overlapping terms and recording tags excluded. Listening review is still required to confirm absence."
+          },
+          {
+            "id": "c",
+            "text": "Romantic",
+            "conceptId": "MC-0149",
+            "editorialRationale": "Different concept at the target qualification or earlier; known overlapping terms and recording tags excluded. Listening review is still required to confirm absence."
+          },
+          {
+            "id": "d",
+            "text": "Classical",
+            "conceptId": "MC-0148",
+            "editorialRationale": "Library assigns this recording to the target concept."
+          }
+        ],
+        "answer": {
+          "correctOptionIds": [
+            "d"
+          ]
+        }
+      }
+    },
+    {
+      "id": "AQ-N4-MC0072-02",
+      "from": "46c621b1fd6fd8c54ac8db65e08834b1089ac49c110c4fbfb95685c5cfefa814",
+      "to": "b8d8453b3a3aecbe8ec00cfd5ea8e9937dad08fa142fb735a5d63abba97642be",
+      "previous": {
+        "prompt": "Listen to this excerpt and name the style.",
+        "feedback": "Mouth music: Singing quick sounds or words to make a Scottish dance melody.",
+        "options": null,
+        "answer": {
+          "canonical": "Mouth music",
+          "acceptedVariants": [
+            "Mouth music",
+            "Mouth-music",
+            "Puirt a beul",
+            "Mouthmusic"
+          ],
+          "matching": {
+            "caseSensitive": false,
+            "trim": true,
+            "collapseWhitespace": true,
+            "ignoreTerminalSentencePunctuation": true,
+            "fuzzyMatching": false
+          },
+          "explicitlyRejected": []
+        }
+      }
+    },
+    {
+      "id": "AQ-N4-MC0129-03",
+      "from": "cc1e3b5586f7f46fec7e9cdd2e62f224c228e83de692d7baf14244c3529b5f6d",
+      "to": "da0f31bb5afd53b7848499bc79984a6b34de825af922fd3f5c1bfe83dffb5e50",
+      "previous": {
+        "prompt": "Listen to this excerpt and tick one box to identify what you hear. This is the English meaning of con sordino and describes the sound made when a performer uses a device to soften or alter the sound of their instrument.",
+        "feedback": "A mute softens or changes an instrument’s tone.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Distortion",
+            "conceptId": "MC-0122",
+            "editorialRationale": "Related alternatives preferred at the question’s own level; earlier-level concepts used when needed. Compatible recording tags and aliases excluded; listening confirmation remains required."
+          },
+          {
+            "id": "b",
+            "text": "Strumming",
+            "conceptId": "MC-0064",
+            "editorialRationale": "Related alternatives preferred at the question’s own level; earlier-level concepts used when needed. Compatible recording tags and aliases excluded; listening confirmation remains required."
+          },
+          {
+            "id": "c",
+            "text": "Muted",
+            "conceptId": "MC-0129",
+            "editorialRationale": "Library assigns this recording to the target concept."
+          },
+          {
+            "id": "d",
+            "text": "Legato",
+            "conceptId": "MC-0053",
+            "editorialRationale": "Related alternatives preferred at the question’s own level; earlier-level concepts used when needed. Compatible recording tags and aliases excluded; listening confirmation remains required."
+          }
+        ],
+        "answer": {
+          "correctOptionIds": [
+            "c"
+          ]
+        }
+      }
+    },
+    {
+      "id": "AQ-N5-MC0149-02",
+      "from": "b5b4e58b2380a5694765ef335be154eb4612d6d54f8ec22c2595186b84c2f7e3",
+      "to": "f556088c5edff3687b64751dcbafbc10683996bc8c4cf9d6b40eb0812fa1076e",
+      "previous": {
+        "prompt": "Listen to this excerpt and name the style.",
+        "feedback": "Gaelic psalm: A religious song in Gaelic, led by one singer and answered by the group.",
+        "options": null,
+        "answer": {
+          "canonical": "Gaelic psalm",
+          "acceptedVariants": [
+            "Gaelic psalm",
+            "Gaelic psalms",
+            "Gaelic psalm singing",
+            "Gaelic psalm song",
+            "Gaelic salm",
+            "Gaelic psalm-singing",
+            "Gaelic psalming",
+            "Gaelic psalmsinging"
+          ],
+          "matching": {
+            "caseSensitive": false,
+            "trim": true,
+            "collapseWhitespace": true,
+            "ignoreTerminalSentencePunctuation": true,
+            "fuzzyMatching": false
+          },
+          "explicitlyRejected": []
+        }
+      }
+    },
+    {
+      "id": "AQ-N5-MC0200-01",
+      "from": "6031629ec0f4bb36f0c88d292c177ee1b166c96dc72056df3345cdb3be820f85",
+      "to": "f84562b8c3abefe9ead51a5eafe0deb532c2fa7733c7b574ffd5aa4480e3a4f0",
+      "previous": {
+        "prompt": "Listen to this excerpt and tick one box to identify what you hear.",
+        "feedback": "Con sordino means with a mute. The mute changes or softens the instrument’s tone.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Reverb",
+            "conceptId": "MC-0208",
+            "editorialRationale": "Related alternatives preferred at the question’s own level; earlier-level concepts used when needed. Compatible recording tags and aliases excluded; listening confirmation remains required."
+          },
+          {
+            "id": "b",
+            "text": "Con sordino",
+            "conceptId": "MC-0200",
+            "editorialRationale": "Library assigns this recording to the target concept."
+          },
+          {
+            "id": "c",
+            "text": "Distortion",
+            "conceptId": "MC-0122",
+            "editorialRationale": "Related alternatives preferred at the question’s own level; earlier-level concepts used when needed. Compatible recording tags and aliases excluded; listening confirmation remains required."
+          },
+          {
+            "id": "d",
+            "text": "Flutter-tonguing",
+            "conceptId": "MC-0201",
+            "editorialRationale": "Related alternatives preferred at the question’s own level; earlier-level concepts used when needed. Compatible recording tags and aliases excluded; listening confirmation remains required."
+          }
+        ],
+        "answer": {
+          "correctOptionIds": [
+            "b"
+          ]
+        }
+      }
+    },
+    {
+      "id": "AQ-N5-MC0201-02",
+      "from": "d26be39f1ea74fbe9077e8dd2e9724347e3def5c972d8d0bf370563e328b4a03",
+      "to": "0c11fb2a140c5537e774a952056e524ffc71e006aebcbff2f78b8c75f768edb4",
+      "previous": {
+        "prompt": "Listen to this excerpt and name the playing technique.",
+        "feedback": "Flutter-tonguing gives a held wind note a rapid fluttering or growling sound.",
+        "options": null,
+        "answer": {
+          "canonical": "Flutter-tonguing",
+          "acceptedVariants": [
+            "Flutter-tonguing",
+            "Flutter tonguing",
+            "Fluttertonguing",
+            "Flutter tongue",
+            "Flutter-tongue",
+            "Flutter-tonguing technique",
+            "Flutter tounging",
+            "Flutter tonging",
+            "Fluttertongue",
+            "Flutter tonguing technique",
+            "Fluttertonguing technique"
+          ],
+          "matching": {
+            "caseSensitive": false,
+            "trim": true,
+            "collapseWhitespace": true,
+            "ignoreTerminalSentencePunctuation": true,
+            "fuzzyMatching": false
+          },
+          "explicitlyRejected": []
+        }
+      }
+    },
+    {
+      "id": "AQ-N5-MC0207-03",
+      "from": "b2ea3ec9d890e00f87411efacb7316afc383bb517cd76e36af7c812e5ec713ca",
+      "to": "d7a71cd24ab3a29db6bffda9b4ec716f107086658c23427a1182fbc60556fc3e",
+      "previous": {
+        "prompt": "Listen to this excerpt and tick one box to identify the playing technique.",
+        "feedback": "Pizzicato means plucking the strings instead of using the bow.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Arco",
+            "conceptId": "MC-0170",
+            "editorialRationale": "N4 teacher-review adaptation: musically related alternatives take priority; own-level terms preferred only within that task, with earlier-level terms when needed. Known overlaps and equivalent distractors excluded."
+          },
+          {
+            "id": "b",
+            "text": "Glissando",
+            "conceptId": "MC-0163",
+            "editorialRationale": "N4 teacher-review adaptation: musically related alternatives take priority; own-level terms preferred only within that task, with earlier-level terms when needed. Known overlaps and equivalent distractors excluded."
+          },
+          {
+            "id": "c",
+            "text": "Pizzicato",
+            "conceptId": "MC-0207",
+            "editorialRationale": "Library assigns this recording to the target concept."
+          },
+          {
+            "id": "d",
+            "text": "Legato",
+            "conceptId": "MC-0053",
+            "editorialRationale": "N4 teacher-review adaptation: musically related alternatives take priority; own-level terms preferred only within that task, with earlier-level terms when needed. Known overlaps and equivalent distractors excluded."
+          }
+        ],
+        "answer": {
+          "correctOptionIds": [
+            "c"
+          ]
+        }
       }
     }
   ],

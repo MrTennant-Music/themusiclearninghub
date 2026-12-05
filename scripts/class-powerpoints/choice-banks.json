@@ -1,0 +1,75 @@
+{
+  "ah-classical-and-romantic-music": {
+    "616": {"options": ["America", "England", "Scotland", "Spain"], "answers": {"0": "England", "1": "Spain", "2": "America", "3": "Scotland"}}
+  },
+  "ah-renaissance-and-baroque-music": {
+    "879": {"options": ["Motet", "Anthem", "Madrigal", "Ballett", "Ayre"], "answers": {"0": "Ballett", "1": "Ayre", "2": "Motet", "3": "Madrigal", "4": "Anthem", "5": "Motet", "6": "Ayre", "7": "Ballett"}},
+    "966": {"options": ["Pavan", "Galliard"], "answers": {"0": "Galliard", "1": "Galliard", "2": "Pavan", "3": "Galliard", "4": "Pavan"}}
+  },
+  "h-20th-century-music": {
+    "755": {"options": ["3 against 2", "Irregular time signatures", "Augmentation", "Diminution"], "answers": {"0": "3 against 2", "1": "Augmentation", "2": "Irregular time signatures", "3": "Diminution", "4": "3 against 2", "5": "Irregular time signatures"}},
+    "758": {"options": ["Arco", "Pizzicato", "Rolls", "Glissando", "Con sordino", "Flutter-tonguing", "Harmonics", "Tremolando"], "answers": {"0": "Harmonics", "1": "Pizzicato", "2": "Tremolando", "3": "Rolls", "4": "Arco", "5": "Con sordino", "6": "Harmonics", "7": "Flutter-tonguing", "8": "Glissando", "9": "Tremolando"}},
+    "781": {"options": ["Impressionist", "Musique concrète", "Soul music", "Jazz funk"], "answers": {"0": "Musique concrète", "1": "Jazz funk", "2": "Impressionist", "3": "Musique concrète", "4": "Soul music", "5": "Jazz funk", "6": "Impressionist", "7": "Soul music"}},
+    "784": {"options": ["Time changes", "Triplets"], "answers": {"0": "Triplets", "1": "Time changes", "2": "Time changes", "3": "Triplets"}}
+  },
+  "h-baroque-and-early-music": {
+    "402": {"options": ["Plainchant", "Mass"], "answers": {"0": "Plainchant", "1": "Mass", "2": "Mass", "3": "Plainchant", "4": "Mass", "5": "Plainchant"}},
+    "651": {"options": ["Trill", "Mordent", "Acciaccatura"], "answers": {"0": "Trill", "1": "Mordent", "2": "Trill", "3": "Acciaccatura", "4": "Acciaccatura", "5": "Mordent", "6": "Mordent", "7": "Acciaccatura"}},
+    "655": {"options": ["Passacaglia", "Basso continuo", "Walking bass", "Alberti bass"], "answers": {"0": "Basso continuo", "1": "Walking bass", "2": "Passacaglia", "3": "Alberti bass", "4": "Passacaglia", "5": "Basso continuo"}}
+  },
+  "h-classical-and-romantic-music": {
+    "668": {"options": ["Perfect", "Imperfect", "Plagal", "Interrupted"], "answers": {"0": "Perfect", "1": "Plagal", "2": "Imperfect", "3": "Interrupted", "4": "Perfect", "5": "Interrupted", "6": "Plagal", "7": "Imperfect"}},
+    "670": {"options": ["Yes", "No"], "answers": {"0": "Yes", "1": "Yes", "2": "No"}},
+    "678": {"options": ["Major", "Pentatonic", "Chromatic", "Whole-tone"], "answers": {"0": "Major", "1": "Whole-tone", "2": "Chromatic", "3": "Major", "4": "Pentatonic", "5": "Chromatic", "6": "Whole-tone", "7": "Pentatonic"}},
+    "737": {"options": ["Baroque", "Classical", "Romantic"], "answers": {"0": "Baroque", "1": "Classical", "2": "Romantic", "3": "Classical", "4": "Baroque", "5": "Romantic", "6": "Baroque", "7": "Romantic"}},
+    "788": {"options": ["Harmonic minor scale", "Melodic minor scale"], "answers": {"0": "Melodic minor scale", "1": "Harmonic minor scale", "2": "Harmonic minor scale", "3": "Melodic minor scale"}},
+    "793": {"options": ["Modulation to relative major", "Modulation to relative minor", "No modulation"], "answers": {"0": "Modulation to relative major", "1": "Modulation to relative minor", "2": "No modulation", "3": "Modulation to relative major", "4": "Modulation to relative minor", "5": "Modulation to relative major"}}
+  },
+  "n5-elements-of-music": {
+    "400": {"options": ["Perfect", "Imperfect"], "answers": {"0": "Perfect", "1": "Imperfect", "2": "Imperfect", "3": "Perfect", "4": "Perfect", "5": "Imperfect", "6": "Perfect", "7": "Imperfect"}},
+    "401": {"options": ["Trill", "Grace note"], "answers": {"0": "Trill", "1": "Trill", "2": "Grace note", "3": "Trill", "4": "Grace note"}},
+    "407": {"options": ["Major", "Minor"], "answers": {"0": "Minor", "1": "Major", "2": "Major", "3": "Minor", "4": "Minor", "5": "Minor", "6": "Major", "7": "Major"}},
+    "625": {"options": ["Binary", "Ternary", "Rondo", "Theme and variation"], "answers": {"0": "Binary", "1": "Rondo", "2": "Binary", "3": "Ternary", "4": "Theme and variation"}},
+    "646": {"options": ["Accelerando", "Rallentando"], "answers": {"0": "Rallentando", "1": "Accelerando", "2": "Rallentando", "3": "Accelerando", "4": "Accelerando", "5": "Rallentando"}},
+    "722": {"options": ["2 beats per bar", "3 beats per bar", "4 beats per bar"], "answers": {"0": "2 beats per bar", "1": "3 beats per bar", "2": "4 beats per bar", "3": "3 beats per bar", "4": "2 beats per bar"}},
+    "728": {"options": ["Major", "Minor", "Pentatonic", "Chromatic", "Whole-tone"], "answers": {"0": "Major", "1": "Whole-tone", "2": "Pentatonic", "3": "Chromatic", "4": "Minor"}},
+    "732": {"options": ["Yes", "No"], "answers": {"0": "No", "1": "Yes", "2": "No", "3": "No", "4": "Yes", "5": "Yes"}},
+    "734": {"options": ["Pedal", "Inverted pedal", "No pedal"], "answers": {"0": "Pedal", "1": "No pedal", "2": "Inverted pedal", "3": "Inverted pedal", "4": "No pedal", "5": "Pedal", "6": "Pedal", "7": "Inverted pedal"}}
+  },
+  "n5-history-of-music": {
+    "408": {"options": ["Imitation", "Sequence", "Trill"], "answers": {"0": "Imitation", "1": "Sequence", "2": "Trill", "3": "Trill", "4": "Imitation", "5": "Sequence"}},
+    "737": {"options": ["Baroque", "Classical", "Romantic"], "answers": {"0": "Baroque", "1": "Classical", "2": "Romantic", "3": "Classical", "4": "Baroque", "5": "Romantic", "6": "Baroque", "7": "Romantic"}},
+    "758": {"options": ["Walking bass", "Alberti bass", "Ground bass"], "answers": {"0": "Ground bass", "1": "Alberti bass", "2": "Ground bass", "3": "Walking bass", "4": "Alberti bass", "5": "Walking bass"}}
+  },
+  "n5-instruments-of-the-orchestra": {
+    "270": {"options": ["Strings", "Woodwind", "Brass", "Percussion"], "answers": {"0": "Brass", "1": "Percussion", "2": "Strings", "3": "Woodwind", "4": "Strings", "5": "Percussion", "6": "Brass", "7": "Woodwind"}},
+    "402": {"options": ["Arco", "Pizzicato", "Rolls", "Glissando", "Con sordino", "Flutter-tonguing"], "answers": {"0": "Pizzicato", "1": "Rolls", "2": "Flutter-tonguing", "3": "Glissando", "4": "Arco", "5": "Con sordino", "6": "Rolls", "7": "Arco", "8": "Pizzicato", "9": "Flutter-tonguing"}},
+    "409": {"options": ["Trumpet", "French horn", "Trombone", "Tuba"], "answers": {"0": "Trumpet", "1": "Trombone", "2": "French horn", "3": "Tuba", "4": "Trumpet", "5": "Trombone", "6": "Tuba", "7": "Trumpet"}},
+    "524": {"options": ["Orchestra", "Wind band", "Brass band"], "answers": {"0": "Orchestra", "1": "Brass band", "2": "Wind band", "3": "Wind band", "4": "Brass band"}},
+    "573": {"options": ["Violin", "Viola", "Cello", "Double bass", "Harp"], "answers": {"0": "Violin", "1": "Viola", "2": "Cello", "3": "Harp", "4": "Double bass", "5": "Double bass", "6": "Cello", "7": "Violin"}},
+    "591": {"options": ["Piccolo", "Flute", "Oboe", "Clarinet", "Bassoon"], "answers": {"0": "Flute", "1": "Oboe", "2": "Clarinet", "3": "Bassoon", "4": "Clarinet", "5": "Piccolo", "6": "Bassoon", "7": "Oboe"}}
+  },
+  "n5-jazz-and-popular-music": {
+    "334": {"options": ["Jazz", "Blues", "Ragtime", "Swing"], "answers": {"0": "Blues", "1": "Ragtime", "2": "Jazz", "3": "Ragtime", "4": "Blues", "5": "Swing", "6": "Swing", "7": "Jazz", "8": "Ragtime", "9": "Blues"}},
+    "618": {"options": ["Gospel", "Musical", "Rock ‘n’ roll", "Rock", "Pop", "Rapping"], "answers": {"0": "Rock", "1": "Rock ‘n’ roll", "2": "Pop", "3": "Rapping", "4": "Rock ‘n’ roll", "5": "Gospel", "6": "Pop", "7": "Rock", "8": "Musical", "9": "Gospel"}}
+  },
+  "n5-scottish-music": {
+    "402": {"options": ["Accordion", "Bodhran", "Bagpipes", "Clarsach", "Fiddle"], "answers": {"0": "Bagpipes", "1": "Clarsach", "2": "Bodhran", "3": "Bagpipes", "4": "Clarsach", "5": "Fiddle", "6": "Accordion", "7": "Bodhran", "8": "Fiddle", "9": "Clarsach"}},
+    "405": {"options": ["Scottish dance band", "Folk group", "Celtic rock"], "answers": {"0": "Folk group", "1": "Celtic rock", "2": "Scottish dance band", "3": "Folk group", "4": "Scottish dance band", "5": "Celtic rock", "6": "Folk group", "7": "Scottish dance band"}},
+    "416": {"options": ["Waltz", "March", "Strathspey", "Reel", "Jig"], "answers": {"0": "Waltz", "1": "Reel", "2": "Strathspey", "3": "Jig", "4": "March", "5": "Strathspey", "6": "Jig", "7": "March", "8": "Waltz", "9": "Reel"}},
+    "434": {"options": ["Waulking song", "Bothy ballad", "Scots ballad", "Mouth music", "Gaelic psalm"], "answers": {"0": "Waulking song", "1": "Mouth music", "2": "Scots ballad", "3": "Bothy ballad", "4": "Gaelic psalm", "5": "Scots ballad", "6": "Mouth music", "7": "Waulking song", "8": "Bothy ballad", "9": "Waulking song"}},
+    "490": {"options": ["Waltz", "March", "Strathspey"], "answers": {"0": "Waltz", "1": "March", "2": "Strathspey", "3": "Strathspey", "4": "March", "5": "Waltz"}},
+    "492": {"options": ["Reel", "Jig"], "answers": {"0": "Jig", "1": "Jig", "2": "Reel", "3": "Jig", "4": "Reel", "5": "Reel"}},
+    "655": {"options": ["Simple time", "Compound time"], "answers": {"0": "Compound time", "1": "Simple time", "2": "Simple time", "3": "Compound time", "4": "Simple time", "5": "Compound time", "6": "Compound time", "7": "Simple time"}}
+  },
+  "n5-vocal-music": {
+    "281": {"options": ["Soprano", "Alto", "Tenor", "Bass"], "answers": {"0": "Tenor", "1": "Soprano", "2": "Bass", "3": "Soprano", "4": "Alto", "5": "Soprano", "6": "Tenor", "7": "Bass", "8": "Soprano", "9": "Alto"}},
+    "509": {"options": ["Soprano", "Mezzo-soprano", "Alto", "Tenor", "Baritone", "Bass"], "answers": {"0": "Mezzo-soprano", "1": "Alto", "2": "Baritone", "3": "Tenor", "4": "Baritone"}},
+    "516": {"options": ["Syllabic", "Melismatic"], "answers": {"0": "Melismatic", "1": "Syllabic", "2": "Syllabic", "3": "Melismatic", "4": "Melismatic", "5": "Syllabic", "6": "Syllabic", "7": "Melismatic"}},
+    "523": {"options": ["Homophonic", "Polyphonic"], "answers": {"0": "Polyphonic", "1": "Homophonic", "2": "Homophonic", "3": "Polyphonic", "4": "Homophonic", "5": "Polyphonic", "6": "Polyphonic", "7": "Homophonic"}}
+  },
+  "n5-world-music": {
+    "334": {"options": ["Steel band", "Reggae", "Indian", "Latin American", "African music"], "answers": {"0": "African music", "1": "Indian", "2": "Latin American", "3": "Reggae", "4": "Steel band", "5": "African music", "6": "Steel band", "7": "Indian", "8": "Reggae", "9": "Latin American"}},
+    "443": {"options": ["Sitar", "Tabla", "Pan pipes", "Castanets", "Bongo drums", "Guiro"], "answers": {"0": "Pan pipes", "1": "Tabla", "2": "Castanets", "3": "Guiro", "4": "Tabla", "5": "Sitar", "6": "Bongo drums", "7": "Castanets", "8": "Pan pipes", "9": "Sitar"}}
+  }
+}

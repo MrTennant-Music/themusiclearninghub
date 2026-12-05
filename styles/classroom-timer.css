@@ -13,6 +13,7 @@ body { margin:0; background:#fafaf9; color:#111; }
 .ct-name:hover { border-color:#e7e5e4; }
 .ct-button { display:inline-flex; flex-shrink:0; align-items:center; justify-content:center; gap:8px; height:44px; padding:0 16px; border:1px solid #d6d3d1; border-radius:12px; background:white; color:#111; font-size:14px; font-weight:700; cursor:pointer; }
 .ct-button:hover { background:#f5f5f4; }
+.hub-toolbar-right > .ct-button { font-weight:600; }
 .ct-button:disabled { opacity:.4; cursor:default; }
 .ct-button.ct-icon-button { width:38px; height:38px; padding:0; border-color:transparent; }
 .ct-button.ct-icon-button:hover { border-color:#e7e5e4; }

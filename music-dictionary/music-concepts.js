@@ -64,13 +64,15 @@ function ExamFrequencyControls({exam,setExam,showAll,reports,description,selecte
 function literacyTrendQuery(exam,bands=[]){
  return exam?'&literacyTrends=1&literacyExam='+exam+(bands.length?'&literacyBands='+bands.join(','):''):'';
 }
-function literacyDetailUrl(exam){
+function literacyDetailUrl(exam,trendsAvailable){
  const url=new URL(location.href);
- if(exam){
-  url.searchParams.set('literacyTrends','1');
+ if(!trendsAvailable){
+  for(const key of ['literacyTrends','literacyExam','literacyBands'])url.searchParams.delete(key);
+ }else if(exam){
+  if(url.searchParams.get('literacyTrends')==='0')url.searchParams.delete('literacyTrends');
   url.searchParams.set('literacyExam',exam);
  }else{
-  url.searchParams.delete('literacyTrends');
+  url.searchParams.set('literacyTrends','0');
   url.searchParams.delete('literacyExam');
  }
  return url.href;
@@ -264,8 +266,10 @@ function LiteracyDetail({entry,level,showAll,query,views,setViews,progressContro
   return()=>{document.removeEventListener('keydown',close);document.removeEventListener('pointerdown',close);};
  },[customise]);
  const scope=params.has('level')?keys[D.levels.indexOf(level)]:entry.level;
+ const trendsAvailable=showAll||literacyExamKeys.includes(scope);
+ const showTrendControls=trendsAvailable&&literacyExamKeys.includes(entry.level);
  const bands=readBands('literacyBands');
- const href=item=>literacyUrl(item.id,scope,showAll,query,trends&&exam,bands);
+ const href=item=>literacyUrl(item.id,scope,showAll,query,trends&&exam,bands)+(!escapeEmbed&&trendsAvailable&&!trends?'&literacyTrends=0':'');
  const badge=item=>h('span',{className:'mc-level-badge',title:bank.levelName(item.level),'aria-label':bank.levelName(item.level)},item.level);
  const name=literacyTitle(entry);
  const heading=window.MLHMusicLiteracyCurriculum.headings[entry.category];
@@ -277,12 +281,12 @@ function LiteracyDetail({entry,level,showAll,query,views,setViews,progressContro
  const options=[['definition','Definition'],['image','Image'],['video','Video Explanation'],['related','Related Concepts'],['games','Practice']];
  const showPicture=views.image;
  const showMiniature=entry.picture==='gClef'&&!['pitch','treble-ledger'].includes(entry.topic);
- const returnUrl=tableUrl(D.levels[keys.indexOf(scope)],query,showAll)+'&list=literacy'+literacyTrendQuery(trends&&exam,bands);
+ const returnUrl=tableUrl(D.levels[keys.indexOf(scope)],query,showAll)+'&list=literacy'+literacyTrendQuery(params.get('literacyTrends')==='1'&&trends&&exam,bands);
  React.useEffect(()=>{
-  if(escapeEmbed)return;
-  const url=literacyDetailUrl(trends&&exam);
+  if(escapeEmbed||trendsAvailable&&!showTrendControls)return;
+  const url=literacyDetailUrl(trends&&exam,trendsAvailable);
   if(url!==location.href)history.replaceState(history.state,'',url);
- },[trends,exam]);
+ },[trends,exam,trendsAvailable,showTrendControls]);
  function backToList(){
   if(collectionsReturn){returnToCollection();return;}
   const target=new URL(returnUrl,document.baseURI);
@@ -302,7 +306,7 @@ function LiteracyDetail({entry,level,showAll,query,views,setViews,progressContro
     customise&&h(window.MLH.MenuPanel,{title:'Customise',position:'left-0',variant:'customise',dataMenuPanel:true},
      h('div',{className:'mc-category-options'},h(window.MLH.MenuSubheading,null,'Views'),
       options.map(([key,label])=>h(window.MLH.MenuToggleRow,{key,label,glyph:viewGlyph(key),profileKey:false,checked:views[key]!==false,onChange:()=>setViews(current=>({...current,[key]:current[key]===false}))})),
-      h(window.MLH.MenuToggleRow,{label:'Exam Trends',glyph:viewGlyph('trends'),profileKey:false,checked:trends,onChange:()=>setTrends(!trends)})))),
+      showTrendControls&&h(window.MLH.MenuToggleRow,{label:'Exam Trends',glyph:viewGlyph('trends'),profileKey:false,checked:trends,onChange:()=>setTrends(!trends)})))),
    progressControl,
    adjacent.some(Boolean)&&h('nav',{className:'mc-concept-nav','aria-label':'Concepts in '+heading},
     adjacent.map((item,index)=>item&&h('a',{key:item.id,href:href(item),rel:index?'next':'prev',className:'mc-concept-nav-'+(index?'next':'previous'),
@@ -318,7 +322,7 @@ function LiteracyDetail({entry,level,showAll,query,views,setViews,progressContro
      ?h('div',{className:'mc-literacy-picture'},h(LiteracyScore,{notation:entry.scores[0]}))
      :h(LiteracyPicture,{picture:entry.picture}),h('figcaption',null,name))),
    views.video&&h(ConceptVideo,{concept:{name},lesson:bank.videoFor(entry)}),
-   !escapeEmbed&&trends&&h(ConceptExamTrends,{concept:{id:entry.id,name,level},literacyExam:exam,setLiteracyExam:setExam}),
+   !escapeEmbed&&showTrendControls&&trends&&h(ConceptExamTrends,{concept:{id:entry.id,name,level},literacyExam:exam,setLiteracyExam:setExam}),
    views.related&&h('section',{className:'mc-related-concepts','aria-labelledby':'mc-related-concepts-title'},
     h('h2',{id:'mc-related-concepts-title',className:'mc-section-heading'},viewGlyph('related'),'Related Concepts'),
     h('div',{className:'mc-related-links'},bank.relatedFor(entry).map(item=>h('a',{key:item.id,href:href(item),className:'mc-related-link'},
@@ -373,8 +377,11 @@ function App({initialRun=null,initialNavigation=null}){
  const groupLevel=keys[D.levels.indexOf(level)],levelGroups=revisionGroups.groupsForLevel(groupLevel);
  const activeGroup=levelGroups.find(group=>group.id===groupId),groupConceptIds=activeGroup?new Set(activeGroup.conceptIds):null;
  const trendsAvailable=showAll||D.levels.indexOf(level)>=2;
+ const literacyTrendsAvailable=!escapeEmbed&&(literacyEntry&&!params.has('level')?showAll||literacyExamKeys.includes(literacyEntry.level):trendsAvailable);
  const F=window.MusicConceptFrequency,frequencyData=window.MUSIC_CONCEPT_FREQUENCY;
- const [literacyTrends,setLiteracyTrends]=React.useState(initialNavigation?.literacyTrends??(params.get('literacyTrends')==='1'));
+ const [literacyTrendsSelected,setLiteracyTrends]=React.useState(literacyTrendsAvailable&&(initialNavigation?.literacyTrends??
+  (literacyEntry?params.get('literacyTrends')!=='0':params.get('literacyTrends')==='1')));
+ const literacyTrends=literacyTrendsAvailable&&literacyTrendsSelected;
  const [selectedLiteracyExam,setLiteracyExam]=React.useState(initialNavigation?.literacyExam??params.get('literacyExam'));
  const literacyExam=(isDetail||showAll)&&literacyExamKeys.includes(selectedLiteracyExam)?selectedLiteracyExam:F.defaultExam(literacyEntry&&!params.has('level')?D.levels[keys.indexOf(literacyEntry.level)]:level);
  const [literacyBands,setLiteracyBands]=React.useState(()=>initialNavigation?.literacyBands??readBands('literacyBands'));
@@ -498,7 +505,7 @@ function App({initialRun=null,initialNavigation=null}){
   if((from==='quiz'&&to==='preview')||(from==='preview'&&to==='list'&&previous.level===level&&previous.showAll===showAll)){history.back();return;}
   write((from==='list'&&to==='preview')||(from==='preview'&&to==='quiz')?'pushState':'replaceState',snapshot);
  },[level,query,conceptList,showAll,frequency,exam,literacyTrends,literacyExam,literacyBands,selectedBands,groupId,quizSelecting,quizCollection,quizIds,quizName,quizEditing,runningQuiz,isDetail]);
- React.useEffect(()=>{document.title=isDetail?(literacyEntry?literacyTitle(literacyEntry)+' | Concept Dictionary':concept?concept.name+' | Concept Dictionary':'Concept not found | Concept Dictionary'):quizApp?'Concept Quizzes':'Concept Dictionary';},[]);
+ React.useEffect(()=>{document.title=isDetail?(literacyEntry?literacyTitle(literacyEntry)+' | Concept Dictionary':concept?concept.name+' | Concept Dictionary':'Concept not found | Concept Dictionary'):quizApp?'Quizzes':'Concept Dictionary';},[]);
  const matches=c=>normal(c.name).includes(normal(query.trim()));
  const shownCategories=D.categories;
  const tableColumns=showAll||activeGroup||quizSelecting&&quizCollection?D.categories.map((_,i)=>[...new Set(D.levels.flatMap(l=>D.tables[l][i]))]):D.tables[level];
@@ -598,12 +605,12 @@ function App({initialRun=null,initialNavigation=null}){
   h('div',{className:'mc-toolbar'+(quizApp?' has-quiz-title':'')+(showListSwitch?' mc-list-toolbar':'')},!quizApp&&runningQuiz&&h('button',{type:'button',className:window.MLH.ToolbarButtonClass+' gap-2',onClick:backFromInlineQuiz},h('img',{src:'./ui-icons/next.svg',alt:'','aria-hidden':true,className:'h-[27.8px] w-[27.8px] rotate-180'}),h('span',null,'Quizzes')),quizApp&&quizSelecting&&!runningQuiz&&h('button',{type:'button',className:window.MLH.ToolbarButtonClass+' gap-2',onClick:()=>{setQuizSelecting(false);setQuizIds([]);setQuizEditing(false);}},h('img',{src:'./ui-icons/next.svg',alt:'','aria-hidden':true,className:'h-[27.8px] w-[27.8px] rotate-180'}),h('span',null,'Quizzes')),(quizApp&&runningQuiz||!runningQuiz&&!(quizApp&&quizSelecting))&&h('div',{className:'hub-menu-anchor relative',ref:menu},
    h(window.MLH.LevelButton,{icon:h('img',{src:showAll?'./ui-icons/show-all.svg':'./ui-icons/levels.svg',alt:'',className:'h-[26px] w-[28px] object-contain scale-[1.06]'}),activeLabel:showAll?'All Levels':level,activeLevel:keys[D.levels.indexOf(level)],dataMenuTrigger:true,onClick:()=>{setGroupsOpen(false);setCustomiseOpen(false);setOpen(!open);}}),
    open&&h(window.MLH.MenuPanel,{title:'Level',position:'left-0',floating:true,dataMenuPanel:true},
-    h(window.MLH.LevelMenu,{updateUrl:!quizApp&&!literacyList,activeLevel:showAll?'ALL':keys[D.levels.indexOf(level)],levels:{ALL:{label:'All Levels',icon:h('img',{src:'./ui-icons/show-all.svg',alt:'','aria-hidden':true,width:32,height:32,className:'h-8 w-8 object-contain'})},...Object.fromEntries(D.levels.map((label,i)=>[keys[i],{label}]))},onSelect:key=>{if(quizApp){setOpen(false);if(runningQuiz?.literacyQuiz){if(key!==runningQuiz.level)location.href=literacyQuizUrl(key);return;}if(key!==(runningQuiz?.level||(showAll?'ALL':groupLevel))||!runningQuiz)location.href=quizPage+'?'+new URLSearchParams({level:key});return;}if(!literacyList)setQuery('');leaveInlineQuiz();setQuizSelecting(false);setQuizCollection(null);setQuizIds([]);setGroupId('');if(key==='ALL'){setShowAll(true);setFrequency(false);}else{const nextLevel=D.levels[keys.indexOf(key)];setShowAll(false);setLevel(nextLevel);setExam(F.defaultExam(nextLevel));if(D.levels.indexOf(nextLevel)<2)setFrequency(false);}setOpen(false);menu.current?.querySelector('button')?.focus();}}))),
+    h(window.MLH.LevelMenu,{updateUrl:!quizApp&&!literacyList,activeLevel:showAll?'ALL':keys[D.levels.indexOf(level)],levels:{ALL:{label:'All Levels',icon:h('img',{src:'./ui-icons/show-all.svg',alt:'','aria-hidden':true,width:32,height:32,className:'h-8 w-8 object-contain'})},...Object.fromEntries(D.levels.map((label,i)=>[keys[i],{label}]))},onSelect:key=>{if(quizApp){setOpen(false);if(runningQuiz?.literacyQuiz){if(key!==runningQuiz.level)location.href=literacyQuizUrl(key);return;}if(key!==(runningQuiz?.level||(showAll?'ALL':groupLevel))||!runningQuiz)location.href=quizPage+'?'+new URLSearchParams({level:key});return;}if(!literacyList)setQuery('');leaveInlineQuiz();setQuizSelecting(false);setQuizCollection(null);setQuizIds([]);setGroupId('');if(key==='ALL'){setShowAll(true);setFrequency(false);}else{const nextLevel=D.levels[keys.indexOf(key)];setShowAll(false);setLevel(nextLevel);setExam(F.defaultExam(nextLevel));if(D.levels.indexOf(nextLevel)<2){setFrequency(false);setLiteracyTrends(false);}}setOpen(false);menu.current?.querySelector('button')?.focus();}}))),
    !escapeEmbed&&!runningQuiz?.literacyQuiz&&h('div',{className:'hub-menu-anchor relative',ref:customiseMenu},
     h(window.MLH.CustomiseButton,{icon:h('img',{src:'./ui-icons/customise.svg',alt:'',className:'h-[21px] w-[21px]'}),dataMenuTrigger:true,onClick:()=>{setGroupsOpen(false);setOpen(false);setCustomiseOpen(!customiseOpen);}}),
     customiseOpen&&h(window.MLH.MenuPanel,{title:'Customise',position:'left-0',variant:'customise',className:'mc-main-customise',dataMenuPanel:true},
      h('div',{className:'mc-category-options'},!quizApp&&h(window.MLH.MenuSubheading,null,'Views'),!quizApp&&h('div',{className:'mc-view-setting'},h(window.MLH.MenuToggleRow,{label:'My Progress',glyph:viewGlyph('progress'),profileKey:false,checked:views.progress,onChange:()=>{if(!views.progress)setFrequency(false);setViews(current=>({...current,progress:!current.progress}));}}),h('p',{className:'mc-view-setting-description'},'Track which concepts you feel confident with.')),
-      literacyList&&h('div',{className:'mc-view-setting'},
+      literacyList&&literacyTrendsAvailable&&h('div',{className:'mc-view-setting'},
        h(window.MLH.MenuToggleRow,{label:'Exam Trends',glyph:viewGlyph('trends'),profileKey:false,checked:literacyTrends,onChange:()=>setLiteracyTrends(!literacyTrends)}),
        h('p',{className:'mc-view-setting-description'},'See which past papers assessed each skill.')),
       !literacyList&&(!quizApp||quizSelecting&&!runningQuiz)&&trendsAvailable&&h('div',{className:'mc-view-setting'},
@@ -639,7 +646,7 @@ function App({initialRun=null,initialNavigation=null}){
 
   count===0&&h('p',{className:'mc-empty',role:'status'},frequency&&selectedBands.length?'No concepts found. Try another percentage range or search.':'No concepts found. Try another search or choose a different level.')));
  if(escapeEmbed)return h('main',{className:'mc-main mc-escape-embed'},content);
- return h('div',{className:window.MLH.shell.pageShellClass},h(window.MLH.AppHeader,{icon:quizApp?'./app-icons/concept-quiz-icon.svg':'./app-icons/music-concepts-icon.svg?v=20261105-dictionary-icon',title:quizApp?'Concept Quizzes':'Concept Dictionary',classroomActivityUrl:classroomQuizUrl?.href,subtitle:quizApp?'Quick questions to strengthen your musical knowledge.':'Explore musical concepts, definitions and examples.',profileUsesSharedSettings:false,profileShowLabel:false,profileState:{dictionaryViews:views,dictionaryQuizSettings:quizSettings},profileShareUrl:runningQuiz?.literacyQuiz?new URL(literacyQuizUrl(runningQuiz.level),document.baseURI).toString():runningQuiz?new URL(MusicDictionaryQuizzes.shareUrl({concepts:runningQuiz.concepts,level:runningQuiz.level,name:runningQuiz.name,settings:runningQuiz,returnTo:runningQuiz.returnTo}),document.baseURI).toString():!isDetail&&quizSelecting&&quizIds.some(id=>cols.flat().some(c=>c.id===id))?new URL(MusicDictionaryQuizzes.shareUrl({concepts:quizIds.filter(id=>cols.flat().some(c=>c.id===id)),level:showAll?'ALL':groupLevel,name:quizName.trim()||'Quiz',settings:quizSettings,returnTo:tableUrl(level,query,showAll,frequency,exam,selectedBands,groupId,quizSelecting?quizCollection:null,quizSelecting&&!quizCollection?{ids:quizIds,name:quizName}:null)}),document.baseURI).toString():new URL(isDetail?(literacyEntry&&!escapeEmbed?literacyDetailUrl(literacyTrends&&literacyExam):location.href):tableUrl(level,query,showAll,frequency,exam,selectedBands,groupId,quizSelecting?quizCollection:null,quizSelecting&&!quizCollection?{ids:quizIds,name:quizName}:null)+(literacyList?'&list=literacy'+literacyTrendQuery(literacyTrends&&literacyExam,literacyBands):''),document.baseURI).toString(),worksheetConfig:literacyEntry||literacyList?undefined:runningQuiz?(runningQuiz.literacyQuiz?undefined:activeQuizSummary&&activeQuizSummary.questionCount>0&&!activeQuizSummary.hasAudio?()=>{activeQuizSummary.openWorksheet();return null;}:undefined):quizApp||showAll?undefined:()=>({version:1,activityId:'music-dictionary',settings:{level:keys[D.levels.indexOf(level)],views:{...views}}})},h(React.Fragment,null,runningQuiz&&h(window.MusicDictionaryQuizStats,{summary:activeQuizSummary}))),h('div',{className:window.MLH.shell.pageContentClass},h('main',{className:window.MLH.shell.mainShellClass+' mc-main'+(quizApp?' cq-screen-transition'+(quizLeaving?' is-quiz-leaving':'')+(quizEntering?' is-quiz-entering':''):'')},content,
+ return h('div',{className:window.MLH.shell.pageShellClass},h(window.MLH.AppHeader,{icon:quizApp?'./app-icons/concept-quiz-icon.svg':'./app-icons/music-concepts-icon.svg?v=20261105-dictionary-icon',title:quizApp?'Quizzes':'Concept Dictionary',classroomActivityUrl:classroomQuizUrl?.href,subtitle:quizApp?'Quick questions to strengthen your musical knowledge.':'Explore musical concepts, definitions and examples.',profileUsesSharedSettings:false,profileShowLabel:false,profileState:{dictionaryViews:views,dictionaryQuizSettings:quizSettings},profileShareUrl:runningQuiz?.literacyQuiz?new URL(literacyQuizUrl(runningQuiz.level),document.baseURI).toString():runningQuiz?new URL(MusicDictionaryQuizzes.shareUrl({concepts:runningQuiz.concepts,level:runningQuiz.level,name:runningQuiz.name,settings:runningQuiz,returnTo:runningQuiz.returnTo}),document.baseURI).toString():!isDetail&&quizSelecting&&quizIds.some(id=>cols.flat().some(c=>c.id===id))?new URL(MusicDictionaryQuizzes.shareUrl({concepts:quizIds.filter(id=>cols.flat().some(c=>c.id===id)),level:showAll?'ALL':groupLevel,name:quizName.trim()||'Quiz',settings:quizSettings,returnTo:tableUrl(level,query,showAll,frequency,exam,selectedBands,groupId,quizSelecting?quizCollection:null,quizSelecting&&!quizCollection?{ids:quizIds,name:quizName}:null)}),document.baseURI).toString():new URL(isDetail?(literacyEntry&&!escapeEmbed?literacyDetailUrl(literacyTrends&&literacyExam):location.href):tableUrl(level,query,showAll,frequency,exam,selectedBands,groupId,quizSelecting?quizCollection:null,quizSelecting&&!quizCollection?{ids:quizIds,name:quizName}:null)+(literacyList?'&list=literacy'+literacyTrendQuery(literacyTrends&&literacyExam,literacyBands):''),document.baseURI).toString(),worksheetConfig:literacyEntry||literacyList?undefined:runningQuiz?(runningQuiz.literacyQuiz?undefined:activeQuizSummary&&activeQuizSummary.questionCount>0&&!activeQuizSummary.hasAudio?()=>{activeQuizSummary.openWorksheet();return null;}:undefined):quizApp||showAll?undefined:()=>({version:1,activityId:'music-dictionary',settings:{level:keys[D.levels.indexOf(level)],views:{...views}}})},h(React.Fragment,null,runningQuiz&&h(window.MusicDictionaryQuizStats,{summary:activeQuizSummary}))),h('div',{className:window.MLH.shell.pageContentClass},h('main',{className:window.MLH.shell.mainShellClass+' mc-main'+(quizApp?' cq-screen-transition'+(quizLeaving?' is-quiz-leaving':'')+(quizEntering?' is-quiz-entering':''):'')},content,
   )),
   isDetail&&h('aside',{className:'mc-legal-attribution','aria-label':'Educational use and copyright'},
    h('p',null,'Independent, non-commercial educational resource for music teaching and study. Third-party music, recordings and images remain the property of their respective rights holders. Examples illustrate musical concepts; no affiliation or endorsement is implied.')));

@@ -1516,9 +1516,10 @@
     .ocr-rating-button[aria-pressed="true"] { color: #000; }
 
     .senior-ocr-table .ocr-piece-mark-cell,
-    .senior-ocr-table .ocr-piece-comment-cell { vertical-align: top; }
-
-    .senior-ocr-table .ocr-piece-mark-cell { position: relative; }
+    .senior-ocr-table .ocr-piece-comment-cell {
+      position: relative;
+      vertical-align: top;
+    }
 
     .ocr-piece-mark-input {
       position: absolute;
@@ -1546,6 +1547,18 @@
       inset: 0;
     }
 
+    .ocr-piece-mark-input:focus-visible { outline: none; }
+
+    .ocr-piece-mark-control:has(> .ocr-piece-mark-input:focus-visible)::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      outline: 3px solid var(--mlh-focus-color, #2563eb);
+      outline-offset: -3px;
+      pointer-events: none;
+    }
+
     .ocr-piece-mark-steppers {
       position: absolute;
       right: 0;
@@ -1570,8 +1583,10 @@
     .ocr-piece-mark-steppers button:hover { background: #e4e4e4; }
 
     .ocr-piece-comment-input {
+      position: absolute;
+      inset: 0;
       width: 100%;
-      height: 250px;
+      height: 100%;
       border: 0;
       border-radius: 0;
       padding: 9px;
@@ -1581,6 +1596,8 @@
       line-height: 1.25;
       resize: none;
     }
+
+    .ocr-piece-comment-input:focus-visible { outline-offset: -3px; }
 
     .senior-ocr-table .ocr-separator td {
       height: 25px;
@@ -1885,6 +1902,7 @@ body { background:#fafaf9; }
   to { transform:scaleX(0); }
 }
 .recorder-start-guide .recorder-start-import,
+.main .recorder-open-setup,
 .main .recorder-add-pupil { display:flex; width:fit-content; margin:20px auto 0; }
 .recorder-start-import img { width:20px; height:20px; }
 .recorder-dialog { width:650px; max-width:720px; max-height:720px; padding:32px; border-radius:20px; color:#0f172a; background:#fff; box-shadow:0 24px 80px rgba(15,23,42,.28); }
@@ -1892,7 +1910,7 @@ body { background:#fafaf9; }
 .recorder-dialog .dialog-inner { padding:0; }
 .recorder-dialog .dialog-header { padding-right:32px; }
 .recorder-dialog h2 { margin:0 0 16px; font-family:Arial,Helvetica,sans-serif; font-size:1.7rem; font-weight:800; line-height:1.15; }
-.recorder-dialog .close-btn { color:#1e40af; background:#eff6ff; }
+.recorder-dialog .close-btn, .recorder-start-guide .close-btn { color:#1e40af; background:#eff6ff; }
 .recorder-dialog input, .recorder-dialog select, .recorder-dialog textarea { border-color:#d6d3d1; border-radius:10px; }
 .recorder-dialog .dialog-actions { margin-top:24px; }
 #recorderConfirmMessage, #recorderClearDataMessage { white-space:pre-line; text-align:center; }
@@ -2037,7 +2055,7 @@ input.ocr-instrument-name::placeholder { font-size:inherit; }
 .recorder-dialog .dialog-header { display:block; padding-right:0; }
 .recorder-dialog .dialog-header > div { width:100%; }
 .recorder-dialog h2, #recorderConfirmDialog h2 { width:100%; padding:0 28px; text-align:center; box-sizing:border-box; }
-.recorder-dialog .close-btn { position:absolute; top:14px; right:14px; }
+.recorder-dialog .close-btn, .recorder-start-guide .close-btn { position:absolute; top:14px; right:14px; }
 .recorder-dialog label, .recorder-dialog .class-export-options label { font-size:16px; }
 .recorder-dialog legend, .recorder-dialog .existing-pupils-section > span { font-size:16px; }
 

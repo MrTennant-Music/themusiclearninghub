@@ -4,13 +4,13 @@
   <script src="shared/hub-page-names.js?v=20261024-music-dictionary-folder"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1280" />
-  <script src="./shared/hub-layout-viewport.js?v=3484916be3fb"></script>
-  <link rel="stylesheet" href="./styles/desktop-layout.css?v=0a8d5c2fa45e" />
+  <script src="./shared/hub-layout-viewport.js?v=4cfa2706b637"></script>
+  <link rel="stylesheet" href="./styles/desktop-layout.css?v=269437dbd21d" />
   <title>Host · The Music Learning Hub</title>
   <link rel="icon" type="image/svg+xml" href="./app-icons/group-icon.svg" />
   <link rel="apple-touch-icon" href="./app-icons/group-icon.svg" />
   <link rel="stylesheet" href="./vendor/tailwind/site.css?v=ffa55bf40757" />
-  <script src="./desktop-layout.js?v=2ba28152c0b9"></script>
+  <script src="./desktop-layout.js?v=0dc0d18c3cdb"></script>
   <link rel="stylesheet" href="./styles/hub-ui.css?v=80984190b487" />
   <link rel="stylesheet" href="./styles/final-confetti.css?v=1f0eebfede1e" />
   <link rel="stylesheet" href="./music-dictionary/music-concepts.css?v=e39d09253aa4" />
@@ -26,7 +26,7 @@
   <script src="./shared/hub-menu.js?v=a59a33bee51c"></script>
   <script src="./keyboard-notes.js?v=00ef78b50556"></script>
   <script src="./shared/note-identification-core.js"></script>
-  <script src="./shared/classroom-activities.js?v=22bae06f3adc"></script>
+  <script src="./shared/classroom-activities.js?v=c03cb2f6def6"></script>
   <script src="./shared/classroom-written-notes.js?v=47e4816061ad"></script>
   <script src="./shared/accidentals-selection.js"></script>
   <script src="./shared/accidentals-question-core.js?v=bd1d958940ae"></script>
@@ -40,7 +40,7 @@
   <script src="./practice-melody-generator.js?v=f095a86a75b8"></script>
   <script src="./shared/classroom-listening.js?v=74853682b53c"></script>
   <script src="./shared/hub-audio.js?v=585bd2b033d6"></script>
-  <script src="./shared/classroom-playback.js?v=b588bcee6a2f"></script>
+  <script src="./shared/classroom-playback.js?v=8ed233d121a9"></script>
   <link rel="stylesheet" href="./music-games/dominoes.css?v=3b36e69658f3" />
   <script src="./music-games/core.js"></script>
   <script src="./shared/music-games-concepts.js"></script>
@@ -54,9 +54,9 @@
   <script src="./shared/classroom-concept-quiz.js?v=17fcec2d5e08"></script>
   <script src="./concept-recall-data.js?v=20260717-styles"></script>
   <script src="./concept-recall-core.js?v=c9b6d720e557"></script>
-  <script src="./shared/music-games-collections.js?v=27474da065c6"></script>
+  <script src="./shared/music-games-collections.js?v=53e9a01093a1"></script>
   <script src="./music-games/dominoes.js?v=ca33d08bcd11"></script>
-  <script src="./shared/classroom-test-game.js?v=0b674cebf9bc"></script>
+  <script src="./shared/classroom-test-game.js?v=c3bee95297e0"></script>
   <script src="./bravura-symbols.js?v=20261024-learning-hub"></script>
   <script src="./bravura-worksheet-outlines.js"></script>
   <script src="./music-dictionary/literacy-notation.js"></script>
@@ -256,6 +256,7 @@ button.game-type-card[aria-pressed="true"] .game-type-glyph { filter:brightness(
 .classroom-answer-feedback[data-outcome="correct"] { color:#15803d; }
 .classroom-answer-feedback[data-outcome="incorrect"] { color:#b91c1c; }
 .classroom-toolbar-controls { grid-column:3; grid-row:1; display:flex; justify-content:flex-end; align-items:center; gap:12px; }
+.classroom-toolbar-controls .keyboard-answer { white-space:nowrap; }
 .classroom-pupil-score { display:flex; flex-direction:column; align-items:flex-end; text-align:right; font-size:20px; line-height:28px; font-weight:700; }
 .classroom-pupil-score .classroom-answered-count { font-variant-numeric:tabular-nums; }
 .lobby-toolbar-participants { grid-column:1; grid-row:1; justify-self:start; display:flex; align-items:center; gap:16px; }
@@ -491,7 +492,7 @@ function RaceTrack({game,countCorrect=false,unit=null}){
  useEffect(()=>()=>{for(const pending of timers.current.values())pending.forEach(clearTimeout);},[]);
  const recall=game.recallMinutes!=null;
  const visiblePlayers=game.host||(recall&&game.phase==='finished')?ranked:ranked.filter(player=>player.name===game.myName);
- return <RaceRows game={game} label={recall?'Concept Recall standings':'Race track'}>
+ return <RaceRows game={game} label={recall?'Recall standings':'Race track'}>
   <div className="race-lanes" style={{height:`${visiblePlayers.length*64}px`}}>{visiblePlayers.map((player,index)=><RaceLane key={racePlayerKey(player)} player={player} index={index} target={target} showPlace={game.host} fault={faults.get(racePlayerKey(player))} countCorrect={countCorrect} unit={unit}/>)}</div>
  </RaceRows>;
 }
@@ -1415,6 +1416,7 @@ function Classroom(){
   return()=>window.removeEventListener('message',endPreview);
  },[offlinePreview]);
  async function request(action,extra={},identity=session.current){
+  if(latestGame.current?.replayRound!=null)extra={...extra,replayRound:latestGame.current.replayRound};
   if(action==='read'&&hosting)extra={...extra,excerptPlayback:excerptPlayback.current};
   if(offlineGame.current){
    const result=offlineGame.current.request(action,extra);
@@ -1497,7 +1499,9 @@ function Classroom(){
    else forgetSession();
    return;
   }
-  if(result.myFinished||result.phase==='finished'){finishPending.current=false;retryAttemptsPending.current=[];}
+  if(result.myFinished||result.phase==='finished'||result.replayRound!==latestGame.current?.replayRound){
+   finishPending.current=false;retryAttemptsPending.current=[];
+  }
   if(hosting)setRoomActivity(result.activity??null);
   else if(result.activity)rememberPupilActivity(result.activity,false,result.worksheetAvailable);
   if(raceWinnerAnnounced(latestGame.current,result)){
@@ -1510,7 +1514,7 @@ function Classroom(){
 
  async function act(action,extra,material){
   if(actionPending.current)return;actionPending.current=true;setBusy(true);setError('');
-  if(action==='start'&&isWinnerRace(latestGame.current))window.MLH.prepareFeedbackSound?.();
+  if((action==='start'||action==='replay')&&isWinnerRace(latestGame.current))window.MLH.prepareFeedbackSound?.();
   if(action==='create'&&offline)openPupilPreview(true);
   if(pendingRead.current)await pendingRead.current.catch(()=>{});
   inFlight.current=true;
@@ -1740,7 +1744,7 @@ function Classroom(){
   };
   window.addEventListener('message',onMessage);
   return()=>window.removeEventListener('message',onMessage);
- },[game?.gameType,game?.host,game?.phase,game?.myFinished,game?.nativeStreak,wordPuzzleRace,millionaireRace,escapeRoomRace,retryRace]);
+ },[game?.gameType,game?.host,game?.phase,game?.myFinished,game?.nativeStreak,game?.replayRound,wordPuzzleRace,millionaireRace,escapeRoomRace,retryRace]);
  const countdown=game?.phase==='countdown';
  const listening=game?.phase==='listening';
  const excerptStop=useRef(null);
@@ -1755,7 +1759,7 @@ function Classroom(){
   setPlayingExcerpt(false);
   setPlayingExample('');
  }
- useEffect(()=>{stopExcerpt();setExcerptFailed(false);return()=>excerptStop.current?.();},[game?.pin,game?.index,game?.phase]);
+ useEffect(()=>{stopExcerpt();setExcerptFailed(false);return()=>excerptStop.current?.();},[game?.pin,game?.index,game?.phase,game?.replayRound]);
  function finishExcerpt(){
   stopExcerpt();
   if(listening)act('audio-ended',{index:game.index});
@@ -1854,14 +1858,17 @@ function Classroom(){
       <span className="classroom-answered-count" role="status">Score {game.myScore??0}</span>
      </div>}
      {hostLobby&&<button type="button" className="keyboard-answer primary" disabled={busy||game.players.length<(dominoGame?2:1)||!connected} onClick={()=>act('start')}>Start</button>}
-     {game.host&&!waitingLobby&&(sharedGame||racing)&&<button type="button" className="keyboard-answer primary" disabled={busy||!connected} onClick={requestExit}>End</button>}
-     {game.host&&dominoGame&&!waitingLobby&&<button type="button" className="keyboard-answer primary" disabled={busy||!connected} onClick={()=>act(game.phase==='finished'?'next':'reveal')}>{game.phase==='finished'?'Shuffle and Play Again':'Done'}</button>}
+     {game.host&&dominoGame&&game.phase==='playing'&&<button type="button" className="keyboard-answer primary" disabled={busy||!connected} onClick={()=>act('reveal')}>Done</button>}
      {game.host&&(listening||live||game.phase==='review')&&question?.score?.audio&&!nativeDictation&&<button type="button" className={`${window.MLH.PlayButtonClass} classroom-toolbar-playback`} disabled={busy||!connected} onClick={playExcerpt}>
       <span className={`hub-playback-glyph ${playingExcerpt?'is-stop':'is-play'}`} aria-hidden="true"/>
       <span>{playingExcerpt?'Stop':'Play'}</span>
      </button>}
      {game.host&&conceptQuestion&&listening&&excerptFailed&&<button type="button" className="keyboard-answer" disabled={busy||!connected} onClick={()=>act('skip-excerpt',{index:game.index})}>Skip Question</button>}
      {game.host&&!sharedGame&&!racing&&(live||game.phase==='review')&&<button type="button" className="keyboard-answer primary" disabled={busy||!connected} onClick={()=>act(live?'reveal':'next')}>{live?'Reveal Answers':game.index+1===game.total?'Finish Game':'Next Question'}</button>}
+     {game.host&&!waitingLobby&&<>
+      <button type="button" className="keyboard-answer" disabled={busy||!connected} onClick={()=>act('replay')}>Play Again</button>
+      <button type="button" className="keyboard-answer primary" disabled={busy||!connected} onClick={requestExit}>End</button>
+     </>}
     </div>
    </div>}
    {!connected&&session.current&&<div role="status" className="text-center mb-4"><p>Connection lost. Reconnecting automatically…</p><button type="button" className="keyboard-answer mt-2" disabled={busy} onClick={()=>act('read')}>Reconnect</button></div>}
@@ -1939,7 +1946,7 @@ function Classroom(){
       {typeof game.lastCorrect==='boolean'&&<p role="status" className="classroom-answer-feedback mt-3" data-outcome={game.lastCorrect?'correct':'incorrect'}>
        {game.lastCorrect?'Correct — keep going!':'Incorrect — your streak starts again.'}
       </p>}
-      {accidentalsQuestion?<HostedAccidentalsQuestion key={game.index} game={game} canAnswer={!busy&&connected} onChoice={submitAnswer}/>:
+      {accidentalsQuestion?<HostedAccidentalsQuestion key={`${game.replayRound}:${game.index}`} game={game} canAnswer={!busy&&connected} onChoice={submitAnswer}/>:
       <div className="classroom-question-stage">
        <div className="classroom-question-visual"><ClassroomKeyboard game={game} enabled={!busy&&connected} onAnswer={submitAnswer}/></div>
        <div className="chords-question-card relative z-10 mx-3 overflow-hidden rounded-xl border border-stone-200 bg-stone-50 p-4 shadow-md">
@@ -1949,12 +1956,12 @@ function Classroom(){
       </div>}
      </>}
     </>:game.phase==='finished'?<QuizFinalPodium players={game.players}/>:conceptQuestion?
-     <HostedConceptQuestion key={`${game.pin}:${game.index}:${question.score.quiz.id}`}
+     <HostedConceptQuestion key={`${game.pin}:${game.replayRound}:${game.index}:${question.score.quiz.id}`}
       quiz={question.score.quiz} game={game}
       canAnswer={!game.host&&!busy&&live&&!game.submitted&&connected&&seconds>0}
       onAnswer={response=>act('answer',{response,index:game.index})}/>:
      nativeDictation?
-     <window.MLH.HostedMelodicDictation key={`${game.pin}:${game.index}:${question.score.melody.id}`}
+     <window.MLH.HostedMelodicDictation key={`${game.pin}:${game.replayRound}:${game.index}:${question.score.melody.id}`}
        melody={question.score.melody} phase={game.phase} host={game.host}
        followPlayback={dictationSettings?.followPlayback===true}
        canPlay={listening&&!busy&&connected} canAnswer={!game.host&&!busy&&live&&!game.submitted&&connected&&seconds>0}
@@ -1962,7 +1969,7 @@ function Classroom(){
        draftKey={`mlh:classroom:dictation:${game.pin}:${question.score.melody.id}`}
        onPlaybackComplete={()=>act('audio-ended',{index:game.index})}
        onAnswer={notes=>act('answer',{notes,index:game.index})}/>:
-     accidentalsQuestion?<HostedAccidentalsQuestion key={game.index} game={game} questionKeyboard={questionKeyboard} questionCard={questionCard}
+     accidentalsQuestion?<HostedAccidentalsQuestion key={`${game.replayRound}:${game.index}`} game={game} questionKeyboard={questionKeyboard} questionCard={questionCard}
       canAnswer={!game.host&&!busy&&live&&!game.submitted&&connected&&seconds>0}
       onChoice={submitAnswer} onPlacement={placement=>act('answer',{placement,index:game.index})}/>:
      <div className="classroom-question-stage">
@@ -2001,4 +2008,4 @@ if(entryParams.get('mode')==='host'||/^\d{6}$/.test(entryParams.get('pin')||'')|
  location.replace(new URL('./index.html',location.href).href);
 }
 
-</script><script src="./generated-runtimes/keyboardnoteidentificationclassroom-1.js?v=4611bc0b09d4"></script><script src="./footer.js?v=198354610b84"></script></body></html>
+</script><script src="./generated-runtimes/keyboardnoteidentificationclassroom-1.js?v=27b60be05382"></script><script src="./footer.js?v=198354610b84"></script></body></html>

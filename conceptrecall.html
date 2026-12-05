@@ -4,13 +4,13 @@
   <script src="shared/hub-page-names.js?v=20261024-music-dictionary-folder"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1280" />
-  <script src="./shared/hub-layout-viewport.js?v=3484916be3fb"></script>
-  <link rel="stylesheet" href="./styles/desktop-layout.css?v=0a8d5c2fa45e" />
-  <title>Concept Recall</title>
+  <script src="./shared/hub-layout-viewport.js?v=4cfa2706b637"></script>
+  <link rel="stylesheet" href="./styles/desktop-layout.css?v=269437dbd21d" />
+  <title>Recall</title>
   <link rel="icon" type="image/svg+xml" href="./app-icons/concept-recall-icon.svg" />
   <link rel="apple-touch-icon" href="./app-icons/concept-recall-icon.svg" />
   <link rel="stylesheet" href="./vendor/tailwind/site.css?v=ffa55bf40757" />
-  <script src="./desktop-layout.js?v=2ba28152c0b9"></script>
+  <script src="./desktop-layout.js?v=0dc0d18c3cdb"></script>
   <link rel="stylesheet" href="./styles/hub-ui.css?v=80984190b487" />
   <script src="./vendor/react/react.production.min.js"></script>
   <script src="./vendor/react/react-dom.production.min.js"></script>
@@ -19,7 +19,7 @@
   <script src="./shared/hub-achievements.js?v=9838eea220e9"></script>
   <script src="./shared/hub-shell.js?v=1521edc86b5d"></script>
   <script src="./shared/hub-menu.js?v=a59a33bee51c"></script>
-  <script src="./shared/classroom-activities.js?v=6595d67f934e"></script>
+  <script src="./shared/classroom-activities.js?v=c03cb2f6def6"></script>
   <script src="./concept-recall-data.js?v=20260717-styles"></script>
   <script src="./concept-recall-core.js?v=c9b6d720e557"></script>
   <style>
@@ -166,7 +166,7 @@
     let ready = false;
     function showLoadingError() {
       if (ready || !root || root.childElementCount > 0) return;
-      root.innerHTML = '<section class="concept-load-error" role="alert" aria-labelledby="concept-load-error-title"><img src="./app-icons/concept-recall-icon.svg" alt=""><h1 id="concept-load-error-title">Concept Recall could not load</h1><p>Reload the page to try again. If the problem continues, check your internet connection.</p><button type="button" id="concept-load-retry">Reload</button></section>';
+      root.innerHTML = '<section class="concept-load-error" role="alert" aria-labelledby="concept-load-error-title"><img src="./app-icons/concept-recall-icon.svg" alt=""><h1 id="concept-load-error-title">Recall could not load</h1><p>Reload the page to try again. If the problem continues, check your internet connection.</p><button type="button" id="concept-load-retry">Reload</button></section>';
       document.getElementById("concept-load-retry")?.addEventListener("click", () => window.location.reload());
     }
     window.addEventListener("concept-recall-ready", () => { ready = true; });
@@ -1135,7 +1135,7 @@ function App() {
   return <div className={`concept-recall-page ${window.MLH.shell.pageShellClass}`} style={{ overflowX: "clip" }}>
     <window.MLH.AppHeader
       icon={ASSET.appIcon}
-      title="Concept Recall"
+      title="Recall"
       subtitle="Name as many musical concepts as you can under each category."
       profileLabel={standardGame ? CORE.LEVELS[activeLevel].label : "Custom"}
       profileUsesSharedSettings={false}
@@ -1206,7 +1206,7 @@ function App() {
 
 ReactDOM.createRoot(document.getElementById("root")).render(<App />);
 window.dispatchEvent(new Event("concept-recall-ready"));
-</script><script src="generated-runtimes/conceptrecall-1.js?v=ed424b2843dc"></script>
+</script><script src="generated-runtimes/conceptrecall-1.js?v=a32795452712"></script>
 <script src="./footer.js?v=198354610b84"></script>
 </body>
 </html>

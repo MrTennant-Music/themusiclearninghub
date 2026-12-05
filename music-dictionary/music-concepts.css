@@ -147,7 +147,7 @@
 .mc-audio-section-fields input{display:block;width:100%;height:40px;margin-top:5px;padding:8px 10px;border:1px solid #d6d3d1;border-radius:9px;background:#fff;font:inherit}
 .mc-audio-section-fields input:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
 .mc-audio-section-help,.mc-audio-section-caption{margin:8px 0;color:#57534e;font-size:12px;line-height:1.5}
-.mc-soundcloud-player,.ig-soundcloud-player{display:block;width:100%;height:166px;border:0;border-radius:10px}
+.ig-soundcloud-player{display:block;width:100%;height:166px;border:0;border-radius:10px}
 .mc-audio-editor-modal .ig-image-bank-source a{text-decoration:underline}
 .mc-audio-card audio{display:block;width:100%;height:40px}
 .mc-audio-remove{align-self:flex-start;color:#b91c1c;margin-top:auto}
@@ -207,7 +207,6 @@
 
 /* All dictionary audio sources share one track card and control component. */
 .mc-audio-player{position:relative;min-width:0}
-.mc-sc-audio-engine{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0}
 .mc-audio-panel{padding:14px;border:1px solid #e7e5e4;border-radius:16px;background:#fff;color:#1c1917}
 .mc-audio-track{display:flex;align-items:center;gap:12px;min-width:0;margin-bottom:14px}
 .mc-audio-artwork{display:block;width:56px;height:56px;flex:0 0 56px;object-fit:cover;border-radius:9px;background:#e7e5e4}
@@ -221,8 +220,6 @@
 .mc-audio-controls button img{width:25px;height:25px}
 .mc-audio-time{flex-shrink:0;font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap;color:#57534e}
 .mc-audio-controls input[type=range]{flex:1;min-width:24px;width:0;height:16px;margin:0;accent-color:#44403c;cursor:pointer}
-.mc-sc-source{display:flex;align-items:center;justify-content:center;flex:0 0 24px;height:30px}
-.mc-sc-source img{width:24px;height:18px}
 
 .mc-audio-card audio.mc-native-audio-engine{display:none}
 
@@ -246,16 +243,12 @@
 .mc-audio-controls .mc-audio-play-toggle{background:#000;color:#fff}
 .mc-audio-controls .mc-audio-play-toggle:hover:not(:disabled){background:#292524}
 
-.mc-audio-controls .mc-audio-mute-toggle img{display:block;width:32px;height:32px}
-.mc-audio-mute-toggle[aria-pressed=true]::after{position:absolute;width:22px;height:2px;border-radius:999px;background:currentColor;content:"";transform:rotate(-45deg);pointer-events:none}
 
 .mc-audio-controls .mc-audio-play-toggle{transform:none!important;transform-origin:center;transition:none}
 
 .mc-audio-controls{color:#000}
 .mc-audio-controls .mc-audio-time{color:#000}
 .mc-audio-controls input[type=range]{accent-color:#000}
-.mc-audio-controls .mc-audio-mute-toggle{color:#000}
-.mc-audio-controls .mc-audio-mute-toggle img{filter:brightness(0)}
 
 .mc-audio-fallback{display:flex;min-height:44px;align-items:center;justify-content:center;color:#000}
 .mc-audio-fallback a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:24px;color:#000;font-size:14px;font-weight:600;text-decoration:none}

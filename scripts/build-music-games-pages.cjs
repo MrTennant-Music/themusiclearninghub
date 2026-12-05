@@ -23,7 +23,7 @@ function build(){
  writeAtomic(path.join(root,app.href.replace('./','')),html);
  }
  writeAtomic(path.join(root,'conceptgames.html'),`<!doctype html>
-<html lang="en"><head><base href="./" /><meta charset="UTF-8" /><meta name="viewport" content="width=1280" /><title>Concept Sort</title>
+<html lang="en"><head><base href="./" /><meta charset="UTF-8" /><meta name="viewport" content="width=1280" /><title>Sort</title>
 ${script('shared/hub-layout-viewport.js')}
 ${style('styles/desktop-layout.css')}
 ${script('desktop-layout.js')}
@@ -31,7 +31,7 @@ ${style('styles/hub-touch.css')}
 ${script('shared/hub-touch.js')}
 ${script('music-games/runtime/index.js')}
 ${script('music-dictionary/label-games-data.js')}
-</head><body>${script('shared/concept-games-retired.js')}<p><a href="./conceptsort.html">Open Concept Sort</a></p></body></html>
+</head><body>${script('shared/concept-games-retired.js')}<p><a href="./conceptsort.html">Open Sort</a></p></body></html>
 `);
 
 }

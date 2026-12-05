@@ -133,7 +133,7 @@ function App({onExit}){
  field('cq-feedback','Feedback',h('textarea',{id:'cq-feedback',className:'cq-textarea',value:form.feedback,onChange:e=>patch(q=>{q.feedback=e.target.value;})})),
  h('div',{className:'cq-review-actions'},h('div',{className:'cq-actions'},h('button',{className:'cq-button cq-delete-question',disabled:busy||!ready,onClick:removeQuestion},'Delete')))))))
  );
- return h('div',{className:window.MLH.shell.pageShellClass},h(window.MLH.AppHeader,{icon:'./app-icons/concept-quiz-icon.svg',title:literacy?'Music Literacy Questions':'Concept Quizzes',subtitle:literacy?'Review and edit the Music Literacy questions.':'Quick questions to strengthen your musical knowledge.',profileUsesSharedSettings:false,profileShowLabel:false,profileShareDisabled:true},h('button',{className:'cq-button',onClick:async()=>{if(await leave())onExit();}},'Back')),h('div',{className:window.MLH.shell.pageContentClass},body));
+ return h('div',{className:window.MLH.shell.pageShellClass},h(window.MLH.AppHeader,{icon:'./app-icons/concept-quiz-icon.svg',title:literacy?'Music Literacy Questions':'Quizzes',subtitle:literacy?'Review and edit the Music Literacy questions.':'Quick questions to strengthen your musical knowledge.',profileUsesSharedSettings:false,profileShowLabel:false,profileShareDisabled:true},h('button',{className:'cq-button',onClick:async()=>{if(await leave())onExit();}},'Back')),h('div',{className:window.MLH.shell.pageContentClass},body));
 }
 if(!B||!D||!C){document.getElementById('root').textContent='Dictionary quiz questions could not load. Refresh the page to try again.';return;}
 window.MusicDictionaryQuizReview=App;

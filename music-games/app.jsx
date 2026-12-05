@@ -47,7 +47,7 @@
   const WordPuzzleCollectionsContext = React.createContext(null);
   const playerPage = document.body.dataset.igPage === 'player' || connectionsPractice || wordPuzzlePractice || sortPractice || Boolean(appConfig && (new URLSearchParams(location.search).has('activity') || /^#(?:playnote|activity)=/.test(location.hash)));
   const catalogueHref = appConfig?.href || "./conceptsort.html";
-  const publicTitle = appConfig?.title || 'Concept Sort';
+  const publicTitle = appConfig?.title || 'Sort';
   const initialView = isConceptSort && !initialSortEditor && window.MLHSort.factsEnabled && history.state?.playnoteView==='facts' ? 'facts' : playerPage ? 'activity' : fixedGame && history.state?.playnoteView === 'collection' && history.state?.collectionDraft?.collectionEdition === window.MLHGameCollections.collectionEdition ? 'collection' : 'library';
   const clone = x => JSON.parse(JSON.stringify(x));
   const template = id => C.TEMPLATES.find(t => t.id === id) || C.TEMPLATES[0];
@@ -495,7 +495,7 @@
       <div className="mc-table-wrap"><table className="mc-table"><caption className="sr-only">{"All levels concepts grouped by musical element"}</caption><thead><tr>{D.categories.map(cat => <th key={cat} scope="col">{cat}</th>)}</tr></thead><tbody><tr>{cols.map((list, i) => <td key={i}><ul>{list.map(c => <li key={c.id}><div className="mc-quiz-select-row"><input className="mc-quiz-checkbox" type="checkbox" aria-label={'Select ' + c.name} checked={ids.includes(c.id)} disabled={busy || isCollectionGame && cardCount >= 15 && !ids.includes(c.id) || grouped && ids.includes(c.id) && assignments[c.id] !== activeGroup} onChange={() => toggle(c.id)} /><a className="mc-levelled-link" href={`./music-dictionary/musicdictionaryconcept.html?concept=${encodeURIComponent(c.id)}&level=${D.codes[D.levels.indexOf(c.level)]}`} target="_blank" rel="noopener"><span className="mc-concept-name">{c.name}{grouped && ids.includes(c.id) && <small>{groups[assignments[c.id]]}</small>}</span><span className="mc-level-badge">{D.codes[D.levels.indexOf(c.level)]}</span></a></div></li>)}</ul></td>)}</tr></tbody></table></div>
     );
     return (
-      <section className={`ig-library-main ig-panel ig-collection-builder ig-quiz-builder${connections ? ' ig-connections-builder' : ''}${sorting ? ' ig-sort-builder' : ''}`} aria-label={creatingSortGroups ? 'Concept Sort editor' : undefined} aria-labelledby={creatingSortGroups ? undefined : 'ig-collection-builder-heading'}>
+      <section className={`ig-library-main ig-panel ig-collection-builder ig-quiz-builder${connections ? ' ig-connections-builder' : ''}${sorting ? ' ig-sort-builder' : ''}`} aria-label={creatingSortGroups ? 'Sort editor' : undefined} aria-labelledby={creatingSortGroups ? undefined : 'ig-collection-builder-heading'}>
         <div className={`ig-builder-toolbar${creatingSortGroups ? ' is-centred-sort-name' : ''}`}>
           {inOverlay ? <window.MLH.ToolbarButton label="Cancel" onClick={onBack} />
             : <LibraryLevelPicker level={level} onBack={onBack} backText="Collections" showCollectionsMenu={!isCollectionGame} />}

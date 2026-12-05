@@ -62,7 +62,7 @@ test('all catalogue entries have complete metadata and exact round-trip OneDrive
   }
  }
 });
-test('Advanced Higher chord concepts retain five piano teaching examples each',()=>{
+test('Advanced Higher chord concepts retain their five original piano teaching examples',()=>{
  const expected=[
   'Chord II and Its First Inversion (Major Keys Only)',
   'Chords I, IV, V and VI in Major and Minor Keys',
@@ -70,8 +70,7 @@ test('Advanced Higher chord concepts retain five piano teaching examples each',(
  for(const concept of expected){
   const entry=catalogue.concepts.find(item=>item.level==='Advanced Higher' && item.concept===concept);
   assert(entry,concept);
-  assert.equal(entry.files.length,5,concept);
-  assert(entry.files.every(file=>file.includes('Piano Demonstration')),concept);
+  assert.equal(entry.files.filter(file=>/^0[1-5]\. (?:REVIEW )?Piano Demonstration - /.test(file)).length,5,concept);
  }
 });
 test('piano demonstrations use the unattributed artist dash',async()=>{
@@ -156,6 +155,19 @@ test('every excerpt has compact local JPEG artwork, unnamed clips retain quavers
  assert.equal(entries.Wicked.kind,'poster');assert.equal(entries['Johann Sebastian Bach'].kind,'portrait');
  assert.equal(entries['Théo Charlier'].kind,'portrait');
  assert.equal(entries['Théo Charlier'].sourceUrl,'https://open.spotify.com/artist/1u1MlRm5MVNt3cLaLD4iEi');
+});
+
+test('a musical excerpt credited to a performer uses its show poster',async()=>{
+ const concept=catalogue.concepts.find(c=>c.concept==='Inverted Pedal');
+ const file=concept.files.find(file=>concept.fileMeta[file]?.artist==='Ben Vereen');
+ assert.ok(file);
+ const h=harness();await h.ready();
+ const api=h.context.window.audit;
+ assert.equal(api.excerptInfo(file,concept).musicalTitle,'Pippin');
+ api.select(concept.path);
+ const html=h.element('library-results').innerHTML;
+ assert.match(html,/alt="Poster for Pippin"/);
+ assert.match(html,/data-library-artist="Ben Vereen"><em>From<\/em> Pippin<\/a>/);
 });
 
 test('artist navigation directly lists all matching excerpts across levels and returns to the previous view',async()=>{

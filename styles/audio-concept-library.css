@@ -8,6 +8,7 @@ body { margin:0; color:#000; line-height:1.5; }
 a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible { outline:3px solid #2563eb; outline-offset:3px; }
 .library-panel { padding:14px 24px 24px; border:1px solid #e7e5e4; border-radius:16px; background:white; box-shadow:0 1px 2px #0000000d; }
 .library-filters { position:relative; z-index:90; display:grid; grid-template-columns:minmax(0,1fr) 360px minmax(0,1fr); gap:16px; align-items:center; margin-bottom:20px; }
+#library-metadata-controls { grid-column:1 / -1; justify-self:center; }
 #library-level-menu { justify-self:start; }
 .library-filters .hub-menu-scroll { padding:8px; margin:-8px; }
 .library-main label { display:flex; flex-direction:column; gap:5px; font-size:13px; font-weight:700; }
@@ -57,6 +58,35 @@ a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible {
 .library-excerpt-table td:last-child { text-align:center; }
 .library-excerpt-table a.library-download { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; padding:6px; }
 .library-download img { width:32px; height:32px; object-fit:contain; }
+.library-play { width:88px; }
+.library-playback-status { margin:0 0 14px; text-align:center; color:#991b1b; }
+.library-excerpt-table.library-review-table th:nth-child(1) { width:4%; }
+.library-excerpt-table.library-review-table th:nth-child(2) { width:26%; }
+.library-excerpt-table.library-review-table th:nth-child(3) { width:17%; }
+.library-excerpt-table.library-review-table th:nth-child(4) { width:8%; }
+.library-excerpt-table.library-review-table th:nth-child(5) { width:7%; }
+.library-excerpt-table.library-review-table th.library-download-heading { width:12%; }
+.library-review-table td:has(> .library-play) { text-align:center; }
+.library-excerpt-table th.library-review-heading { width:10%; padding:12px; text-align:center; }
+.library-excerpt-table td.library-review-cell { padding:8px 10px; }
+.library-review-mark { text-align:center; }
+.library-review-mark input { width:18px; height:18px; min-height:0; padding:0; margin:0; vertical-align:middle; accent-color:#2563eb; }
+.library-row-actions { display:grid; gap:4px; }
+.library-row-actions .library-button { min-height:32px; padding:0 8px; }
+.library-review-delete { color:#b91c1c; }
+.library-rename-dialog { width:540px; padding:22px; border:1px solid #d6d3d1; border-radius:16px; color:#292524; background:white; }
+.library-rename-dialog::backdrop { background:#17171766; }
+.library-rename-dialog form { display:grid; gap:14px; }
+.library-rename-dialog h2 { text-align:center; }
+.library-rename-dialog input { width:100%; }
+.library-rename-actions { display:flex; justify-content:flex-end; gap:8px; }
+.library-trim { display:grid; gap:10px; margin:0; padding:12px; border:1px solid #d6d3d1; border-radius:12px; }
+.library-trim legend { padding:0 4px; font-size:14px; font-weight:700; }
+.library-trim audio { width:100%; }
+.library-trim-times { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.library-trim-actions { display:flex; gap:8px; }
+.library-trim p { font-size:13px; }
+.library-review-save { background:#171717; color:white; }
 
 #library-concept-title { grid-column:2; grid-row:1; margin:0; text-align:center; font-size:22px; font-weight:700; line-height:1.3; overflow-wrap:anywhere; }
 
@@ -83,7 +113,6 @@ a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible {
 
 .library-excerpt-heading{display:flex;align-items:stretch;gap:12px}
 .library-excerpt-table .library-artwork-wrap{display:block;position:relative;flex:0 0 48px;align-self:stretch;min-height:44px;padding:0;border-radius:6px;overflow:hidden;background:#fafaf9}
-.library-excerpt-table a.library-artwork-wrap:hover{transform:none;filter:none;box-shadow:none;background:#fafaf9}
 .library-artwork{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px}
 .library-artwork-poster{object-fit:contain;object-position:center!important}
 .library-artwork-placeholder{object-fit:contain;padding:8px;opacity:.55}

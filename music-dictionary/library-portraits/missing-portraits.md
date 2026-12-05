@@ -107,7 +107,7 @@ These credits have no confidently matched portrait yet. This includes anonymous 
 | Jay Ungar | 2 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Jimmy Shand and His Band | 2 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Joe Aitken | 2 | No exact credited artist portrait found |
-| Johannes Christoph Demantius | 2 | No exact credited artist portrait found |
+| Johannes Christoph Demantius | 2 | No documented portrait found. His signed 1629 canon manuscript is used. |
 | Joseph Lamb | 2 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Louis Armstrong And His Hot Five | 2 | No exact credited artist portrait found |
 | MIKA | 2 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
@@ -153,7 +153,6 @@ These credits have no confidently matched portrait yet. This includes anonymous 
 | Arthur Bliss | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Arthur Spink & His Scottish Dance Band | 1 | No exact credited artist portrait found |
 | Atomic Kitten | 1 | No exact credited artist portrait found |
-| Banda Caio Rodriguez | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Bartolomeo Cristofori | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Bartolomé Calatayud | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Bass Demonstration | 1 | Anonymous or demonstration credit |
@@ -172,7 +171,6 @@ These credits have no confidently matched portrait yet. This includes anonymous 
 | Charles Williams | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Chase And Status | 1 | No exact credited artist portrait found |
 | Christopher Tye | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
-| Cliff Richard & The Shadows | 1 | No exact credited artist portrait found |
 | Coisir Bun-Sgoil Ghaidhlig Inbhir Nis | 1 | No exact credited artist portrait found |
 | Coolio And LV | 1 | No exact credited artist portrait found |
 | Count Basie and His Orchestra | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
@@ -227,12 +225,11 @@ These credits have no confidently matched portrait yet. This includes anonymous 
 | Garnet Mimms And The Enchanters | 1 | No exact credited artist portrait found |
 | Georg Druschetzky | 1 | No exact credited artist portrait found |
 | George Hamilton Green | 1 | No exact credited artist portrait found |
-| George Kirbye | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
-| Giacomo Fogliano (attributed) | 1 | No exact credited artist portrait found |
+| George Kirbye | 1 | No documented portrait found. The opening of the Arkwright score is used. |
+| Giacomo Fogliano | 1 | No documented portrait found. A 1507 score facsimile is used. |
 | Ginger Baker Africa | 1 | No exact credited artist portrait found |
 | Giovanni Francesco Giuliani | 1 | No exact credited artist portrait found |
 | Girolamo Frescobaldi | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
-| Gogo Penguin | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Gorillaz | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Graham Irvine | 1 | No exact credited artist portrait found |
 | Györgi Orbán | 1 | No exact credited artist portrait found |
@@ -263,11 +260,11 @@ These credits have no confidently matched portrait yet. This includes anonymous 
 | Johann Baptist Georg Neruda | 1 | No exact credited artist portrait found |
 | Johann Christoph Pez | 1 | No exact credited artist portrait found |
 | Johann Melchior Molter | 1 | No exact credited artist portrait found |
-| John Bennet | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
+| John Bennet | 1 | No documented portrait found. The opening of the 1601 Cantus part is used. |
 | John Francis Wade And David Willcocks | 1 | No exact credited artist portrait found |
 | John Mackey | 1 | No exact credited artist portrait found |
 | John Ward | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
-| John Wilbye | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
+| John Wilbye | 1 | No documented portrait found. The opening of the 1598 Cantus part is used. |
 | Josef Gabriel Rheinberger | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Joseph-Nicolas-Pancrace Royer | 1 | No exact credited artist portrait found |
 | Josh Lovell | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
@@ -281,7 +278,6 @@ These credits have no confidently matched portrait yet. This includes anonymous 
 | Kidinda Cultural Group | 1 | No exact credited artist portrait found |
 | Knife Party | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Koffie Fugah And Wala Group | 1 | No exact credited artist portrait found |
-| Latin Sextet | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Latino Hits Orchestra | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | London Philharmonic Orchestra | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Los Angeles Azules | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
@@ -347,7 +343,6 @@ These credits have no confidently matched portrait yet. This includes anonymous 
 | Richard Hochrainer | 1 | No exact credited artist portrait found |
 | Richard M. Sherman | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Richard Robbins & Zakir Hussain | 1 | No exact credited artist portrait found |
-| Ritmo Alegria | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Robert Baksa | 1 | No exact credited artist portrait found |
 | Roderick J Macleod | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Romantic Piano Music Oasis | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
@@ -358,7 +353,6 @@ These credits have no confidently matched portrait yet. This includes anonymous 
 | Saul Goodman | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Scots Guards Band Pipes And Drums | 1 | No exact credited artist portrait found |
 | Sem Dresden | 1 | No exact credited artist portrait found |
-| Sergio Mendes And Brasil 66 | 1 | No exact credited artist portrait found |
 | Shahid Parvez And Ojas Adhiya | 1 | No exact credited artist portrait found |
 | Show Boat | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Shujaat Khan And Swapan Chaudhuri | 1 | No exact credited artist portrait found |
@@ -403,14 +397,12 @@ These credits have no confidently matched portrait yet. This includes anonymous 
 | Third World | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Thoinot Arbeau | 1 | No exact credited artist portrait found |
 | Thomas | 1 | Generic or ambiguous artist credit |
-| Thomas Backman | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
-| Thomas Greaves | 1 | No exact credited artist portrait found |
+| Thomas Greaves | 1 | No documented portrait found. The opening of the 1604 Meane part is used. |
 | Thomas Morley & John Baxter | 1 | No exact credited artist portrait found |
 | Thorpe & Morrison | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Tim Brady | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Timpani Demonstration | 1 | Anonymous or demonstration credit |
 | Tiziano Ferro | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
-| Tobu | 1 | No exact credited artist portrait found |
 | Tod Dockstader | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Tom Petty & The Heartbreakers | 1 | No exact credited artist portrait found |
 | Tomaso Antonio Vitali | 1 | HTTP Error 429: Your request does not comply with our robot policy, https://w.wiki/4wJS. Please contact noc@wikimedia.org for further information (0fa5166) |
@@ -427,5 +419,3 @@ These credits have no confidently matched portrait yet. This includes anonymous 
 | Vittorio Monti | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | William Rimmer | 1 | No exact credited artist portrait found |
 | Willie Hunter | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
-| Yolanda Rayo | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
-| ¡Cubanismo! | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |

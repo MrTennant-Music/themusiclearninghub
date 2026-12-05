@@ -1,0 +1,115 @@
+{
+  "ah-20th-century-music": {
+    "869": { "keys": ["870"] },
+    "872": { "keys": ["871"] },
+    "867": { "keys": ["868"], "useKeyMedia": true },
+    "944": { "keys": ["946"] },
+    "950": { "keys": ["952", "953"] },
+    "951": { "keys": ["954", "957", "955"] }
+  },
+  "ah-classical-and-romantic-music": {
+    "876": { "keys": ["855"], "answers": ["Piano trio", "Consort"] },
+    "623": { "keys": ["624"] },
+    "599": { "keys": ["863"] },
+    "739": { "keys": ["787"] },
+    "871": { "keys": ["872"], "useKeyMedia": true },
+    "873": { "keys": ["874"] }
+  },
+  "ah-renaissance-and-baroque-music": {
+    "879": {
+      "keys": ["880"],
+      "answers": ["Ballett", "Ayre", "Motet", "Madrigal", "Anthem", "Motet", "Ayre", "Ballett"],
+      "clipRows": true,
+      "additionalQuestions": [
+        {"answer": "Excerpt 2 / 2 / Two", "box": [6, 92, 30, 5.5], "label": "Countertenor excerpt"}
+      ]
+    },
+    "952": { "keys": ["954"] },
+    "890": { "keys": ["891"] },
+    "888": { "keys": ["889"] },
+    "653": { "keys": ["976"] },
+    "936": { "keys": ["978", "979"] },
+    "295": { "keys": ["907"] },
+    "909": { "keys": ["910"] },
+    "330": { "keys": ["342"] },
+    "417": { "keys": ["419"] }
+  },
+  "h-20th-century-music": {
+    "801": { "keys": ["802"], "answers": ["Jazz funk", "Impressionist or Impressionism", "Musique concrète"], "clipRows": true },
+    "739": { "keys": ["787"] },
+    "818": { "keys": ["819"], "answers": ["Added 6th or Added sixth"] },
+    "812": { "keys": ["820"] },
+    "815": { "keys": ["636"], "answers": ["Plagal or Plagal cadence", "Dominant 7th or Dominant seventh", "Irregular time signature or Time changes"], "clipRows": true },
+    "803": { "keys": ["816"] },
+    "579": { "keys": ["580"] }
+  },
+  "h-baroque-and-early-music": {
+    "659": { "keys": ["660"] },
+    "776": { "keys": ["777"] },
+    "771": { "keys": ["437"] },
+    "664": { "keys": ["772"] },
+    "780": { "keys": ["782"], "answers": ["Plainchant", "Oratorio", "Recitative"], "clipRows": true },
+    "784": { "keys": ["781"] }
+  },
+  "h-classical-and-romantic-music": {
+    "769": { "keys": ["770"] },
+    "808": { "keys": ["809"] },
+    "818": { "keys": ["819"] },
+    "796": { "keys": ["797"] },
+    "814": { "keys": ["636"], "answers": ["Coloratura", "Lied", "Tierce de Picardie"], "clipRows": true },
+    "803": { "keys": ["804"] },
+    "812": { "keys": ["813"] },
+    "579": { "keys": ["580"] }
+  },
+  "n5-elements-of-music": {
+    "334": { "keys": ["643"] },
+    "498": {
+      "keys": ["499"],
+      "wordSelection": {
+        "startsWith": "I’m swimming",
+        "wordCount": 23,
+        "correct": [5, 10, 12, 13, 16, 19, 20, 23]
+      }
+    },
+    "561": { "keys": ["771"], "chordChoices": ["G Em D C", "G D Em C", "G C D Em"], "correctRow": 2, "piano": true },
+    "742": { "keys": ["772"], "chordChoices": ["G Em D C", "G D Em C", "Em C D G"], "correctRow": 1, "piano": true },
+    "743": { "keys": ["773"], "chordChoices": ["C Am F G", "C F Am G", "C F G Am"], "correctRow": 3, "piano": true },
+    "745": { "keys": ["774"], "chordChoices": ["C Am F G", "C F Am G", "C Am G F"], "correctRow": 1, "piano": true },
+    "746": { "keys": ["775"], "chordChoices": ["F Bb Dm C", "F C Bb Dm", "F Dm Bb C"], "correctRow": 3 },
+    "779": {
+      "keys": ["777"],
+      "boxedChoice": {
+        "label": "Scale",
+        "answer": "Chromatic scale",
+        "options": ["Chromatic scale", "Major scale", "Minor scale", "Pentatonic scale"],
+        "optionBoxes": [[16.62, 34.75, 43, 8.45], [16.62, 46.31, 43, 8.45],
+                        [16.62, 57.88, 43, 8.45], [16.62, 69.23, 43, 8.45]]
+      },
+      "audioBox": [75, 23.5, 12, 8]
+    },
+    "752": { "keys": ["753"] },
+    "757": { "keys": ["758"] }
+  },
+  "n5-history-of-music": {
+    "732": { "keys": ["734"] },
+    "746": { "keys": ["749"] },
+    "747": { "keys": ["750"] },
+    "748": { "keys": ["751"] }
+  },
+  "n5-instruments-of-the-orchestra": {
+    "488": { "keys": ["492"] }
+  },
+  "n5-scottish-music": {
+    "343": { "keys": ["498"] },
+    "499": { "keys": ["500"] },
+    "501": { "keys": ["502"] }
+  },
+  "n5-vocal-music": {
+    "536": { "keys": ["537"] }
+  },
+  "n5-world-music": {
+    "343": { "keys": ["460"] },
+    "455": { "keys": ["458"] },
+    "456": { "keys": ["461"] }
+  }
+}

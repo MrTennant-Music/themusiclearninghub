@@ -32,6 +32,17 @@ if (!window.MLHMenuScrollFades && !Array.from(document.scripts).some(script =>
 }
 const footerHomeUrl = new URL("./", footerScriptUrl).href;
 const footerLogoUrl = new URL("./app-icons/the-music-learning-hub-logo.svg", footerScriptUrl).href;
+const footerIcon = (file, small = false) =>
+  `<img class="footer-about-icon${small ? " is-small" : ""}" src="${new URL("./ui-icons/" + file, footerScriptUrl).href}" alt="">`;
+const footerActivityLabels = [
+  ["Audio Questions", "Answer questions about musical examples.", footerIcon("audio-svgrepo-com.svg?v=20260722-smaller15")],
+  ["Collections", "Practise using curated or saved collections.", footerIcon("concept-collections.svg")],
+  ["Medals Available", "Earn medals by meeting activity targets.", '<span class="footer-about-icon footer-about-medal"></span>'],
+  ["Teacher Tool", "Apps designed specifically for teachers.", '<svg class="footer-about-icon" viewBox="-3 -3 30 30" fill="currentColor"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2z"/></svg>'],
+  ["Share", "Send a link or QR code with the current activity settings.", footerIcon("qr-code-svgrepo-com.svg?v=20261106-roundest", true)],
+  ["Host", "Start a classroom game that participants can join by QR code.", footerIcon("lobby-players.svg")],
+  ["Worksheet", "Print a worksheet using the current settings.", footerIcon("worksheet.svg?v=20261103-worksheet-svg-2", true)],
+];
 
 document.body.insertAdjacentHTML("beforeend", `
 <footer class="footer ${footerShellClass}" id="resources">
@@ -87,12 +98,20 @@ document.body.insertAdjacentHTML("beforeend", `
 </footer>
 
 <div id="aboutOverlay" class="overlay">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="aboutOverlayTitle">
     <button class="close-btn" type="button" data-close aria-label="Close About information">×</button>
-    <h2>About</h2>
+    <h2 id="aboutOverlayTitle">About</h2>
     <p>The Music Learning Hub brings together interactive learning resources and classroom tools to help pupils understand music. It develops music literacy alongside a broader understanding of musical concepts through exploration, practice and play.</p>
     <p>Organised by level and topic from <strong>National 3</strong> to <strong>Advanced Higher</strong>, the Hub supports classroom teaching, revision and independent study around <strong>Qualifications Scotland</strong> music concepts.</p>
     <p>Built by a music teacher, combining classroom experience with AI-assisted development.</p>
+    <ul class="footer-about-legend" role="list" aria-label="Activity labels">
+      ${footerActivityLabels.map(([label, description, icon]) => `
+        <li>
+          <h3><span class="footer-about-badge" aria-hidden="true">${icon}</span>${label}</h3>
+          <p>${description}</p>
+        </li>
+      `).join("")}
+    </ul>
   </div>
 </div>
 
@@ -106,12 +125,12 @@ document.body.insertAdjacentHTML("beforeend", `
       <li>Updated the name to <strong>The Music Learning Hub</strong>, bringing music literacy, listening, games, performing, composing and teaching tools together.</li>
       <li>Added <strong>Escape Room</strong>: explore six rooms, solve musical knowledge, literacy and listening clues, and use the answers to unlock each door. Includes object sound effects, hints and medal rewards.</li>
       <li>Added <strong>Concept Dictionary</strong> from National 3 to Advanced Higher, with definitions, listening guidance, audio and video examples, related concepts, revision groups and links to practice activities.</li>
-      <li>Added <strong>Concept Audio Library</strong>, a repository of concept audio examples from National 3 to Advanced Higher.</li>
+      <li>Added <strong>Audio Library</strong>, a repository of concept audio examples from National 3 to Advanced Higher.</li>
       <li>Added <strong>Exam Trends</strong> to the Dictionary, showing how often concepts appear in reviewed listening papers and linking to relevant questions in the Digital Question Papers.</li>
       <li>Added <strong>Digital Question Papers</strong> at Advanced Higher level.</li>
       <li>Expanded <strong>Practice Questions</strong> with exam-style literacy tasks, audio, marking feedback, worksheets and a full-screen score view for longer questions.</li>
       <li>Added <strong>Keyboard Note Identification</strong> from National 3 to Advanced Higher. Name highlighted keys or match written notes to keys, with level-specific options and printable worksheets.</li>
-      <li>Added <strong>Crosswords</strong>, <strong>Connections</strong>, <strong>Word Search</strong>, <strong>Concept Sort</strong> and <strong>Concept Charades</strong>, available from the Games section.</li>
+      <li>Added <strong>Crosswords</strong>, <strong>Connections</strong>, <strong>Word Search</strong>, <strong>Sort</strong> and <strong>Charades</strong>, available from the Games section.</li>
       <li>Added <strong>Composition Studio</strong> for creating and playing chord progressions, melodies and drum patterns.</li>
       <li>Added <strong>Digital Performance Assessment</strong> for recording performing assessments, feedback and marks.</li>
       <li>Added <strong>Interactive Piano</strong> for playing notes and chords with a mouse, touchscreen or computer keyboard.</li>
@@ -191,6 +210,53 @@ footerStyle.textContent = `
     border-radius: 24px;
     background: #fff;
     box-shadow: 0 24px 60px rgba(0, 0, 0, .25);
+  }
+
+  #aboutOverlay .modal { width: min(100%, 640px); }
+  #aboutOverlayTitle { margin: 8px 44px 16px 0; font-size: 1.5rem; }
+
+  .footer-about-legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 24px;
+    margin: 16px 0 0;
+    padding: 16px 0 0;
+    border-top: 1px solid #e2e8f0;
+    font-size: .85rem;
+    list-style: none;
+  }
+
+  .footer-about-legend h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: #0f172a;
+    font-size: .95rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  #aboutOverlay .footer-about-legend p { margin: 4px 0 0; line-height: 1.45; }
+
+  .footer-about-badge {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 1.72em;
+    height: 1.32em;
+    border: 1px solid #e5e7eb;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .06);
+  }
+
+  .footer-about-icon { width: 1.05em; height: 1.05em; object-fit: contain; }
+  .footer-about-icon.is-small { width: .78em; height: .78em; }
+  .footer-about-medal {
+    background: #000;
+    mask: url("${new URL("./ui-icons/bronze.svg", footerScriptUrl).href}") center / auto 58% no-repeat;
   }
 
   /* Keep the title and close button outside the scrolling release notes. */

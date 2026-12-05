@@ -156,7 +156,7 @@ const wrongBarline2025 = descendants(render(higher2025, { q4e: "higher-2025-line
 assert.ok(wrongBarline2025.some(node => node.name === "line" && hasClass(node, "q3-answer-incorrect")), "Higher 2025 should show a pupil's wrong bar-line placement in red.");
 assert.ok(wrongBarline2025.some(node => node.name === "line" && hasClass(node, "q3-answer-correction")), "Higher 2025 should show the correct bar-line position after a wrong placement.");
 
-const score2026 = render(higher2026, { q4a: "B3,A3,A3,G3", q4b: "5th", q4c: "D G", q4d: "G4,B4,G4,E4", q4e: "quaverRest", q4f: "3/4" }, { q4a: "correct", q4b: "incorrect", q4c: "correct", q4d: "correct", q4e: "correct", q4f: "correct" });
+const score2026 = render(higher2026, { q4a: "B3,A3,A3,G3", q4b: "5th", q4c: "D G", q4d: "A4,B4,A4,G4", q4e: "quaverRest", q4f: "3/4" }, { q4a: "correct", q4b: "incorrect", q4c: "correct", q4d: "correct", q4e: "correct", q4f: "correct" });
 const nodes2026 = descendants(score2026);
 const inventory2026 = notation.getInventory("higher-2026-q4");
 const lyricCount2026 = inventory2026.lyrics.flat().filter(Boolean).length;
@@ -183,7 +183,27 @@ const intervalNoteheads2026 = nodes2026.filter(node =>
 assert.equal(intervalNoteheads2026.length, 2, "Higher 2026 part (b) must surround only the final note of bar 6 and the first note of bar 7.");
 assert.deepEqual(intervalNoteheads2026.map(node => Math.round(Number(node.attributes.x))), [388, 444], "Higher 2026 part (b) must retain the two audited interval-note centres.");
 assert.ok(!nodes2026.some(node => node.textContent === "6th" && hasClass(node, "q3-answer-correction")), "Higher 2026 retains the wrong interval; written feedback supplies the accepted interval.");
-assert.ok(nodes2026.filter(node => node.name === "polygon" && hasClass(node, "q3-answer-correct")).length >= 2, "Higher 2026 should beam the entered bar-13 notes and preserve entered transposition ties.");
+assert.equal(nodes2026.filter(node => node.name === "polygon" && hasClass(node, "q3-answer-correct")).length, 1, "Higher 2026 should beam the entered bar-13 notes only.");
+for (const [nodes, className] of [
+  [nodes2026, "q3-answer-correct"],
+  [descendants(render(higher2026, {}, { q4d: "unanswered" })), "q3-answer-correction"],
+]) {
+  const beam = nodes.find(node => node.name === "polygon" && hasClass(node, className));
+  assert.ok(beam, "Higher 2026 part (d) should show one beam across the four quavers.");
+  const [startY, endY] = beam.attributes.points.split(" ").slice(0, 2).map(point => Number(point.split(",")[1]));
+  assert.equal(startY, endY, "The marked part (d) beam should be horizontal as in the marking instructions.");
+}
+for (const [answers, status, className] of [
+  [{ q4a: "B3,A3,A3,G3" }, "correct", "q3-answer-correct"],
+  [{}, "unanswered", "q3-answer-correction"],
+]) {
+  const transposeFeedback = descendants(render(higher2026, answers, { q4a: status }))
+    .filter(node => hasClass(node, className));
+  assert.deepEqual(transposeFeedback.filter(node => hasClass(node, "q3-complete-note")).map(node => node.textContent),
+    ["quarterNoteStemDown", "eighthNoteStemDown", "eighthNoteStemDown", "quarterNoteStemDown"]);
+  assert.equal(transposeFeedback.filter(node => node.textContent === "tie").length, 1);
+  assert.equal(transposeFeedback.some(node => node.name === "polygon"), false);
+}
 assert.deepEqual(nodes2026.filter(node => node.name === "rect" && hasClass(node, "higher-2026-chord-answer-box")).map(node => [node.attributes.x, node.attributes.y]), [["470", "722"], ["606", "722"]], "Higher 2026 should retain the raised bar-10 box and centre the bar-11 box over its opening crotchet rest.");
 assert.ok(nodes2026.some(node => node.name === "rect" && hasClass(node, "q3-marking-box") && node.attributes.x === "148" && node.attributes.y === "693" && node.attributes.width === "42"), "Higher 2026 should retain the raised C/IV box above bar 9's opening dotted-quaver rest.");
 assert.equal(nodes2026.some(node => node.name === "text" && node.textContent === "barlineFinal" && node.attributes.x === "870"), false, "Higher 2026 bar 20 must not end with a double barline.");

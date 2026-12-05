@@ -1061,7 +1061,7 @@
     bar([note("D5", "crotchet", { tiedFromPreviousBar: true }), rest("crotchetRest"), rest("minimRest")], { chordAnswer: "D" }),
     bar([rest("crotchetRest"), note("D5", "quaver"), note("D5", "quaver"), note("D5", "quaver"), note("C5", "crotchet"), note("B4", "quaver", { stemDown: true, tieToNextBar: true })], { beamGroups: [{ start: 1, end: 2 }], chordAnswer: "G" }),
     bar([note("B4", "crotchet", { stemDown: true, tiedFromPreviousBar: true }), rest("crotchetRest"), note("B4", "quaver"), note("A4", "semiquaver"), note("A4", "semiquaver", { tieToNext: true }), note("A4", "dottedQuaver", { tiedFromPrevious: true }), note("G4", "semiquaver")], { beamGroups: [{ start: 2, end: 4 }, { start: 5, end: 6 }] }),
-    bar([note("G4", "quaver"), note("B4", "quaver"), note("G4", "quaver"), note("E4", "quaver"), note("A4", "quaver"), note("B4", "quaver"), note("A4", "semiquaver"), note("G4", "quaver"), note("G4", "semiquaver")], { missingIndices: [0, 1, 2, 3], beamGroups: [{ start: 0, end: 3 }, { start: 4, end: 5 }, { start: 6, end: 8 }], slurs: [{ start: 6, end: 7 }] }),
+    bar([note("A4", "quaver"), note("B4", "quaver"), note("A4", "quaver"), note("G4", "quaver"), note("A4", "quaver"), note("B4", "quaver"), note("A4", "semiquaver"), note("G4", "quaver"), note("G4", "semiquaver")], { missingIndices: [0, 1, 2, 3], beamGroups: [{ start: 0, end: 3 }, { start: 4, end: 5 }, { start: 6, end: 8 }], slurs: [{ start: 6, end: 7 }] }),
     bar([note("A4", "quaver"), note("B4", "quaver"), note("A4", "dottedQuaver"), note("G4", "semiquaver"), note("A4", "semiquaver"), note("B4", "semiquaver"), note("A4", "quaver", { tieToNext: true }), note("A4", "semiquaver", { tiedFromPrevious: true }), note("G4", "semiquaver"), note("D5", "quaver", { tieToNextBar: true })], { beamGroups: [{ start: 0, end: 1 }, { start: 2, end: 3 }, { start: 4, end: 6 }, { start: 7, end: 9 }] }),
     bar([note("D5", "semibreve", { tiedFromPreviousBar: true, tieToNextBar: true })]),
     bar([note("D5", "minim", { tiedFromPreviousBar: true }), rest("quaverRest"), note("E5", "quaver"), note("B4", "quaver", { stemDown: true }), note("D5", "quaver", { stemDown: true, tieToNextBar: true })], { missingRestIndex: 1, slurs: [{ start: 2, end: 4, above: true }], beamGroups: [{ start: 3, end: 4 }] }),
@@ -6702,11 +6702,12 @@
     const transposeExpected = String(correctAnswer("q4a", "B3,A3,A3,G3")).split(",");
     const transposeNotes = HIGHER_2026_Q4_TRANSPOSE.map((item, index) => bassSteps[transposeValues[index]] === undefined ? null : { ...item, pitch: transposeValues[index], step: bassSteps[transposeValues[index]] });
     higher2015DrawNotes(svg, transposeNotes, transposeXs, bassTop, {
+      beamGroups: isReview ? [] : undefined,
       classNames: transposeValues.map((pitch, index) => review.q4a ? pitch === transposeExpected[index] ? "q3-answer-correct" : "q3-answer-incorrect" : ""),
     });
     if (needsCorrection("q4a")) {
       const correctedXs = transposeXs.map((x, index) => x + (transposeValues[index] && transposeValues[index] !== transposeExpected[index] ? 7 : 0));
-      higher2015DrawNotes(svg, HIGHER_2026_Q4_TRANSPOSE.map((item, index) => ({ ...item, pitch: transposeExpected[index], step: bassSteps[transposeExpected[index]] })), correctedXs, bassTop, { className: "q3-answer-correction", opacity: .9 });
+      higher2015DrawNotes(svg, HIGHER_2026_Q4_TRANSPOSE.map((item, index) => ({ ...item, pitch: transposeExpected[index], step: bassSteps[transposeExpected[index]] })), correctedXs, bassTop, { beamGroups: [], className: "q3-answer-correction", opacity: .9 });
     }
 
     const interval = layout.intervalInput;
@@ -6746,18 +6747,21 @@
       }
     });
 
-    const missingXs = HIGHER_2026_Q4_BARS[12].missingIndices.map(index => barPositions[12][index]);
-    higher2015DrawNotes(svg, Array.from({ length: 4 }, () => note("G4", "quaver")), missingXs, systems[4] - 54, { beamGroups: [{ start: 0, end: 3 }] });
+    const missingBar = HIGHER_2026_Q4_BARS[12];
+    const missingXs = missingBar.missingIndices.map(index => barPositions[12][index]);
+    const missingNotes = missingBar.missingIndices.map(index => missingBar.notes[index]);
+    const missingBeam = [{ ...missingBar.beamGroups[0], slope: 0 }];
+    higher2015DrawNotes(svg, missingNotes.map(item => note("G4", item.rhythm)), missingXs, systems[4] - 54, { beamGroups: missingBeam });
     const missingValues = String(answers.q4d || "").split(",");
-    const missingExpected = String(correctAnswer("q4d", "G4,B4,G4,E4")).split(",");
-    const enteredMissing = missingExpected.map((_, index) => Q3_PITCH_STEPS[missingValues[index]] === undefined ? null : note(missingValues[index], "quaver"));
+    const missingExpected = String(correctAnswer("q4d", missingNotes.map(item => item.pitch).join(","))).split(",");
+    const enteredMissing = missingNotes.map((item, index) => Q3_PITCH_STEPS[missingValues[index]] === undefined ? null : note(missingValues[index], item.rhythm));
     higher2015DrawNotes(svg, enteredMissing, missingXs, systems[4], {
-      beamGroups: [{ start: 0, end: 3 }],
+      beamGroups: isReview ? missingBeam : [missingBar.beamGroups[0]],
       classNames: missingValues.map((pitch, index) => review.q4d ? pitch === missingExpected[index] ? "q3-answer-correct" : "q3-answer-incorrect" : ""),
     });
     if (needsCorrection("q4d")) {
       const correctedXs = missingXs.map((x, index) => x + (missingValues[index] && missingValues[index] !== missingExpected[index] ? 7 : 0));
-      higher2015DrawNotes(svg, missingExpected.map(pitch => note(pitch, "quaver")), correctedXs, systems[4], { beamGroups: [{ start: 0, end: 3 }], className: "q3-answer-correction", opacity: .9 });
+      higher2015DrawNotes(svg, missingNotes, correctedXs, systems[4], { beamGroups: missingBeam, className: "q3-answer-correction", opacity: .9 });
     }
 
     const restX = barPositions[15][HIGHER_2026_Q4_BARS[15].missingRestIndex];

@@ -55,16 +55,20 @@ test('specialised replacements retain different, explicitly identified musical e
  assert.ok(audio.concepts['MC-0237'][1].title.includes('Bright Seraphim'));
  assert.ok(audio.concepts['MC-0289'][1].title.includes('BWV 847'));
  assert.ok(audio.concepts['MC-0295'][1].title.includes('BWV 851'));
- assert.deepEqual(audio.concepts['MC-0072'].map(c=>c.title),['Fionnghuala',"Faca sibh Màiri nigh’n Alasdair / Sutors of Selkirk / Bodachan A’ Mhìrein"]);
+ assert.deepEqual(audio.concepts['MC-0072'].map(c=>c.title),['Bean an droch nàdair','Puirt-à-beul']);
 });
 
-test('mouth music and the replaced Bothy ballad retain the researched unaccompanied sources',()=>{
- const mouth=audio.concepts['MC-0072'],bothy=audio.concepts['MC-0145'];
- assert.match(mouth[0].sourceUrl,/fionnghuala-anuna-arr-michael-mcglynn-live-acapella$/);
- assert.equal(mouth[1].sourceUrl,'https://soundcloud.com/elenapirasmusic/puirt-a-beul-faca-sibh-m-iri');
- assert.equal(mouth[1].credit,'Elena Piras');
+test('mouth music uses two local excerpts of Gaelic singing',()=>{
+ const mouth=audio.concepts['MC-0072'];
+ assert.deepEqual(mouth.map(clip=>clip.artist),['Gillebrìde MacMillan','Elena Piras']);
+ assert.ok(mouth.every(clip=>clip.provider==='local' && clip.src.startsWith('./music-dictionary/concept-audio/')));
+ assert.match(mouth[1].sourceUrl,/^https:\/\/elenapiras\.bandcamp\.com\/track\//);
+});
+
+test('the replaced Bothy ballad retains the researched unaccompanied source',()=>{
+ const bothy=audio.concepts['MC-0145'];
  assert.equal(bothy[1].sourceUrl,'https://soundcloud.com/fifesing/sleepytoun-in-the-morning');
  assert.equal(bothy[1].credit,'Jim Taylor');
  assert.equal(bothy[0].sourceUrl,'https://soundcloud.com/normankennedy-music/drumdelgie');
- for(const clip of [...mouth,bothy[1]])assert.ok(clip.endSeconds-clip.startSeconds>=60);
+ assert.ok(bothy[1].endSeconds-bothy[1].startSeconds>=60);
 });

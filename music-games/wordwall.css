@@ -4,7 +4,7 @@ body{background:#fafaf9}
 .ig-workspace{background:#fafaf9!important;min-height:900px}
 .ig-page-content{max-width:1152px!important;padding:104px 32px 25px!important}
 .ig-wordwall{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;min-height:650px}
-.ig-wordwall button:not(:where(.ig-journey-path button, .ig-game-level-controls button)),.ig-modal button{border-radius:2px;font-weight:400}
+.ig-wordwall button:not(:where(.ig-journey-path button, .ig-game-level-controls button, .ig-preview-play)),.ig-modal button{border-radius:2px;font-weight:400}
 .ig-wordwall input:not([type=checkbox]):not([type=file]),.ig-wordwall textarea,.ig-wordwall select,.ig-modal input:not([type=checkbox]),.ig-modal textarea,.ig-modal select{border-radius:2px;border-color:#b9b9b9}
 .ig-wordwall .ig-primary,.ig-modal .ig-primary{background:#000000;border-color:#000000;color:white;font-weight:600}
 .ig-wordwall .ig-primary:hover,.ig-modal .ig-primary:hover{background:#000000;border-color:#000000}
@@ -187,9 +187,7 @@ body{background:#fafaf9}.ig-workspace{background:#fafaf9!important}
 .ig-preview-board{opacity:1}.ig-preview-shade{background:rgba(0,0,0,.9)}
 .ig-play-preview>.ig-preview-title{position:absolute;z-index:1;top:34px;left:35px;right:35px;margin:0;color:#fff;text-align:center;font-size:48px;font-weight:600;line-height:1.2}
 .ig-preview-title .ig-level-badge{display:inline-block;vertical-align:middle;font-size:14px;line-height:1.2}
-.ig-wordwall .ig-preview-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:124px;height:124px;min-height:124px;border:1px solid #d6d3d1;border-radius:16px;background:#fff;padding:0;box-shadow:0 4px 12px #0003}
-.ig-wordwall .ig-preview-play:hover{background:#f5f5f4;border-color:#a8a29e;transform:translate(-50%,-50%)}
-.ig-wordwall .ig-preview-play .hub-playback-glyph{--hub-playback-size:88px;display:block;color:#000;line-height:1;transform:translateX(4px)}
+.ig-wordwall .ig-preview-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
 .ig-preview-instruction{position:absolute;left:35px;right:35px;bottom:66px;max-width:none;margin:0!important;font-size:24px;color:white}
 .ig-session{height:515px;min-height:515px;overflow:auto;font-family:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji"}.ig-session.ig-theme-high-readability{background:#000;color:#fff}
 .ig-game-stage{padding:35px 18px 58px;min-height:515px}.ig-game-stage>.ig-learning{padding:12px;min-height:422px}

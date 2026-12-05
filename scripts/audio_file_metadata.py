@@ -1,7 +1,8 @@
-"""Read M4A movie duration and file size without decoding or copying audio."""
+"""Read audio duration and file size without decoding or copying audio."""
 import json
 import struct
 import sys
+import wave
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -13,6 +14,13 @@ def read_metadata(path, allow_online_only=False):
     # macOS File Provider placeholders must not trigger audio downloads.
     if not allow_online_only and getattr(info, 'st_flags', 0) & 0x40000000:
         return {'duration': None, 'size': size}
+    if path.suffix.lower() == '.wav':
+        try:
+            with wave.open(str(path), 'rb') as stream:
+                duration = round(stream.getnframes() / stream.getframerate(), 3)
+        except (EOFError, wave.Error):
+            pass
+        return {'duration': duration, 'size': size}
     with path.open('rb') as stream:
         def atoms(end):
             while stream.tell() + 8 <= end:

@@ -1,5 +1,41 @@
 # The Music Learning Hub project instructions
 
+## No Netlify deployments
+
+Keep work local across every app, page, activity, and tool in this repository.
+Never deploy or publish to Netlify. This includes production deploys, deploy
+previews, branch deploys, build hooks, and uploads to Netlify Blobs. Do not push
+changes or take other actions that would trigger a Netlify build or deploy.
+Netlify activity consumes the owner's credits.
+
+## Local edits and verification
+
+Make the requested code changes and keep the local preview serving the current
+workspace files so the owner can see changes on reload. Rebuild generated
+assets when that is needed for the preview to show the edit.
+
+Do not perform code reviews, run tests or audits, verify the result, or open
+or check a browser to inspect changes unless the owner specifically asks for
+that action. This rule takes precedence over the verification steps below.
+
+## Audio excerpt titles
+
+When the owner asks to identify an unnamed Concept Audio Library excerpt,
+apply a confirmed match in the same task as soon as the
+identify-library-audio cross-checks and catalogue credit checks pass. Update
+the matching local OneDrive filename and preview link as part of the rename.
+Leave provisional matches unnamed.
+
+When renaming an excerpt, apply the same display title in the same edit to every
+matching entry across concepts, including the Concept Audio Library and Concept
+Dictionary. Use the existing title, artist or composer, and work or movement
+details to establish a match. Use recording metadata or a shared source when
+those details are ambiguous. Preserve each entry's audio, credits, and concept
+assignments. Rebuild any generated catalogue assets that carry the title.
+
+For an excerpt from a musical, display the artist label as `From [musical name]`.
+Keep performer information in its own field when it is available.
+
 ## Permanent fitted desktop-canvas layout policy
 
 The Music Learning Hub uses a fixed 1280px desktop layout on every device for
@@ -27,7 +63,8 @@ project tool.
    resize any content. Prevent horizontal page scrolling and retain normal
    vertical scrolling. Use 100% scale at 1280px and above.
 6. Input-specific touch support is allowed only when it does not change layout.
-7. Run `pnpm test:desktop-layout` whenever a page or shared layout file changes.
+7. When verification is explicitly requested for a page or shared layout
+   change, use `pnpm test:desktop-layout`.
 8. `index.html` must keep its device-width viewport and established responsive
    header, cards, filters, footer and modals. Never extend this exception to
    another page.
