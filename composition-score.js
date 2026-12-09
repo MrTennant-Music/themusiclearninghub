@@ -192,7 +192,7 @@
    return {index:bar,slots,minWidth:slots.reduce((n,s)=>n+s.min,0)+48,chords:harmony.filter(c=>c.beat>=bar*barBeats&&c.beat<(bar+1)*barBeats).map(c=>({tick:Math.round((c.beat-bar*barBeats)*4),symbol:C.notation(C.spellChord(c.symbol,p.key,p.mode))}))};
   });
   if(options.pickup){if(!options.allStaves)staff=staff.filter(row=>row.id.startsWith('melody'));bars.forEach(bar=>bar.chords=[]);}
-  return {isPickup:!!options.pickup,showInitialTimeSignature:!!options.pickup||!p.upbeatBeats,title:p.title||'My arrangement',composer:p.composer||'',tempo:p.tempo,timeSignature:p.timeSignature,key:C.notation(C.keyName(p.key,p.mode))+' '+p.mode,barCount,barTicks,barBeats,compound,signature,staff,bars,swing:p.swing>0,style:p.style};
+  return {isPickup:!!options.pickup,showInitialTimeSignature:!!options.pickup||!p.upbeatBeats,title:p.title||'My arrangement',composer:p.composer||'',tempo:p.tempo,pulseTempo:C.pulseTempo(p),timeSignature:p.timeSignature,key:C.notation(C.keyName(p.key,p.mode))+' '+p.mode,barCount,barTicks,barBeats,compound,signature,staff,bars,swing:p.swing>0,style:p.style};
  }
  return {build,editChord,keySignature,spelling,step,splitSpan,staffSilences,kitSilences:staffSilences,kit,rhythmSpacing,spacingSlots};
 });

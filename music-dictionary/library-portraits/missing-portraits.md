@@ -143,7 +143,6 @@ These credits have no confidently matched portrait yet. This includes anonymous 
 | Aileen Carr | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Aleo | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Amanda Harberg | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
-| Amanda Kerr | 1 | No exact credited artist portrait found |
 | Ambroise Thomas | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Andre Rieu And John Sheahan | 1 | No exact credited artist portrait found |
 | Andrew Carlisle | 1 | No exact credited artist portrait found |
@@ -306,13 +305,11 @@ These credits have no confidently matched portrait yet. This includes anonymous 
 | Mhuri YekwaRwizi | 1 | No exact credited artist portrait found |
 | Michael McGoldrick | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Michael Praetorius | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
-| Michel Angio | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Miguel Llobet | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Mike Vass | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Mikhail Glinka | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Mk Bonn | 1 | No exact credited artist portrait found |
 | Moob | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
-| Mouri_Troyes | 1 | No exact credited artist portrait found |
 | Music For Sports | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |
 | Màrtainn Skene Dance Band | 1 | No exact credited artist portrait found |
 | Nicolas Gombert | 1 | Reviewed image was an album cover, logo, unrelated performer or had no usable face |

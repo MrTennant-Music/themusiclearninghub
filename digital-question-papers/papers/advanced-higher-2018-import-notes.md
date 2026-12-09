@@ -67,6 +67,7 @@ Every complete Question 2 and Question 4 bar is rhythm-totalled in the regressio
 - Both reduced acciaccatura sharp symbols in bars 1 and 16 are optically shifted 7px left from the shared default position.
 - The crotchet rest at the start of bar 12 remains deliberately missing for pupil entry. The replay instructions beneath part (a)(ii) retain the source hierarchy: timing paragraph, separate bold answer instruction, then the second- and third-play cues grouped together.
 - The bracket answer control beneath part (a)(ii) is indented with the replay text above it.
+- In part (a)(ii), the Bracket tool previews and places the two-bar bracket on the main score above the bass reference phrase.
 - In part (b), the main instruction and all following paragraphs share one left edge, with the part label kept in its own column, the mark at the right, and the source wrapping and paragraph spacing preserved.
 - The user supplied a close reference for the complete part (b) score. Its regression now preserves the source aspect ratio, five unequal source bar widths, vertically spaced braced treble/bass system, aligned system barlines, bars 3–5 bass-answer box, semibreve rhythm guides and offset two-row chord table with source-sized labels.
 - The user confirmed that the piano semibreves sit near the start of each bar and that every right-hand chord is vertically stacked on one x-position rather than diagonally staggered.
@@ -75,14 +76,14 @@ Every complete Question 2 and Question 4 bar is rhythm-totalled in the regressio
 - The user confirmed the right-hand piano voicings in part (b): bar 2 is E–G, bar 3 D–G, bar 4 C–F, bar 5 B–F–G with G raised an octave and D omitted, and bar 6 E–G–C with C raised an octave.
 - The upper G notehead in the part (b) bar 5 right-hand chord is offset 16px to the right for source-faithful adjacent-note engraving.
 - The user supplied a close reference for part (c). Its regression preserves the three enlarged systems, source bar-number placement (2–9, omitting 1), unequal bar widths, bar-9 A4–A3–A3 inventory, two-stave octave box, lower bass-clef answer stave and repeat endings on both staves.
-- The part (c) notation panel is centred in the paper, and all three D-major key signatures are lowered by 10px without moving their staves.
+- The part (c) notation panel is centred in the paper. All three D-major key signatures are shifted 10px left and 10px down.
 - Part (c)(i) offers seven Bravura time-signature choices in source-task order: 2/4, 3/4, 4/4, 6/8, 9/8, 12/8 and 5/4. The official accepted answer remains 5/4, with 2/4 + 3/4 retained as a marking alternative.
 - The seven part (c)(i) time-signature buttons are narrowed to 96px so the complete set remains on one line.
 - The complete part (c)(i) time-signature control row is lowered by 10px.
 - Both part (c) repeat signs are lowered by 10px to align optically with their treble and bass staves.
 - Both part (c) repeat signs are shifted 2px right from that aligned position.
 - Inside the part (c)(ii) answer box, `One octave` and `lower` are bold while `(ii)` and `in bass clef` remain regular.
-- A time signature placed by the pupil in part (c)(i) is shifted 18px right within the first staff system.
+- In part (c)(i), place the pupil's time signature after both D-major sharps and before the first note.
 - In part (d), both visible D-major key signatures are lowered by 10px, matching the earlier optical correction in part (c).
 - Both part (d) key signatures are also shifted 10px left, and both staff systems finish with a closing barline.
 - The part (d) notation panel is centred using the same 42px optical correction as the preceding notation panels.

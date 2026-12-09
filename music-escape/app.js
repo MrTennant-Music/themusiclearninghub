@@ -31,7 +31,7 @@ function reportClassroomFinish(solved){
  if(classroomSeed===null||window.parent===window)return;
  if(classroomRace){
   const correct=state.finished?adventure.length:state.room;
-  window.parent.postMessage({type:'mlh:classroom-escape-progress',correct,solved},location.origin);
+  window.parent.postMessage({type:'mlh:classroom-escape-progress',correct},location.origin);
  }else if(typeof solved==='boolean'){
   window.parent.postMessage({type:'mlh:classroom-finished',solved},location.origin);
  }
@@ -518,8 +518,13 @@ function showGameOver(){
  modalKey=null;
  if(document.fullscreenElement===$('#escape'))renderToolbar();
  else header();
- show('Game Over','<p>After entering three incorrect codes, you wake up back in the practice room and realise you have been dreaming this whole time.</p>',
-  classroomSeed===null?'<button class="primary" data-action="start-again">Start Again</button>':'');
+ if(classroomRace){
+  show('Game Over','<p>Your lives have run out. Start again from Room 1 to continue the race.</p>',
+   '<button class="primary" data-action="start-again">Start Again</button>');
+ }else{
+  show('Game Over','<p>After entering three incorrect codes, you wake up back in the practice room and realise you have been dreaming this whole time.</p>',
+   classroomSeed===null?'<button class="primary" data-action="start-again">Start Again</button>':'');
+ }
  reportClassroomFinish(false);
 }
 function showUnlocked(){

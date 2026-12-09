@@ -3,6 +3,7 @@
  const activities=server?require('./classroom-activities.js'):root.MLH.classroomActivities;
  const bank=server?require('../whowantstobemillionaire/millionaire-question-bank.js'):root.MILLIONAIRE_QUESTION_BANK;
  const dictation=server?require('./melodic-dictation-questions.js'):root.MLH.MelodicDictationQuestions;
+ const rhythm=server?require('./classroom-rhythm.js'):root.MLH.classroomRhythm;
  const national5=(server?require('../practice-melody-generator.js'):root.PracticeMelodyGenerator)?.national5;
  const allAnswers=Array.from({length:6},(_,pitch)=>({id:'listening-choice:'+pitch,pitch}));
  const writtenChoiceIds=allAnswers.map(({pitch})=>({id:'literacy-choice:'+pitch,pitch}));
@@ -179,7 +180,6 @@
 
  function population(options,material,random){
   switch(options.format){
-   case 'rhythm':return rhythms(options);
    case 'follow':return fourBarScores(options);
    case 'repeats':return fourBarScores(options,true);
    case 'chords':return chords(options);
@@ -202,6 +202,7 @@
  }
  function available(options,material){
   if(options.format==='melody')return 50;
+  if(options.format==='rhythm')return rhythm.available(options);
   return distinct(population(options,material)).length;
  }
  function dictationQuestions(options,count,random){
@@ -219,6 +220,7 @@
  }
  function questions(options,count,material,random=Math.random){
   if(options.format==='melody')return dictationQuestions(options,count,random);
+  if(options.format==='rhythm')return rhythm.questions(options,count,random);
   return activities.shuffle(distinct(population(options,material,random)),random).slice(0,count).map(item=>{
    const choices=activities.shuffle(item.choices,random);
    return {type:'choice',pitch:choices.indexOf(item.answer),score:{
@@ -235,6 +237,7 @@
   if(question.type!=='melodic-dictation')return {...question,pitch:reveal?question.pitch:undefined,score};
   const {response,...publicFields}=question;
   if(host||reveal)return {...publicFields,score};
+  if(score.rhythm)return {...publicFields,score:{...score,rhythm:rhythm.publicRhythm(score.rhythm)}};
   const {answerIndex,options,bars,...melody}=score.melody;
   if(melody.questionType==='identifyMelody'){
    melody.bars=[];

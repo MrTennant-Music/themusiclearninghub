@@ -80,10 +80,6 @@
       "width": 84,
       "height": 128
     },
-    "[anonymous]": {
-      "kind": "placeholder",
-      "reason": "Anonymous or demonstration credit"
-    },
     "A Chorus Line": {
       "sourceUrl": "https://playbill.com/production/a-chorus-line-broadway-sam-s-shubert-theatre-1975",
       "imageUrl": "https://assets.playbill.com/playbill-covers/_1200x630_crop_center-center_82_none/7dc4a71734a019d8b556f16f07caae17-a-chorus-line-playbill-1975-07-web.jpg?mtime=1641383083",
@@ -142,19 +138,6 @@
       "reason": "Reviewed image was an album cover, logo, unrelated performer or had no usable face",
       "rejectedImageUrl": "https://cdn-images.dzcdn.net/images/artist/a2b9e35d0f8aa7451e50dd46f75b30e6/250x250-000000-80-0-0.jpg"
     },
-    "Aaron Copland": {
-      "sourceUrl": "https://www.deezer.com/artist/7416",
-      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/43ced16d7b5fcf5bf75d76e52eff1111/250x250-000000-80-0-0.jpg",
-      "credit": "Artist image supplied by Deezer",
-      "license": "Rights retained by the image rights holder",
-      "catalogueArtist": "Aaron Copland",
-      "catalogueId": 7416,
-      "src": "./music-dictionary/library-portraits/aacb39107f81ddc8c4ee.jpg",
-      "kind": "portrait",
-      "bytes": 1818,
-      "width": 128,
-      "height": 128
-    },
     "ABBA": {
       "src": "./music-dictionary/library-portraits/02ba6937fd46b74124f4.jpg",
       "status": "portrait",
@@ -203,10 +186,6 @@
       "width": 128,
       "height": 128
     },
-    "Accordion Demonstration": {
-      "kind": "placeholder",
-      "reason": "Anonymous or demonstration credit"
-    },
     "ACM Gospel Choir": {
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acm_gospel_choir_-_at_beach_break_09.jpeg",
       "credit": "Sararobalo",
@@ -219,6 +198,37 @@
       "width": 128,
       "height": 96,
       "bytes": 4779
+    },
+    "ATB": {
+      "sourceUrl": "https://www.deezer.com/artist/147",
+      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/21f2c06501dd2dd24e9244b06c363bb2/250x250-000000-80-0-0.jpg",
+      "credit": "Artist image supplied by Deezer",
+      "license": "Rights retained by the image rights holder",
+      "catalogueArtist": "ATB",
+      "catalogueId": 147,
+      "src": "./music-dictionary/library-portraits/d401e54a6a2f03c963bf.jpg",
+      "kind": "portrait",
+      "bytes": 1012,
+      "width": 128,
+      "height": 128,
+      "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review"
+    },
+    "Aaron Copland": {
+      "sourceUrl": "https://www.deezer.com/artist/7416",
+      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/43ced16d7b5fcf5bf75d76e52eff1111/250x250-000000-80-0-0.jpg",
+      "credit": "Artist image supplied by Deezer",
+      "license": "Rights retained by the image rights holder",
+      "catalogueArtist": "Aaron Copland",
+      "catalogueId": 7416,
+      "src": "./music-dictionary/library-portraits/aacb39107f81ddc8c4ee.jpg",
+      "kind": "portrait",
+      "bytes": 1818,
+      "width": 128,
+      "height": 128
+    },
+    "Accordion Demonstration": {
+      "kind": "placeholder",
+      "reason": "Anonymous or demonstration credit"
     },
     "Acoustic Guitar Demonstration": {
       "kind": "placeholder",
@@ -430,6 +440,19 @@
       "height": 47,
       "faceCrop": true
     },
+    "Alberto Ginastera": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fotograf%C3%ADa_del_compositor_argentino_Alberto_Ginastera.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/Fotograf%C3%ADa_del_compositor_argentino_Alberto_Ginastera.jpg",
+      "credit": "Photograph by Annemarie Heinrich, circa 1960",
+      "license": "Public domain in Argentina and the United States (Wikimedia Commons)",
+      "catalogueArtist": "Alberto Ginastera",
+      "src": "./music-dictionary/library-portraits/88f79f28ed93ace5d1bb.jpg",
+      "kind": "portrait",
+      "alt": "Portrait of Alberto Ginastera",
+      "bytes": 9886,
+      "width": 97,
+      "height": 128
+    },
     "Aleo": {
       "kind": "placeholder",
       "reason": "Reviewed image was an album cover, logo, unrelated performer or had no usable face",
@@ -488,6 +511,21 @@
       "width": 128,
       "height": 128,
       "faceCrop": true
+    },
+    "Alexander Gretchaninov": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gretchaninov_Alexandr_(photo_1910).jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/51/Gretchaninov_Alexandr_%28photo_1910%29.jpg",
+      "credit": "Unknown photographer, c. 1910",
+      "license": "Public domain",
+      "catalogueArtist": "Alexander Gretchaninov",
+      "src": "./music-dictionary/library-portraits/alexander-gretchaninov.jpg",
+      "kind": "portrait",
+      "subject": "Alexander Gretchaninov",
+      "alt": "Alexander Gretchaninov",
+      "position": "50% 25%",
+      "bytes": 4489,
+      "width": 72,
+      "height": 128
     },
     "Alexander Prince": {
       "sourceUrl": "https://www.deezer.com/artist/1247355",
@@ -672,8 +710,18 @@
       "bytes": 5202
     },
     "Amanda Kerr": {
-      "kind": "placeholder",
-      "reason": "No exact credited artist portrait found"
+      "src": "./music-dictionary/library-portraits/amanda-kerr-studio.jpg",
+      "kind": "portrait",
+      "subject": "Amanda Kerr",
+      "alt": "Amanda Kerr playing the fiddle",
+      "position": "50% 50%",
+      "sourceUrl": "https://amandakerrmusic.com/amanda-kerr-bio",
+      "imageUrl": "https://images.zoogletools.com/u/82871/43ca73268a28b8aa3f042ea837977368e87c5145/medium/fullsizerender-32.jpg?1495662921",
+      "credit": "Amanda Kerr’s official Suzuki Violin and Fiddle Studio biography",
+      "license": "Rights retained by the image rights holder",
+      "width": 128,
+      "height": 120,
+      "bytes": 7969
     },
     "Ambroise Thomas": {
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wilhelm_Benque_-_Photograph_of_Ambroise_Thomas.jpg",
@@ -1289,20 +1337,6 @@
       "height": 64,
       "faceCrop": true
     },
-    "ATB": {
-      "sourceUrl": "https://www.deezer.com/artist/147",
-      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/21f2c06501dd2dd24e9244b06c363bb2/250x250-000000-80-0-0.jpg",
-      "credit": "Artist image supplied by Deezer",
-      "license": "Rights retained by the image rights holder",
-      "catalogueArtist": "ATB",
-      "catalogueId": 147,
-      "src": "./music-dictionary/library-portraits/d401e54a6a2f03c963bf.jpg",
-      "kind": "portrait",
-      "bytes": 1012,
-      "width": 128,
-      "height": 128,
-      "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review"
-    },
     "Atomic Kitten": {
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Atomic_Kitten_in_concert.jpg",
       "credit": "Martin.o",
@@ -1426,6 +1460,19 @@
       "width": 128,
       "height": 128,
       "bytes": 2836
+    },
+    "BOND": {
+      "sourceUrl": "https://www.deezer.com/artist/8109",
+      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/2e02b72620430c175bfa1080c3aedf19/250x250-000000-80-0-0.jpg",
+      "credit": "Artist image supplied by Deezer",
+      "license": "Rights retained by the image rights holder",
+      "catalogueArtist": "bond",
+      "catalogueId": 8109,
+      "src": "./music-dictionary/library-portraits/735ee5dde73c2fad8a3c.jpg",
+      "kind": "portrait",
+      "bytes": 3128,
+      "width": 128,
+      "height": 128
     },
     "Bach": {
       "src": "./music-dictionary/library-portraits/30f32a097826c51a640b.jpg",
@@ -1951,6 +1998,18 @@
       "height": 128,
       "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review"
     },
+    "Black Sabbath": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Black_Sabbath_(1970).jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Black_Sabbath_%281970%29.jpg",
+      "credit": "Vertigo Records",
+      "license": "Public domain in the United States",
+      "src": "./music-dictionary/library-portraits/4be5e3027fc5ba5f444d.jpg",
+      "kind": "portrait",
+      "subject": "Black Sabbath",
+      "bytes": 6550,
+      "width": 128,
+      "height": 128
+    },
     "Blackalicious": {
       "sourceUrl": "https://www.deezer.com/artist/3230",
       "imageUrl": "https://cdn-images.dzcdn.net/images/artist/694884d2053a64d932483d32c71dc260/250x250-000000-80-0-0.jpg",
@@ -2042,6 +2101,18 @@
       "height": 96,
       "bytes": 5175,
       "reviewedOn": "2026-11-28"
+    },
+    "Blur": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blur_(band).png",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Blur_%28band%29.png",
+      "credit": "Various photographers, assembled by Indopug (resized)",
+      "license": "CC BY-SA 4.0",
+      "src": "./music-dictionary/library-portraits/b639a9dde7a10af1998d.jpg",
+      "kind": "portrait",
+      "subject": "Blur",
+      "bytes": 8933,
+      "width": 128,
+      "height": 128
     },
     "Bob Chilcott": {
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bob_Chilcott,_January_2009.jpg",
@@ -2194,19 +2265,6 @@
       "width": 128,
       "height": 128
     },
-    "BOND": {
-      "sourceUrl": "https://www.deezer.com/artist/8109",
-      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/2e02b72620430c175bfa1080c3aedf19/250x250-000000-80-0-0.jpg",
-      "credit": "Artist image supplied by Deezer",
-      "license": "Rights retained by the image rights holder",
-      "catalogueArtist": "bond",
-      "catalogueId": 8109,
-      "src": "./music-dictionary/library-portraits/735ee5dde73c2fad8a3c.jpg",
-      "kind": "portrait",
-      "bytes": 3128,
-      "width": 128,
-      "height": 128
-    },
     "Bongo Drums Demonstration": {
       "kind": "placeholder",
       "reason": "Anonymous or demonstration credit"
@@ -2238,6 +2296,20 @@
       "width": 122,
       "height": 122,
       "faceCrop": true
+    },
+    "Booker T. & The M.G.'s": {
+      "src": "./music-dictionary/library-portraits/booker-t-and-the-mgs-stax.jpg",
+      "kind": "portrait",
+      "subject": "Booker T. & The M.G.'s",
+      "alt": "1967 press photo of Booker T. & the M.G.’s",
+      "position": "50% 35%",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABooker_T._%26_the_M.G%27s_1967_press_photo.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Booker_T._%26_the_M.G%27s_1967_press_photo.jpg",
+      "credit": "Stax Records, via Wikimedia Commons",
+      "license": "Public domain in the United States",
+      "width": 128,
+      "height": 128,
+      "bytes": 7202
     },
     "Boy Meets Girl": {
       "sourceUrl": "https://www.deezer.com/artist/7993",
@@ -2466,6 +2538,19 @@
       "height": 128,
       "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review"
     },
+    "CS Porter Choir": {
+      "sourceUrl": "https://www.youtube.com/watch?v=kZPqYuKwiag",
+      "imageUrl": "https://i.ytimg.com/vi/kZPqYuKwiag/1.jpg",
+      "credit": "Artwork or still from the source video",
+      "license": "Rights retained by the image rights holder",
+      "position": "50% 35%",
+      "src": "./music-dictionary/library-portraits/7c85eaffd15650b5a990.jpg",
+      "kind": "portrait",
+      "width": 128,
+      "height": 96,
+      "bytes": 5570,
+      "reviewedOn": "2026-11-28"
+    },
     "Calum Kennedy": {
       "sourceUrl": "https://projects.handsupfortrad.scot/hall-of-fame/calum-kennedy/",
       "imageUrl": "http://projects.handsupfortrad.scot/hall-of-fame/files/2013/09/104-Calum-Kennedy-em-197x300.jpg",
@@ -2584,6 +2669,21 @@
       "width": 128,
       "height": 128,
       "bytes": 4475
+    },
+    "Carl Philipp Emanuel Bach": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carl_Philipp_Emanuel_Bach.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/Carl_Philipp_Emanuel_Bach.jpg",
+      "credit": "After Johann Philipp Bach, c. 1780",
+      "license": "Public domain",
+      "catalogueArtist": "Carl Philipp Emanuel Bach",
+      "src": "./music-dictionary/library-portraits/carl-philipp-emanuel-bach.jpg",
+      "kind": "portrait",
+      "subject": "Carl Philipp Emanuel Bach",
+      "alt": "Carl Philipp Emanuel Bach",
+      "position": "50% 25%",
+      "bytes": 6275,
+      "width": 97,
+      "height": 128
     },
     "Carl Maria von Weber": {
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caroline_Bardua_-_Bildnis_des_Komponisten_Carl_Maria_von_Weber.jpg",
@@ -2739,6 +2839,18 @@
       "src": "./music-dictionary/library-portraits/16d87db5c35d60828eea.jpg",
       "kind": "portrait",
       "bytes": 2500,
+      "width": 128,
+      "height": 128
+    },
+    "Chad Heiny": {
+      "sourceUrl": "https://tapspace.com/artist/chad-heiny/",
+      "imageUrl": "https://tapspace.com/wp-content/uploads/2024/06/HeinyChad-652px.jpg",
+      "credit": "Artist portrait via Tapspace",
+      "license": "Rights retained by the image rights holder",
+      "src": "./music-dictionary/library-portraits/5793c5d9640964cda200.jpg",
+      "kind": "portrait",
+      "subject": "Chad Heiny",
+      "bytes": 5688,
       "width": 128,
       "height": 128
     },
@@ -3202,6 +3314,20 @@
       "subject": "Coleman Hawkins",
       "reviewedOn": "2026-12-02"
     },
+    "Colm Phelan": {
+      "src": "./music-dictionary/library-portraits/colm-phelan-goitse.jpg",
+      "kind": "portrait",
+      "subject": "Colm Phelan",
+      "alt": "Colm Phelan with his bodhrán",
+      "position": "50% 35%",
+      "sourceUrl": "https://www.goitse.ie/about-1",
+      "imageUrl": "https://static.wixstatic.com/media/66cf08_9276ee941ef84402ac8cdd0f21c96e99~mv2.jpg/v1/crop/x_0,y_670,w_2670,h_2660/fill/w_128,h_128,al_c,q_85/Colm%20Red.jpg",
+      "credit": "Colm Phelan’s profile photo on the official Goitse website",
+      "license": "Rights retained by the image rights holder",
+      "width": 128,
+      "height": 128,
+      "bytes": 8507
+    },
     "Company": {
       "title": "\"Great Performances\" Company: A Musical Comedy (TV Episode 2007) - IMDb",
       "sourceUrl": "https://www.imdb.com/title/tt1160997/",
@@ -3297,6 +3423,19 @@
       "bytes": 7665,
       "reviewedOn": "2026-11-28"
     },
+    "Crosby, Stills & Nash": {
+      "src": "./music-dictionary/library-portraits/390f47ef8b0924e1cef6.webp",
+      "kind": "portrait",
+      "alt": "Crosby, Stills & Nash",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crosby,_Stills_%26_Nash_-_Altec_Lansing,_1970.png",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Crosby%2C_Stills_%26_Nash_-_Altec_Lansing%2C_1970.png",
+      "credit": "Altec Lansing advertisement, 1970, via Wikimedia Commons (cropped)",
+      "license": "Public domain in the United States",
+      "width": 128,
+      "height": 128,
+      "bytes": 4214,
+      "reviewedOn": "2026-12-08"
+    },
     "Cream": {
       "sourceUrl": "https://www.deezer.com/artist/1796",
       "imageUrl": "https://cdn-images.dzcdn.net/images/artist/4f30efbbba383f4e32f65fc138c12406/250x250-000000-80-0-0.jpg",
@@ -3309,19 +3448,6 @@
       "bytes": 3726,
       "width": 128,
       "height": 128
-    },
-    "CS Porter Choir": {
-      "sourceUrl": "https://www.youtube.com/watch?v=kZPqYuKwiag",
-      "imageUrl": "https://i.ytimg.com/vi/kZPqYuKwiag/1.jpg",
-      "credit": "Artwork or still from the source video",
-      "license": "Rights retained by the image rights holder",
-      "position": "50% 35%",
-      "src": "./music-dictionary/library-portraits/7c85eaffd15650b5a990.jpg",
-      "kind": "portrait",
-      "width": 128,
-      "height": 96,
-      "bytes": 5570,
-      "reviewedOn": "2026-11-28"
     },
     "Cymbals Demonstration": {
       "kind": "placeholder",
@@ -3378,6 +3504,23 @@
       "bytes": 1416,
       "width": 100,
       "height": 128
+    },
+    "DJ Jazzy Jeff And The Fresh Prince": {
+      "kind": "placeholder",
+      "reason": "No exact credited artist portrait found"
+    },
+    "DLG Brass": {
+      "sourceUrl": "https://audiomack.com/dlg-brass/album/the-brass-band-collection-vol-1",
+      "imageUrl": "https://i.audiomack.com/dlg-brass/0c46a06a82.webp?width=1000&height=1000",
+      "credit": "The Brass Band Collection, Vol. 1, release artwork via Audiomack",
+      "license": "See source for rights and attribution",
+      "kind": "photo",
+      "width": 128,
+      "height": 128,
+      "bytes": 6604,
+      "alt": "DLG Brass",
+      "src": "./music-dictionary/library-portraits/dlg-brass-library.webp",
+      "changes": "Resized and padded to square for the Hub."
     },
     "Daft Punk": {
       "sourceUrl": "https://www.deezer.com/artist/27",
@@ -3744,6 +3887,19 @@
       "width": 128,
       "height": 128
     },
+    "DeBarge": {
+      "sourceUrl": "https://en.wikipedia.org/wiki/File:DeBarge_group_photo_(ca_1983).jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cd/DeBarge_group_photo_%28ca_1983%29.jpg/250px-DeBarge_group_photo_%28ca_1983%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "credit": "Wikimedia Commons",
+      "license": "Copyright retained; see the file page for rights and attribution",
+      "kind": "portrait",
+      "width": 128,
+      "height": 128,
+      "bytes": 5836,
+      "alt": "DeBarge group photograph, circa 1983",
+      "src": "./music-dictionary/library-portraits/debarge-library.webp",
+      "changes": "Resized and padded to square for the Hub."
+    },
     "Deadmau5": {
       "sourceUrl": "https://www.deezer.com/artist/142381",
       "imageUrl": "https://cdn-images.dzcdn.net/images/artist/2a0a1fe7d977805522a3fff9dfed86de/250x250-000000-80-0-0.jpg",
@@ -3796,19 +3952,6 @@
       "bytes": 1888,
       "alt": "Sheet music artwork for Rhapsody in Brass by Dean Goffin",
       "src": "./music-dictionary/library-portraits/dean-goffin-library.webp",
-      "changes": "Resized and padded to square for the Hub."
-    },
-    "DeBarge": {
-      "sourceUrl": "https://en.wikipedia.org/wiki/File:DeBarge_group_photo_(ca_1983).jpg",
-      "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/cd/DeBarge_group_photo_%28ca_1983%29.jpg/250px-DeBarge_group_photo_%28ca_1983%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-      "credit": "Wikimedia Commons",
-      "license": "Copyright retained; see the file page for rights and attribution",
-      "kind": "portrait",
-      "width": 128,
-      "height": 128,
-      "bytes": 5836,
-      "alt": "DeBarge group photograph, circa 1983",
-      "src": "./music-dictionary/library-portraits/debarge-library.webp",
       "changes": "Resized and padded to square for the Hub."
     },
     "Deep Purple": {
@@ -4047,23 +4190,6 @@
       "width": 128,
       "height": 128,
       "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review"
-    },
-    "DJ Jazzy Jeff And The Fresh Prince": {
-      "kind": "placeholder",
-      "reason": "No exact credited artist portrait found"
-    },
-    "DLG Brass": {
-      "sourceUrl": "https://audiomack.com/dlg-brass/album/the-brass-band-collection-vol-1",
-      "imageUrl": "https://i.audiomack.com/dlg-brass/0c46a06a82.webp?width=1000&height=1000",
-      "credit": "The Brass Band Collection, Vol. 1, release artwork via Audiomack",
-      "license": "See source for rights and attribution",
-      "kind": "photo",
-      "width": 128,
-      "height": 128,
-      "bytes": 6604,
-      "alt": "DLG Brass",
-      "src": "./music-dictionary/library-portraits/dlg-brass-library.webp",
-      "changes": "Resized and padded to square for the Hub."
     },
     "Dmitri Kabalevsky": {
       "sourceUrl": "https://en.wikipedia.org/wiki/File:Dmitry_Kabalevsky,_Soviet_composer_and_teacher.jpg",
@@ -4308,6 +4434,20 @@
       "bytes": 4189,
       "reviewedOn": "2026-11-28"
     },
+    "EXTREME": {
+      "sourceUrl": "https://www.deezer.com/artist/527",
+      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/91b7de7a146b3a2c7f80331571c85fc3/250x250-000000-80-0-0.jpg",
+      "credit": "Artist image supplied by Deezer",
+      "license": "Rights retained by the image rights holder",
+      "catalogueArtist": "Extreme",
+      "catalogueId": 527,
+      "src": "./music-dictionary/library-portraits/c2684b7010775f26505a.jpg",
+      "kind": "portrait",
+      "bytes": 2384,
+      "width": 128,
+      "height": 128,
+      "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review"
+    },
     "Easy Guitar Melodies": {
       "sourceUrl": "https://www.youtube.com/watch?v=V12WS6ILqAQ",
       "imageUrl": "https://i.ytimg.com/vi/V12WS6ILqAQ/2.jpg",
@@ -4392,6 +4532,19 @@
       "width": 78,
       "height": 79,
       "faceCrop": true
+    },
+    "Edgar Hayes and His Orchestra": {
+      "src": "./music-dictionary/library-portraits/d9f95f0503fc1f4d7a58.webp",
+      "kind": "portrait",
+      "alt": "Edgar Hayes, bandleader",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edgar_Hayes.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Edgar_Hayes.jpg",
+      "credit": "Billboard Music Yearbook, 1944, via Wikimedia Commons (thumbnail crop)",
+      "license": "Public domain in the United States",
+      "width": 128,
+      "height": 128,
+      "bytes": 3440,
+      "reviewedOn": "2026-12-09"
     },
     "Edgar Olivero": {
       "sourceUrl": "https://www.deezer.com/artist/93968472",
@@ -5013,20 +5166,6 @@
       "bytes": 6545,
       "reviewedOn": "2026-11-28"
     },
-    "EXTREME": {
-      "sourceUrl": "https://www.deezer.com/artist/527",
-      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/91b7de7a146b3a2c7f80331571c85fc3/250x250-000000-80-0-0.jpg",
-      "credit": "Artist image supplied by Deezer",
-      "license": "Rights retained by the image rights holder",
-      "catalogueArtist": "Extreme",
-      "catalogueId": 527,
-      "src": "./music-dictionary/library-portraits/c2684b7010775f26505a.jpg",
-      "kind": "portrait",
-      "bytes": 2384,
-      "width": 128,
-      "height": 128,
-      "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review"
-    },
     "Fafali And Dagbe Cultural Centre": {
       "kind": "placeholder",
       "reason": "No exact credited artist portrait found"
@@ -5572,17 +5711,18 @@
       "height": 128
     },
     "Franz Wilhelm Ferling": {
-      "src": "./music-dictionary/library-portraits/ferling-oboe-study-no-3.jpg",
-      "alt": "Opening of No. 3, Andantino, from Franz Wilhelm Ferling’s 48 Studies for Oboe",
-      "credit": "J. P. Spehr first edition, plate 2440, in the E. F. Kalmus reprint",
-      "license": "Public domain",
-      "sourceUrl": "https://imslp.org/wiki/48_Studies_for_Oboe,_Op.31_(Ferling,_Franz_Wilhelm)",
-      "imageUrl": "https://archive.org/download/imslp-studies-for-oboe-op31-ferling-franz-wilhelm/Ferling_-_48_Studies_for_Oboe%2C_Op._31.pdf#page=2",
-      "changes": "Cropped to the opening of Study No. 3 and resized for the Hub.",
+      "src": "./music-dictionary/library-portraits/ferling-48-studies-title-page.jpg",
+      "alt": "Title page of Franz Wilhelm Ferling’s 48 Studies for Oboe, Op. 31",
+      "credit": "S. Richault, Paris, 1845. Bibliothèque nationale de France, VM9-4650",
+      "license": "Public Domain Mark 1.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:48_Etudes_pour_le_hautbois,_op._31_-_btv1b10872529g_(01_of_26).jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c1/48_Etudes_pour_le_hautbois%2C_op._31_-_btv1b10872529g_%2801_of_26%29.jpg",
+      "changes": "Resized for the Hub.",
       "kind": "photo",
-      "width": 128,
+      "position": "50% 45%",
+      "width": 100,
       "height": 128,
-      "bytes": 8244
+      "bytes": 4941
     },
     "François Couperin": {
       "sourceUrl": "https://www.deezer.com/artist/16266",
@@ -5851,6 +5991,19 @@
       "width": 112,
       "height": 111,
       "faceCrop": true
+    },
+    "Genesis": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Genesis_%22Duke%22_1980_Atlantic_press_photo.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Genesis_%22Duke%22_1980_Atlantic_press_photo.jpg",
+      "credit": "Atlantic Records publicity photograph, April 1980, via Wikimedia Commons",
+      "license": "Public domain in the United States (PD-US-no notice, 1978–1989)",
+      "alt": "Genesis in 1980, from left to right Mike Rutherford, Tony Banks and Phil Collins",
+      "subject": "Genesis",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/936bc973d3108e2f2ceb.webp",
+      "width": 127,
+      "height": 128,
+      "bytes": 5142
     },
     "Georg Druschetzky": {
       "kind": "placeholder",
@@ -6670,6 +6823,32 @@
       "src": "./music-dictionary/library-portraits/h-m-royal-marines-bands-library.webp",
       "changes": "Resized and padded to square for the Hub."
     },
+    "HAPPYDRUMSde": {
+      "sourceUrl": "https://www.youtube.com/watch?v=vth3W1DDx6E",
+      "imageUrl": "https://i.ytimg.com/vi/vth3W1DDx6E/2.jpg",
+      "credit": "Artwork or still from the source video",
+      "license": "Rights retained by the image rights holder",
+      "position": "50% 35%",
+      "src": "./music-dictionary/library-portraits/aea89a0bd84d07818bf2.jpg",
+      "kind": "portrait",
+      "width": 128,
+      "height": 96,
+      "bytes": 5210,
+      "reviewedOn": "2026-11-28"
+    },
+    "HIM": {
+      "sourceUrl": "https://www.deezer.com/artist/1071",
+      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/9483b910ac787fd89d35cc8913dedefb/250x250-000000-80-0-0.jpg",
+      "credit": "Artist image supplied by Deezer",
+      "license": "Rights retained by the image rights holder",
+      "catalogueArtist": "HIM",
+      "catalogueId": 1071,
+      "src": "./music-dictionary/library-portraits/778064f3b275087b88b5.jpg",
+      "kind": "portrait",
+      "bytes": 2472,
+      "width": 128,
+      "height": 128
+    },
     "Hairspray": {
       "title": "Hairspray 2025 — The Highland Arts Theatre",
       "sourceUrl": "https://www.highlandartstheatre.com/hairspray-2025",
@@ -6740,19 +6919,6 @@
     "Hans Zimmer, Klaus Badelt & Trevor Morris": {
       "kind": "placeholder",
       "reason": "No exact credited artist portrait found"
-    },
-    "HAPPYDRUMSde": {
-      "sourceUrl": "https://www.youtube.com/watch?v=vth3W1DDx6E",
-      "imageUrl": "https://i.ytimg.com/vi/vth3W1DDx6E/2.jpg",
-      "credit": "Artwork or still from the source video",
-      "license": "Rights retained by the image rights holder",
-      "position": "50% 35%",
-      "src": "./music-dictionary/library-portraits/aea89a0bd84d07818bf2.jpg",
-      "kind": "portrait",
-      "width": 128,
-      "height": 96,
-      "bytes": 5210,
-      "reviewedOn": "2026-11-28"
     },
     "Harald Sæverud": {
       "sourceUrl": "https://en.wikipedia.org/wiki/Harald_S%C3%A6verud",
@@ -6881,17 +7047,17 @@
       "faceCrop": true
     },
     "Heinrich Sutermeister": {
-      "sourceUrl": "https://en.wikipedia.org/wiki/Heinrich_Sutermeister",
-      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Heinrich_Sutermeister_1982.jpg/330px-Heinrich_Sutermeister_1982.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "credit": "Biographical portrait via Wikipedia",
-      "license": "See image source for rights and attribution",
-      "catalogueArtist": "Heinrich Sutermeister",
-      "src": "./music-dictionary/library-portraits/eb686347196d8d7cd46a.jpg",
+      "src": "./music-dictionary/library-portraits/042f28021873aa9f34cb.webp",
       "kind": "portrait",
-      "bytes": 488,
-      "width": 46,
-      "height": 46,
-      "faceCrop": true
+      "alt": "Heinrich Sutermeister in 1982",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heinrich_Sutermeister_1982.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/41/Heinrich_Sutermeister_1982.jpg",
+      "credit": "Hans Müller via Wikimedia Commons (thumbnail crop)",
+      "license": "CC BY-SA 4.0",
+      "width": 128,
+      "height": 128,
+      "bytes": 3680,
+      "reviewedOn": "2026-12-09"
     },
     "Heinrich Wilhelm Ernst": {
       "src": "./music-dictionary/library-portraits/heinrich-wilhelm-ernst.jpg",
@@ -7063,19 +7229,6 @@
       "src": "./music-dictionary/library-portraits/high-school-musical-library.webp",
       "changes": "Resized and padded to square for the Hub."
     },
-    "HIM": {
-      "sourceUrl": "https://www.deezer.com/artist/1071",
-      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/9483b910ac787fd89d35cc8913dedefb/250x250-000000-80-0-0.jpg",
-      "credit": "Artist image supplied by Deezer",
-      "license": "Rights retained by the image rights holder",
-      "catalogueArtist": "HIM",
-      "catalogueId": 1071,
-      "src": "./music-dictionary/library-portraits/778064f3b275087b88b5.jpg",
-      "kind": "portrait",
-      "bytes": 2472,
-      "width": 128,
-      "height": 128
-    },
     "Hooley Ganzband": {
       "alt": "NOO! That's Whit Ah Ca' Ceilidh, Vol. 1 cover",
       "credit": "Release artwork via Apple Music",
@@ -7116,6 +7269,19 @@
       "width": 115,
       "height": 114,
       "faceCrop": true
+    },
+    "Howard Blake": {
+      "src": "./music-dictionary/library-portraits/9389763061666c335402.webp",
+      "kind": "portrait",
+      "alt": "Howard Blake at Wigmore Hall",
+      "sourceUrl": "https://www.howardblake.com/",
+      "imageUrl": "https://www.howardblake.com/wp-content/uploads/2026/02/HB-Portrait-Wigmore-Hall.avif",
+      "credit": "Howard Blake official website (thumbnail crop)",
+      "license": "Rights retained by the image rights holder",
+      "width": 128,
+      "height": 128,
+      "bytes": 2592,
+      "reviewedOn": "2026-12-09"
     },
     "Howard Shore": {
       "sourceUrl": "https://en.wikipedia.org/wiki/Howard_Shore",
@@ -7223,6 +7389,20 @@
       "width": 42,
       "height": 42,
       "faceCrop": true
+    },
+    "INCOGNITO": {
+      "sourceUrl": "https://www.deezer.com/artist/5551",
+      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/61d491ed7c8ac0c3cdb7feb52f60da7f/250x250-000000-80-0-0.jpg",
+      "credit": "Artist image supplied by Deezer",
+      "license": "Rights retained by the image rights holder",
+      "catalogueArtist": "Incognito",
+      "catalogueId": 5551,
+      "src": "./music-dictionary/library-portraits/0a81e40877579ee73008.jpg",
+      "kind": "portrait",
+      "bytes": 3510,
+      "width": 128,
+      "height": 128,
+      "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review"
     },
     "Iain Fraser": {
       "sourceUrl": "https://www.scotsfiddlefestival.com/iain-fraser-joanna-stark",
@@ -7332,20 +7512,6 @@
       "bytes": 9417,
       "reviewedOn": "2026-11-28"
     },
-    "INCOGNITO": {
-      "sourceUrl": "https://www.deezer.com/artist/5551",
-      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/61d491ed7c8ac0c3cdb7feb52f60da7f/250x250-000000-80-0-0.jpg",
-      "credit": "Artist image supplied by Deezer",
-      "license": "Rights retained by the image rights holder",
-      "catalogueArtist": "Incognito",
-      "catalogueId": 5551,
-      "src": "./music-dictionary/library-portraits/0a81e40877579ee73008.jpg",
-      "kind": "portrait",
-      "bytes": 3510,
-      "width": 128,
-      "height": 128,
-      "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review"
-    },
     "Ingrid Michaelson": {
       "sourceUrl": "https://www.deezer.com/artist/16797",
       "imageUrl": "https://cdn-images.dzcdn.net/images/artist/846bf32546535ee0e332da10cccc2d17/250x250-000000-80-0-0.jpg",
@@ -7416,6 +7582,34 @@
     "It's Raining Men": {
       "kind": "placeholder",
       "reason": "No exact credited artist portrait found"
+    },
+    "JCB": {
+      "alt": "A Trip to Cape Breton (With Jerry Holland) cover",
+      "credit": "Release artwork via Apple Music",
+      "sourceUrl": "https://music.apple.com/gb/album/jigs-the-heather-ale-jig-colin-camerons-the/263179922?i=263180103",
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music/6b/26/ca/mzi.bzqifker.jpg/400x400bb.jpg",
+      "kind": "photo",
+      "width": 127,
+      "height": 128,
+      "bytes": 6070,
+      "subject": "JCB",
+      "src": "./music-dictionary/library-portraits/jcb-library.webp",
+      "license": "Rights retained by the image rights holder",
+      "reviewedOn": "2026-12-02"
+    },
+    "JLS": {
+      "sourceUrl": "https://www.deezer.com/artist/311851",
+      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/d85e3399eaea3770d9ceaf3c530cff0f/250x250-000000-80-0-0.jpg",
+      "credit": "Artist image supplied by Deezer",
+      "license": "Rights retained by the image rights holder",
+      "catalogueArtist": "JLS",
+      "catalogueId": 311851,
+      "src": "./music-dictionary/library-portraits/9534b18a79df744b7fb0.jpg",
+      "kind": "portrait",
+      "bytes": 1898,
+      "width": 128,
+      "height": 128,
+      "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review"
     },
     "Jacob Collier": {
       "sourceUrl": "https://www.deezer.com/artist/6563333",
@@ -7552,6 +7746,17 @@
       "alt": "James Galway and The Chieftains",
       "src": "./music-dictionary/library-portraits/james-galway-the-chieftains-library.webp",
       "changes": "Resized and padded to square for the Hub."
+    },
+    "James Letham": {
+      "sourceUrl": "https://www.stge.org.uk/people/james-letham-piano-teacher-st-georges-music-department",
+      "imageUrl": "https://www.stge.org.uk/transforms/People/_500x658_crop_center-center_82_none/202720/James-Letham-500-x650.webp",
+      "credit": "St George’s School, Edinburgh",
+      "license": "Rights retained by the image rights holder",
+      "src": "./music-dictionary/library-portraits/2f99084a7c1a4f534b29.jpg",
+      "kind": "portrait",
+      "alt": "James Letham",
+      "width": 97,
+      "height": 128
     },
     "James MacMillan": {
       "sourceUrl": "https://www.deezer.com/artist/795558",
@@ -7728,20 +7933,6 @@
       "height": 96,
       "bytes": 5871,
       "reviewedOn": "2026-11-28"
-    },
-    "JCB": {
-      "alt": "A Trip to Cape Breton (With Jerry Holland) cover",
-      "credit": "Release artwork via Apple Music",
-      "sourceUrl": "https://music.apple.com/gb/album/jigs-the-heather-ale-jig-colin-camerons-the/263179922?i=263180103",
-      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music/6b/26/ca/mzi.bzqifker.jpg/400x400bb.jpg",
-      "kind": "photo",
-      "width": 127,
-      "height": 128,
-      "bytes": 6070,
-      "subject": "JCB",
-      "src": "./music-dictionary/library-portraits/jcb-library.webp",
-      "license": "Rights retained by the image rights holder",
-      "reviewedOn": "2026-12-02"
     },
     "Jean Redpath": {
       "sourceUrl": "https://www.deezer.com/artist/582734",
@@ -8145,20 +8336,6 @@
       "alt": "Jive Bunny",
       "src": "./music-dictionary/library-portraits/jive-bunny-library.webp",
       "changes": "Resized and padded to square for the Hub."
-    },
-    "JLS": {
-      "sourceUrl": "https://www.deezer.com/artist/311851",
-      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/d85e3399eaea3770d9ceaf3c530cff0f/250x250-000000-80-0-0.jpg",
-      "credit": "Artist image supplied by Deezer",
-      "license": "Rights retained by the image rights holder",
-      "catalogueArtist": "JLS",
-      "catalogueId": 311851,
-      "src": "./music-dictionary/library-portraits/9534b18a79df744b7fb0.jpg",
-      "kind": "portrait",
-      "bytes": 1898,
-      "width": 128,
-      "height": 128,
-      "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review"
     },
     "Joachim Geissler": {
       "sourceUrl": "https://www.bergisches-gitarrenfestival.de/Dozenten/dozenten.html",
@@ -8564,6 +8741,19 @@
       "bytes": 4367,
       "reviewedOn": "2026-11-28"
     },
+    "John Ireland": {
+      "src": "./music-dictionary/library-portraits/40207a25a50470414876.webp",
+      "kind": "portrait",
+      "alt": "John Ireland, circa 1920",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Nicholson_Ireland_(circa_1920).jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fe/John_Nicholson_Ireland_%28circa_1920%29.jpg",
+      "credit": "Herbert Lambert, circa 1920, via Wikimedia Commons (thumbnail crop)",
+      "license": "Public domain",
+      "width": 128,
+      "height": 128,
+      "bytes": 1938,
+      "reviewedOn": "2026-12-09"
+    },
     "John Joe Kelly": {
       "sourceUrl": "https://www.youtube.com/watch?v=3ChbigufBC8",
       "imageUrl": "https://i.ytimg.com/vi/3ChbigufBC8/1.jpg",
@@ -8842,18 +9032,6 @@
       "reviewedOn": "2026-11-11",
       "bytes": 4854
     },
-    "Joseph and the Amazing Technicolor Dreamcoat": {
-      "src": "./music-dictionary/library-portraits/joseph-technicolor-dreamcoat.jpg",
-      "kind": "poster",
-      "alt": "Joseph and the Amazing Technicolor Dreamcoat film poster",
-      "sourceUrl": "https://www.universalpicturesathome.com/movies/joseph-and-the-amazing-technicolor-dreamcoat",
-      "imageUrl": "https://images.contentstack.io/v3/assets/blt13adb7e2033fcee5/blt956002eedd98fa08/690e8f89e2efd3a0f5a4d40c/JosephAndAmazingTechnicolorDreamcoat_poster.jpg?width=250",
-      "credit": "Promotional film artwork via Universal Pictures",
-      "license": "Copyright retained by the respective rights holders",
-      "width": 90,
-      "height": 128,
-      "bytes": 8488
-    },
     "Joseph Haydn": {
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joseph_Haydn.jpg",
       "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Joseph_Haydn.jpg/250px-Joseph_Haydn.jpg",
@@ -8879,6 +9057,18 @@
       "width": 128,
       "height": 128,
       "bytes": 5224
+    },
+    "Joseph and the Amazing Technicolor Dreamcoat": {
+      "src": "./music-dictionary/library-portraits/joseph-technicolor-dreamcoat.jpg",
+      "kind": "poster",
+      "alt": "Joseph and the Amazing Technicolor Dreamcoat film poster",
+      "sourceUrl": "https://www.universalpicturesathome.com/movies/joseph-and-the-amazing-technicolor-dreamcoat",
+      "imageUrl": "https://images.contentstack.io/v3/assets/blt13adb7e2033fcee5/blt956002eedd98fa08/690e8f89e2efd3a0f5a4d40c/JosephAndAmazingTechnicolorDreamcoat_poster.jpg?width=250",
+      "credit": "Promotional film artwork via Universal Pictures",
+      "license": "Copyright retained by the respective rights holders",
+      "width": 90,
+      "height": 128,
+      "bytes": 8488
     },
     "Joseph-Nicolas-Pancrace Royer": {
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kunsthallekarlsruhe-nattier-Royer.jpg",
@@ -8946,6 +9136,19 @@
       "width": 128,
       "height": 128,
       "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review"
+    },
+    "Journey": {
+      "src": "./music-dictionary/library-portraits/2692fe4c0701cc859ab2.webp",
+      "kind": "portrait",
+      "alt": "Journey group portrait, 2013",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Journey_publicity_photo_2013.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Journey_publicity_photo_2013.jpg",
+      "credit": "Travis Shinn via Wikimedia Commons (thumbnail crop)",
+      "license": "CC BY-SA 3.0",
+      "width": 128,
+      "height": 128,
+      "bytes": 5948,
+      "reviewedOn": "2026-12-09"
     },
     "Jozef Malovec": {
       "kind": "placeholder",
@@ -9139,18 +9342,17 @@
       "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review"
     },
     "Karl Jenkins": {
-      "sourceUrl": "https://www.deezer.com/artist/4735",
-      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/5df319e85d99f49db690104a8531fd6b/250x250-000000-80-0-0.jpg",
-      "credit": "Artist image supplied by Deezer",
-      "license": "Rights retained by the image rights holder",
-      "catalogueArtist": "Karl Jenkins",
-      "catalogueId": 4735,
-      "src": "./music-dictionary/library-portraits/71d8808da7f33c0d789e.jpg",
+      "src": "./music-dictionary/library-portraits/c5cdd5c8478cea0e4ca1.webp",
       "kind": "portrait",
-      "bytes": 666,
-      "width": 55,
-      "height": 54,
-      "faceCrop": true
+      "alt": "Karl Jenkins at the 2017 St David Awards",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Karl_Jenkins_-_St_David_Awards_2017.png",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Karl_Jenkins_-_St_David_Awards_2017.png",
+      "credit": "Welsh Government / Llywodraeth Cymru, St David Awards 2017 (cropped)",
+      "license": "CC BY 3.0",
+      "width": 128,
+      "height": 128,
+      "bytes": 4516,
+      "reviewedOn": "2026-12-08"
     },
     "Karlheinz Stockhausen": {
       "sourceUrl": "https://www.deezer.com/artist/487942",
@@ -9500,6 +9702,21 @@
       "width": 128,
       "height": 78,
       "bytes": 4128
+    },
+    "Koji Kondo": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koji_kondo_(cropped).jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Koji_kondo_%28cropped%29.jpg",
+      "credit": "Keith Mlynarski, via Wikimedia Commons",
+      "license": "Reuse permitted with attribution",
+      "catalogueArtist": "Koji Kondo",
+      "src": "./music-dictionary/library-portraits/koji-kondo.jpg",
+      "kind": "portrait",
+      "subject": "Koji Kondo",
+      "alt": "Koji Kondo",
+      "position": "50% 25%",
+      "bytes": 6506,
+      "width": 98,
+      "height": 128
     },
     "Koffie Fugah And Wala Group": {
       "kind": "placeholder",
@@ -10316,6 +10533,46 @@
       "reviewedOn": "2026-11-11",
       "bytes": 5322
     },
+    "MC Hammer": {
+      "sourceUrl": "https://www.deezer.com/artist/8306",
+      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/23e4d7e9b3aac3703e10116f0c868734/250x250-000000-80-0-0.jpg",
+      "credit": "Artist image supplied by Deezer",
+      "license": "Rights retained by the image rights holder",
+      "catalogueArtist": "MC Hammer",
+      "catalogueId": 8306,
+      "src": "./music-dictionary/library-portraits/bc03b561d364fc886bb5.jpg",
+      "kind": "portrait",
+      "bytes": 1204,
+      "width": 76,
+      "height": 76,
+      "faceCrop": true
+    },
+    "MIKA": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mika_Cannes_2014.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Mika_Cannes_2014.jpg/330px-Mika_Cannes_2014.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "credit": "Georges Biard",
+      "license": "CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)",
+      "src": "./music-dictionary/library-portraits/7ec00dc45a1e23723fa7.jpg",
+      "kind": "portrait",
+      "width": 128,
+      "height": 128,
+      "position": "50% 50%",
+      "reviewedOn": "2026-11-11",
+      "bytes": 7283
+    },
+    "MUSEONG": {
+      "sourceUrl": "https://www.youtube.com/watch?v=Lxs4cvSximc",
+      "imageUrl": "https://i.ytimg.com/vi/Lxs4cvSximc/2.jpg",
+      "credit": "Artwork or still from the source video",
+      "license": "Rights retained by the image rights holder",
+      "position": "50% 35%",
+      "src": "./music-dictionary/library-portraits/f554a91127741786e240.jpg",
+      "kind": "portrait",
+      "width": 128,
+      "height": 96,
+      "bytes": 3265,
+      "reviewedOn": "2026-11-28"
+    },
     "Mac-Talla": {
       "kind": "placeholder",
       "reason": "Reviewed image was an album cover, logo, unrelated performer or had no usable face",
@@ -10642,6 +10899,20 @@
       "height": 128,
       "bytes": 4760
     },
+    "Martin O’Neill": {
+      "src": "./music-dictionary/library-portraits/martin-oneill-treacherous-orchestra.jpg",
+      "kind": "portrait",
+      "subject": "Martin O’Neill",
+      "alt": "Martin O’Neill",
+      "position": "50% 30%",
+      "sourceUrl": "https://treacherousorchestra.co.uk/about/martin-oneill/",
+      "imageUrl": "https://treacherousorchestra.co.uk/wp-content/uploads/2011/11/Martin-ONeill-Grind-199x300.jpg",
+      "credit": "Martin O’Neill’s profile photo on the Treacherous Orchestra website",
+      "license": "Rights retained by the image rights holder",
+      "width": 85,
+      "height": 128,
+      "bytes": 4833
+    },
     "Martinho Da Vila": {
       "sourceUrl": "https://www.deezer.com/artist/12762",
       "imageUrl": "https://cdn-images.dzcdn.net/images/artist/f55dc18ae00de0ea46efce82f70a1555/250x250-000000-80-0-0.jpg",
@@ -10857,20 +11128,6 @@
     "Maya Kashdan": {
       "kind": "placeholder",
       "reason": "No exact credited artist portrait found"
-    },
-    "MC Hammer": {
-      "sourceUrl": "https://www.deezer.com/artist/8306",
-      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/23e4d7e9b3aac3703e10116f0c868734/250x250-000000-80-0-0.jpg",
-      "credit": "Artist image supplied by Deezer",
-      "license": "Rights retained by the image rights holder",
-      "catalogueArtist": "MC Hammer",
-      "catalogueId": 8306,
-      "src": "./music-dictionary/library-portraits/bc03b561d364fc886bb5.jpg",
-      "kind": "portrait",
-      "bytes": 1204,
-      "width": 76,
-      "height": 76,
-      "faceCrop": true
     },
     "McFly": {
       "sourceUrl": "https://www.deezer.com/artist/5634",
@@ -11100,9 +11357,18 @@
       "bytes": 8255
     },
     "Michel Angio": {
-      "kind": "placeholder",
-      "reason": "Reviewed image was an album cover, logo, unrelated performer or had no usable face",
-      "rejectedImageUrl": "https://cdn-images.dzcdn.net/images/artist/8205176aad709acc23d8216a5a835ccb/250x250-000000-80-0-0.jpg"
+      "src": "./music-dictionary/library-portraits/michel-angio-bandcamp.jpg",
+      "kind": "portrait",
+      "subject": "Michel Angio",
+      "alt": "Michel Angio",
+      "position": "50% 35%",
+      "sourceUrl": "https://michelangio.bandcamp.com/",
+      "imageUrl": "https://f4.bcbits.com/img/0011034974_21.jpg",
+      "credit": "Artist profile photo, Michel Angio on Bandcamp",
+      "license": "Rights retained by the image rights holder",
+      "width": 120,
+      "height": 120,
+      "bytes": 4968
     },
     "Miguel Llobet": {
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Miquel_llobet_retrato_1916.jpg",
@@ -11116,19 +11382,6 @@
       "width": 128,
       "height": 128,
       "bytes": 3918
-    },
-    "MIKA": {
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mika_Cannes_2014.jpg",
-      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Mika_Cannes_2014.jpg/330px-Mika_Cannes_2014.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "credit": "Georges Biard",
-      "license": "CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)",
-      "src": "./music-dictionary/library-portraits/7ec00dc45a1e23723fa7.jpg",
-      "kind": "portrait",
-      "width": 128,
-      "height": 128,
-      "position": "50% 50%",
-      "reviewedOn": "2026-11-11",
-      "bytes": 7283
     },
     "Mike Barnes": {
       "sourceUrl": "https://www.youtube.com/watch?v=wYPY9-yjclo",
@@ -11248,8 +11501,15 @@
       "reason": "No exact credited artist portrait found"
     },
     "Mk Bonn": {
-      "kind": "placeholder",
-      "reason": "No exact credited artist portrait found"
+      "sourceUrl": "https://www.statesboroherald.com/local/rising-creek-music-series-at-averitt-thursday/",
+      "imageUrl": "https://statesboroherald.cdn-anvilcms.net/media/images/2018/09/26/images/Micahlan_Boney.width-500.jpg",
+      "credit": "Jeff Williams via the Statesboro Herald",
+      "license": "Rights retained by the image rights holder",
+      "src": "./music-dictionary/library-portraits/7faf26f287b8b75bb7f3.jpg",
+      "kind": "portrait",
+      "alt": "Micahlan Boney playing fiddle",
+      "width": 81,
+      "height": 128
     },
     "Modest Mussorgsky": {
       "sourceUrl": "https://www.deezer.com/artist/205644",
@@ -11349,10 +11609,6 @@
       "width": 99,
       "height": 128
     },
-    "Mouri_Troyes": {
-      "kind": "placeholder",
-      "reason": "No exact credited artist portrait found"
-    },
     "Mrs. Musical Pants": {
       "sourceUrl": "https://www.youtube.com/watch?v=CGZn-L0ICkM",
       "imageUrl": "https://i.ytimg.com/vi/CGZn-L0ICkM/1.jpg",
@@ -11391,19 +11647,6 @@
       "bytes": 1354,
       "width": 128,
       "height": 128
-    },
-    "MUSEONG": {
-      "sourceUrl": "https://www.youtube.com/watch?v=Lxs4cvSximc",
-      "imageUrl": "https://i.ytimg.com/vi/Lxs4cvSximc/2.jpg",
-      "credit": "Artwork or still from the source video",
-      "license": "Rights retained by the image rights holder",
-      "position": "50% 35%",
-      "src": "./music-dictionary/library-portraits/f554a91127741786e240.jpg",
-      "kind": "portrait",
-      "width": 128,
-      "height": 96,
-      "bytes": 3265,
-      "reviewedOn": "2026-11-28"
     },
     "Music & Arts": {
       "sourceUrl": "https://www.youtube.com/watch?v=rky0T-kjwDk",
@@ -11449,19 +11692,6 @@
       "bytes": 5130,
       "reviewedOn": "2026-11-28"
     },
-    "Music with Ms Morgan": {
-      "sourceUrl": "https://www.youtube.com/watch?v=aqEg2B-FFao",
-      "imageUrl": "https://i.ytimg.com/vi/aqEg2B-FFao/1.jpg",
-      "credit": "Artwork or still from the source video",
-      "license": "Rights retained by the image rights holder",
-      "position": "50% 35%",
-      "src": "./music-dictionary/library-portraits/17a065d3fc82285eb6e8.jpg",
-      "kind": "portrait",
-      "width": 128,
-      "height": 96,
-      "bytes": 6851,
-      "reviewedOn": "2026-11-28"
-    },
     "Music With No Pain": {
       "sourceUrl": "https://www.youtube.com/watch?v=zFhuX-ZwNKU",
       "imageUrl": "https://i.ytimg.com/vi/zFhuX-ZwNKU/2.jpg",
@@ -11473,6 +11703,19 @@
       "width": 128,
       "height": 96,
       "bytes": 4454,
+      "reviewedOn": "2026-11-28"
+    },
+    "Music with Ms Morgan": {
+      "sourceUrl": "https://www.youtube.com/watch?v=aqEg2B-FFao",
+      "imageUrl": "https://i.ytimg.com/vi/aqEg2B-FFao/1.jpg",
+      "credit": "Artwork or still from the source video",
+      "license": "Rights retained by the image rights holder",
+      "position": "50% 35%",
+      "src": "./music-dictionary/library-portraits/17a065d3fc82285eb6e8.jpg",
+      "kind": "portrait",
+      "width": 128,
+      "height": 96,
+      "bytes": 6851,
       "reviewedOn": "2026-11-28"
     },
     "Musicaround Ensemble": {
@@ -11887,6 +12130,19 @@
       "height": 128,
       "faceCrop": true
     },
+    "One Direction": {
+      "src": "./music-dictionary/library-portraits/46d6e6a6f0a7f87e05ce.webp",
+      "kind": "portrait",
+      "alt": "One Direction performing in Glasgow in 2013",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:One_Direction_2013.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/85/One_Direction_2013.jpg",
+      "credit": "Fiona McKinlay via Wikimedia Commons (thumbnail crop)",
+      "license": "CC BY-SA 2.0",
+      "width": 128,
+      "height": 128,
+      "bytes": 3106,
+      "reviewedOn": "2026-12-09"
+    },
     "One Upon A Time": {
       "sourceUrl": "https://www.youtube.com/watch?v=VEHKQCtrHHw",
       "imageUrl": "https://i.ytimg.com/vi/VEHKQCtrHHw/2.jpg",
@@ -11931,19 +12187,6 @@
       "bytes": 3746,
       "reviewedOn": "2026-11-28"
     },
-    "Orlando di Lasso": {
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Orlande_de_Lassus.jpg",
-      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Orlande_de_Lassus.jpg/330px-Orlande_de_Lassus.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-      "credit": "author",
-      "license": "Public domain",
-      "src": "./music-dictionary/library-portraits/9f66605151abaf42a823.jpg",
-      "kind": "portrait",
-      "width": 128,
-      "height": 128,
-      "position": "50% 50%",
-      "reviewedOn": "2026-11-11",
-      "bytes": 5377
-    },
     "Orlando Gibbons": {
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Orlando_Gibbons.jpg",
       "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Orlando_Gibbons.jpg/330px-Orlando_Gibbons.jpg",
@@ -11956,6 +12199,19 @@
       "bytes": 2813,
       "width": 96,
       "height": 128
+    },
+    "Orlando di Lasso": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Orlande_de_Lassus.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Orlande_de_Lassus.jpg/330px-Orlande_de_Lassus.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "credit": "author",
+      "license": "Public domain",
+      "src": "./music-dictionary/library-portraits/9f66605151abaf42a823.jpg",
+      "kind": "portrait",
+      "width": 128,
+      "height": 128,
+      "position": "50% 50%",
+      "reviewedOn": "2026-11-11",
+      "bytes": 5377
     },
     "Orquesta Aragon": {
       "sourceUrl": "https://www.deezer.com/artist/56280",
@@ -12071,6 +12327,18 @@
       "width": 128,
       "height": 128,
       "faceCrop": true
+    },
+    "PIKASONIC": {
+      "src": "./music-dictionary/library-portraits/pikasonic-artist-avatar.jpg",
+      "kind": "illustration",
+      "subject": "PIKASONIC",
+      "alt": "PIKASONIC’s illustrated artist avatar",
+      "sourceUrl": "https://www.tunecore.co.jp/artists/PIKASONIC?lang=en",
+      "credit": "Artist profile illustration from PIKASONIC’s TuneCore Japan profile.",
+      "license": "Rights retained by the image rights holder",
+      "width": 128,
+      "height": 128,
+      "bytes": 3712
     },
     "Paige O'Hara": {
       "sourceUrl": "https://www.deezer.com/artist/343271",
@@ -12396,6 +12664,32 @@
       "height": 128,
       "bytes": 5738
     },
+    "Pentatonix": {
+      "src": "./music-dictionary/library-portraits/038f22b6f3d72d541403.webp",
+      "kind": "portrait",
+      "alt": "Pentatonix performing live in 2015",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pentatonix_2015.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/Pentatonix_2015.jpg",
+      "credit": "Ralph Arvesen via Wikimedia Commons (cropped)",
+      "license": "CC BY 2.0",
+      "width": 128,
+      "height": 128,
+      "bytes": 2440,
+      "reviewedOn": "2026-12-08"
+    },
+    "PercWorks": {
+      "sourceUrl": "https://www.percworks.co.uk/about-us",
+      "imageUrl": "https://static.wixstatic.com/media/82d4dd_0971f9b9e55e49028c611032d97ce5ee~mv2.jpg",
+      "credit": "Co-founder portrait from the PercWorks website",
+      "license": "See source for rights and attribution",
+      "alt": "PercWorks co-founders Will Edwards and Kizzy Brooks",
+      "kind": "portrait",
+      "width": 128,
+      "height": 128,
+      "bytes": 6131,
+      "src": "./music-dictionary/library-portraits/percworks-library.jpg",
+      "subject": "PercWorks"
+    },
     "Percussion (Tuned And Untuned) Demonstration": {
       "kind": "placeholder",
       "reason": "Anonymous or demonstration credit"
@@ -12700,18 +12994,6 @@
       "height": 128,
       "faceCrop": true
     },
-    "PIKASONIC": {
-      "src": "./music-dictionary/library-portraits/pikasonic-artist-avatar.jpg",
-      "kind": "illustration",
-      "subject": "PIKASONIC",
-      "alt": "PIKASONIC’s illustrated artist avatar",
-      "sourceUrl": "https://www.tunecore.co.jp/artists/PIKASONIC?lang=en",
-      "credit": "Artist profile illustration from PIKASONIC’s TuneCore Japan profile.",
-      "license": "Rights retained by the image rights holder",
-      "width": 128,
-      "height": 128,
-      "bytes": 3712
-    },
     "Pink Floyd": {
       "sourceUrl": "https://en.wikipedia.org/wiki/File:Pink_Floyd_-_all_members.jpg",
       "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/d6/Pink_Floyd_-_all_members.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -12922,6 +13204,45 @@
       "height": 128,
       "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review"
     },
+    "RAF Pipes and Drums": {
+      "sourceUrl": "https://www.youtube.com/watch?v=989tydsWJJQ",
+      "imageUrl": "https://i.ytimg.com/vi/989tydsWJJQ/3.jpg",
+      "credit": "Performance still from the source video",
+      "license": "Rights retained by the image rights holder",
+      "position": "50% 35%",
+      "src": "./music-dictionary/library-portraits/faac3dfe65ca47129f3d.jpg",
+      "kind": "portrait",
+      "width": 128,
+      "height": 96,
+      "bytes": 4999,
+      "reviewedOn": "2026-11-28"
+    },
+    "RSAMD Students": {
+      "sourceUrl": "https://oldschoolbeauly.com/products/no-1-scottish-traditional-music-from-the-rsamd",
+      "imageUrl": "https://oldschoolbeauly.com/cdn/shop/files/No.1Scottish-TraditionalMusicFromTheRSAMDCDTRAX310front.jpg?v=1731496876&width=800",
+      "credit": "Greentrax Recordings album cover via The Old School Beauly",
+      "license": "See source for rights and attribution",
+      "kind": "photo",
+      "width": 128,
+      "height": 128,
+      "bytes": 8276,
+      "alt": "No. 1 Scottish: Traditional Music from the RSAMD album cover",
+      "src": "./music-dictionary/library-portraits/rsamd-students-library.webp",
+      "changes": "Resized and padded to square for the Hub."
+    },
+    "RUN-DMC": {
+      "sourceUrl": "https://www.deezer.com/artist/79236",
+      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/19b54ef583e6e709239ad8ea020526e0/250x250-000000-80-0-0.jpg",
+      "credit": "Artist image supplied by Deezer",
+      "license": "Rights retained by the image rights holder",
+      "position": "50% 35%",
+      "src": "./music-dictionary/library-portraits/cc53ee28241540fd2fb9.jpg",
+      "kind": "portrait",
+      "width": 128,
+      "height": 128,
+      "bytes": 7365,
+      "reviewedOn": "2026-11-28"
+    },
     "Rachel Stevens": {
       "sourceUrl": "https://www.deezer.com/artist/3869",
       "imageUrl": "https://cdn-images.dzcdn.net/images/artist/de8190590979d103fcd2ae700e097b6b/250x250-000000-80-0-0.jpg",
@@ -12949,19 +13270,6 @@
       "bytes": 1794,
       "width": 128,
       "height": 85
-    },
-    "RAF Pipes and Drums": {
-      "sourceUrl": "https://www.youtube.com/watch?v=989tydsWJJQ",
-      "imageUrl": "https://i.ytimg.com/vi/989tydsWJJQ/3.jpg",
-      "credit": "Performance still from the source video",
-      "license": "Rights retained by the image rights holder",
-      "position": "50% 35%",
-      "src": "./music-dictionary/library-portraits/faac3dfe65ca47129f3d.jpg",
-      "kind": "portrait",
-      "width": 128,
-      "height": 96,
-      "bytes": 4999,
-      "reviewedOn": "2026-11-28"
     },
     "Ralph Vaughan Williams": {
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vaughan-Williams-by-Rothenstein.jpg",
@@ -13579,19 +13887,6 @@
       "bytes": 4309,
       "reviewedOn": "2026-11-28"
     },
-    "RSAMD Students": {
-      "sourceUrl": "https://oldschoolbeauly.com/products/no-1-scottish-traditional-music-from-the-rsamd",
-      "imageUrl": "https://oldschoolbeauly.com/cdn/shop/files/No.1Scottish-TraditionalMusicFromTheRSAMDCDTRAX310front.jpg?v=1731496876&width=800",
-      "credit": "Greentrax Recordings album cover via The Old School Beauly",
-      "license": "See source for rights and attribution",
-      "kind": "photo",
-      "width": 128,
-      "height": 128,
-      "bytes": 8276,
-      "alt": "No. 1 Scottish: Traditional Music from the RSAMD album cover",
-      "src": "./music-dictionary/library-portraits/rsamd-students-library.webp",
-      "changes": "Resized and padded to square for the Hub."
-    },
     "Rscds Edinburgh": {
       "alt": "RSCDS Edinburgh Branch 90th Anniversary album cover",
       "credit": "Edinburgh Branch album artwork via TACSound",
@@ -13635,19 +13930,6 @@
       "bytes": 2274,
       "width": 128,
       "height": 128
-    },
-    "RUN-DMC": {
-      "sourceUrl": "https://www.deezer.com/artist/79236",
-      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/19b54ef583e6e709239ad8ea020526e0/250x250-000000-80-0-0.jpg",
-      "credit": "Artist image supplied by Deezer",
-      "license": "Rights retained by the image rights holder",
-      "position": "50% 35%",
-      "src": "./music-dictionary/library-portraits/cc53ee28241540fd2fb9.jpg",
-      "kind": "portrait",
-      "width": 128,
-      "height": 128,
-      "bytes": 7365,
-      "reviewedOn": "2026-11-28"
     },
     "Run-DMC": {
       "src": "./music-dictionary/library-portraits/edb11ae4a52f50c13336.jpg",
@@ -13718,6 +14000,19 @@
       "src": "./music-dictionary/library-portraits/82acc4516c993c6c5dd6.jpg",
       "kind": "portrait",
       "bytes": 3476,
+      "width": 128,
+      "height": 128
+    },
+    "SHAKATAK": {
+      "sourceUrl": "https://www.deezer.com/artist/6782",
+      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/88f5bc6723cbb8416be087d39ed8821a/250x250-000000-80-0-0.jpg",
+      "credit": "Artist image supplied by Deezer",
+      "license": "Rights retained by the image rights holder",
+      "catalogueArtist": "Shakatak",
+      "catalogueId": 6782,
+      "src": "./music-dictionary/library-portraits/9651641182f07dd7ddd4.jpg",
+      "kind": "portrait",
+      "bytes": 3390,
       "width": 128,
       "height": 128
     },
@@ -13869,19 +14164,6 @@
       "height": 128,
       "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review"
     },
-    "sarasacha": {
-      "sourceUrl": "https://www.youtube.com/watch?v=m03Hc491Vxk",
-      "imageUrl": "https://i.ytimg.com/vi/m03Hc491Vxk/1.jpg",
-      "credit": "Artwork or still from the source video",
-      "license": "Rights retained by the image rights holder",
-      "position": "50% 35%",
-      "src": "./music-dictionary/library-portraits/7e5ca5fbbb2a96a53f6c.jpg",
-      "kind": "portrait",
-      "width": 128,
-      "height": 96,
-      "bytes": 4355,
-      "reviewedOn": "2026-11-28"
-    },
     "Sasha Sloan": {
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Louder_Together_03_24_2018_-25_(39206750300)_(cropped).jpg",
       "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Louder_Together_03_24_2018_-25_%2839206750300%29_%28cropped%29.jpg/330px-Louder_Together_03_24_2018_-25_%2839206750300%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -14022,6 +14304,19 @@
       "height": 76,
       "faceCrop": true
     },
+    "Secret Garden featuring Brian Kennedy": {
+      "src": "./music-dictionary/library-portraits/90a1f1609998e5f382be.webp",
+      "kind": "portrait",
+      "alt": "Secret Garden members Rolf Løvland and Fionnuala Sherry",
+      "sourceUrl": "https://www.szft.gov.cn/en/news/events/content/post_11595673.html",
+      "imageUrl": "https://www.szft.gov.cn/img/4/4215/4215410/11595673.png",
+      "credit": "Shenzhen Concert Hall via Shenzhen Daily (thumbnail crop)",
+      "license": "Rights retained by the image rights holder",
+      "width": 128,
+      "height": 128,
+      "bytes": 3674,
+      "reviewedOn": "2026-12-09"
+    },
     "Selections From Carousel": {
       "sourceUrl": "https://en.wikipedia.org/wiki/Carousel_(musical)",
       "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/88/Musical1945-Carousel-OriginalPoster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -14144,19 +14439,6 @@
     "Shahid Parvez And Ojas Adhiya": {
       "kind": "placeholder",
       "reason": "No exact credited artist portrait found"
-    },
-    "SHAKATAK": {
-      "sourceUrl": "https://www.deezer.com/artist/6782",
-      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/88f5bc6723cbb8416be087d39ed8821a/250x250-000000-80-0-0.jpg",
-      "credit": "Artist image supplied by Deezer",
-      "license": "Rights retained by the image rights holder",
-      "catalogueArtist": "Shakatak",
-      "catalogueId": 6782,
-      "src": "./music-dictionary/library-portraits/9651641182f07dd7ddd4.jpg",
-      "kind": "portrait",
-      "bytes": 3390,
-      "width": 128,
-      "height": 128
     },
     "Shani Wallis": {
       "sourceUrl": "https://www.youtube.com/watch?v=57W6po5S_KQ",
@@ -14321,6 +14603,19 @@
       "credit": "Portrait via www.meisterdrucke.uk",
       "license": "Rights retained by image rights holder; see source",
       "visualReview": "Named biographical portrait or show poster from researched source"
+    },
+    "Singin' in the Rain": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Singin%27_in_the_Rain_%281952_poster%29.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Singin%27_in_the_Rain_%281952_poster%29.jpg",
+      "credit": "Loew’s Incorporated 1952 theatrical poster, via Wikimedia Commons",
+      "license": "Public domain in the United States (copyright not renewed)",
+      "alt": "Original 1952 theatrical poster for Singin’ in the Rain",
+      "subject": "Singin' in the Rain",
+      "kind": "poster",
+      "src": "./music-dictionary/library-portraits/e3466f405d9a7ec32505.webp",
+      "width": 84,
+      "height": 128,
+      "bytes": 5076
     },
     "Sir Henry Walford Davies": {
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Walford_Davies_001.jpg",
@@ -14765,6 +15060,20 @@
       "width": 100,
       "height": 112
     },
+    "St. Martin's Chamber Choir": {
+      "sourceUrl": "https://www.stmartinschamberchoir.org/about/",
+      "imageUrl": "https://www.stmartinschamberchoir.org/wp-content/uploads/2022/08/SMCC-Choir-e1627577141424.jpg",
+      "credit": "Photograph supplied by St. Martin’s Chamber Choir",
+      "license": "Rights retained by the photographer or other rights holder",
+      "alt": "St. Martin’s Chamber Choir singing in concert",
+      "subject": "St. Martin's Chamber Choir",
+      "kind": "photo",
+      "position": "50% 50%",
+      "src": "./music-dictionary/library-portraits/552a028182366c11b4e0.webp",
+      "width": 128,
+      "height": 72,
+      "bytes": 4490
+    },
     "St. Martin's Orchestra of Los Angeles": {
       "alt": "Hey Soul Sister - Symphonic Version (Made Famous by Train) cover",
       "credit": "Release artwork via Apple Music",
@@ -14900,6 +15209,19 @@
       "src": "./music-dictionary/library-portraits/0052e5d9b676ee5fae6a.jpg",
       "kind": "portrait",
       "bytes": 1690,
+      "width": 128,
+      "height": 128,
+      "faceCrop": true
+    },
+    "Steve Vai": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Steve_Vai_2022.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Steve_Vai_2022.jpg",
+      "credit": "Klaus Hellmerich (cropped)",
+      "license": "CC BY-SA 4.0",
+      "src": "./music-dictionary/library-portraits/8f3ac3a662c1cde04b5c.jpg",
+      "kind": "portrait",
+      "subject": "Steve Vai",
+      "bytes": 12564,
       "width": 128,
       "height": 128,
       "faceCrop": true
@@ -15095,6 +15417,19 @@
       "height": 96,
       "bytes": 3982,
       "reviewedOn": "2026-11-28"
+    },
+    "Sylvain Guinet": {
+      "sourceUrl": "https://sylvainguinet.fr/a-propos/",
+      "imageUrl": "https://sylvainguinet.fr/wp-content/uploads/2019/03/biographie-sylvain-guinet-3-800x600.jpg",
+      "credit": "Photograph from Sylvain Guinet’s official biography (cropped)",
+      "license": "Rights retained by the image rights holder",
+      "src": "./music-dictionary/library-portraits/44743390785e6b44ca3f.jpg",
+      "kind": "portrait",
+      "subject": "Sylvain Guinet",
+      "bytes": 8090,
+      "width": 128,
+      "height": 128,
+      "faceCrop": true
     },
     "Synthesizer Demonstration": {
       "kind": "placeholder",
@@ -15323,6 +15658,19 @@
       "reviewedOn": "2026-11-11",
       "bytes": 7678
     },
+    "The Andrews Sisters": {
+      "src": "./music-dictionary/library-portraits/0f3758469c8659ca5dba.webp",
+      "kind": "portrait",
+      "alt": "The Andrews Sisters group portrait",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrews_Sisters_Billboard_4.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Andrews_Sisters_Billboard_4.jpg",
+      "credit": "Billboard Music Yearbook, 1944, via Wikimedia Commons (thumbnail crop)",
+      "license": "Public domain in the United States",
+      "width": 128,
+      "height": 128,
+      "bytes": 5686,
+      "reviewedOn": "2026-12-09"
+    },
     "The Animals": {
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Animals_1964.jpg",
       "credit": "MGM Records, 1964",
@@ -15351,6 +15699,20 @@
       "height": 96,
       "bytes": 4668,
       "reviewedOn": "2026-11-28"
+    },
+    "The Band Of The Royal Military School": {
+      "alt": "World War II Film Themes cover",
+      "credit": "Release artwork via Apple Music",
+      "sourceUrl": "https://music.apple.com/gb/album/aces-high-luftwaffe-march-from-film-battle-of-britain/692169460?i=692169650",
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/b7/f7/02/b7f70253-af6d-ae81-453b-7b751a3e1130/0724385302251_4000x4000_400dpi.jpg/400x400bb.jpg",
+      "kind": "photo",
+      "width": 128,
+      "height": 128,
+      "bytes": 4584,
+      "subject": "The Band Of The Royal Military School",
+      "src": "./music-dictionary/library-portraits/the-band-of-the-royal-military-school-library.webp",
+      "license": "Rights retained by the image rights holder",
+      "reviewedOn": "2026-12-02"
     },
     "The Band of H.M. Royal Marines": {
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Royal_Marines_in_Concert_at_Deal_Bandstand.jpg",
@@ -15424,20 +15786,6 @@
       "src": "./music-dictionary/library-portraits/the-band-of-the-royal-air-force-regiment-library.webp",
       "changes": "Resized and padded to square for the Hub."
     },
-    "The Band Of The Royal Military School": {
-      "alt": "World War II Film Themes cover",
-      "credit": "Release artwork via Apple Music",
-      "sourceUrl": "https://music.apple.com/gb/album/aces-high-luftwaffe-march-from-film-battle-of-britain/692169460?i=692169650",
-      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/b7/f7/02/b7f70253-af6d-ae81-453b-7b751a3e1130/0724385302251_4000x4000_400dpi.jpg/400x400bb.jpg",
-      "kind": "photo",
-      "width": 128,
-      "height": 128,
-      "bytes": 4584,
-      "subject": "The Band Of The Royal Military School",
-      "src": "./music-dictionary/library-portraits/the-band-of-the-royal-military-school-library.webp",
-      "license": "Rights retained by the image rights holder",
-      "reviewedOn": "2026-12-02"
-    },
     "The Beach Boys": {
       "sourceUrl": "https://www.deezer.com/artist/2179",
       "imageUrl": "https://cdn-images.dzcdn.net/images/artist/d728129020af9a9f9b2f1127d3cfd751/250x250-000000-80-0-0.jpg",
@@ -15497,6 +15845,20 @@
       "kind": "placeholder",
       "reason": "Reviewed image was an album cover, logo, unrelated performer or had no usable face",
       "rejectedImageUrl": "https://cdn-images.dzcdn.net/images/artist/b0ca3127380837138f87d7c11c16df7c/250x250-000000-80-0-0.jpg"
+    },
+    "The Cambridge Singers": {
+      "src": "./music-dictionary/library-portraits/the-cambridge-singers-david-henderson.jpg",
+      "kind": "photo",
+      "subject": "The Cambridge Singers",
+      "alt": "The Cambridge Singers rehearsing with John Rutter",
+      "position": "50% 48%",
+      "sourceUrl": "https://johnrutter.com/latest-blog/questions-to-john-rutter-the-cambridge-singers",
+      "imageUrl": "https://johnrutter.com/wp-content/uploads/2024/04/507-pic-1024x828.jpeg",
+      "credit": "David E. Henderson via John Rutter’s official website",
+      "license": "Rights retained by the image rights holder",
+      "width": 128,
+      "height": 103,
+      "bytes": 7221
     },
     "The Cantamus Girls Choir": {
       "sourceUrl": "https://www.cantamus.com/ourstory",
@@ -15609,6 +15971,19 @@
       "bytes": 3456,
       "width": 128,
       "height": 128
+    },
+    "The Chordettes": {
+      "src": "./music-dictionary/library-portraits/fadefb7b46c1af7a749b.webp",
+      "kind": "portrait",
+      "alt": "The Chordettes",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chordettes1959.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Chordettes1959.jpg",
+      "credit": "J.D. Noske (ANEFO), Nationaal Archief, 1959 (cropped)",
+      "license": "CC0 1.0",
+      "width": 128,
+      "height": 128,
+      "bytes": 3354,
+      "reviewedOn": "2026-12-08"
     },
     "The Clark Sisters": {
       "sourceUrl": "https://www.deezer.com/artist/72374",
@@ -15904,6 +16279,33 @@
       "width": 128,
       "height": 128,
       "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review"
+    },
+    "The Karminsky Experience Inc.": {
+      "src": "./music-dictionary/library-portraits/the-karminsky-experience-inc.jpg",
+      "kind": "portrait",
+      "subject": "The Karminsky Experience Inc.",
+      "alt": "Portrait of The Karminsky Experience Inc.",
+      "position": "50% 50%",
+      "sourceUrl": "https://www.peoples.ru/photo/karminsky-experience.html",
+      "imageUrl": "https://www.peoples.ru/art/music/electronic/karminsky_experience/karminsky_artist.jpg",
+      "credit": "The Karminsky Experience photo gallery via Peoples.ru",
+      "license": "Rights retained by the image rights holder",
+      "width": 128,
+      "height": 128,
+      "bytes": 3959,
+      "changes": "Resized and padded to square for the Hub."
+    },
+    "The Kinks": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Kinks_(1965-06-27_KRLA_Beat_group_photo_-_retouch).jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/The_Kinks_%281965-06-27_KRLA_Beat_group_photo_-_retouch%29.jpg",
+      "credit": "KRLA Beat / Beat Publications, Inc.",
+      "license": "Public domain in the United States",
+      "src": "./music-dictionary/library-portraits/dfc3e9bec8831664a4f7.jpg",
+      "kind": "portrait",
+      "subject": "The Kinks",
+      "bytes": 7776,
+      "width": 128,
+      "height": 128
     },
     "The Kooks": {
       "sourceUrl": "https://www.deezer.com/artist/4337",
@@ -16433,6 +16835,20 @@
       "height": 128,
       "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review"
     },
+    "The Tabernacle Choir At Temple Square…": {
+      "sourceUrl": "https://www.deezer.com/artist/59416972",
+      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/71cf0d85538a4f618a7c23cfa90e18d3/250x250-000000-80-0-0.jpg",
+      "credit": "Artist image supplied by Deezer",
+      "license": "Rights retained by the image rights holder",
+      "catalogueArtist": "The Tabernacle Choir at Temple Square",
+      "catalogueId": 59416972,
+      "src": "./music-dictionary/library-portraits/610916a97527c308420d.jpg",
+      "kind": "portrait",
+      "bytes": 4250,
+      "width": 128,
+      "height": 128,
+      "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review"
+    },
     "The Tabernacle Choir at Temple Square": {
       "sourceUrl": "https://www.deezer.com/artist/59416972",
       "imageUrl": "https://cdn-images.dzcdn.net/images/artist/71cf0d85538a4f618a7c23cfa90e18d3/250x250-000000-80-0-0.jpg",
@@ -16448,20 +16864,6 @@
       "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review",
       "subject": "The Tabernacle Choir at Temple Square"
     },
-    "The Tabernacle Choir At Temple Square…": {
-      "sourceUrl": "https://www.deezer.com/artist/59416972",
-      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/71cf0d85538a4f618a7c23cfa90e18d3/250x250-000000-80-0-0.jpg",
-      "credit": "Artist image supplied by Deezer",
-      "license": "Rights retained by the image rights holder",
-      "catalogueArtist": "The Tabernacle Choir at Temple Square",
-      "catalogueId": 59416972,
-      "src": "./music-dictionary/library-portraits/610916a97527c308420d.jpg",
-      "kind": "portrait",
-      "bytes": 4250,
-      "width": 128,
-      "height": 128,
-      "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review"
-    },
     "The Tannahill Weavers": {
       "sourceUrl": "https://www.deezer.com/artist/147851",
       "imageUrl": "https://cdn-images.dzcdn.net/images/artist/012181b127e0ddac44b9e4c6a677eacf/250x250-000000-80-0-0.jpg",
@@ -16474,6 +16876,19 @@
       "bytes": 2994,
       "width": 128,
       "height": 128
+    },
+    "The Top Notes": {
+      "src": "./music-dictionary/library-portraits/031908bcbfc3e2409e35.webp",
+      "kind": "photo",
+      "alt": "Original Atlantic Records label for Twist and Shout by The Top Notes",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Twist_and_Shout_by_The_Top_Notes_B-side_US_vinyl_label.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Twist_and_Shout_by_The_Top_Notes_B-side_US_vinyl_label.jpg",
+      "credit": "Atlantic Records label via Wikimedia Commons",
+      "license": "Public domain label artwork",
+      "width": 128,
+      "height": 128,
+      "bytes": 4422,
+      "reviewedOn": "2026-12-09"
     },
     "The View": {
       "sourceUrl": "https://www.deezer.com/artist/9253",
@@ -16503,6 +16918,19 @@
       "height": 128,
       "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review"
     },
+    "The Weather Girls": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Weather_Girls_1980s.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/The_Weather_Girls_1980s.jpg",
+      "credit": "Press photograph distributed by Fantasy Honey Records",
+      "license": "Public domain in the United States",
+      "alt": "Martha Wash and Izora Armstead of The Weather Girls",
+      "subject": "The Weather Girls",
+      "src": "./music-dictionary/library-portraits/the-weather-girls-library.webp",
+      "kind": "portrait",
+      "width": 128,
+      "height": 87,
+      "bytes": 2290
+    },
     "The White Stripes": {
       "sourceUrl": "https://www.deezer.com/artist/636",
       "imageUrl": "https://cdn-images.dzcdn.net/images/artist/aa559e3743497b4433758c6709fb7a78/250x250-000000-80-0-0.jpg",
@@ -16529,6 +16957,19 @@
       "bytes": 2220,
       "width": 128,
       "height": 128
+    },
+    "The Will-O-Bees": {
+      "src": "./music-dictionary/library-portraits/92578e0f2a6d21e1b732.webp",
+      "kind": "portrait",
+      "alt": "The Will-O-Bees group portrait, 1968",
+      "sourceUrl": "https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/60s/1968/CB-1968-08-17.pdf#page=17",
+      "imageUrl": "https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/60s/1968/CB-1968-08-17.pdf",
+      "credit": "SGC Records advertisement in Cash Box, 17 August 1968, via World Radio History (thumbnail crop)",
+      "license": "Rights retained by the image rights holder",
+      "width": 128,
+      "height": 128,
+      "bytes": 5376,
+      "reviewedOn": "2026-12-09"
     },
     "The Wizard Of Oz": {
       "title": "THE WIZARD OF OZ October 2023 - Live show ticket sales",
@@ -17309,19 +17750,6 @@
       "bytes": 4987,
       "reviewedOn": "2026-11-28"
     },
-    "Ultravox": {
-      "sourceUrl": "https://www.deezer.com/artist/123684",
-      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/dbc90020aa0154cc9e28936db96b0691/250x250-000000-80-0-0.jpg",
-      "credit": "Artist image supplied by Deezer",
-      "license": "Rights retained by the image rights holder",
-      "catalogueArtist": "Ultravox",
-      "catalogueId": 123684,
-      "src": "./music-dictionary/library-portraits/b5623746911473ac2ff6.jpg",
-      "kind": "portrait",
-      "bytes": 2226,
-      "width": 128,
-      "height": 128
-    },
     "US Army Field Band": {
       "sourceUrl": "https://www.deezer.com/artist/1246091",
       "imageUrl": "https://cdn-images.dzcdn.net/images/artist/b8fe4ee531e53e00107f65104a7dce33/250x250-000000-80-0-0.jpg",
@@ -17335,6 +17763,19 @@
       "width": 76,
       "height": 77,
       "faceCrop": true
+    },
+    "Ultravox": {
+      "sourceUrl": "https://www.deezer.com/artist/123684",
+      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/dbc90020aa0154cc9e28936db96b0691/250x250-000000-80-0-0.jpg",
+      "credit": "Artist image supplied by Deezer",
+      "license": "Rights retained by the image rights holder",
+      "catalogueArtist": "Ultravox",
+      "catalogueId": 123684,
+      "src": "./music-dictionary/library-portraits/b5623746911473ac2ff6.jpg",
+      "kind": "portrait",
+      "bytes": 2226,
+      "width": 128,
+      "height": 128
     },
     "Utah Symphony": {
       "sourceUrl": "https://www.youtube.com/watch?v=IsfEj_7SKtQ",
@@ -17362,6 +17803,19 @@
       "width": 38,
       "height": 38,
       "faceCrop": true
+    },
+    "Vaughn Monroe and His Orchestra": {
+      "src": "./music-dictionary/library-portraits/dc44a6d3465538a5d5f5.webp",
+      "kind": "portrait",
+      "alt": "Vaughn Monroe, bandleader",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vaughn_Monroe_Billboard.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Vaughn_Monroe_Billboard.jpg",
+      "credit": "Billboard via Wikimedia Commons (thumbnail crop)",
+      "license": "Public domain in the United States",
+      "width": 128,
+      "height": 128,
+      "bytes": 3686,
+      "reviewedOn": "2026-12-09"
     },
     "Velvetvoices": {
       "sourceUrl": "https://www.deezer.com/artist/277302",
@@ -17519,6 +17973,18 @@
     "Voice Demonstration": {
       "kind": "placeholder",
       "reason": "Anonymous or demonstration credit"
+    },
+    "Volkan Topakoğlu": {
+      "sourceUrl": "https://www.nardisjazz.com/en/event/volkan-topakoglu-quartet/",
+      "imageUrl": "https://www.nardisjazz.com/wp-content/uploads/2024/08/volkan-topakoglu-1-e1726994804137.jpg",
+      "credit": "Performance photograph via Nardis Jazz Club (cropped)",
+      "license": "Rights retained by the image rights holder",
+      "src": "./music-dictionary/library-portraits/64f00ed986afbe449156.jpg",
+      "kind": "portrait",
+      "subject": "Volkan Topakoğlu",
+      "bytes": 12136,
+      "width": 128,
+      "height": 128
     },
     "Wanda Jackson": {
       "sourceUrl": "https://www.deezer.com/artist/6174",
@@ -18025,6 +18491,23 @@
       "position": "50% 50%",
       "reviewedOn": "2026-11-11",
       "bytes": 5332
+    },
+    "[anonymous]": {
+      "kind": "placeholder",
+      "reason": "Anonymous or demonstration credit"
+    },
+    "sarasacha": {
+      "sourceUrl": "https://www.youtube.com/watch?v=m03Hc491Vxk",
+      "imageUrl": "https://i.ytimg.com/vi/m03Hc491Vxk/1.jpg",
+      "credit": "Artwork or still from the source video",
+      "license": "Rights retained by the image rights holder",
+      "position": "50% 35%",
+      "src": "./music-dictionary/library-portraits/7e5ca5fbbb2a96a53f6c.jpg",
+      "kind": "portrait",
+      "width": 128,
+      "height": 96,
+      "bytes": 4355,
+      "reviewedOn": "2026-11-28"
     },
     "¡Cubanismo!": {
       "sourceUrl": "https://bombmagazine.org/articles/2001/01/01/jesus-alema%C3%B1y/",

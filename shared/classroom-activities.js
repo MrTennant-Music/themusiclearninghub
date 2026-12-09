@@ -159,7 +159,9 @@
   const path=url.pathname;
   const selectedLevel=url.searchParams.get('level')||state.activeLevel||state.level;
   const level=['N3','N4','N5','H','AH'].includes(selectedLevel)?selectedLevel:
-   ({'/accidentals.html':'N5','/chords.html':'N5','/melodicdictation.html':'N5','/articulationmarkings.html':'H','/repeatsigns.html':'N4'}[path]||'N3');
+   ({'/accidentals.html':'N5','/chords.html':'N5','/melodicdictation.html':'N5','/articulationmarkings.html':'H','/repeatsigns.html':'N4','/rhythmicdictation.html':'N5'}[path]||'N3');
+  if(path==='/rhythmicdictation.html'&&level==='N5'&&Array.isArray(state.enabledQuestionTypes)&&
+   !state.enabledQuestionTypes.some(type=>['write','correct','insert'].includes(type)))return null;
   let format;
   if(path==='/dynamics.html'&&url.searchParams.get('mode')!=='order'&&state.orderMode!==true&&
     (!Array.isArray(state.enabledTypes)||state.enabledTypes.includes('audio')))format='dynamics';

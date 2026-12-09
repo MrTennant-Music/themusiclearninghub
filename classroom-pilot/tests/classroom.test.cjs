@@ -391,7 +391,7 @@ test('mixed activities can race with written questions and native audio practice
  const routes=['accidentals','articulationmarkings','chords','dynamics','followthescore','melodicdictation',
   'musicescape','repeatsigns','rhythmicdictation'];
  const raceRoutes=new Set(['accidentals','articulationmarkings','chords','dynamics','musicescape']);
- const nativePracticeRoutes=new Set(['followthescore','repeatsigns','rhythmicdictation']);
+ const nativePracticeRoutes=new Set(['followthescore','repeatsigns']);
  try{
   for(const gameType of ['quiz','race']){
    const response=await post({action:'create',activity:'/metronome.html',gameType});
@@ -437,6 +437,9 @@ test('mixed activities can race with written questions and native audio practice
    if(name==='melodicdictation'){
     assert.ok(questions.every(q=>q.type==='melodic-dictation'&&q.response.length&&q.score.melody.bars.length));
     assert.equal(new Set(questions.map(q=>JSON.stringify(q.score.melody.bars))).size,5);
+   }else if(name==='rhythmicdictation'){
+    assert.ok(questions.every(q=>q.score.audio.kind==='native-rhythm'&&q.score.rhythm&&q.response.length));
+    assert.equal(new Set(questions.map(q=>q.score.rhythm.id)).size,5);
    }else{
     assert.ok(questions.every(q=>q.score.choices[q.pitch]));
     assert.equal(new Set(questions.map(q=>JSON.stringify(q.score.audio))).size,5);

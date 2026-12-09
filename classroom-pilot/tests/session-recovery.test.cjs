@@ -247,7 +247,7 @@ test('offline activity Race uses the original URL and the same lobby controls',(
  assert.equal(offline.request('end').closed,true);
 });
 
-test('offline pupil losses finish the attempt without giving that pupil the win',()=>{
+test('offline crossword pupils can retry after an unsuccessful attempt',()=>{
  const source=fs.readFileSync(path.join(__dirname,'../../shared/classroom-test-game.js'),'utf8');
  const context={URL,crypto:{getRandomValues:()=>[397]},MLH:{classroomActivities:require('../../shared/classroom-activities.js')}};
  vm.runInNewContext(source,context);
@@ -257,10 +257,14 @@ test('offline pupil losses finish the attempt without giving that pupil the win'
  const offline=create({activity:'/crosswords.html',gameType:'race'},roster,()=>true);
  offline.request('start');
  const failed=offline.pupil('finish',{solved:false});
- assert.equal(failed.myFinished,true);
+ assert.equal(failed.myFinished,false);
  assert.equal(failed.players[0].solved,false);
- assert.equal(failed.phase,'finished');
+ assert.equal(failed.phase,'playing');
  assert.equal(failed.winner,undefined);
+ const solved=offline.pupil('finish',{solved:true});
+ assert.equal(solved.myFinished,true);
+ assert.equal(solved.phase,'finished');
+ assert.equal(solved.winner,'Tempo Fox');
 });
 
 for(const activity of ['/wordsearch.html?level=N5','/crosswords.html#playnote=fixture']){
@@ -532,7 +536,7 @@ test('offline native practice rooms retain the actual activity after the pupil f
  }
 });
 
-test('offline Escape Room races count all six rooms and distinguish escape from game over',()=>{
+test('offline Escape Room races keep progress after game over and finish on escape',()=>{
  const source=fs.readFileSync(path.join(__dirname,'../../shared/classroom-test-game.js'),'utf8');
  const context={URL,Date:{now:()=>1000},crypto:{getRandomValues:()=>[42]},MLH:{classroomActivities:require('../../shared/classroom-activities.js')}};
  vm.runInNewContext(source,context);
@@ -550,11 +554,14 @@ test('offline Escape Room races count all six rooms and distinguish escape from 
   assert.equal(result.phase,'playing');
  }
  assert.equal(race.pupil('finish',{correct:6}).winner,'Tempo Fox');
- const failed=play().pupil('finish',{correct:2,solved:false});
+ const retry=play();
+ const failed=retry.pupil('finish',{correct:2,solved:false});
  assert.equal(failed.players[0].correctCount,2);
- assert.equal(failed.myFinished,true);
- assert.equal(failed.phase,'finished');
+ assert.equal(failed.myFinished,false);
+ assert.equal(failed.phase,'playing');
  assert.equal(failed.winner,undefined);
+ assert.equal(retry.pupil('finish',{correct:1}).players[0].correctCount,2);
+ assert.equal(retry.pupil('finish',{correct:6}).winner,'Tempo Fox');
 });
 
 test('offline pupil sees their own Dominoes card and can finish a shared activity',()=>{
@@ -607,7 +614,7 @@ test('offline nicknames require the teacher to unlock editing and update both vi
 
 test('Host routes listening activities to Quiz and written literacy to streak Race',()=>{
  assert.match(html,/\(conceptQuizSetup\|\|listeningSetup\)\?<HostedQuizSetup/);
- assert.match(html,/onStart\(\{activity,gameType:'quiz',count,questionTime\},bank.material\)/);
+ assert.match(html,/onStart\(\{activity,gameType:'quiz',count,questionTime\},bank\.material,offlineTest\)/);
  assert.match(html,/gameType:'activity-race'/);
  assert.match(html,/literacyMode==='race'\?<LiteracyRaceSetup/);
  assert.match(html,/const practiceSrc=[\s\S]*?sharedActivities\.playUrl\(game\.activity,/);

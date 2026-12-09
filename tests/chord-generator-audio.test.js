@@ -9,6 +9,32 @@ test('per-chord track controls remove the intended voices',()=>{for(const type o
 test('custom drum pattern repeats and mixer mute is retained in arrangement export',()=>{const pattern=Array.from({length:3},()=>Array(16).fill(false));pattern[0][0]=true;const p=project({drumPattern:pattern}),a=A.events(p);assert.equal(a.filter(e=>e.track==='drums').length,1);assert.equal(a.find(e=>e.track==='drums').midi,36);p.volumes.chords=0;assert.ok(A.events(p).filter(e=>e.track==='chords').every(e=>e.velocity===0));});
 test('arrangement export retains melody and tempo-altered note positions',()=>{const p=project({melody:[{beat:2,duration:.5,midi:72,velocity:110}]});p.sections[0].chords[1].tempo=60;const a=A.events(p);assert.equal(a.find(e=>e.track==='melody').beat,2);assert.equal(C.secondsAtBeat(p,8),6.4);const midi=C.midiEvents(p,a),notes=C.importMidi(midi);assert.ok(notes.some(n=>n.midi===72&&n.beat===2));});
 
+test('6/8 uses two dotted-crotchet pulses in the grid, metronome and accompaniment',()=>{
+ const p=project({timeSignature:'6/8',tempo:120,style:'power_chords',metronome:true,upbeatBeats:2,swing:60,
+  sections:[{name:'A',repeats:1,chords:[{symbol:'C',beats:3},{symbol:'G',beats:3}]}]});
+ const a=A.events(p);
+ assert.deepEqual(C.drumBeatStarts('6/8',4),[0,6]);
+ assert.deepEqual(C.drumBeatStarts('3/4',4),[0,4,8]);
+ assert.equal(C.pulseTempo(p),80);
+ assert.deepEqual(Array.from(a.filter(e=>e.track==='click'),e=>[e.beat,e.midi]),[[-1.5,77],[0,84],[1.5,77],[3,84],[4.5,77]]);
+ assert.deepEqual([...new Set(a.filter(e=>e.track==='chords').map(e=>e.beat))],[0,1.5,3,4.5]);
+ assert.deepEqual([...new Set(A.events({...p,style:'vamp'}).filter(e=>e.track==='chords').map(e=>e.beat))],[1,2.5,4,5.5]);
+ assert.ok(Buffer.from(C.midiEvents(p,a)).includes(Buffer.from([0xff,0x58,4,6,3,36,8])));
+});
+
+test('6/8 recording count-in gives two clicks one dotted crotchet apart',async()=>{
+ const clicks=[],localWindow={MLH:{ChordGenerator:C,playMetronomeClick:(ctx,dest,start,accent)=>clicks.push({start,accent})}};
+ class Context{constructor(){this.currentTime=0;}async resume(){} createGain(){return {gain:{},connect(){}};}}
+ vm.runInNewContext(fs.readFileSync(require.resolve('../chord-generator-audio.js'),'utf8'),{
+  window:localWindow,AudioContext:Context,clearInterval(){},cancelAnimationFrame(){},setInterval(){},requestAnimationFrame(){}
+ });
+ const player=new localWindow.MLH.ChordAudio.Player();
+ await player.play(project({timeSignature:'6/8',tempo:120,style:'block',sections:[{name:'A',chords:[{symbol:'-',beats:3}]}]}),null,null,{recording:true});
+ assert.deepEqual(clicks.map(click=>click.accent),[true,false]);
+ assert.ok(Math.abs(clicks[1].start-clicks[0].start-.75)<1e-9);
+ assert.ok(Math.abs(player.playbackAt-clicks[1].start-.75)<1e-9);
+});
+
 test('stopping MIDI playback clears queued notes before sending all-notes-off',()=>{const calls=[],player=new A.Player();player.output={clear:()=>calls.push('clear'),send:data=>calls.push(data)};player.stop();assert.equal(calls[0],'clear');assert.equal(calls.length,33);assert.equal(player.playing,false);});
 
 test('piano melody uses the piano sample renderer rather than an oscillator',()=>{
@@ -89,8 +115,10 @@ test('Record schedules a full-bar count-in and ongoing clicks; Play ignores reti
  for(const [timeSignature,upbeat,count] of [['4/4',2,6],['4/4',1,7],['4/4',.5,7.5],['3/4',1,5],['2/4',1,3],['6/8',1,5]]){
   await player.play({...input,timeSignature,upbeatBeats:upbeat},null,null,{recording:true});
   assert.equal(player.playbackAt,.08+count*.5,`${timeSignature}: recording starts after ${count} beats`);
-  assert.equal(starts.length,Math.ceil(count));assert.deepEqual(starts.map(e=>Math.round(e.time*1000)),Array.from({length:Math.ceil(count)},(_,b)=>80+b*500));
-  const bar=Number(timeSignature.split('/')[0])*4/Number(timeSignature.split('/')[1]);assert.deepEqual(starts.map(e=>e.accented),Array.from({length:Math.ceil(count)},(_,b)=>b%bar===0));
+  const pulse=timeSignature==='6/8'?1.5:1;
+  const beats=Array.from({length:Math.ceil(count/pulse)},(_,b)=>b*pulse);
+  assert.equal(starts.length,beats.length);assert.deepEqual(starts.map(e=>Math.round(e.time*1000)),beats.map(b=>80+b*500));
+  const bar=Number(timeSignature.split('/')[0])*4/Number(timeSignature.split('/')[1]);assert.deepEqual(starts.map(e=>e.accented),beats.map(b=>b%bar===0));
   player.stop();starts.length=0;
  }
 

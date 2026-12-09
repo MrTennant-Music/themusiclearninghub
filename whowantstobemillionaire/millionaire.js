@@ -1260,16 +1260,19 @@ function App() {
     setScreen("title");
   }
 
-  function restartRace() {
-    if (!questions.length) return;
+  function retryRaceQuestion() {
+    if (revealed !== "retry" || !question) return;
     gameOperation.current += 1;
-    reportRaceProgress(0, true);
     const audio = audioDirector.current;
-    audio.stopExcerpt(false);
     audio.stopEffect();
-    audio.stopMusic();
-    beginPreparedGame(questions);
-    audio.playQuestion(1);
+    answerTimer.current = { questionId: question.id, remaining: TIMER_DURATION_SECONDS };
+    timerExpired.current = false;
+    setTimeRemaining(TIMER_DURATION_SECONDS);
+    setSelectedLetter(null);
+    setRevealed(null);
+    setLocked(false);
+    setAnnouncement(`Try question ${currentIndex + 1} again.`);
+    audio.playQuestion(currentIndex + 1);
   }
 
   function selectAnswer(letter) {
@@ -1307,8 +1310,8 @@ function App() {
     if (operation !== gameOperation.current) return;
     const isCorrect = selectedLetter === question.correctLetter;
     const record = currentRecord(isCorrect);
-    setRecords((current) => [...current, record]);
-    setRevealed(isCorrect ? "correct" : "incorrect");
+    if (isCorrect || !millionaireRace) setRecords((current) => [...current, record]);
+    setRevealed(isCorrect ? "correct" : millionaireRace ? "retry" : "incorrect");
     setTransitioning(false);
     if (isCorrect) await handleCorrectAnswer(record, operation);
     else await handleIncorrectAnswer(record, operation);
@@ -1321,11 +1324,11 @@ function App() {
     setHintVisible(false);
     setLocked(true);
     setTransitioning(true);
-    setAnnouncement("Time is up. The correct answer is being revealed.");
+    setAnnouncement(millionaireRace ? "Time is up. Try again." : "Time is up. The correct answer is being revealed.");
     setSelectedLetter(null);
     const record = { ...currentRecord(false), pupilLetter: null, pupilAnswer: "Not answered" };
-    setRecords((current) => [...current, record]);
-    setRevealed("incorrect");
+    if (!millionaireRace) setRecords((current) => [...current, record]);
+    setRevealed(millionaireRace ? "retry" : "incorrect");
     setTransitioning(false);
     const operation = gameOperation.current;
     await handleIncorrectAnswer(record, operation);
@@ -1375,8 +1378,12 @@ function App() {
     goToQuestion(currentIndex + 1);
   }
 
-  async function handleIncorrectAnswer(_record, operation = gameOperation.current) {
-    reportRaceProgress(0, true);
+  async function handleIncorrectAnswer(record, operation = gameOperation.current) {
+    if (millionaireRace) {
+      setAnnouncement(record.pupilLetter ? "Incorrect. Try again." : "Time is up. Try again.");
+      await audioDirector.current.playOutcome(currentIndex + 1, false);
+      return;
+    }
     const prize = CORE.guaranteedPrize(correctCount);
     setOutcome("incorrect");
     setFinalPrize(prize);
@@ -1651,8 +1658,8 @@ function App() {
         <div className="millionaire-answers" role="group" aria-label="Answer choices">
           {[question.answers.slice(0, 2), question.answers.slice(2, 4)].map((answerRow, rowIndex) => <div className="millionaire-answer-row" role="presentation" key={rowIndex}>{answerRow.map((answer) => {
             const removed = removedLetters.includes(answer.letter);
-            const isCorrect = revealed && answer.letter === question.correctLetter;
-            const isIncorrect = revealed === "incorrect" && answer.letter === selectedLetter;
+            const isCorrect = (revealed === "correct" || revealed === "incorrect") && answer.letter === question.correctLetter;
+            const isIncorrect = (revealed === "incorrect" || revealed === "retry") && answer.letter === selectedLetter;
             const classes = ["millionaire-answer"];
             if (selectedLetter === answer.letter && !revealed) classes.push(locked ? "is-locked" : "is-selected");
             if (isCorrect) classes.push("is-correct", revealed === "correct" ? "is-correct-selection" : "is-correct-reveal");
@@ -1665,10 +1672,10 @@ function App() {
             </button>;
           })}</div>)}
         </div>
-        {revealed === "incorrect" ?
+        {revealed === "incorrect" || revealed === "retry" ?
           <div className="millionaire-actions">
-            <button type="button" className="millionaire-primary millionaire-final-answer" onClick={millionaireRace ? restartRace : () => finishGame("incorrect", finalPrize)}>
-              <span className="millionaire-final-answer-label">{millionaireRace ? "Restart" : "Review"}</span>
+            <button type="button" className="millionaire-primary millionaire-final-answer" onClick={revealed === "retry" ? retryRaceQuestion : () => finishGame("incorrect", finalPrize)}>
+              <span className="millionaire-final-answer-label">{revealed === "retry" ? "Try Again" : "Review"}</span>
             </button>
           </div>
         : <div className="millionaire-actions millionaire-final-answer-actions">

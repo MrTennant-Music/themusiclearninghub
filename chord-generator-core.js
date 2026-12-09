@@ -384,6 +384,17 @@
       return chord.symbol;
     });
   }
+  function metrePulse(signature) {
+    return ['6/8','9/8','12/8'].includes(signature) ? 1.5 : 1;
+  }
+  function drumBeatStarts(signature, subdivision) {
+    const [top,bottom] = signature.split('/').map(Number);
+    const stepsPerBeat = metrePulse(signature) * subdivision;
+    return Array.from({length:Math.ceil((top*4/bottom*subdivision)/stepsPerBeat)}, (_, i) => Math.ceil(i*stepsPerBeat));
+  }
+  function pulseTempo(project) {
+    return Number((project.tempo / metrePulse(project.timeSignature)).toFixed(2));
+  }
   const patternMetres={vamp:null,broken_chords:null,alberti_bass:null,rock_octaves:null,power_chords:null,stride_piano:null,walking_bass:null,block:null,arpeggio:null,ballad:['2/4','3/4','4/4','6/8'],waltz:['3/4'],pop:['2/4','4/4'],rock:['2/4','4/4'],swing:['4/4'],reggae:['4/4'],bossa:['4/4'],dance:['2/4','4/4']};
   function patternAllowed(pattern,signature){return Object.hasOwn(patternMetres,pattern)&&(patternMetres[pattern]===null||patternMetres[pattern].includes(signature));}
   function validate(project) {
@@ -658,7 +669,7 @@
       add((event.beat+(p.upbeatBeats||0)) * division, [0xff, 0x51, 3, tempo >> 16 & 255, tempo >> 8 & 255, tempo & 255], 0);
     });
     if(p.upbeatBeats){const tempo=Math.round(60000000/timeline(p)[0].tempo);add(0,[0xff,0x51,3,tempo>>16&255,tempo>>8&255,tempo&255],0);}
-    add(0, [0xff, 0x58, 4, numerator, Math.log2(denominator), 24, 8], 0);
+    add(0, [0xff, 0x58, 4, numerator, Math.log2(denominator), 24*metrePulse(p.timeSignature), 8], 0);
     const programs = {
       piano: 0, electricpiano: 4, flute: 73, marimba: 12, brass: 61, pad: 88,
       guitar: 24,
@@ -676,7 +687,7 @@
     }
     if(Array.isArray(p.studioSectionMap))for(const section of p.studioSectionMap){
       const [n,d]=String(section.timeSignature).split('/').map(Number);
-      if(Number.isFinite(section.beat)&&[2,3,4,6].includes(n)&&[4,8].includes(d))add(section.beat*division,[0xff,0x58,4,n,Math.log2(d),24,8],0);
+      if(Number.isFinite(section.beat)&&[2,3,4,6].includes(n)&&[4,8].includes(d))add(section.beat*division,[0xff,0x58,4,n,Math.log2(d),24*metrePulse(section.timeSignature),8],0);
     }
     if(arrangement){const current={};for(const event of [...arrangement].sort((a,b)=>a.beat-b.beat))if(['chords','melody'].includes(event.track)&&event.instrument){const channel=event.channel??(event.track==='chords'?0:2);if(current[channel]!==event.instrument){add((event.beat+(p.upbeatBeats||0))*division,[0xc0|channel,programs[event.instrument]||0],0);current[channel]=event.instrument;}}}
     if (arrangement) {
@@ -1188,6 +1199,9 @@
     asProgression,
     asStudio,
     patternAllowed,
+    metrePulse,
+    drumBeatStarts,
+    pulseTempo,
     qualities,
     modes,
     presets,

@@ -6,10 +6,12 @@ parser=argparse.ArgumentParser(description='Copy three distinct existing library
 repo=Path(__file__).resolve().parents[1];source=args.source;library=json.loads((repo/'audio-concept-library-data.json').read_text())['concepts'];import subprocess
 D=json.loads(subprocess.check_output(['node','-e',"process.stdout.write(JSON.stringify(require('./music-dictionary/music-concepts-data.js')))"],cwd=repo));out=repo/'audio/concept-library';entries=[];gaps=[];hashes={}
 norm=lambda s:re.sub('[^a-z0-9]','',s.lower())
+collections={item['path']:item for item in library}
 def prepare(c):
  matches=[l for l in library if l['level']==c['level'] and norm(l['concept'])==norm(c['name'])]
  candidates=[]
  for l in matches:
+  l=collections.get(l.get('sharedExcerptsFrom'),l)
   for f in l['files']:
    candidates.append((l,f))
  candidates.sort(key=lambda v:bool(re.search(r'Example|Unnamed',v[1],re.I)))

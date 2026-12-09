@@ -26,3 +26,17 @@ test('MIDI release, zero-velocity note-on and disconnect finish held notes',()=>
  input.onmidimessage({data:[0x90,64,100]});input.state='disconnected';access.onstatechange();
  assert.deepEqual(offs,[60,62,64]);dispose();
 });
+
+test('port status reports successful connections, failures and removals',async()=>{
+ const keyboard={...port('keyboard'),name:'Test Keys'};
+ const blocked={...port('blocked'),name:'Unavailable Keys',open:()=>Promise.reject(Error('Port unavailable'))};
+ const access={inputs:new Map([[keyboard.id,keyboard],[blocked.id,blocked]])};
+ const status=[];
+ const dispose=connectMidiKeyboards(access,()=>{},()=>{},value=>status.push(value));
+ assert.deepEqual(status.at(-1),{ready:[],failed:[],pending:2});
+ await Promise.resolve();
+ assert.deepEqual(status.at(-1),{ready:['Test Keys'],failed:['Unavailable Keys'],pending:0});
+ keyboard.state='disconnected';access.onstatechange();
+ assert.deepEqual(status.at(-1),{ready:[],failed:['Unavailable Keys'],pending:0});
+ dispose();
+});

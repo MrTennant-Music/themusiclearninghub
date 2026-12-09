@@ -239,14 +239,16 @@
     const [match, setMatch] = React.useState(null);
     React.useEffect(() => {
       let active = true;
-      if (!libraryCatalogue) libraryCatalogue = fetch('./audio-concept-library-data.json?v=bccf58322bc1').then(response => {
+      if (!libraryCatalogue) libraryCatalogue = fetch('./audio-concept-library-data.json?v=eea04f3a6d66').then(response => {
         if (!response.ok) throw Error('Library unavailable');
         return response.json();
       }).catch(() => { libraryCatalogue = null; return null; });
       const key = value => value.toLowerCase().replace(/[^a-z0-9]/g, '');
       const names = new Set([concept.name, ...(concept.aliases || [])].map(key));
       libraryCatalogue.then(data => {
-        const candidates = (data?.concepts || []).filter(item => item.level === concept.level && names.has(key(item.concept)) && item.files.length);
+        const collections = data?.concepts || [];
+        const candidates = collections.filter(item => item.level === concept.level && names.has(key(item.concept)) &&
+          (item.sharedExcerptsFrom ? collections.find(source => source.path === item.sharedExcerptsFrom)?.files.length : item.files.length));
         const item = candidates.find(item => concept.categories.some(category => key(category) === key(item.category))) || candidates[0];
         if (active) setMatch(item ? { id: concept.id, path: item.path } : null);
       });

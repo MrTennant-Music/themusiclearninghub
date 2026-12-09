@@ -133,7 +133,7 @@ test('note removal survives SVG replacement and runs before the second tap can r
 });
 
 test('AH 2018 bracket targets use the shared armed state and leave blank score space available',()=>{
- const start=source.indexOf('        if(onChange)for(let index=0;index<15;index++){const first=locations[index],last=locations[index+1]');
+ const start=source.indexOf('        if (onChange) for (let index = 0; index < locations.length - 1; index++) {');
  const code=source.slice(start,source.indexOf('        return svg;',start));
  for(const [armed,answer] of [[false,''],[true,''],[false,'bars-12-13']]){
   const targets=[];const context={svg:{},locations:Array.from({length:16},(_,i)=>({start:i*100,end:(i+1)*100,top:100})),answers:{q2aii:answer},q3BarLabelArmed:armed,onChange(){},q3SetBarLabelToolArmed(){},bindRemovalGesture(){},ah2016Target(){const t={dataset:{},attrs:{},setAttribute(k,v){this.attrs[k]=v;}};targets.push(t);return t;}};

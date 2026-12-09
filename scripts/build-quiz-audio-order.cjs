@@ -8,7 +8,9 @@ const usedHashes=new Set(old.questions.map(q=>q.media.sha256)),usedPaths=new Set
 const hash=file=>crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'),dictionaryHash=hash('music-dictionary/music-concepts-data.js');
 function evidence(c){return {kind:'repository',path:'music-dictionary/music-concepts-data.js',locator:'/concepts/'+D.concepts.findIndex(x=>x.id===c.id)+'/definition',sourceSha256:dictionaryHash,supportingText:c.definition,verification:'Teacher-requested ordering task; library concept assignments retained for recorded examples.'};}
 function choose(name,previousMedia){
- const c=catalogue.concepts.find(c=>normal(c.concept)===normal(name));if(!c)throw Error('No library folder for '+name);
+ const match=catalogue.concepts.find(c=>normal(c.concept)===normal(name));
+ const c=match?.sharedExcerptsFrom ? catalogue.concepts.find(c=>c.path===match.sharedExcerptsFrom) : match;
+ if(!c)throw Error('No library folder for '+name);
  let candidates=c.files.filter(f=>!usedPaths.has(c.path+'/'+f)).sort((a,b)=>Number(!/demonstration/i.test(a))-Number(!/demonstration/i.test(b))||Number(/example|unnamed/i.test(a))-Number(/example|unnamed/i.test(b))||a.localeCompare(b,'en',{numeric:true}));
  if(previousMedia?.libraryPath){const filename=previousMedia.libraryPath.slice(c.path.length+1);if(candidates.includes(filename))candidates=[filename,...candidates.filter(f=>f!==filename)];}
  for(const allowRepeat of [false,true])for(const file of candidates){const relative=c.path+'/'+file,src=path.join(source,relative);if(!fs.existsSync(src))continue;const sha=hash(src);if(usedHashes.has(sha)||!allowRepeat&&chosenHashes.has(sha))continue;

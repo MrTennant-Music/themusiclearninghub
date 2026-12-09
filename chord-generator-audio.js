@@ -10,12 +10,12 @@
     arpeggio: 'Arpeggio - broken chords',
     waltz: 'Waltz - bass–chord–chord',
     broken_chords: 'Broken Chords - flowing chord tones',
-    alberti_bass: 'Alberti Bass - root–fifth–third–fifth',
-    rock_octaves: 'Rock Octaves - repeated root and fifth octaves',
-    power_chords: 'Power Chords - root and fifth',
+    alberti_bass: 'Alberti Bass - root–5th–3rd–5th',
+    rock_octaves: 'Rock Octaves - repeated root and 5th octaves',
+    power_chords: 'Power Chords - root and 5th',
     stride_piano: 'Stride Piano - alternating bass and chords',
     vamp: 'Vamp - alternating bass notes and chords',
-    walking_bass: 'Walking Bass - root–third–fifth bass line',
+    walking_bass: 'Walking Bass - root–3rd–5th bass line',
     reggae: 'Reggae - short offbeat chords',
     bossa: 'Bossa Nova - syncopated chords',
     dance: 'Dance - fast repeated chords'
@@ -25,6 +25,8 @@
     if(Array.isArray(project.importedParts))return project.importedParts.flatMap(part=>part.muted?[]:part.notes.map(note=>({...note,track:'imported',partId:part.id,partName:part.name,channel:part.channel,percussion:part.percussion||part.channel===9,program:note.program??part.program,velocity:note.velocity/127}))).sort((a,b)=>a.beat-b.beat);
     const chords = C().timeline(project),
       out = [],
+      pulse = C().metrePulse(project.timeSignature),
+      compound = pulse === 1.5,
       volumes = project.volumes || {},
       gain = k => (volumes[k] ?? 70) / 100;
     const push = (beat, duration, midi, track, velocity = 1) => out.push({
@@ -50,31 +52,34 @@
           const matches=c.notes.filter(n=>(n-midi)%12===0);
           return (matches.length?matches:c.notes).reduce((best,n)=>Math.abs(n-midi)<Math.abs(best-midi)?n:best);
         };
-        const bass=c.bass,compound=project.timeSignature==='6/8';
+        const bass=c.bass;
         const emit=(b,length,notes,track='chords',velocity=.8)=>{
           if((track==='chords'&&c.type==='bass')||(track==='bass'&&(c.type==='chords'||Array.isArray(project.bass))))return;
-          const offset=b%1===.5?(project.swing||0)/300:0;
+          const offset=!compound&&b%1===.5?(project.swing||0)/300:0;
           const duration=Math.min(length,dur-b-offset);
           if(duration>0)for(const midi of [...new Set(notes.map(n=>track==='chords'?voicedPitch(n):n))])push(c.beat+b+offset,duration,midi,track,velocity);
         };
         if(['broken_chords','alberti_bass','rock_octaves'].includes(style)){
-          const tokens=style==='broken_chords'?(compound?[root,fifth,root+12]:[root,fifth,root+12,fifth]):style==='alberti_bass'?(compound?[root,fifth,third]:[root,fifth,third,fifth]):[bass,bass,bass+7,bass+7];
+          const tokens=style==='broken_chords'?(compound?[root,fifth,root+12]:[root,fifth,root+12,fifth]):style==='alberti_bass'?(compound?[root,fifth,third]:[root,fifth,third,fifth]):compound?[bass,bass,bass+7]:[bass,bass,bass+7,bass+7];
           for(let b=0,i=0;b<dur;b+=.5,i++){
             const pitch=tokens[i%tokens.length];
             emit(b,.425,style==='rock_octaves'?[pitch,pitch+12]:[pitch]);
           }
           for(let b=0;b<dur;b+=compound?1.5:2)emit(b,.85,[bass],'bass');
         }else if(style==='power_chords'){
-          for(let b=0;b<dur;b+=1)emit(b,.85,[bass+(b<dur/2?0:7)],'bass');
-          for(let b=0;b<dur;b+=2)emit(b,.85,[root,root+7,root+12]);
+          for(let b=0;b<dur;b+=pulse)emit(b,pulse*.85,[bass+(b<dur/2?0:7)],'bass');
+          for(let b=0;b<dur;b+=compound?pulse:2)emit(b,pulse*.85,[root,root+7,root+12]);
         }else if(style==='stride_piano'||style==='vamp'){
-          const pulse=(compound?1.5:1)/(style==='vamp'?2:1);
-          for(let b=0,i=0;b<dur;b+=pulse,i++){
-            if(i%2)emit(b,pulse*.85,[third,fifth,root+12]);
-            else{const low=bass+(i%4===2?7:0);emit(b,pulse*.85,[low],'bass');if(style==='stride_piano')emit(b,pulse*.85,[low+12]);}
+          const vamp=style==='vamp', spacing=vamp?pulse:pulse*2, offbeat=vamp?(compound?1:.5):pulse;
+          for(let b=0,i=0;b<dur;b+=spacing,i++){
+            const low=bass+(i%2?7:0);
+            emit(b,offbeat*.85,[low],'bass');
+            if(!vamp)emit(b,offbeat*.85,[low+12]);
+            emit(b+offbeat,(spacing-offbeat)*.85,[third,fifth,root+12]);
           }
         }else{
-          const tones=[bass,bass+third-root,bass+fifth-root,bass+fifth-root];
+          const tones=[bass,bass+third-root,bass+fifth-root];
+          if(!compound)tones.push(tones[2]);
           for(let b=0,i=0;b<dur;b+=compound?.5:1,i++)emit(b,compound?.425:.85,[tones[i%tones.length]],'bass');
           for(const b of compound?[.5,2]:[1,2.5])if(b<dur)emit(b,.425,[third,fifth,root+12],'chords',.65);
         }
@@ -88,7 +93,7 @@
         if (style === 'bossa' && ![0, 1.5, 2.5].includes(b % 4)) continue;
         if (style === 'reggae' && b % 1 === 0) continue;
         const swing = (project.swing || (style === 'swing' ? 60 : 0)) / 100;
-        const offset = b % 1 === .5 ? swing / 3 : 0;
+        const offset = !compound && b % 1 === .5 ? swing / 3 : 0;
         let onset = b + offset,
           length = Math.min(style === 'block' ? dur : step * .85, dur - onset);
         if (length <= 0) continue;
@@ -99,16 +104,15 @@
         if (onset >= dur) continue;
         if (c.type !== 'bass') voicing.forEach((n, i) => push(c.beat + onset + (project.instrument === 'guitar' ? i * .025 : 0), Math.max(.05, length), n, 'chords', .8));
       }
-      if (!Array.isArray(project.bass) && c.type !== 'chords') for (let b = 0; b < dur; b += ['block', 'ballad'].includes(style) ? dur : 1) {
+      if (!Array.isArray(project.bass) && c.type !== 'chords') for (let b = 0; b < dur; b += ['block', 'ballad'].includes(style) ? dur : pulse) {
         const bass = project.pedal ? 36 + Number(project.key) : c.bass;
-        push(c.beat + b, Math.min(style === 'block' ? dur : .85, dur - b), bass + (variation === 2 && b % 2 ? 7 : 0), 'bass', .8);
+        push(c.beat + b, Math.min(style === 'block' ? dur : pulse*.85, dur - b), bass + (variation === 2 && (b/pulse) % 2 ? 7 : 0), 'bass', .8);
       }
     }
     const total = C().totalBeats(project),
       bar = Number((project.timeSignature || '4/4').split('/')[0]) * 4 / Number((project.timeSignature || '4/4').split('/')[1]);
-    if(project.metronome)for(let b=Math.ceil(-(project.upbeatBeats||0));b<0;b++)push(b,.08,77,'click',.25);
+    if(project.metronome)for(let b=Math.ceil(-(project.upbeatBeats||0)/pulse)*pulse;b<total;b+=pulse)push(b,.08,b>=0&&b%bar===0?84:77,'click',.25);
     for (let b = 0; b < total; b += .5) {
-      if (project.metronome && Number.isInteger(b)) push(b, .08, b % bar === 0 ? 84 : 77, 'click', .25);
       const current = chords.find(c => b >= c.beat && b < c.beat + c.duration);
       if (current && project.sections[current.sectionIndex].chords[current.chordIndex].type === 'break') continue;
       if (project.drums) continue;
@@ -117,9 +121,12 @@
         continue;
       }
       if ((project.style || 'pop') === 'block') continue;
-      const swing = b % 1 === .5 ? (project.swing || (project.style === 'swing' ? 60 : 0)) / 300 : 0;
+      const swing = !compound && b % 1 === .5 ? (project.swing || (project.style === 'swing' ? 60 : 0)) / 300 : 0;
       push(b + swing, .08, 42, 'drums', .22);
-      if (Number.isInteger(b)) {
+      if (compound) {
+        if(b%bar===0)push(b,.18,36,'drums',.85);
+        else if(b%pulse===0)push(b,.14,38,'drums',.5);
+      } else if (Number.isInteger(b)) {
         if (project.style === 'dance' || (project.style==='waltz'?b%bar===0:b % bar === 0 || b % bar === 2)) push(b, .18, 36, 'drums', .85);
         if (project.style==='waltz'?(b%bar===1||b%bar===2):(b % bar === 1 || b % bar === 3)) push(b, .14, 38, 'drums', .5);
       }
@@ -335,20 +342,34 @@
       const master = effects(ctx, project),
         at = b => C().secondsAtBeat(project, b),
         minimum=-(project.upbeatBeats||0),minimumSeconds=at(minimum),songSeconds = at(total)-minimumSeconds;
+      const preparedPianoNotes = new Set();
+      const newPianoFrequencies = () => {
+        const frequencies = [];
+        for (const event of list) {
+          if (event.track !== 'chords' && event.track !== 'melody') continue;
+          const instrument = event.instrument || (event.track === 'melody' ? project.melodyInstrument : project.accompanimentInstrument) || project.instrument;
+          if (instrument !== 'piano' || preparedPianoNotes.has(event.midi)) continue;
+          preparedPianoNotes.add(event.midi);
+          frequencies.push(440 * Math.pow(2, (event.midi - 69) / 12));
+        }
+        return frequencies;
+      };
       if (root.MLH.prepareAudioPlayback && (project.instrument === 'piano' || project.countIn || project.metronome)) await root.MLH.prepareAudioPlayback(ctx, {
-        piano: project.instrument === 'piano' ? [...new Set(list.filter(e => ['chords','melody'].includes(e.track)).map(e => e.midi))].map(n => 440 * Math.pow(2, (n - 69) / 12)) : [],
+        piano: newPianoFrequencies(),
         metronome: project.countIn || project.metronome
       });
       if (token !== this.token) return;
       const playFrom=Math.max(minimum,Math.min(total-.00001,options.startBeat==null?minimum:Number(options.startBeat)||0));
       const count = project.countIn ? bar+(project.upbeatBeats?bar-project.upbeatBeats:0) : 0,
-        start = ctx.currentTime + .08 + count * seconds-at(playFrom);
-      for (let b = 0; b < count; b++) tone(ctx, master, {
+        pulse = C().metrePulse(project.timeSignature),
+        countSeconds = -at(-1),
+        start = ctx.currentTime + .08 + count * countSeconds-at(playFrom);
+      for (let b = 0; b < count; b += pulse) tone(ctx, master, {
         midi: b % bar === 0 ? 84 : 77,
         duration: .08,
         track: 'click',
         velocity: .4
-      }, start+at(playFrom) + (b - count) * seconds, seconds, 'sine', false);
+      }, start+at(playFrom) + (b - count) * countSeconds, countSeconds, 'sine', false);
       this.startedAt = start;this.playbackAt=start+at(playFrom);this.minimumSeconds=minimumSeconds;
       this.seconds = seconds;
       this.total = total;
@@ -357,16 +378,40 @@
       this.playing = true;
       let cursor = list.findIndex(e=>e.beat>=playFrom),
         loop = 0;
+      let scheduledUntil = this.playbackAt;
       if(cursor<0)cursor=list.length;
       if(playFrom>minimum)for(const event of list.filter(e=>e.beat<playFrom&&e.beat+e.duration>playFrom&&!e.percussion&&e.track!=='drums')){const pickup={...event,beat:playFrom,duration:event.beat+event.duration-playFrom};tone(ctx,master,pickup,start+at(playFrom),(at(pickup.beat+pickup.duration)-at(pickup.beat))/pickup.duration,pickup.instrument||(pickup.track==='melody'?project.melodyInstrument:project.accompanimentInstrument)||project.instrument);}
-      const refresh=()=>{if(token!==this.token||!this.playing)return;list=events(project);const elapsed=ctx.currentTime-start;loop=Math.max(0,Math.floor((elapsed-minimumSeconds)/songSeconds));const safeBeat=C().beatAtSeconds(project,Math.max(minimumSeconds,elapsed-loop*songSeconds)+.16);cursor=list.findIndex(e=>e.beat>=safeBeat);if(cursor<0)cursor=list.length;};
+      const refresh = () => {
+        if (token !== this.token || !this.playing) return;
+        list = events(project);
+        // Resume at the scheduler's actual boundary, including at loop wrap.
+        const resumeAt = Math.max(scheduledUntil, ctx.currentTime);
+        cursor = list.findIndex(e => start + at(e.beat) + loop * songSeconds >= resumeAt);
+        if (cursor < 0) cursor = list.length;
+      };
+      const prepareNewPianoNotes = () => {
+        const piano = newPianoFrequencies();
+        if (piano.length) root.MLH.prepareAudioPlayback?.(ctx, {piano}).catch(() => {});
+      };
       let instrumentRequest=0;
       this.setMelodyInstrument=async (instrument,layerId='main')=>{const request=++instrumentRequest;await root.MLH.MelodySampler.prepare(ctx,instrument);if(token===this.token&&request===instrumentRequest){if(layerId==='main')project.melodyInstrument=instrument;else project.counterMelodies=project.counterMelodies.map(p=>p.id===layerId?{...p,instrument}:p);refresh();}};
+      this.refreshHarmony = ({sections, key, mode, style, bass, accompaniment}) => {
+        if (token !== this.token || !this.playing) return;
+        Object.assign(project, {sections, key, mode, style, bass, accompaniment});
+        refresh();
+        prepareNewPianoNotes();
+      };
       this.refreshDrums=drums=>{project.drums=drums;refresh();};
-      this.refreshNotes=(track,notes)=>{if(!['bass','melody'].includes(track))return;project[track]=notes==null?null:notes.map(note=>({...note}));refresh();};
+      this.refreshNotes = (track, notes) => {
+        if (token !== this.token || !this.playing || !['bass','melody'].includes(track)) return;
+        project[track] = notes==null ? null : notes.map(note=>({...note}));
+        refresh();
+        prepareNewPianoNotes();
+      };
       const schedule = () => {
         if (token !== this.token) return;
-        while (cursor < list.length && start + at(list[cursor].beat) + loop * songSeconds < ctx.currentTime + .15) {
+        const scheduleBefore = ctx.currentTime + .15;
+        while (cursor < list.length && start + at(list[cursor].beat) + loop * songSeconds < scheduleBefore) {
           const e = list[cursor++],
             when = start + at(e.beat) + loop * songSeconds,
             noteSeconds = (at(e.beat + e.duration) - at(e.beat)) / e.duration;
@@ -385,9 +430,12 @@
           }
           tone(ctx, master, e, when, noteSeconds, e.instrument||(e.track==='melody'?(project.melodyInstrument||'piano'):e.track==='chords'?(project.accompanimentInstrument||project.instrument):project.instrument));
         }
-        if (cursor === list.length && project.loop && ctx.currentTime >= start + minimumSeconds+(loop + 1) * songSeconds - .15) {
+        scheduledUntil = Math.max(scheduledUntil, scheduleBefore);
+        const nextLoopStart = start + minimumSeconds + (loop + 1) * songSeconds;
+        if (cursor === list.length && project.loop && scheduleBefore >= nextLoopStart) {
           cursor = Math.max(0,list.findIndex(e=>e.beat>=minimum));
           loop++;
+          scheduledUntil = nextLoopStart;
         }
         if (!project.loop && ctx.currentTime >= start + minimumSeconds+songSeconds + .2) {
           this.stop();

@@ -73,8 +73,11 @@ async function downloadAudio(source, media) {
 }
 async function saveLibraryReview(cataloguePath, body) {
   const catalogue = JSON.parse(await fs.readFile(cataloguePath, 'utf8'));
-  const concept = catalogue.concepts.find(item => item.path === body.path && item.files.includes(body.file));
-  if (!concept) throw Error('This excerpt is no longer in the Audio Library. Refresh the page.');
+  const requested = catalogue.concepts.find(item => item.path === body.path);
+  const concept = requested?.sharedExcerptsFrom
+    ? catalogue.concepts.find(item => item.path === requested.sharedExcerptsFrom)
+    : requested;
+  if (!concept?.files.includes(body.file)) throw Error('This excerpt is no longer in the Audio Library. Refresh the page.');
   const metadata = concept.fileMeta[body.file];
   const hasReusedNumber = /^Unnamed \d+\./.test(body.file) && metadata.previousFilename;
   if ((body.originalFilename || hasReusedNumber) && body.originalFilename !== (metadata.originalFilename || body.file)) {

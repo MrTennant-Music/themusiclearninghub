@@ -66,7 +66,7 @@ exports.handler=async event=>{
    try{collection=sharedCollection(nativeActivity.activity);}catch{return reply(400,{error:'This shared activity could not be opened. Host it again from the activity page.'});}
    const audioCollection=listening.collectionHasAudio(collection);
    if((nativeRace||scoreRace)&&(!nativeStreak&&shared.raceRequiresQuiz(nativeActivity.activity)||audioCollection))return reply(400,{error:shared.raceListeningMessage});
-   nativePractice=!literacyQuiz&&!nativeStreak&&shared.hostsNativePractice(nativeActivity.activity,audioCollection);
+   nativePractice=!(input.gameType==='quiz'&&listeningOptions?.format==='rhythm')&&!literacyQuiz&&!nativeStreak&&shared.hostsNativePractice(nativeActivity.activity,audioCollection);
    if(nativePractice)listeningOptions=null;
    else if(!nativeRace&&!listeningOptions&&audioCollection)listeningOptions=shared.collectionSettings(nativeActivity.activity);
   }
@@ -222,7 +222,7 @@ exports.handler=async event=>{
     if(!conceptQuiz.canSubmit(quiz,input.response))return reply(400,{error:'Complete the answer for this question.'});
     data={index,questionId:quiz.id,response:input.response,fraction:conceptQuiz.fraction(quiz,input.response)};
    }else if(action==='answer'&&Object.hasOwn(input,'notes')){
-    if(!Array.isArray(input.notes)||input.notes.length<1||input.notes.length>24||
+    if(!Array.isArray(input.notes)||input.notes.length<1||input.notes.length>64||
        !input.notes.every(step=>Number.isInteger(step)&&step>=-40&&step<=40)||
        !Number.isInteger(input.index))return reply(400,{error:'Enter the notes for this exercise.'});
     data={notes:input.notes,index:input.index};

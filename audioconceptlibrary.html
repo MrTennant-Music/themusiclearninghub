@@ -18,11 +18,12 @@
   <script src="shared/hub-shell.js?v=1521edc86b5d"></script>
   <script src="shared/hub-menu.js?v=a59a33bee51c"></script>
   <link rel="stylesheet" href="music-dictionary/music-concepts.css?v=e39d09253aa4" />
-  <link rel="stylesheet" href="styles/audio-concept-library.css?v=d2548695fd57" />
+  <link rel="stylesheet" href="styles/audio-concept-library.css?v=03e3ceb22a88" />
   <script src="music-dictionary/music-concepts-data.js?v=5b69b860d1ad"></script>
-  <script src="audio-concept-library-artwork.js?v=8a153488374f"></script>
+  <script defer src="audio-concept-library-instruments.js?v=86f70ea24681"></script>
+  <script src="audio-concept-library-artwork.js?v=a6d43482058f"></script>
   <script src="music-dictionary/music-concepts-audio-timing.js?v=a3c79fd40887"></script>
-  <script defer src="audio-concept-library.js?v=23c784d0a31c"></script>
+  <script defer src="audio-concept-library.js?v=bff30c0322ee"></script>
 <link rel="stylesheet" href="./styles/hub-touch.css?v=45815c4bffba" />
 <script src="./shared/hub-touch.js?v=43d579e0d082"></script>
 </head>
@@ -43,7 +44,6 @@
         </div>
         <div class="library-toolbar-message">
           <h2 id="library-concept-title" hidden></h2>
-          <button id="library-open-all-excerpts" type="button" class="library-button" disabled>All Excerpts</button>
         </div>
         <p id="library-count" class="sr-only" role="status" aria-live="polite">Loading library…</p>
         <label class="library-search"><img src="ui-icons/search.svg" alt="" /><input id="library-search" type="search" aria-label="Search concepts, songs or artists" placeholder="Loading library…" autocomplete="off" disabled /></label>
@@ -58,7 +58,7 @@
           </select>
         </div>
       </form>
-      <p class="library-access-note">To listen to or download excerpts, sign in with your Glow account when prompted.</p>
+      <p class="library-access-note">For first-time access, <a href="https://glowscotland-my.sharepoint.com/:f:/g/personal/gw19tennantrobert1_glow_sch_uk/IgCG6hCZvHqETJOD-jnxx9VOAehupapMwgs5pUhX8HFB1BE" target="_blank" rel="noopener noreferrer">open the audio folder in Glow OneDrive</a> and sign in with your Glow account.</p>
       <audio id="library-preview-audio" preload="none" hidden></audio>
       <p id="library-playback-status" class="library-playback-status" role="status" hidden></p>
       <p id="library-review-status" class="library-playback-status" role="status" hidden></p>

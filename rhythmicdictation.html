@@ -17,16 +17,26 @@
   <script src="./bravura-symbols.js?v=20261024-learning-hub"></script>
   <script src="./shared/shared-notation-config.js?v=20260629"></script>
   <script src="./rhythm-writing-core.js?v=6c8a70ec3ec0"></script>
+  <script src="./shared/classroom-rhythm.js?v=59a1a9ad506d"></script>
   <script src="./shared/hub-input.js?v=beee9f4fa7f2"></script>
   <script src="./shared/hub-audio.js?v=d40eb5d1fa2d"></script>
   <script src="./shared/hub-progress.js?v=08221067d46a"></script>
   <script src="./shared/hub-achievements.js?v=9838eea220e9"></script>
   <script src="./shared/hub-shell.js?v=1521edc86b5d"></script>
-<script src="./shared/classroom-activities.js?v=c03cb2f6def6"></script>
+<script src="./shared/classroom-activities.js?v=a28c9d193f9e"></script>
   <script src="./shared/hub-menu.js?v=a59a33bee51c"></script>
   <script src="./shared/escape-literacy-activity.js?v=1a8b8c9ea278"></script>
   <link rel="stylesheet" href="./styles/escape-literacy-activity.css?v=3d4a547d1869" />
   <style>
+    html.hosted-rhythm {
+      --mlh-layout-root-min-width: 0 !important;
+      --mlh-layout-canvas-min-width: 0 !important;
+      --mlh-layout-canvas-width: auto !important;
+      --mlh-desktop-layout-scale: 1 !important;
+      --mlh-page-background: white;
+    }
+    html.hosted-rhythm body > footer { display: none; }
+
     @font-face {
       font-family: "Bravura";
       src: url("./fonts/Bravura.otf") format("opentype");
@@ -1772,7 +1782,7 @@ function makeQuestion(options = {}) {
   });
   const selectedType = options.writtenOnly ? (level === "H" ? "identifyTriplet" : "scotch") : nextRhythmChoice(`type/${level}`, enabled.length ? [...new Set(enabled)] : defaultQuestionTypesForLevel(level));
   if (selectedType === "identify" && ["N3", "N4"].includes(level)) return makeEarlyIdentifyQuestion(level);
-  if (selectedType === "identifyTriplet" || (level === "H" && selectedType === "triplets" && nextRhythmChoice("higher-triplet-format", ["insert", "identify"]) === "identify")) {
+  if (selectedType === "identifyTriplet" || (!options.listeningOnly && level === "H" && selectedType === "triplets" && nextRhythmChoice("higher-triplet-format", ["insert", "identify"]) === "identify")) {
     return {
       ...Triplets.createQuestion(),
       level,
@@ -3199,11 +3209,11 @@ function MenuRows({ activeLevel = "N5", enabledQuestionTypes, toggleQuestionType
   </>;
 }
 
-function App({ escapeActivity } = {}) {
+function App({ escapeActivity, hosted, hostedContentRef } = {}) {
   const [clueDigit, setClueDigit] = window.MLH.EscapeLiteracyActivity.useDigitSelection(escapeActivity);
   const escapeEmbed = Boolean(escapeActivity);
   const escapeContentRef = window.MLH.EscapeLiteracyActivity?.useContentHeight(escapeActivity);
-  const initialLevel = initialLevelFromUrl();
+  const initialLevel = hosted?.rhythm.level ?? initialLevelFromUrl();
   const writtenOnly = window.MLH.classroomActivities?.isRace?.() === true;
   const exercise = new URLSearchParams(window.location.search).get("exercise");
   const initialQuestionTypes = initialLevel === "H" && exercise === "identifyTriplet"
@@ -3218,6 +3228,7 @@ function App({ escapeActivity } = {}) {
   const [profileQuestionTypes, setEnabledQuestionTypes] = window.MLH.useProfileState("enabledQuestionTypes", () => initialQuestionTypes);
   const enabledQuestionTypes = useMemo(() => normalizeQuestionTypes(activeLevel, profileQuestionTypes), [activeLevel, profileQuestionTypes]);
   const [question, setQuestion] = useState(() => {
+    if (hosted) return hosted.rhythm;
     if (!escapeEmbed) return makeQuestion({ enabledQuestionTypes, syncopationOn, level: initialLevel, writtenOnly });
     const { bridge, token, level, clue } = escapeActivity;
     const saved = bridge.readActivity(token);
@@ -3239,7 +3250,8 @@ function App({ escapeActivity } = {}) {
   const insertTools = [{ id: "crotchet" }, { id: "quaver" }, ...(question.tripletQuestion && tripletsAvailableForLevel(activeLevel, question.timeSignature) ? [{ id: "tripletQuavers" }, { id: "tripletCrotchets" }] : [])];
   const tools = question.questionType === "write" ? Writing.toolsFor(question.level, question.writing.signature).map(id => ({id})) : question.questionType === "identify" || hasVisualAnswer ? [] : question.questionType === "longInsert" ? AH_LONG_INSERT_TOOLS : question.questionType === "insert" ? insertTools : question.questionType === "tie" ? [{ id: "tie" }] : [{ id: "dot" }, { id: "tail" }];
   const selectedTempo = TEMPOS.find((item) => item.id === tempo) ?? TEMPOS[1];
-  const audioBars = isTripletIdentification ? [] : question.questionType === "identify" ? question.options[question.answerIndex].bars : question.bars;
+  const playbackQuestion = hosted?.rhythm ?? question;
+  const audioBars = isTripletIdentification ? [] : question.questionType === "identify" ? playbackQuestion.options[playbackQuestion.answerIndex]?.bars ?? [] : playbackQuestion.bars;
   const displayedTotal = playbackTotal || audioBars.reduce((sum, bar) => sum + bar.notes.reduce((inner, note) => inner + rhythmInfo(getAudioRhythm(note)).beats * (60 / selectedTempo.bpm), 0), 0);
   const progressPercent = displayedTotal > 0 ? clamp((playbackElapsed / displayedTotal) * 100, 0, 100) : 0;
 
@@ -3262,9 +3274,10 @@ function App({ escapeActivity } = {}) {
   }, [levelOpen, customiseOpen]);
   useEffect(() => { injectStyles(); return () => { clearFeedbackTimers(); stopAudioPlayback(); }; }, []);
   useEffect(() => {
+    if (hosted) return;
     if (!visibleQuestionTypeIdsForLevel(activeLevel).some(id => enabledQuestionTypes.includes(id))) setEnabledQuestionTypes(defaultQuestionTypesForLevel(activeLevel));
   }, [activeLevel, enabledQuestionTypes]);
-  useEffect(() => { if (syncopationRef.current === syncopationOn) return; syncopationRef.current = syncopationOn; newQuestion(enabledQuestionTypes, syncopationOn, activeLevel); }, [syncopationOn]);
+  useEffect(() => { if (hosted || syncopationRef.current === syncopationOn) return; syncopationRef.current = syncopationOn; newQuestion(enabledQuestionTypes, syncopationOn, activeLevel); }, [syncopationOn]);
   useEffect(() => {
     if (levelTaskStatusRef.current === medalEligible) return;
     levelTaskStatusRef.current = medalEligible;
@@ -3446,6 +3459,10 @@ function confirmAnswer() {
       return;
     }
   }
+  if (hosted) {
+    if (hosted.canAnswer) sendHostedRhythm("answer", window.MLH.classroomRhythm.encode(question));
+    return;
+  }
   scoreAnswer(answerState(question).correct);
 }
   function playOscillator(audioContext, { frequency, start, duration, volume = 0.16 }) { window.MLH?.playPianoFrequency?.(audioContext, audioContext.destination, frequency, start, duration, volume); }
@@ -3498,6 +3515,7 @@ function confirmAnswer() {
       stopAudioPlayback();
       return;
     }
+    if (hosted && (!hosted.host || !hosted.canPlay)) return;
     if (escapeActivity?.bridge.muted()) {
       setPrompt("Turn on game audio to listen.");
       return;
@@ -3636,6 +3654,7 @@ function confirmAnswer() {
       setPlaybackTotal(0);
       audioContextRef.current = null;
       try { audioContext.close(); } catch {}
+      if (hosted?.host) sendHostedRhythm("playback-complete");
     }, Math.max(0, (audioStartTime + total - audioContext.currentTime) * 1000) + (window.MLH.naturalPlaybackTailMs?.() ?? 650));
   }
 
@@ -3653,6 +3672,64 @@ function confirmAnswer() {
   const writeHasPlacement = question.questionType === "write" && question.writing.entered.some(items => items.length);
   const clearButtonDisabled = !questionVisible || (isTripletIdentification && question.selectedNoteIds.length === 0) || (question.questionType === "write" && !writeHasPlacement) || Boolean(feedback) || answerSelectionMissing || (question.questionType === "insert" && !insertHasAnyPlacement) || (question.questionType === "longInsert" && !longInsertHasPlacement) || (question.questionType === "correct" && !correctHasAnyPlacement) || (question.questionType === "tie" && !tieHasPlacement);
   const confirmButtonDisabled = !questionVisible || (isTripletIdentification && question.selectedNoteIds.length !== 3) || (question.questionType === "write" && !Writing.complete(question.writing)) || Boolean(feedback) || answerSelectionMissing || (question.questionType === "insert" && !insertAllPlaced) || (question.questionType === "longInsert" && !longInsertComplete) || (question.questionType === "correct" && !correctAllPlaced) || (question.questionType === "tie" && !tieHasPlacement);
+
+  const answerLocked = Boolean(hosted && !hosted.canAnswer);
+  const reviewing = hosted?.phase === "review";
+  const rhythmAdapter = window.MLH.classroomRhythm;
+  const submittedResponse = reviewing && Array.isArray(hosted.response) ? hosted.response : null;
+  const reviewResponse = reviewing ? submittedResponse ?? rhythmAdapter.encode(hosted.rhythm, true) : null;
+  const displayQuestion = reviewing ? rhythmAdapter.restoreResponse(hosted.rhythm, reviewResponse) : question;
+  const displayFeedback = reviewing ? { correct: !submittedResponse || hosted.correct } : feedback;
+  const practiceContent = (
+    <>
+      <div ref={node => { if (node) node.inert = answerLocked; }} className={`relative z-10 mt-4 transition-opacity duration-300 ${questionVisible ? "opacity-100" : "opacity-0"}`}>
+        <Score onPlaceTarget={placeOnTarget} onSelectWriteBar={selectWriteBar} onPlaceWriteRhythm={placeWriteRhythm} onRemoveWriteRhythm={removeWriteRhythm} question={displayQuestion} selectedToolId={selectedToolId} hoverTarget={hoverTarget} feedback={displayFeedback} activePlaybackNoteId={activePlaybackNoteId} followPlayback={!hosted && followPlaybackEnabled} onPointerMove={handlePointerMove} onPointerLeave={() => setHoverTarget(null)} onLockPlacement={handleLockPlacement} onSelectOption={selectIdentifyOption} onSelectScotchSnap={selectScotchSnap} onToggleTripletNote={toggleTripletNote} />
+      </div>
+
+      <section className="relative z-10 mt-3 rounded-xl border border-stone-200 bg-stone-50 p-4 shadow-md md:mx-3">
+        <div className={hasVisualAnswer ? "flex flex-col gap-3 text-stone-900 lg:flex-row lg:items-center lg:justify-between" : "space-y-3 text-stone-900"}>
+          <div className="space-y-3">
+            <p className="text-base font-semibold leading-tight" dangerouslySetInnerHTML={{ __html: question.prompt }} />
+            {prompt && <p className="text-sm font-medium text-red-700">{prompt}</p>}
+          </div>
+          {hasVisualAnswer && (
+            <div className="grid grid-cols-2 gap-2">
+              <button type="button" disabled={answerLocked || clearButtonDisabled} onClick={clearPlacements} className={window.MLH.ClearButtonClass}>Clear</button>
+              <window.MLH.ConfirmButton onClick={confirmAnswer} disabled={answerLocked || confirmButtonDisabled}>Confirm</window.MLH.ConfirmButton>
+            </div>
+          )}
+        </div>
+        {!hasVisualAnswer && (
+          <>
+            {!hosted?.host && tools.length > 0 && (
+              <div className="mt-5 flex shrink-0 flex-wrap items-center justify-start gap-2 lg:w-auto">
+                {tools.map((tool) => (
+                  <ToolButton key={tool.id} transitioning={!questionVisible || answerLocked} tool={tool} selectedToolId={selectedToolId} feedback={displayFeedback} question={displayQuestion} onSelect={(id) => { setSelectedToolId(id); setPrompt(""); }} />
+                ))}
+              </div>
+            )}
+            <div className="mt-3 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+              {(!hosted || hosted.host) && <button type="button" disabled={!questionVisible || Boolean(hosted && !hosted.canPlay && !isAudioPlaying)} onClick={playQuestionAudio} className={window.MLH.PlayButtonClass}>
+                <span className={`hub-playback-glyph ${isAudioPlaying ? "is-stop" : "is-play"}`} aria-hidden="true"></span>
+                <span>{isAudioPlaying ? "Stop" : "Play"}</span>
+              </button>}
+              {!hosted?.host && <div className={question.questionType === "write" ? "flex items-center gap-2" : window.MLH.ActionButtonGroupClass}>
+                <button type="button" disabled={answerLocked || clearButtonDisabled} onClick={clearPlacements} className={window.MLH.ClearButtonClass}>Clear</button>
+                <window.MLH.ConfirmButton onClick={confirmAnswer} disabled={answerLocked || confirmButtonDisabled} className={window.MLH.AudioConfirmButtonClass}>Confirm</window.MLH.ConfirmButton>
+              </div>}
+            </div>
+          </>
+        )}
+        {hosted && !hosted.host && hosted.phase === "listening" &&
+          <p className="mt-3 text-sm text-stone-600" role="status">Listen to the host. Answers open when playback finishes.</p>}
+        {hosted && !hosted.host && hosted.submitted && <div className="mt-3 text-center" role="status">
+          {displayFeedback ? <Feedback feedback={displayFeedback} /> : "Answer submitted."}
+        </div>}
+      </section>
+    </>
+  );
+
+  if (hosted) return <main ref={hostedContentRef} className="flow-root pb-5">{practiceContent}</main>;
 
   if (escapeEmbed) {
     return (
@@ -3725,59 +3802,56 @@ function confirmAnswer() {
             right={<window.MLH.SkipButton classroomAnswered={Boolean(feedback)} resetStreak={() => setStreak(0)} onClick={() => newQuestion()} icon={<img src={ASSET.next} alt="" aria-hidden="true" className="h-[27.8px] w-[27.8px] object-contain" />} />}
           />
 
-          <div className={`relative z-10 mt-4 transition-opacity duration-300 ${questionVisible ? "opacity-100" : "opacity-0"}`}>
-            <Score onPlaceTarget={placeOnTarget} onSelectWriteBar={selectWriteBar} onPlaceWriteRhythm={placeWriteRhythm} onRemoveWriteRhythm={removeWriteRhythm} question={question} selectedToolId={selectedToolId} hoverTarget={hoverTarget} feedback={feedback} activePlaybackNoteId={activePlaybackNoteId} followPlayback={followPlaybackEnabled} onPointerMove={handlePointerMove} onPointerLeave={() => setHoverTarget(null)} onLockPlacement={handleLockPlacement} onSelectOption={selectIdentifyOption} onSelectScotchSnap={selectScotchSnap} onToggleTripletNote={toggleTripletNote} />
-          </div>
-
-          <section className="relative z-10 mt-3 rounded-xl border border-stone-200 bg-stone-50 p-4 shadow-md md:mx-3">
-            <div className={hasVisualAnswer ? "flex flex-col gap-3 text-stone-900 lg:flex-row lg:items-center lg:justify-between" : "space-y-3 text-stone-900"}>
-              <div className="space-y-3">
-                <p className="text-base font-semibold leading-tight" dangerouslySetInnerHTML={{ __html: question.prompt }} />
-                {prompt && <p className="text-sm font-medium text-red-700">{prompt}</p>}
-              </div>
-              {hasVisualAnswer && (
-                <div className="grid grid-cols-2 gap-2">
-                  <button type="button" disabled={clearButtonDisabled} onClick={clearPlacements} className={window.MLH.ClearButtonClass}>Clear</button>
-                  <window.MLH.ConfirmButton onClick={confirmAnswer} disabled={confirmButtonDisabled}>Confirm</window.MLH.ConfirmButton>
-                </div>
-              )}
-            </div>
-            {!hasVisualAnswer && (
-              <>
-                {tools.length > 0 && (
-                  <div className="mt-5 flex shrink-0 flex-wrap items-center justify-start gap-2 lg:w-auto">
-                    {tools.map((tool) => (
-                      <ToolButton key={tool.id} transitioning={!questionVisible} tool={tool} selectedToolId={selectedToolId} feedback={feedback} question={question} onSelect={(id) => { setSelectedToolId(id); setPrompt(""); }} />
-                    ))}
-                  </div>
-                )}
-                <div className="mt-3 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-                  <button type="button" disabled={!questionVisible} onClick={playQuestionAudio} className={window.MLH.PlayButtonClass}>
-                    <span className={`hub-playback-glyph ${isAudioPlaying ? "is-stop" : "is-play"}`} aria-hidden="true"></span>
-                    <span>{isAudioPlaying ? "Stop" : "Play"}</span>
-                  </button>
-                  <div className={question.questionType === "write" ? "flex items-center gap-2" : window.MLH.ActionButtonGroupClass}>
-                    <button type="button" disabled={clearButtonDisabled} onClick={clearPlacements} className={window.MLH.ClearButtonClass}>Clear</button>
-                    <window.MLH.ConfirmButton onClick={confirmAnswer} disabled={confirmButtonDisabled} className={window.MLH.AudioConfirmButtonClass}>Confirm</window.MLH.ConfirmButton>
-                  </div>
-                </div>
-              </>
-            )}
-          </section>
+          {practiceContent}
         </main>
       </div>
     </div>
   );
 }
 
+if (window.parent !== window && new URLSearchParams(location.search).get("hostedRhythm") === "1") {
+  document.documentElement.classList.add("hosted-rhythm");
+}
 ReactDOM.createRoot(document.getElementById("root")).render(<RhythmicDictationPage />);
 
+function sendHostedRhythm(event, value) {
+  window.parent.postMessage({ type: "mlh:hosted-rhythm", event, value }, location.origin);
+}
+
+function HostedRhythmPage() {
+  const [hosted, setHosted] = useState(null);
+  const [content, setContent] = useState(null);
+
+  useEffect(() => {
+    function receive(event) {
+      if (event.source === window.parent && event.origin === location.origin && event.data?.type === "mlh:hosted-rhythm-state") {
+        setHosted(event.data.state);
+      }
+    }
+    window.addEventListener("message", receive);
+    sendHostedRhythm("ready");
+    return () => window.removeEventListener("message", receive);
+  }, []);
+
+  useEffect(() => {
+    if (!content) return;
+    const observer = new ResizeObserver(() => sendHostedRhythm("height", Math.ceil(content.getBoundingClientRect().height)));
+    observer.observe(content);
+    return () => observer.disconnect();
+  }, [content]);
+
+  return hosted ? <App key={hosted.rhythm.id} hosted={hosted} hostedContentRef={setContent} /> : null;
+}
+
 function RhythmicDictationPage() {
+  if (window.parent !== window && new URLSearchParams(location.search).get("hostedRhythm") === "1") {
+    return <HostedRhythmPage />;
+  }
   const tripletClue = window.MLH.EscapeLiteracyActivity?.request("triplets");
   if (tripletClue) return <Triplets.EscapeClue activity={tripletClue} />;
   return <App escapeActivity={window.MLH.EscapeLiteracyActivity?.request("rhythmDictation")} />;
 }
-</script><script src="./generated-runtimes/rhythmicdictation-1.js?v=1e536d8c00de"></script>
+</script><script src="./generated-runtimes/rhythmicdictation-1.js?v=99603da62749"></script>
 <script src="./footer.js?v=198354610b84"></script>
 </body>
 </html>

@@ -76,11 +76,13 @@
   const collectionAudio=root.MLH?.classroomListening?.collectionHasAudio(material?.collection);
   const collectionQuiz=collectionAudio||snapshot?.quizRuntime?.preparedQuestions?.[0]?.score?.listening;
   if((activityRace||scoreRace)&&!snapshot&&(!nativeStreak&&activities?.raceRequiresQuiz(activity)||collectionAudio))throw Error(activities.raceListeningMessage);
-  const nativePractice=snapshot?snapshot.nativePractice===true:!literacyQuiz&&!nativeStreak&&activities?.hostsNativePractice(activity,collectionAudio);
+  const activityListening=activities?.listeningSettings?.(activity);
+  const rhythmQuiz=mode==='quiz'&&activityListening?.format==='rhythm';
+  const nativePractice=snapshot?snapshot.nativePractice===true:!rhythmQuiz&&!literacyQuiz&&!nativeStreak&&activities?.hostsNativePractice(activity,collectionAudio);
   if(nativePractice&&mode!=='shared'&&mode!=='quiz')throw Error('Host this activity in Individual Practice mode.');
   const conceptOptions=!(activityRace&&snapshot?.gameType==='activity-race')&&root.MLH?.classroomConceptQuiz?.settings(activity);
   const listeningOptions=!nativePractice&&!activityRace&&!(accidentalSetup&&scoreRace)&&
-   (activities?.listeningSettings?.(activity)||(collectionQuiz&&activities.collectionSettings(activity)));
+   (activityListening||(collectionQuiz&&activities.collectionSettings(activity)));
   const choiceActivity=activityRace?null:listeningOptions?root.MLH.classroomListening:accidentalSetup?adapters[0]:adapters.find(adapter=>adapter?.settings(activity));
   if(activityRace&&new URL(activity,'https://classroom.invalid').pathname==='/dominoes.html')root.MLHDominoes.hostedSet(activity);
   if(conceptOptions&&mode!=='quiz')throw Error('Quizzes use Quiz mode.');
@@ -310,8 +312,8 @@
       }else if(game.targetCorrect){
        const correct=Number.isInteger(extra.correct)?extra.correct:0;
        previewPlayer.correctCount=Math.max(previewPlayer.correctCount??0,Math.min(game.targetCorrect,correct));
-       previewPlayer.finished=previewPlayer.correctCount===game.targetCorrect||(escapeRoom&&extra.solved===false);
-      }else if(!activityRace||typeof extra.solved==='boolean'){
+       previewPlayer.finished=previewPlayer.correctCount===game.targetCorrect;
+      }else if(!activityRace||extra.solved===true){
        previewPlayer.finished=true;
        previewPlayer.solved=extra.solved===true;
       }
@@ -357,7 +359,19 @@
   const types=K.normaliseTypes(settings.questionTypes,level),generator=K.create();
   const deckSize=racing?50:count;
   const conceptQuiz=conceptOptions&&root.MLH.classroomConceptQuiz;
-  const preparedQuestions=quizRuntime?.preparedQuestions??(accidentalQuiz?choiceActivity.quizQuestions(accidentalQuiz,deckSize):conceptQuiz?conceptQuiz.questions(conceptOptions,deckSize,material):listeningOptions?choiceActivity.questions(listeningOptions,deckSize,material)
+  let savedQuestions=quizRuntime?.preparedQuestions;
+  let replaceCurrentRhythm=false;
+  if(listeningOptions?.format==='rhythm'&&savedQuestions&&game.phase!=='finished'){
+   // Keep completed answers and any question pupils have already started.
+   const firstUnheard=game.phase==='lobby'||game.phase==='listening'?game.index:game.index+1;
+   const unheard=savedQuestions.slice(firstUnheard);
+   if(unheard.some(item=>!item.score?.rhythm)){
+    const replacement=choiceActivity.questions(listeningOptions,unheard.length,material);
+    savedQuestions=[...savedQuestions.slice(0,firstUnheard),...replacement];
+    replaceCurrentRhythm=game.phase==='listening';
+   }
+  }
+  const preparedQuestions=savedQuestions??(accidentalQuiz?choiceActivity.quizQuestions(accidentalQuiz,deckSize):conceptQuiz?conceptQuiz.questions(conceptOptions,deckSize,material):listeningOptions?choiceActivity.questions(listeningOptions,deckSize,material)
    :choiceActivity?choiceActivity.questions(game.options,deckSize)
    :written?written.questions(options,deckSize)
    :K.classroomQuestionPool&&activities?.shuffle?activities.shuffle(K.classroomQuestionPool(options,types,level)).slice(0,deckSize):null);
@@ -455,6 +469,8 @@
     finishRace(players.filter(player=>player.highestStreak===best),'time');
    }
   }
+
+  if(replaceCurrentRhythm)beginQuestion(Date.now());
 
   return {
    snapshot:conceptQuiz||(choiceActivity&&preparedQuestions?.length)?()=>({preparedQuestions,deadline,startedAt,breakdown}):undefined,

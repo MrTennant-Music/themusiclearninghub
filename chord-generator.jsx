@@ -6,6 +6,19 @@ const {
 } = React;
 const CG = window.MLH.ChordGenerator,
   CA = window.MLH.ChordAudio;
+const accompanimentDescriptions = Object.fromEntries(
+  Object.entries(CA.styles).map(([style, label]) => {
+    const [name, description] = label.split(' - ');
+    if (style === 'alberti_bass') return [style, name];
+    if (style === 'stride_piano') return [style, 'Vamp 1'];
+    if (style === 'vamp') return [style, 'Vamp 2'];
+    const title = description.replace(/\b[a-z]+/g, (word, offset) => {
+      if (offset > 0 && offset + word.length < description.length && ['and', 'on'].includes(word)) return word;
+      return word[0].toUpperCase() + word.slice(1);
+    });
+    return [style, title];
+  })
+);
 const STORE = 'mlh-chord-generator-v1';
 function savedStudioTab(){
   let saved='Chords';
@@ -95,19 +108,26 @@ function download(data, name, type) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
+function renderPianoNoteName(name) {
+  const [letter, accidental, octave] = name.split(/([♯♭]+)/);
+  if (!accidental) return name;
+  const kind = accidental[0] === '♯' ? 'sharp' : 'flat';
+  const glyph = accidental.length === 2 ? window.BRAVURA_SYMBOLS[kind==='sharp'?'doubleSharp':'doubleFlat'] : window.BRAVURA_SYMBOLS[kind].repeat(accidental.length);
+  return <>{letter}<span className="piano-accidental" role="img" aria-label={accidental.length===2?`double ${kind}`:kind}>{glyph}</span>{octave}</>;
+}
 function Piano({notes=[],onNote,onPrepare,onRelease=()=>{},octave=4,octaves=1,isPitchAllowed=()=>true,readOnly=false,pitchLabels=names}) {
-  const [active,setActive]=useState([]);
   const keyboard=useRef(null),held=useRef(new Map()),pointers=useRef(new Map()),keyboardClicks=useRef(new Set()),activation=useRef(0),callbacks=useRef(null),timers=useRef(new Set());
   callbacks.current={onNote,onPrepare,onRelease,isPitchAllowed};
   const count=readOnly?7:7*octaves+1,Key=readOnly?'span':'button';
   const white=Array.from({length:count},(_,i)=>12*(octave+1)+[0,2,4,5,7,9,11][i%7]+12*Math.floor(i/7));
   const black=white.flatMap((n,i)=>[0,2,5,7,9].includes(n%12)&&i<count-1?[{n:n+1,i}]:[]);
   const equivalents={1:['C♯','D♭'],3:['D♯','E♭'],6:['F♯','G♭'],8:['G♯','A♭'],10:['A♯','B♭']};
-  const lit=n=>readOnly?notes.some(p=>p%12===n%12):notes.includes(n)||active.includes(n);
-  function publish(){setActive([...new Set(held.current.values())]);}
-  function press(id,midi){if(held.current.has(id)||!callbacks.current.isPitchAllowed(midi))return;const alreadyHeld=[...held.current.values()].includes(midi);held.current.set(id,midi);publish();if(!alreadyHeld)callbacks.current.onNote?.(midi);}
-  function release(id){const midi=held.current.get(id);if(midi===undefined)return;held.current.delete(id);publish();if(![...held.current.values()].includes(midi))callbacks.current.onRelease(midi);}
-  function stop(){const pitches=[...new Set(held.current.values())];held.current.clear();pointers.current.clear();keyboardClicks.current.clear();setActive([]);pitches.forEach(midi=>callbacks.current.onRelease(midi));}
+  const lit=n=>readOnly?notes.some(p=>p%12===n%12):notes.includes(n);
+  const keyState=n=>lit(n)?(readOnly?'lit':'is-playing'):'';
+  const keyClass = readOnly ? 'chord-display-key' : 'piano-key';
+  function press(id,midi){if(held.current.has(id)||!callbacks.current.isPitchAllowed(midi))return;const alreadyHeld=[...held.current.values()].includes(midi);held.current.set(id,midi);if(!alreadyHeld)callbacks.current.onNote?.(midi);}
+  function release(id){const midi=held.current.get(id);if(midi===undefined)return;held.current.delete(id);if(![...held.current.values()].includes(midi))callbacks.current.onRelease(midi);}
+  function stop(){const pitches=[...new Set(held.current.values())];held.current.clear();pointers.current.clear();keyboardClicks.current.clear();pitches.forEach(midi=>callbacks.current.onRelease(midi));}
   useEffect(()=>{stop();},[octave,octaves,readOnly]);
   useEffect(()=>{
     const visibility=()=>{if(document.hidden)stop();};
@@ -124,9 +144,22 @@ function Piano({notes=[],onNote,onPrepare,onRelease=()=>{},octave=4,octaves=1,is
     onKeyUp:e=>{if(['Space','Enter'].includes(e.code)){e.preventDefault();release(`focus:${n}`);later(()=>keyboardClicks.current.delete(n),0);}},
     onClick:e=>{if(e.detail!==0||keyboardClicks.current.delete(n))return;const id=`activate:${n}:${++activation.current}`;press(id,n);later(()=>release(id),250);},
     onBlur:()=>{keyboardClicks.current.delete(n);release(`focus:${n}`);}};}
-  return <div ref={keyboard} className={`piano ${readOnly?'chord-piano-display':''} ${!readOnly&&octaves===2?'two-octave-keyboard':''}`} data-octaves={octaves} role={readOnly?'img':'group'} aria-label={readOnly?`Chord notes: ${notes.map(n=>pitchLabels[n%12]).join(', ')||'Silence'}`:'Piano keyboard'} {...(!readOnly?{'data-mlh-pointer-surface':'',onPointerEnter:warm,onFocusCapture:warm,onPointerDown:pointerDown,onPointerMove:pointerMove,onPointerUp:pointerUp,onPointerCancel:pointerUp,onLostPointerCapture:pointerUp}:{})}>
-    {white.map(n=>{const leftBlack=black.some(key=>key.n===n-1),rightBlack=black.some(key=>key.n===n+1),labelPosition=50+(Number(leftBlack)-Number(rightBlack))*15.675;return <Key key={n} className={`piano-key white ${lit(n)?'lit':''}`} style={{'--piano-label-position':`${labelPosition}%`}} {...keyProps(n,pitchLabels[n%12])}><span className="piano-note-label">{(readOnly||isPitchAllowed(n))?pitchLabels[n%12]:null}</span></Key>;})}
-    {black.map(({n,i})=><Key key={n} className={`piano-key black ${lit(n)?'lit':''}`} style={{left:`${(i+1)/count*100-31.35/count}%`,width:`${62.7/count}%`}} {...keyProps(n,equivalents[n%12].join(' / '))}>{(readOnly||isPitchAllowed(n))&&<span className="piano-note-label">{pitchLabels[n%12]}</span>}</Key>)}
+  const keys = <div ref={keyboard} className={readOnly?'piano chord-piano-display':'piano-keyboard'} data-octaves={octaves} role={readOnly?'img':'group'} aria-label={readOnly?`Chord notes: ${notes.map(n=>pitchLabels[n%12]).join(', ')||'Silence'}`:'Piano keyboard'} {...(!readOnly?{'data-mlh-pointer-surface':'',onPointerEnter:warm,onFocusCapture:warm,onPointerDown:pointerDown,onPointerMove:pointerMove,onPointerUp:pointerUp,onPointerCancel:pointerUp,onLostPointerCapture:pointerUp}:{})}>
+    {white.map(n=>{const leftBlack=black.some(key=>key.n===n-1),rightBlack=black.some(key=>key.n===n+1),labelPosition=50+(Number(leftBlack)-Number(rightBlack))*15.675,label=pitchLabels[n%12];return <Key key={n} className={`${keyClass} white ${keyState(n)}`} style={{'--piano-label-position':`${labelPosition}%`}} {...keyProps(n,label)}><span>{readOnly?label:isPitchAllowed(n)?renderPianoNoteName(label):null}</span></Key>;})}
+    {black.map(({n,i})=>{
+      const label = pitchLabels[n%12];
+      const alternate = equivalents[n%12][label.includes('♭')?0:1];
+      return <Key key={n} className={`${keyClass} black ${keyState(n)}`} style={{left:`${(i+1)/count*100-31.35/count}%`,width:`${62.7/count}%`}} {...keyProps(n,`${label} or ${alternate}`)}>
+        {(readOnly||isPitchAllowed(n))&&<span>{readOnly?label:<>{renderPianoNoteName(label)}<span className="piano-key-flat">{renderPianoNoteName(alternate)}</span></>}</span>}
+      </Key>;
+    })}
+  </div>;
+  if (readOnly) return keys;
+  const soundingNotes = [...new Set(notes)].sort((a,b)=>a-b);
+  return <div className="piano-stage">{keys}
+    <div className="piano-playing" aria-label="Notes being played">
+      {soundingNotes.length?soundingNotes.map((n,i)=><React.Fragment key={n}>{i>0?' · ':''}{renderPianoNoteName(`${pitchLabels[n%12]}${Math.floor(n/12)-1}`)}</React.Fragment>):'\u00a0'}
+    </div>
   </div>;
 }
 function drumOnlyProject(source) {
@@ -162,26 +195,27 @@ function ChordEditorPart({chord,project,names,spellingNames,onChange,onError,tit
   const labels={'':'Major',m:'Minor','7':'Dominant 7th',maj7:'Major 7th',m7:'Minor 7th',dim:'Diminished',aug:'Augmented',sus2:'Suspended 2nd',sus4:'Suspended 4th'};
   return <div className="chord-editor-part">{title&&<h3>{title}</h3>}<div className="editor"><div><div className="editor-fields"><label><span className="label">Chord</span><select aria-label={title?`${title} chord root`:'Chord root'} value={parsed.rest?'':parsed.root} onChange={e=>{const root=Number(e.target.value);onChange({symbol:parsed.rest?spellingNames[root]:CG.spellChord(CG.transpose(chord.symbol,root-parsed.root),project.key,project.mode)});}}><option value="" disabled>Select</option>{names.map((name,index)=><option key={index} value={index}>{name}</option>)}</select></label><label><span className="label">Type</span><select aria-label={title?`${title} chord quality`:'Chord quality'} value={parsed.rest?'__select':parsed.quality} onChange={e=>onChange({symbol:spellingNames[parsed.rest?project.key:parsed.root]+e.target.value,inversion:0})}><option value="__select" disabled>Select</option>{Array.from(new Set(['','m','7','maj7','m7','dim','aug','sus2','sus4',parsed.quality])).map(quality=><option key={quality} value={quality}>{labels[quality]||quality}</option>)}</select></label></div><div className="row" style={{marginTop:14}}><button className="primary" disabled={!pitches.length} onClick={()=>CA.preview(pitches,project.instrument).catch(error=>onError(error.message))}><span className="hub-playback-glyph is-play" aria-hidden="true"></span> Preview</button></div></div><div><div className="chord-display-heading"><h2 className="chord-symbol-display">{CG.notation(CG.spellChord(chord.symbol,project.key,project.mode))}</h2></div><Piano notes={pitches} readOnly pitchLabels={names.map((name,pc)=>{const tone=CG.chordToneNames(CG.spellChord(chord.symbol,project.key,project.mode)).find(tone=>CG.pitchClass(tone)===pc);return tone?CG.notation(tone):name;})}/></div></div></div>;
 }
-function HorizontalTimeline({children,label,playing=false,playheadBeat=-1,follow=true}){
+function HorizontalTimeline({children,label,playing=false,playheadBeat=-1,follow=true,dragRef}){
   const scroller=useRef(null);
   const [edges,setEdges]=useState({left:false,right:false});
   const sync=()=>{const el=scroller.current;if(el)setEdges({left:el.scrollLeft>1,right:el.scrollLeft+el.clientWidth<el.scrollWidth-1});};
   useEffect(()=>{sync();const observer=new ResizeObserver(sync);observer.observe(scroller.current);return()=>observer.disconnect();},[]);
   useEffect(()=>{
-    if(!playing||!follow)return;
+    if(!playing||!follow||dragRef?.current)return;
     const el=scroller.current,cell=el?.querySelector('.roll button');
     if(!el||!cell)return;
     // Keep the live position ahead of the sticky pitch labels, moving back to
     // the start during the count-in and whenever the four-bar phrase loops.
     const scale=el.getBoundingClientRect().width/el.offsetWidth||1;
     const stepWidth=cell.getBoundingClientRect().width/scale+1;
-    const cells=Array.from(el.querySelectorAll('.roll button[data-cell-beat]'));
-    const live=cells.find(c=>playheadBeat>=Number(c.dataset.cellBeat)&&playheadBeat<Number(c.dataset.cellBeat)+Number(c.dataset.cellDuration))||cell;
+    const cells=Array.from(cell.parentElement.querySelectorAll('button[data-cell-beat]'));
+    const current=cells.find(c=>playheadBeat>=Number(c.dataset.cellBeat)&&playheadBeat<Number(c.dataset.cellBeat)+Number(c.dataset.cellDuration));
+    const live=current||cell;
     const position=(live.getBoundingClientRect().left-el.getBoundingClientRect().left)/scale+el.scrollLeft+Math.max(0,Math.min(1,(playheadBeat-Number(live.dataset.cellBeat))/Number(live.dataset.cellDuration)))*stepWidth;
     const target=Math.max(0,Math.min(el.scrollWidth-el.clientWidth,position-48-(el.clientWidth-48)*.35));
     el.scrollLeft=target;
     sync();
-  },[playing,playheadBeat,follow]);
+  },[playing,playheadBeat,follow,dragRef]);
   return <div className="melody-timeline-frame"><div ref={scroller} className="melody-timeline-scroll" role="region" aria-label={label} tabIndex="0" onScroll={sync}>{children}</div><span className={`timeline-edge timeline-edge-left ${edges.left?'is-visible':''}`} aria-hidden="true"/><span className={`timeline-edge timeline-edge-right ${edges.right?'is-visible':''}`} aria-hidden="true"/></div>;
 }
 function SymbolSelect({label,value,options,onChange}){
@@ -210,7 +244,7 @@ function StudioHelp({host,tab,allView=false}){
         ['.note-editor-panel .composition-instrument-toolbar','Melody Controls','Notes limits the available pitches. Octave moves the keyboard and your notes. Instrument changes the sound; Sustain holds released keys.',0,240],
         ['.melody-timeline-frame','Edit Your Melody','Click to add or remove a note. Drag a note to move its pitch or beat; drag its right edge to change its length. Scroll sideways to see later bars.',1,400],
         ['.note-editor-panel .composition-heading-actions','Record & Clear','Record gives a count-in, then records the piano, A–P keys or a MIDI keyboard. Hold a key for a longer note. Clear removes your melody.',2,240],
-        ['main.cg>.piano','Play the Piano','Use the on-screen keys, A–P keys or a connected MIDI keyboard. Melody edits keep playback running.',1,'keyboard']
+        ['main.cg .piano-keyboard','Play the Piano','Use the on-screen keys, A–P keys or a connected MIDI keyboard. Melody edits keep playback running.',1,'keyboard']
       );
       if(tab==='Drums')specs.push(
         ['.drum-grid','Build a Drum Pattern','Click a square to add or remove a hit. Drag across a row to paint hits. Shift-click or right-click to change a hit’s strength.',1,400],
@@ -238,8 +272,10 @@ function CompositionEditor({initialProject,onProjectChange,sectionName,sectionCo
   const [openMenu,setOpenMenu] = useState(null);
   useEffect(()=>{if(customiseRequest)setOpenMenu('Customise');},[customiseRequest]);
   const menuAnchor = useRef(null);
-  const {fullscreen,windowExpanded,toggle:toggleWindowMode} = window.MLH.useCompositionWindowMode(studio);
   const [helpVisible,setHelpVisible]=useState(false);
+  const [pressedPianoNotes,setPressedPianoNotes]=useState([]);
+  const [midiOpening,setMidiOpening]=useState(false),[midiStatus,setMidiStatus]=useState('');
+  const midiSupported=typeof navigator.requestMIDIAccess==='function';
   const helpDismissedByButton=useRef(false);
   useEffect(()=>{
     if(!helpVisible)return;
@@ -251,15 +287,8 @@ function CompositionEditor({initialProject,onProjectChange,sectionName,sectionCo
     return()=>{document.removeEventListener('pointerdown',dismiss,true);document.removeEventListener('keydown',dismiss,true);document.removeEventListener('wheel',dismiss,true);document.removeEventListener('touchmove',dismiss,true);};
   },[helpVisible]);
 
-  async function toggleFullscreen(){
-    try {
-      await toggleWindowMode();
-      setModal(null);
-    }catch(e){setError(e.message);}
-  }
-
   const [project, setProject] = useState(()=>({...CG.asStudio(initialProject||load()),instrument:'piano'})),
-    [tempoDraft,setTempoDraft] = useState(()=>String(project.tempo)),
+    [tempoDraft,setTempoDraft] = useState(()=>String(CG.pulseTempo(project))),
     [selected, setSelected] = useState([0, 0]),
     [chordSelectionVisible, setChordSelectionVisible] = useState(false),
     [tab, setTab] = useState(savedStudioTab),
@@ -293,7 +322,7 @@ function CompositionEditor({initialProject,onProjectChange,sectionName,sectionCo
     openFile = useRef(null),
     midiFile = useRef(null),
     recordRef = useRef(false),
-    midiAccess = useRef(null),
+    midiRequest = useRef(null),
     midiCleanup = useRef(null),
     midiDisposed = useRef(false),
     savedTimer = useRef(null),
@@ -309,6 +338,10 @@ function CompositionEditor({initialProject,onProjectChange,sectionName,sectionCo
     progressionShuffle = useRef(null);
   if (!progressionShuffle.current) progressionShuffle.current = CG.createProgressionShuffler();
   const [activeMelody,setActiveMelody]=useState('main'),[melodyMore,setMelodyMore]=useState(false);
+  const [followPlayhead,setFollowPlayhead]=useState(()=>{
+    try{return localStorage.getItem(`${STORE}-follow-playhead`)==='on';}catch{return false;}
+  });
+  useEffect(()=>{try{localStorage.setItem(`${STORE}-follow-playhead`,followPlayhead?'on':'off');}catch{}},[followPlayhead]);
   const melodyLanes=CG.melodyLanes(project),melodyLane=melodyLanes.find(l=>l.id===activeMelody)||melodyLanes[0];
   const laneNotes=(p,id=melodyLane.id)=>p.melody.filter(n=>(n.layerId||'main')===id);
   const putLane=(p,notes,id=melodyLane.id)=>{p.melody=[...p.melody.filter(n=>(n.layerId||'main')!==id),...notes.map(n=>id==='main'?n:{...n,layerId:id})].sort((a,b)=>a.beat-b.beat);return p;};
@@ -330,6 +363,7 @@ function CompositionEditor({initialProject,onProjectChange,sectionName,sectionCo
     total = timeline.reduce((n, e) => n + e.duration, 0),
     active = playing && playMode === 'composition' && beat >= 0 ? timeline.find(e => beat >= e.beat && beat < e.beat + e.duration) : null;
   const editorBarBeats=Number(project.timeSignature.split('/')[0])*4/Number(project.timeSignature.split('/')[1]);
+  const editorPulse=CG.metrePulse(project.timeSignature);
   const editorBarCount=project.progressionBars||4;
   const pagedEditor=false;
   const visibleEditorBar=Math.min(editorBarCount-1,playing&&beat>=0?Math.floor(beat/editorBarBeats)%editorBarCount:editorBar);
@@ -381,8 +415,12 @@ function CompositionEditor({initialProject,onProjectChange,sectionName,sectionCo
       const previous = ref.current;
       const candidate = typeof change === 'function' ? change(structuredClone(previous)) : {...previous,...change};
       const plan = CG.planHarmonyChange(previous,candidate);
-      stop();
+      const next = plan.project;
+      const timing = p => p.sections[0].chords.map(c => [c.beats, c.tempo]);
+      if (previous.timeSignature !== next.timeSignature || previous.tempo !== next.tempo ||
+          JSON.stringify(timing(previous)) !== JSON.stringify(timing(next))) stop();
       update(plan.changed?{...plan.project,accompaniment:null}:plan.project);
+      if (playMode !== 'drums') player.current.refreshHarmony?.(ref.current);
     } catch (error) {setError(error.message);}
   }
   function cancelHarmonyChange() {
@@ -422,7 +460,7 @@ function CompositionEditor({initialProject,onProjectChange,sectionName,sectionCo
       setNotice('');
     }catch(error){setError(error.message);}
   }
-  function choosePattern(style){if(style!==project.style||Array.isArray(project.accompaniment))edit({style,bass:null,accompaniment:null});}
+  function choosePattern(style){if(style!==project.style||Array.isArray(project.accompaniment))editHarmony({style,bass:null,accompaniment:null});}
   function setProgressionLength(bars){editHarmony(p=>CG.asProgression(p,bars));setSelected([0,Math.min(ci,bars-1)]);setPage(0);}
   function notify(message) {
     setNotice(message);
@@ -430,14 +468,18 @@ function CompositionEditor({initialProject,onProjectChange,sectionName,sectionCo
     savedTimer.current = setTimeout(() => setNotice(''), 4500);
   }
   function undo(redo = false) {
-    stop();
     const from = redo ? future.current : history.current,
       to = redo ? history.current : future.current;
     if (!from.length) return;
+    resizeCleanup.current?.();
+    const withoutMelody = ({melody, ...rest}) => rest;
+    const notesOnly = JSON.stringify(withoutMelody(from.at(-1))) === JSON.stringify(withoutMelody(ref.current));
+    if (!notesOnly) stop();
     to.push(ref.current);
     const next = from.pop();
     ref.current = next;
     setProject(next);
+    if(notesOnly&&playMode!=='drums')player.current.refreshNotes?.('melody',next.melody);
     setSelected([0, 0]);
     setHistoryState(x => x + 1);
   }
@@ -453,7 +495,8 @@ function CompositionEditor({initialProject,onProjectChange,sectionName,sectionCo
     const attempt = ++playAttempt.current;
     setLoading(true);
     try {
-      const p = CG.validate({...ref.current,loop:true});
+      const source = ref.current;
+      const p = CG.validate({...source,loop:true});
       if (drumsOnly) Object.assign(p, drumOnlyProject(p));
       if (record) {
         history.current.push(structuredClone(ref.current));
@@ -471,6 +514,9 @@ function CompositionEditor({initialProject,onProjectChange,sectionName,sectionCo
         setBeat(-1);
       }, {recording:record,startBeat});
       if (attempt !== playAttempt.current) return;
+      if (ref.current.drums !== source.drums) player.current.refreshDrums?.(ref.current.drums);
+      if (!drumsOnly && ref.current.sections !== source.sections) player.current.refreshHarmony?.(ref.current);
+      if (!drumsOnly && ref.current.melody !== source.melody) player.current.refreshNotes?.('melody',ref.current.melody);
       setPlaying(player.current.playing);
     } catch (e) {
       if (attempt !== playAttempt.current) return;
@@ -494,11 +540,11 @@ function CompositionEditor({initialProject,onProjectChange,sectionName,sectionCo
       const index=ref.current.melody.findIndex(n=>n.recordingId===held.id);
       if(index>=0&&ref.current.melody[index].duration!==span.duration)update(p=>{const notes=laneNotes(p,held.layerId),at=notes.findIndex(n=>n.recordingId===held.id);return putLane(p,CG.resizeNote(notes,at,span.duration,CG.totalBeats(p),held.quantise),held.layerId);},false);
     }
-    if(finish){held.preview?.release();heldNotes.current.delete(midi);}
+    if(finish){held.preview?.release();heldNotes.current.delete(midi);setPressedPianoNotes(notes=>notes.filter(n=>n!==midi));}
   }
   function releaseNote(midi){
     const held=heldNotes.current.get(midi);
-    if(held&&sustainRef.current){held.keyReleased=true;return;}
+    if(held&&sustainRef.current){held.keyReleased=true;setPressedPianoNotes(notes=>notes.filter(n=>n!==midi));return;}
     updateHeldNote(midi,true);
   }
   function toggleSustain(){
@@ -509,12 +555,13 @@ function CompositionEditor({initialProject,onProjectChange,sectionName,sectionCo
     for(const midi of [...heldNotes.current.keys()])updateHeldNote(midi,true);
     update(p=>{const shifted=CG.shiftMelodyOctave({...p,melody:laneNotes(p)},delta);p.melodyOctave=shifted.melodyOctave;return putLane(p,shifted.melody);});
   }
-  function note(n) {
+  function note(n,fromMidi=false) {
     if(tab==='Drums'){window.dispatchEvent(new CustomEvent('mlh-drum-midi',{detail:{midi:n}}));return;}
-    if(tab==='Melody'&&!allowedPitch(n))return;
+    if(n<21||n>108||(!fromMidi&&tab==='Melody'&&!allowedPitch(n)))return;
     if(heldNotes.current.has(n)){if(!heldNotes.current.get(n).keyReleased)return;updateHeldNote(n,true);}
     const preview=CA.previewHeld([n],melodyLane.instrument);preview.ready.catch(e=>setError(e.message));
     const held={preview};heldNotes.current.set(n,held);
+    setPressedPianoNotes(notes=>[...notes,n]);
     if(recordRef.current&&player.current.playing&&player.current.context.currentTime>=(player.current.playbackAt??player.current.startedAt)){
       held.layerId=melodyLane.id;held.quantise=ref.current.quantise;held.start=absoluteRecordingBeat();held.id=`${Date.now()}-${n}-${Math.random()}`;
       const span=CG.heldNoteSpan(held.start,held.start,CG.totalBeats(ref.current),held.quantise,-(ref.current.upbeatBeats||0));
@@ -522,27 +569,28 @@ function CompositionEditor({initialProject,onProjectChange,sectionName,sectionCo
     }
   }
   function startNoteResize(e,note){
-    if(playing||player.current.playing)return;
+    if(e.button!==0)return;
     e.preventDefault();e.stopPropagation();resizeCleanup.current?.();
     history.current.push(structuredClone(ref.current));future.current=[];
     const cell=e.currentTarget.closest('button'),scroller=cell.closest('.melody-timeline-scroll');
-    const width=cell.getBoundingClientRect().width+1,startX=e.clientX,startScroll=scroller.scrollLeft;
+    const scale=scroller.getBoundingClientRect().width/scroller.offsetWidth||1;
+    const width=cell.offsetWidth+1,startX=e.clientX,startScroll=scroller.scrollLeft;
     suppressGridClick.current=true;
     const move=event=>{
       const rect=scroller.getBoundingClientRect();if(event.clientX>rect.right-24)scroller.scrollLeft+=12;else if(event.clientX<rect.left+72)scroller.scrollLeft-=12;
-      const duration=note.duration+(event.clientX-startX+scroller.scrollLeft-startScroll)/width*Number(cell.dataset.cellDuration||.5);
+      const duration=note.duration+((event.clientX-startX)/scale+scroller.scrollLeft-startScroll)/width*Number(cell.dataset.cellDuration||.5);
       update(p=>{const index=laneNotes(p).findIndex(n=>n.midi===note.midi&&n.beat===note.beat);return putLane(p,CG.resizeNote(laneNotes(p),index,duration,CG.totalBeats(p),p.quantise));},false);
     };
     const end=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',end);window.removeEventListener('pointercancel',end);resizeCleanup.current=null;setTimeout(()=>{suppressGridClick.current=false;},0);};
     window.addEventListener('pointermove',move);window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);resizeCleanup.current=end;
   }
   function startNoteMove(e,note){
-    if(playing||player.current.playing)return;
     if(e.button!==0)return;
     e.preventDefault();resizeCleanup.current?.();
     e.stopPropagation();
-    const cell=e.currentTarget.closest('button'),roll=cell.closest('.roll'),scroller=cell.closest('.melody-timeline-scroll');
-    const width=cell.getBoundingClientRect().width+1,rowHeight=cell.getBoundingClientRect().height+1;
+    const cell=e.currentTarget.closest('button'),scroller=cell.closest('.melody-timeline-scroll');
+    const scale=scroller.getBoundingClientRect().width/scroller.offsetWidth||1;
+    const width=cell.offsetWidth+1,rowHeight=cell.getBoundingClientRect().height+scale;
     const pitches=editorPitches;
     const row=pitches.indexOf(note.midi),startX=e.clientX,startY=e.clientY,startScroll=scroller.scrollLeft;
     let currentBeat=note.beat,currentMidi=note.midi,started=false;
@@ -551,7 +599,7 @@ function CompositionEditor({initialProject,onProjectChange,sectionName,sectionCo
       if(!started){history.current.push(structuredClone(ref.current));future.current=[];suppressGridClick.current=true;started=true;}
       const rect=scroller.getBoundingClientRect();if(event.clientX>rect.right-24)scroller.scrollLeft+=12;else if(event.clientX<rect.left+72)scroller.scrollLeft-=12;
       const targetRow=Math.max(0,Math.min(pitches.length-1,row+Math.round((event.clientY-startY)/rowHeight)));
-      const targetBeat=note.beat+(event.clientX-startX+scroller.scrollLeft-startScroll)/width*Number(cell.dataset.cellDuration||.5);
+      const targetBeat=note.beat+((event.clientX-startX)/scale+scroller.scrollLeft-startScroll)/width*Number(cell.dataset.cellDuration||.5);
       update(p=>{const index=laneNotes(p).findIndex(n=>note.recordingId?n.recordingId===note.recordingId:n.midi===currentMidi&&n.beat===currentBeat);const moved=CG.moveNote(laneNotes(p),index,targetBeat,pitches[targetRow],CG.totalBeats(p),p.quantise,-(p.upbeatBeats||0));if(index>=0){currentBeat=moved[index].beat;currentMidi=moved[index].midi;}return putLane(p,moved);},false);
     };
     const end=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',end);window.removeEventListener('pointercancel',end);resizeCleanup.current=null;if(started)setTimeout(()=>{suppressGridClick.current=false;},0);};
@@ -560,7 +608,7 @@ function CompositionEditor({initialProject,onProjectChange,sectionName,sectionCo
   function activateChordCard(index){
     if(chordSelectionVisible&&ci===index){setModal('Edit chord');return;}
     const event=timeline.find(event=>event.sectionIndex===0&&event.chordIndex===index);
-    if(event?.notes.length)CA.preview(event.notes,'piano').catch(error=>setError(error.message));
+    if(!playing&&!loading&&event?.notes.length)CA.preview(event.notes,'piano').catch(error=>setError(error.message));
     setSelected([0,index]);setChordSelectionVisible(true);
   }
   function addChord(symbol=chord.symbol){chordEdit({symbol,inversion:0});}
@@ -698,34 +746,52 @@ function CompositionEditor({initialProject,onProjectChange,sectionName,sectionCo
     }
   }
   async function enableMidi(quiet = false) {
+    if(!midiSupported||midiDisposed.current)return;
+    if(!quiet){
+      // A MIDI message does not count as a browser gesture. Unlock sound here.
+      CA.prepareHeldPreview([60],melodyLane.instrument).catch(error=>setError(error.message));
+    }
+    if(midiRequest.current)return;
+    setMidiOpening(true);
     try {
-      if (!navigator.requestMIDIAccess) { if (quiet) return; throw Error('MIDI input is not supported in this browser.'); }
-      const access = await navigator.requestMIDIAccess({sysex:false});
+      midiRequest.current = navigator.requestMIDIAccess({sysex:false});
+      const access = await midiRequest.current;
       if(midiDisposed.current)return;
       midiCleanup.current?.();
-      midiAccess.current = access;
-      midiCleanup.current=window.MLH.connectMidiKeyboards(access,n=>noteHandler.current?.(n),n=>releaseHandler.current?.(n));
-      if (!quiet) notify(access.inputs.size ? 'MIDI keyboard connected.' : 'MIDI enabled. Connect a keyboard to play.');
+      midiCleanup.current=window.MLH.connectMidiKeyboards(access,n=>noteHandler.current?.(n,true),n=>releaseHandler.current?.(n),({ready,failed,pending})=>{
+        const status=[];
+        if(ready.length)status.push(`Connected: ${ready.join(', ')}.`);
+        if(failed.length)status.push(`Could not open ${failed.join(', ')}. Reconnect the controller and try again.`);
+        if(pending)status.push('Opening MIDI inputs…');
+        setMidiStatus(status.join(' ')||'No MIDI controller detected. Plug one in to connect.');
+      });
     } catch (e) {
-      if (!quiet) setError(e.message);
+      if(!midiDisposed.current)setMidiStatus(e.name==='NotAllowedError'||e.name==='SecurityError'
+        ? 'MIDI access was blocked. Allow MIDI for this site in your browser and try again.'
+        : 'MIDI could not start. Check the controller connection and try again.');
+    } finally {
+      midiRequest.current=null;
+      if(!midiDisposed.current)setMidiOpening(false);
     }
   }
-  useEffect(()=>{setTempoDraft(String(project.tempo));},[project.tempo]);
+  const displayedTempo = CG.pulseTempo(project);
+  useEffect(()=>{setTempoDraft(String(displayedTempo));},[displayedTempo]);
   function commitTempo(){
-    const value=tempoDraft.trim()===''?project.tempo:Number(tempoDraft);
-    const tempo=Number.isFinite(value)?Math.max(30,Math.min(300,value)):project.tempo;
-    setTempoDraft(String(tempo));
+    const value=Number(tempoDraft);
+    const tempo=tempoDraft.trim()&&Number.isFinite(value)&&value!==displayedTempo
+      ? Math.max(30,Math.min(300,value*editorPulse)) : project.tempo;
+    setTempoDraft(String(CG.pulseTempo({...project,tempo})));
     if(tempo!==project.tempo)edit({tempo});
   }
   function tap() {
     const now = performance.now();
-    if (now - (lastTap.current.at(-1) || 0) > 2000) lastTap.current = [];
+    if (now - (lastTap.current.at(-1) || 0) > 2000 * editorPulse) lastTap.current = [];
     lastTap.current.push(now);
     lastTap.current = lastTap.current.slice(-6);
     if (lastTap.current.length > 1) {
       const a = lastTap.current;
       edit({
-        tempo: Math.max(30, Math.min(300, Math.round(60000 / ((a.at(-1) - a[0]) / (a.length - 1)))))
+        tempo: Math.max(30, Math.min(300, Math.round(60000 / ((a.at(-1) - a[0]) / (a.length - 1))) * editorPulse))
       });
     }
   }
@@ -777,7 +843,11 @@ function CompositionEditor({initialProject,onProjectChange,sectionName,sectionCo
   }, [project, selected, playing, loading, noteDuration, modal, openMenu, tab, velocity, melodyFilter, bassFilter, editorOctave]);
   useEffect(() => {
     midiDisposed.current=false;
-    enableMidi(true);
+    if(midiSupported&&navigator.permissions?.query){
+      navigator.permissions.query({name:'midi',sysex:false}).then(permission=>{
+        if(permission.state==='granted'&&!midiDisposed.current)enableMidi(true);
+      }).catch(()=>{});
+    }
     const exit = () => player.current.stop();
     window.addEventListener('pagehide', exit);
     return () => {
@@ -845,19 +915,25 @@ function CompositionEditor({initialProject,onProjectChange,sectionName,sectionCo
   const safeName = project.title || 'Progression';
   return <div className={window.MLH.shell.pageShellClass}>
  <window.MLH.AppHeader icon="app-icons/composition-studio-icon.svg?v=shared-border-20261114" title="Composition Studio" subtitle="Create chords, melodies and drum patterns." profileUsesSharedSettings={false} profileShowLabel={false} profileShareUrl={compositionShareUrl(exportProject?exportProject(project):project)} profileState={{studioTab:tab,studioSustain:sustain,studioBassFilter:bassFilter,studioMelodyFilter:melodyFilter,studioVelocity:velocity}}>{sectionControls}</window.MLH.AppHeader>
- <div className={window.MLH.shell.pageContentClass}><main ref={studio} data-studio-window-expanded={windowExpanded || undefined} className={`${window.MLH.shell.mainShellClass} cg`}>
+ <div className={window.MLH.shell.pageContentClass}><main ref={studio} className={`${window.MLH.shell.mainShellClass} cg`}>
  <div className="toolbar composition-toolbar"><div className="row studio-menu-buttons" ref={menuAnchor}>
  <div className="hub-menu-anchor studio-menu-anchor"><button className="row" data-menu-trigger aria-expanded={openMenu==='File'} aria-controls="studio-file-menu" onClick={()=>setOpenMenu(openMenu==='File'?null:'File')}><img src="ui-icons/composition-file.svg?v=2" width="22" height="22" alt="" aria-hidden="true"/>File</button>{openMenu==='File'&&<window.MLH.MenuPanel title="File" variant="customise" dataMenuPanel className="studio-dropdown studio-file-dropdown"><window.MLH.StudioFileMenuContent onReset={()=>setModal('Reset')} onOpen={()=>{setOpenMenu(null);openFile.current.click();}} onScore={()=>{setOpenMenu(null);setModal('View Score');}} onPlan={()=>{setOpenMenu(null);setModal('View Performance Plan');}} onAudio={()=>{setOpenMenu(null);stop();setModal('Download Audio');}} onDownload={saveFile}/></window.MLH.MenuPanel>}</div>
- <div className="hub-menu-anchor studio-menu-anchor"><button className="row" data-menu-trigger aria-expanded={openMenu==='Customise'} aria-controls="studio-customise-menu" onClick={()=>setOpenMenu(openMenu==='Customise'?null:'Customise')}><img src="ui-icons/customise.svg" width="22" height="22" alt="" aria-hidden="true"/>Customise</button>{openMenu==='Customise'&&<window.MLH.MenuPanel title="Customise" variant="customise" dataMenuPanel className="studio-dropdown studio-customise-dropdown"><window.MLH.StudioCustomiseFields project={project} names={names} tempoDraft={tempoDraft} onTempoChange={setTempoDraft} onTempoCommit={commitTempo} onTap={tap} onKeyChange={(key,mode)=>transpose(key-project.key,mode)} onMetreChange={changeMetre} onBarsChange={bars=>{edit(p=>({...p,progressionBars:bars}));setSelected([0,0]);setEditorBar(0);}} onSwingChange={swing=>edit({swing})} onTemplateChange={chooseTemplate}/>
+ <div className="hub-menu-anchor studio-menu-anchor"><button className="row" data-menu-trigger aria-expanded={openMenu==='Customise'} aria-controls="studio-customise-menu" onClick={()=>setOpenMenu(openMenu==='Customise'?null:'Customise')}><img src="ui-icons/customise.svg" width="22" height="22" alt="" aria-hidden="true"/>Customise</button>{openMenu==='Customise'&&<window.MLH.MenuPanel title="Customise" variant="customise" dataMenuPanel className="studio-dropdown studio-customise-dropdown"><window.MLH.StudioCustomiseFields project={project} names={names} tempoDraft={tempoDraft} onTempoChange={setTempoDraft} onTempoCommit={commitTempo} onTap={tap} onKeyChange={(key,mode)=>transpose(key-project.key,mode)} onMetreChange={changeMetre} onBarsChange={bars=>{edit(p=>({...p,progressionBars:bars}));setSelected([0,0]);setEditorBar(0);}} onSwingChange={swing=>edit({swing})} onTemplateChange={chooseTemplate}>
+{midiSupported&&<div className="hub-toggle-row studio-menu-setting">
+  <span className="hub-toggle-label"><img src="ui-icons/keyboard.svg" alt="" aria-hidden="true"/>MIDI</span>
+  <button type="button" className="studio-midi-connect" aria-label="Connect MIDI" disabled={midiOpening} onClick={()=>enableMidi()}>{midiOpening?'Connecting…':'Connect'}</button>
+</div>}
+<p className="muted studio-midi-status" role="status">{midiSupported?midiStatus:'This browser has no MIDI input. Open Composition Studio in Microsoft Edge or Chrome to connect a controller.'}</p>
+</window.MLH.StudioCustomiseFields>
 </window.MLH.MenuPanel>}</div>
  <button type="button" className="studio-help-toggle" aria-label="Quick Help" title="Quick Help" aria-pressed={helpVisible} onClick={()=>{if(helpDismissedByButton.current){helpDismissedByButton.current=false;return;}setOpenMenu(null);setModal(null);setHelpVisible(value=>!value);}}><img src="ui-icons/guide.svg" width="22" height="22" alt="" aria-hidden="true"/></button>
- </div><div className="tabs">{['Chords', 'Melody', 'Drums'].map(t => <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}><img src={{Chords:'ui-icons/composition-chords.svg',Bass:'ui-icons/composition-bass.svg?v=bravura',Drums:'ui-icons/drums/snare.svg',Melody:'ui-icons/composition-melody.svg'}[t]} width="22" height="22" alt="" aria-hidden="true"/>{t}</button>)}</div><div className="row composition-playback"><button className="fullscreen-toggle" aria-label={fullscreen?'Exit fullscreen':'Fullscreen'} title={fullscreen?'Exit fullscreen':'Fullscreen'} aria-pressed={fullscreen} onClick={toggleFullscreen}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d={fullscreen ? "M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6" : "M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"}/></svg></button><button title="Undo (⌘Z)" aria-label="Undo" disabled={!history.current.length} onClick={() => undo()}><img src="ui-icons/undo.svg" width="22" height="22" alt="" aria-hidden="true" /></button><button title="Redo (⇧⌘Z)" aria-label="Redo" disabled={!future.current.length} onClick={() => undo(true)}><img src="ui-icons/redo.svg" width="22" height="22" alt="" aria-hidden="true" /></button><button className="primary play" onClick={() => play()}>{loading ? 'Cancel' : <><span className={`hub-playback-glyph ${playing ? "is-stop" : "is-play"}`} aria-hidden="true"></span><span>{playing ? 'Stop' : 'Play'}</span></>}</button></div></div>
+ </div><div className="tabs">{['Chords', 'Melody', 'Drums'].map(t => <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}><img src={{Chords:'ui-icons/composition-chords.svg',Bass:'ui-icons/composition-bass.svg?v=bravura',Drums:'ui-icons/drums/snare.svg',Melody:'ui-icons/composition-melody.svg'}[t]} width="22" height="22" alt="" aria-hidden="true"/>{t}</button>)}</div><div className="row composition-playback"><button title="Undo (⌘Z)" aria-label="Undo" disabled={!history.current.length} onClick={() => undo()}><img src="ui-icons/undo.svg" width="22" height="22" alt="" aria-hidden="true" /></button><button title="Redo (⇧⌘Z)" aria-label="Redo" disabled={!future.current.length} onClick={() => undo(true)}><img src="ui-icons/redo.svg" width="22" height="22" alt="" aria-hidden="true" /></button><button className="primary play" onClick={() => play()}>{loading ? 'Cancel' : <><span className={`hub-playback-glyph ${playing ? "is-stop" : "is-play"}`} aria-hidden="true"></span><span>{playing ? 'Stop' : 'Play'}</span></>}</button></div></div>
 
 
  {error && !modal && <div role="alert" className="toast error">{error}</div>}{notice && <div role="status" className="toast">{notice}</div>}
  {tab === 'Chords' && <>
  <div className="progression-panel">
- <window.MLH.CompositionOptions title="Chords" subtitle="Click a chord to select it; click it again to edit it." actions={<> <button className="row" onClick={()=>generate()}><img src="ui-icons/composition-dice.svg" width="22" height="22" alt="" aria-hidden="true"/>Randomise</button><button disabled={!section.chords.some(c=>!CG.parse(c.symbol).rest)} onClick={()=>editHarmony(p=>{p.sections[0].chords=p.sections[0].chords.map(c=>({...c,symbol:'-',inversion:0,secondChord:undefined}));return p;})}>Clear</button> </>}> <div className="row"><label className="row"><span className="muted">Accompaniment</span><span className="accompaniment-select"><span className="accompaniment-selected-name" aria-hidden="true">{Array.isArray(project.accompaniment)?'Custom':(CA.styles[project.style]||'Default').split(' - ')[0]}</span><select aria-label="Accompaniment" value={Array.isArray(project.accompaniment)?'custom':project.style} onChange={e => choosePattern(e.target.value)}>{Array.isArray(project.accompaniment)&&<option value="custom" disabled>Custom</option>}{Object.entries(CA.styles).filter(([id])=>id!=='ballad'&&CG.patternAllowed(id,project.timeSignature)).map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select></span></label><button type="button" className="studio-accompaniment-edit" onClick={()=>{stop();setModal('Edit Accompaniment');}}>Edit</button></div> </window.MLH.CompositionOptions>
+ <window.MLH.CompositionOptions title="Chords" subtitle="Click a chord to select it; click it again to edit it." actions={<> <button className="row" onClick={()=>generate()}><img src="ui-icons/composition-dice.svg" width="22" height="22" alt="" aria-hidden="true"/>Randomise</button><button disabled={!section.chords.some(c=>!CG.parse(c.symbol).rest)} onClick={()=>editHarmony(p=>{p.sections[0].chords=p.sections[0].chords.map(c=>({...c,symbol:'-',inversion:0,secondChord:undefined}));return p;})}>Clear</button> </>}> <div className="row"><label className="row progression-accompaniment"><span className="muted">Accompaniment</span><span className="accompaniment-select"><span className="accompaniment-selected-name" aria-hidden="true">{Array.isArray(project.accompaniment)?'Custom':(accompanimentDescriptions[project.style] ?? accompanimentDescriptions.block)}</span><select aria-label="Accompaniment" value={Array.isArray(project.accompaniment)?'custom':project.style} onChange={e => choosePattern(e.target.value)}>{Array.isArray(project.accompaniment)&&<option value="custom" disabled>Custom</option>}{Object.entries(accompanimentDescriptions).filter(([id])=>id!=='ballad'&&CG.patternAllowed(id,project.timeSignature)).map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select></span></label><button type="button" className="studio-accompaniment-edit" onClick={()=>{stop();setModal('Edit Accompaniment');}}>Edit</button></div> </window.MLH.CompositionOptions>
  <div className="chord-grid progression-grid">{section.chords.map((c,index)=><div key={index} role="button" tabIndex="0" draggable={!playing} aria-label={`Bar ${index+1}: ${displayChord(c.symbol)}, ${c.beats} beats`} aria-pressed={chordSelectionVisible&&ci===index} className={`chord-card ${c.secondChord?'has-second-chord':''} ${chordSelectionVisible&&ci===index?'selected':''} ${active?.chordIndex===index?'playing':''}`} onClick={()=>activateChordCard(index)} onKeyDown={e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();activateChordCard(index);}}} onDragStart={()=>drag.current=index} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();const from=drag.current;if(!Number.isInteger(from)||from===index)return;editHarmony(p=>{const list=p.sections[0].chords,item=list.splice(from,1)[0];list.splice(index,0,item);return p;});setSelected([0,index]);drag.current=null;}}><span className="number">Bar {index+1}</span>{chordSelectionVisible&&ci===index&&<span className="chord-edit-hint" aria-hidden="true">Edit</span>}<strong>{displayChord(c.symbol)}{c.secondChord&&<span className="second-chord-symbol">{displayChord(c.secondChord.symbol)}</span>}</strong>{c.label&&<small>{c.label}</small>}{c.inversion>0&&<span className="meta">Inversion {c.inversion}</span>}</div>)}</div>
 
  </div>
@@ -876,20 +952,17 @@ function CompositionEditor({initialProject,onProjectChange,sectionName,sectionCo
           } catch (e) {
             setError(e.message);
           }
-        }} onChange={drums => {
-          if(playing||player.current.playing)return;
+        }} onChange={change => {
+          const current = ref.current;
+          const drums = typeof change === 'function' ? change(current.drums) : change;
           const D = window.MLH.DrumMachine,
-            bpb = Number(project.timeSignature.split('/')[0]) * 4 / Number(project.timeSignature.split('/')[1]);
-          if (project.drums && D.sequenceBeats(project.drums, bpb) !== D.sequenceBeats(drums, bpb)) stop();
-          update(p => ({
-            ...p,
-            drums,
-            drumPattern: null
-          }));
-          player.current.refreshDrums?.(drums);
+            bpb = Number(current.timeSignature.split('/')[0]) * 4 / Number(current.timeSignature.split('/')[1]);
+          if (current.drums && D.sequenceBeats(current.drums, bpb) !== D.sequenceBeats(drums, bpb)) stop();
+          update({drums, drumPattern: null});
+          player.current.refreshDrums?.(ref.current.drums);
         }} />}
- {['Melody','Bass'].includes(tab) && <><div className={`note-editor-panel ${editorOctaves===2?'two-octave-display':''}`} style={{'--melody-roll-height':`${Math.max(editorOctaves===2?640:325,45+editorPitches.length*35)}px`}}><window.MLH.CompositionOptions title={editingBass?'Bass':'Melody'} subtitle="Click a square to add a note; click it again to remove it." actions={<>  <button className="melody-record" onClick={() => play(true)}>{recording ? <><span className="hub-playback-glyph is-stop" aria-hidden="true"></span><span>Stop</span></> : '● Record'}</button><button disabled={playing||!editorNotes.length} onClick={() => {if(playing||player.current.playing)return;update(p=>editingBass?{...p,bass:[]}:putLane(p,[]));}}>Clear</button> </>}> <div className="row"><label className="option-field">Instrument<select aria-label="Melody instrument" value={melodyLane.instrument} onChange={e=>{const instrument=e.target.value;update(p=>melodyLane.id==='main'?{...p,melodyInstrument:instrument}:{...p,counterMelodies:p.counterMelodies.map(l=>l.id===melodyLane.id?{...l,instrument}:l)});const ready=player.current.playing?player.current.setMelodyInstrument?.(instrument,melodyLane.id):window.MLH.MelodySampler.preload(instrument);ready?.catch(error=>setError(error.message));}}>{Object.entries({piano:'Piano',electricpiano:'Electric Piano',guitar:'Guitar',organ:'Organ',strings:'Strings',flute:'Flute',marimba:'Marimba',brass:'Brass',synth:'Synth',pad:'Pad'}).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label><label>Notes <select aria-label={editingBass?'Bass notes':'Melody scale filter'} value={editorFilter} onChange={e => editingBass?setBassFilter(e.target.value):setMelodyFilter(e.target.value)}>{['scale', 'chromatic', 'pentatonic', 'blues'].map(v => <option key={v} value={v}>{v[0].toUpperCase()+v.slice(1)}</option>)}</select></label><div className="melody-octave-controls" role="group" aria-label="Melody octave"><span className="muted" aria-live="polite">Octave • {editorOctave}</span><div className="row"><button type="button" aria-label="Octave down" disabled={editorOctave<=2||editorNotes.some(n=>n.midi-12<21)} onClick={()=>shiftMelodyOctave(-1)}>−</button><button type="button" aria-label="Octave up" disabled={editorOctave>=6||editorNotes.some(n=>n.midi+12>108)} onClick={()=>shiftMelodyOctave(1)}>+</button></div></div><div className="melody-range-controls"><span className="muted">Range</span><button type="button" aria-label="Octave range" aria-pressed={editorOctaves===2} title={`${editorOctaves} ${editorOctaves===1?'octave':'octaves'}`} onClick={()=>{resizeCleanup.current?.();update({melodyDisplayOctaves:editorOctaves===2?1:2});}}>{editorOctaves}</button></div><label className="option-field melody-shortest-rhythm"><span>Quantise</span><select aria-label="Quantise" value={project.quantise} onChange={e=>update({quantise:Number(e.target.value)})}>{[[2,'Minim (1/2)'],[4,'Crotchet (1/4)'],[8,'Quaver (1/8)'],[16,'Semiquaver (1/16)']].map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label><div className="melody-sustain-controls"><span className="muted">Sustain</span><button type="button" aria-label="Sustain" aria-pressed={sustain} onClick={toggleSustain}>{sustain?'On':'Off'}</button></div>{!editingBass&&<div className="hub-menu-anchor melody-more-anchor"><button type="button" className="melody-more-button" aria-label="More melody options" aria-haspopup="true" aria-expanded={melodyMore} onClick={()=>setMelodyMore(!melodyMore)}>⋯</button>{melodyMore&&<window.MLH.MenuPanel title="More" variant="customise" className="studio-dropdown melody-more-menu"><label className="hub-toggle-row"><span>Anacrusis</span><select aria-label="Anacrusis length" disabled={playing||loading} value={project.upbeatBeats||0} onChange={e=>{const upbeatBeats=Number(e.target.value);update({upbeatBeats});}}>{[0,.5,1,1.5,2,2.5,3,3.5].filter(n=>n===0||n<editorBarBeats).map(n=><option key={n} value={n} disabled={project.melody.some(note=>note.beat<-n)}>{n===0?'None':n}</option>)}</select></label><button className="hub-toggle-row" disabled={playing||loading||melodyLanes.length>=4} onClick={()=>{let number=1;while(project.counterMelodies?.some(l=>l.id==='counter-'+number))number++;const id='counter-'+number;update({counterMelodies:[...(project.counterMelodies||[]),{id,name:'Countermelody'+(number>1?' '+number:''),instrument:'piano'}]});setActiveMelody(id);setMelodyMore(false);}}>＋ Add Countermelody</button>{melodyLane.id!=='main'&&<><button className="hub-toggle-row studio-section-delete" disabled={playing} onClick={()=>{update(p=>({...p,counterMelodies:p.counterMelodies.filter(l=>l.id!==melodyLane.id),melody:p.melody.filter(n=>(n.layerId||'main')!==melodyLane.id)}));setActiveMelody('main');setMelodyMore(false);}}>Remove Countermelody</button></>}</window.MLH.MenuPanel>}</div>} </div>{pagedEditor&&editorBarCount>1&&<div className="row note-bar-switcher" role="group" aria-label={`${editingBass?'Bass':'Melody'} bar navigation`}><button aria-label="Previous note bar" disabled={visibleEditorBar===0||playing} onClick={()=>setEditorBar(visibleEditorBar-1)}>←</button><span className="muted" aria-live="polite">Bar {visibleEditorBar+1} / {editorBarCount}</span><button aria-label="Next note bar" disabled={visibleEditorBar>=editorBarCount-1||playing} onClick={()=>setEditorBar(visibleEditorBar+1)}>→</button></div>}
- </window.MLH.CompositionOptions>{!editingBass&&melodyLanes.length>1&&<div className="melody-layer-tabs" role="group" aria-label="Melodies">{melodyLanes.map(lane=><button key={lane.id} type="button" aria-pressed={lane.id===melodyLane.id} onClick={()=>{for(const midi of [...heldNotes.current.keys()])updateHeldNote(midi,true);setActiveMelody(lane.id);}}><span className="melody-layer-dot" style={{background:lane.color}}/>{lane.name}</button>)}</div>}<HorizontalTimeline label={editingBass?'Bass timeline':'Melody timeline'} playing={playing} playheadBeat={beat-editorStart} follow={!resizeCleanup.current}><div className="melody-timeline" style={{minWidth:50+editorCellCount*57}}><div className="melody-beat-ruler" aria-label="Bar positions" style={{gridTemplateColumns:`48px repeat(${editorCellCount},minmax(56px,1fr))`}}><span/>{pickupCells>0&&<span className="melody-upbeat-label" style={{gridColumn:`span ${pickupCells}`}}>Anacrusis</span>}{Array.from({length:editorBarCount},(_,index)=><span key={index} className={index>0||pickupCells>0?'bar-start':''} style={{gridColumn:`span ${editorCellsPerBar}`}}>Bar {index+1}</span>)}</div><div className={`roll ${playing?'is-playing':''}`} style={{
+ {['Melody','Bass'].includes(tab) && <><div className={`note-editor-panel ${editorOctaves===2?'two-octave-display':''}`} style={{'--melody-roll-height':`${Math.max(editorOctaves===2?640:325,45+editorPitches.length*35)}px`}}><window.MLH.CompositionOptions title={editingBass?'Bass':'Melody'} subtitle="Click a square to add a note; click it again to remove it." actions={<>  <button className="melody-record" onClick={() => play(true)}>{recording ? <><span className="hub-playback-glyph is-stop" aria-hidden="true"></span><span>Stop</span></> : '● Record'}</button><button disabled={!editorNotes.length} onClick={()=>update(p=>editingBass?{...p,bass:[]}:putLane(p,[]))}>Clear</button> </>}> <div className="row"><label className="option-field">Instrument<select aria-label="Melody instrument" value={melodyLane.instrument} onChange={e=>{const instrument=e.target.value;update(p=>melodyLane.id==='main'?{...p,melodyInstrument:instrument}:{...p,counterMelodies:p.counterMelodies.map(l=>l.id===melodyLane.id?{...l,instrument}:l)});const ready=player.current.playing?player.current.setMelodyInstrument?.(instrument,melodyLane.id):window.MLH.MelodySampler.preload(instrument);ready?.catch(error=>setError(error.message));}}>{Object.entries({piano:'Piano',electricpiano:'Electric Piano',guitar:'Guitar',organ:'Organ',strings:'Strings',flute:'Flute',marimba:'Marimba',brass:'Brass',synth:'Synth',pad:'Pad'}).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label><label>Notes <select aria-label={editingBass?'Bass notes':'Melody scale filter'} value={editorFilter} onChange={e => editingBass?setBassFilter(e.target.value):setMelodyFilter(e.target.value)}>{['scale', 'chromatic', 'pentatonic', 'blues'].map(v => <option key={v} value={v}>{v[0].toUpperCase()+v.slice(1)}</option>)}</select></label><div className="melody-octave-controls" role="group" aria-label="Melody octave"><span className="muted" aria-live="polite">Octave • {editorOctave}</span><div className="row"><button type="button" aria-label="Octave down" disabled={editorOctave<=2||editorNotes.some(n=>n.midi-12<21)} onClick={()=>shiftMelodyOctave(-1)}>−</button><button type="button" aria-label="Octave up" disabled={editorOctave>=6||editorNotes.some(n=>n.midi+12>108)} onClick={()=>shiftMelodyOctave(1)}>+</button></div></div><div className="melody-range-controls"><span className="muted">Range</span><button type="button" aria-label="Octave range" aria-pressed={editorOctaves===2} title={`${editorOctaves} ${editorOctaves===1?'octave':'octaves'}`} onClick={()=>{resizeCleanup.current?.();update({melodyDisplayOctaves:editorOctaves===2?1:2});}}>{editorOctaves}</button></div><label className="option-field melody-shortest-rhythm"><span>Quantise</span><select aria-label="Quantise" value={project.quantise} onChange={e=>update({quantise:Number(e.target.value)})}>{[[2,'Minim (1/2)'],[4,'Crotchet (1/4)'],[8,'Quaver (1/8)'],[16,'Semiquaver (1/16)']].map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label><div className="melody-sustain-controls"><span className="muted">Sustain</span><button type="button" aria-label="Sustain" aria-pressed={sustain} onClick={toggleSustain}>{sustain?'On':'Off'}</button></div>{!editingBass&&<div className="hub-menu-anchor melody-more-anchor"><button type="button" className="melody-more-button" aria-label="More melody options" aria-haspopup="true" aria-expanded={melodyMore} onClick={()=>setMelodyMore(!melodyMore)}>⋯</button>{melodyMore&&<window.MLH.MenuPanel title="More" variant="customise" className="studio-dropdown melody-more-menu"><window.MLH.MenuToggleRow profileKey="" showGlyph={false} label="Follow Playhead" checked={followPlayhead} onChange={()=>setFollowPlayhead(value=>!value)}/><label className="hub-toggle-row"><span className="hub-toggle-label"><span className="leading-none">Anacrusis</span></span><select aria-label="Anacrusis length" disabled={playing||loading} value={project.upbeatBeats||0} onChange={e=>{const upbeatBeats=Number(e.target.value);update({upbeatBeats});}}>{[0,.5,1,1.5,2,2.5,3,3.5].filter(n=>n===0||n<editorBarBeats).map(n=><option key={n} value={n} disabled={project.melody.some(note=>note.beat<-n)}>{n===0?'None':n}</option>)}</select></label><button type="button" className="hub-toggle-row studio-add-countermelody" disabled={playing||loading||melodyLanes.length>=4} onClick={()=>{let number=1;while(project.counterMelodies?.some(l=>l.id==='counter-'+number))number++;const id='counter-'+number;update({counterMelodies:[...(project.counterMelodies||[]),{id,name:'Countermelody'+(number>1?' '+number:''),instrument:'piano'}]});setActiveMelody(id);setMelodyMore(false);}}>＋ Add Countermelody</button>{melodyLane.id!=='main'&&<><button className="hub-toggle-row studio-section-delete" disabled={playing} onClick={()=>{update(p=>({...p,counterMelodies:p.counterMelodies.filter(l=>l.id!==melodyLane.id),melody:p.melody.filter(n=>(n.layerId||'main')!==melodyLane.id)}));setActiveMelody('main');setMelodyMore(false);}}>Remove Countermelody</button></>}</window.MLH.MenuPanel>}</div>} </div>{pagedEditor&&editorBarCount>1&&<div className="row note-bar-switcher" role="group" aria-label={`${editingBass?'Bass':'Melody'} bar navigation`}><button aria-label="Previous note bar" disabled={visibleEditorBar===0||playing} onClick={()=>setEditorBar(visibleEditorBar-1)}>←</button><span className="muted" aria-live="polite">Bar {visibleEditorBar+1} / {editorBarCount}</span><button aria-label="Next note bar" disabled={visibleEditorBar>=editorBarCount-1||playing} onClick={()=>setEditorBar(visibleEditorBar+1)}>→</button></div>}
+ </window.MLH.CompositionOptions>{!editingBass&&melodyLanes.length>1&&<div className="melody-layer-tabs" role="group" aria-label="Melodies">{melodyLanes.map(lane=><button key={lane.id} type="button" aria-pressed={lane.id===melodyLane.id} onClick={()=>{for(const midi of [...heldNotes.current.keys()])updateHeldNote(midi,true);setActiveMelody(lane.id);}}><span className="melody-layer-dot" style={{background:lane.color}}/>{lane.name}</button>)}</div>}<HorizontalTimeline label={editingBass?'Bass timeline':'Melody timeline'} playing={playing} playheadBeat={beat-editorStart} follow={followPlayhead} dragRef={resizeCleanup}><div className="melody-timeline" style={{minWidth:50+editorCellCount*57}}><div className="melody-beat-ruler" aria-label="Bar positions" style={{gridTemplateColumns:`48px repeat(${editorCellCount},minmax(56px,1fr))`}}><span/>{pickupCells>0&&<span className="melody-upbeat-label" style={{gridColumn:`span ${pickupCells}`}}>Anacrusis</span>}{Array.from({length:editorBarCount},(_,index)=><span key={index} className={index>0||pickupCells>0?'bar-start':''} style={{gridColumn:`span ${editorCellsPerBar}`}}>Bar {index+1}</span>)}</div><div className={`roll ${playing?'is-playing':''}`} style={{
             gridTemplateColumns: `48px repeat(${editorCellCount},minmax(56px,1fr))`
           }}>{editorPitches.map(midi => {
               return <React.Fragment key={midi}><span className="pitch">{names[midi % 12]}</span>{Array.from({
@@ -897,8 +970,8 @@ function CompositionEditor({initialProject,onProjectChange,sectionName,sectionCo
                 }, (_, col) => {
                   const regularCol=col-pickupCells,localBeat=col<pickupCells?-pickupBeats+col*editorCellBeats:Math.floor(regularCol/editorCellsPerBar)*editorBarBeats+(regularCol%editorCellsPerBar)*editorCellBeats;
                   const b=localBeat,cellDuration=col<pickupCells?Math.min(editorCellBeats,-b):Math.min(editorCellBeats,editorBarBeats-(regularCol%editorCellsPerBar)*editorCellBeats),segments=CG.rollCellSegments(allEditorNotes,midi,b,cellDuration);
-                  return <button key={col} data-cell-beat={localBeat-editorStart} data-cell-duration={cellDuration} title="Click to add or remove a note" disabled={playing||b>=total||(!allowedPitch(midi)&&!segments.length)} aria-label={`${names[midi%12]}${Math.floor(midi/12)-1}, ${b<0?'anacrusis '+(b+pickupBeats+1):'beat '+(b+1)}`} aria-pressed={segments.length>0} className={`${segments.length?'on':''} ${col>0&&b%editorBarBeats===0?'bar-start':''} ${playing&&beat>=b&&beat<b+cellDuration?'current':''}`} onClick={e=>{
-                    if(playing||player.current.playing||suppressGridClick.current)return;
+                  return <button key={col} data-cell-beat={localBeat-editorStart} data-cell-duration={cellDuration} title="Click to add or remove a note" disabled={b>=total||(!allowedPitch(midi)&&!segments.length)} aria-label={`${names[midi%12]}${Math.floor(midi/12)-1}, ${b<0?'anacrusis '+(b+pickupBeats+1):'beat '+(b+1)}`} aria-pressed={segments.length>0} className={`${segments.length?'on':''} ${col>0&&b%editorBarBeats===0?'bar-start':''} ${editorPulse===1.5&&b>=0&&b%editorBarBeats===editorPulse?'compound-beat-start':''} ${playing&&beat>=b&&beat<b+cellDuration?'current':''}`} onClick={e=>{
+                    if(suppressGridClick.current)return;
                     const block=e.target.closest('.melody-note-block');if(block?.dataset.layer&&block.dataset.layer!==melodyLane.id){setActiveMelody(block.dataset.layer);return;}const clicked=block?Number(block.dataset.noteBeat):null;
                     const rect=e.currentTarget.getBoundingClientRect(),offset=project.quantise===16&&e.detail!==0&&e.clientX>=rect.left+rect.width/2 ? .25 : 0;
                     const target=CG.quantiseBeat(b+offset,b<0?Math.max(8,project.quantise):project.quantise,-pickupBeats);
@@ -908,10 +981,10 @@ function CompositionEditor({initialProject,onProjectChange,sectionName,sectionCo
                       const notes=found?editorNotes.filter(n=>!(n.midi===midi&&n.beat===found.beat)):CG.placeNote(editorNotes,b+offset,midi,total,b<0?Math.max(8,p.quantise):p.quantise,velocity,-pickupBeats);if(editingBass)p.bass=notes;else putLane(p,notes);
                       return p;
                     });
-                    if(!found)CA.preview([midi],melodyLane.instrument,'melody').catch(e=>setError(e.message));
+                    if(!found&&!playing&&!loading)CA.preview([midi],melodyLane.instrument,'melody').catch(e=>setError(e.message));
                   }}>{segments.map(({note,left,width,continuation,ends})=><span key={(note.layerId||'main')+':'+note.beat} data-layer={note.layerId||'main'} data-note-beat={note.beat} className={`melody-note-block ${continuation?'is-continuation':''} ${playing&&beat>=note.beat&&beat<note.beat+note.duration?'is-sounding':''}`} style={{left:`${left}%`,width:`${width}%`,background:melodyLanes.find(l=>l.id===(note.layerId||'main'))?.color||'#111',...(melodyLanes.length>1?{opacity:(note.layerId||'main')===melodyLane.id?1:.25,zIndex:(note.layerId||'main')===melodyLane.id?2:1,pointerEvents:(note.layerId||'main')===melodyLane.id?'auto':'none'}:{})}} title="Drag to move; drag the right edge to resize" onPointerDown={e=>{if((note.layerId||'main')!==melodyLane.id){e.stopPropagation();return;}startNoteMove(e,note);}}>{ends&&(note.layerId||'main')===melodyLane.id&&<span className="melody-note-resize" role="separator" aria-label={`Resize ${names[midi%12]} note`} title="Drag to change note length" onPointerDown={e=>startNoteResize(e,note)} onClick={e=>{e.preventDefault();e.stopPropagation();}}/>}</span>)}</button>;
                 })}</React.Fragment>;
-            })}</div></div></HorizontalTimeline></div><Piano notes={playing?editorNotes.filter(n=>beat>=n.beat&&beat<n.beat+n.duration).map(n=>n.midi):[]} onNote={note} onPrepare={()=>CA.prepareHeldPreview(Array.from({length:editorOctaves*12+1},(_,i)=>12*(editorOctave+1)+i),melodyLane.instrument).catch(error=>setError(error.message))} onRelease={releaseNote} pitchLabels={names} octave={editorOctave} octaves={editorOctaves} isPitchAllowed={allowedPitch} /><p className="key-hint">Play your {editingBass?'bass line':'melody'} by using the on-screen piano, A–P keys or a connected MIDI keyboard.</p></>}
+            })}</div></div></HorizontalTimeline></div><Piano notes={playing?[...pressedPianoNotes,...editorNotes.filter(n=>beat>=n.beat&&beat<n.beat+n.duration).map(n=>n.midi)]:pressedPianoNotes} onNote={note} onPrepare={()=>CA.prepareHeldPreview(Array.from({length:editorOctaves*12+1},(_,i)=>12*(editorOctave+1)+i),melodyLane.instrument).catch(error=>setError(error.message))} onRelease={releaseNote} pitchLabels={names} octave={editorOctave} octaves={editorOctaves} isPitchAllowed={allowedPitch} /><p className="key-hint">Play your {editingBass?'bass line':'melody'} by using the on-screen piano, A–P keys or a connected MIDI keyboard.</p></>}
  {tab === 'Result' && <><h2>Arrangement</h2><p className="muted">Chords, bass, drums and melody across the complete progression.</p><div style={{
             marginTop: 24,
             overflow: 'auto'
@@ -964,8 +1037,8 @@ function CompositionEditor({initialProject,onProjectChange,sectionName,sectionCo
                   });
                 }}>{names.map((n, i) => <option key={i} value={i}>{n}</option>)}</select></label><label><span className="label">Label</span><input type="text" aria-label="Chord label" value={chord.label || ''} maxLength={40} onChange={e => chordEdit({
                   label: e.target.value
-                })} /></label><label><span className="label">Tempo change</span><input aria-label="Chord tempo change" type="number" placeholder="Unchanged" min="30" max="300" value={chord.tempo || ''} onChange={e => chordEdit({
-                  tempo: e.target.value ? Math.max(30, Math.min(300, +e.target.value)) : null
+                })} /></label><label><span className="label">Tempo change</span><input aria-label="Chord tempo change" title={editorPulse===1.5?"Dotted crotchets per minute":"Crotchets per minute"} type="number" placeholder="Unchanged" min={30/editorPulse} max={300/editorPulse} step="any" value={chord.tempo?CG.pulseTempo({...project,tempo:chord.tempo}):''} onChange={e => chordEdit({
+                  tempo: e.target.value ? Math.max(30, Math.min(300, Number(e.target.value)*editorPulse)) : null
                 })} /></label><label><span className="label">Transpose chord</span><select aria-label="Chord transposition" value={chord.transpose || 0} onChange={e => chordEdit({
                   transpose: +e.target.value
                 })}>{Array.from({

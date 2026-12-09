@@ -8197,8 +8197,33 @@
         if(onChange){const target=ah2016Target(svg,{x:missing.xs[0]-20,y:missing.top-12,width:40,height:65},"Place crotchet rest in bar 12",()=>{onChange("q2ai",["crotchetRest",...noteTokens].join(','));});if(restEntered)bindRemovalGesture(target,()=>onChange("q2ai",["_",...noteTokens].join(',')));}
         const synthetic={...answers,q2aiNotes:noteTokens.join(',')};
         ah2016AnswerNotes(svg,"q2aiNotes",data.bars[11].notes.slice(1).map((item,index)=>({x:missing.xs[index+1],rhythm:item.rhythm})),missing.top,synthetic,onChange?(id,value)=>onChange("q2ai",[restEntered?"crotchetRest":"_",value].join(',')):null,{q2aiNotes:review.q2ai},false,false,data.missingAnswer.slice(1));
-        const selected=/^bars-(\d+)-(\d+)$/.exec(String(answers.q2aii||""));if(selected){const first=locations[Number(selected[1])-1],last=locations[Number(selected[2])-1];if(first&&last&&first.top===last.top)svg.append(svgElement("path",{d:`M ${first.start+4} ${first.top-28} V ${first.top-43} H ${last.end-4} V ${last.top-28}`,fill:"none",class:review.q2aii?review.q2aii==="correct"?"q3-answer-correct-stroke":"q3-answer-incorrect-stroke":"q3-entered-answer-stroke"}));}
-        if(onChange)for(let index=0;index<15;index++){const first=locations[index],last=locations[index+1];if(!first||!last||first.top!==last.top)continue;const target=ah2016Target(svg,{x:first.start,y:first.top-52,width:first.end-first.start,height:36},`Place bracket above bars ${index+1} and ${index+2}`,()=>{if(!q3BarLabelArmed)return;q3SetBarLabelToolArmed(false,svg);onChange("q2aii",`bars-${index+1}-${index+2}`);});const placedHere=answers.q2aii===`bars-${index+1}-${index+2}`;target.setAttribute("class","q3-bar-label-hit-area");target.setAttribute("tabindex",q3BarLabelArmed||placedHere?"0":"-1");target.setAttribute("aria-disabled",String(!q3BarLabelArmed&&!placedHere));if(placedHere)target.dataset.barLabelPlaced="true";bindRemovalGesture(target,()=>{if(placedHere)onChange("q2aii","");});}
+        const bracketPath = (first, last, className) => svgElement("path", {
+          d: `M ${first.start+4} ${first.top-28} V ${first.top-43} H ${last.end-4} V ${last.top-28}`,
+          stroke: "currentColor", "stroke-width": 1.5, style: "fill: none", "pointer-events": "none", class: className,
+        });
+        const selected = /^bars-(\d+)-(\d+)$/.exec(String(answers.q2aii || ""));
+        if (selected) {
+          const first = locations[Number(selected[1]) - 1], last = locations[Number(selected[2]) - 1];
+          const answerClass = review.q2aii ? (review.q2aii === "correct" ? "q3-answer-correct" : "q3-answer-incorrect") : "q3-entered-answer";
+          if (first && last && first.top === last.top) svg.append(bracketPath(first, last, answerClass));
+        }
+        if (onChange) for (let index = 0; index < locations.length - 1; index++) {
+          const first = locations[index], last = locations[index + 1];
+          if (!first || !last || first.top !== last.top) continue;
+          const value = `bars-${index+1}-${index+2}`;
+          const placedHere = answers.q2aii === value;
+          const target = ah2016Target(svg, { x: first.start, y: first.top-52, width: first.end-first.start, height: 36 },
+            `Place bracket above bars ${index+1} and ${index+2}`, () => {
+              if (!q3BarLabelArmed) return;
+              q3SetBarLabelToolArmed(false, svg);
+              onChange("q2aii", value);
+            }, () => q3BarLabelArmed ? bracketPath(first, last, "q3-bar-label-preview") : null);
+          target.setAttribute("class", "q3-bar-label-hit-area");
+          target.setAttribute("tabindex", q3BarLabelArmed || placedHere ? "0" : "-1");
+          target.setAttribute("aria-disabled", String(!q3BarLabelArmed && !placedHere));
+          if (placedHere) target.dataset.barLabelPlaced = "true";
+          bindRemovalGesture(target, () => { if (placedHere) onChange("q2aii", ""); });
+        }
         return svg;
       }
       if(requestedKey==="q2b") {
@@ -8230,7 +8255,7 @@
         const layout=data.second.layout,groups=[[0,1,2],[3,4,5],[6,7,8]],numberXs=[[null,400,620],[50,400,620],[50,405,640]];
         groups.forEach((group,system)=>{
           const top=layout.systemTops[system],starts=layout.barStarts[system],ends=layout.barEnds[system];
-          staff(top,{left:layout.staffLeft,right:layout.staffRight,key:data.second.key,keySignatureYOffset:layout.keySignatureYOffset});
+          staff(top,{left:layout.staffLeft,right:layout.staffRight,key:data.second.key,keySignatureXOffset:-10,keySignatureYOffset:layout.keySignatureYOffset});
           group.forEach((barIndex,local)=>{
             if(numberXs[system][local]!==null)q3Text(svg,String(barIndex+1),{x:numberXs[system][local],y:top-18},"q3-bar-number");
             drawBar(data.second.bars[barIndex],barIndex,top,starts[local],ends[local],{key:data.second.key,barline:false});
@@ -8238,7 +8263,7 @@
           });
           if(system<2)line(layout.staffRight,top,top+Q3_STAFF.gap*4);
         });
-        if(answers.q2ci)q3DrawTimeSignature(svg,String(answers.q2ci).startsWith("2/4")?"5/4":answers.q2ci,layout.systemTops[0],review.q2ci?review.q2ci==="correct"?"q3-answer-correct":"q3-answer-incorrect":"q3-entered-answer",0,130);
+        if(answers.q2ci)q3DrawTimeSignature(svg,String(answers.q2ci).startsWith("2/4")?"5/4":answers.q2ci,layout.systemTops[0],review.q2ci?review.q2ci==="correct"?"q3-answer-correct":"q3-answer-incorrect":"q3-entered-answer",0,182);
         const source=locations[8],bass=layout.bassStaff,box=layout.answerBox,repeatX=864;
         staff(bass.top,{left:bass.left,right:bass.right,bass:true});line(bass.barlineX,bass.top,bass.top+Q3_STAFF.gap*4);
         ah2016Box(svg,box.x,box.y,box.width,box.height,"");

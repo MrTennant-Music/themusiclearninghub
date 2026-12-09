@@ -26,7 +26,7 @@
   <script src="./shared/hub-menu.js?v=a59a33bee51c"></script>
   <script src="./keyboard-notes.js?v=00ef78b50556"></script>
   <script src="./shared/note-identification-core.js"></script>
-  <script src="./shared/classroom-activities.js?v=c03cb2f6def6"></script>
+  <script src="./shared/classroom-activities.js?v=a28c9d193f9e"></script>
   <script src="./shared/classroom-written-notes.js?v=47e4816061ad"></script>
   <script src="./shared/accidentals-selection.js"></script>
   <script src="./shared/accidentals-question-core.js?v=bd1d958940ae"></script>
@@ -38,7 +38,10 @@
   <script src="./melodic-dictation-generator.js?v=089cb07b01de"></script>
   <script src="./shared/melodic-dictation-questions.js?v=009d94100b8c"></script>
   <script src="./practice-melody-generator.js?v=f095a86a75b8"></script>
-  <script src="./shared/classroom-listening.js?v=74853682b53c"></script>
+  <script src="./rhythm-writing-core.js?v=6c8a70ec3ec0"></script>
+  <script src="./generated-runtimes/hosted-rhythm-questions.js?v=7646b915b719"></script>
+  <script src="./shared/classroom-rhythm.js?v=59a1a9ad506d"></script>
+  <script src="./shared/classroom-listening.js?v=f31da1ca9e35"></script>
   <script src="./shared/hub-audio.js?v=585bd2b033d6"></script>
   <script src="./shared/classroom-playback.js?v=8ed233d121a9"></script>
   <link rel="stylesheet" href="./music-games/dominoes.css?v=3b36e69658f3" />
@@ -56,7 +59,7 @@
   <script src="./concept-recall-core.js?v=c9b6d720e557"></script>
   <script src="./shared/music-games-collections.js?v=53e9a01093a1"></script>
   <script src="./music-games/dominoes.js?v=ca33d08bcd11"></script>
-  <script src="./shared/classroom-test-game.js?v=c3bee95297e0"></script>
+  <script src="./shared/classroom-test-game.js?v=893623c2dce1"></script>
   <script src="./bravura-symbols.js?v=20261024-learning-hub"></script>
   <script src="./bravura-worksheet-outlines.js"></script>
   <script src="./music-dictionary/literacy-notation.js"></script>
@@ -283,14 +286,15 @@ main.classroom-setup-main > .classroom-setup-preview { position:absolute; inset:
 .host-setup-fields .pilot-field { color:black; }
 .classroom-setup-content .pilot-field { box-sizing:border-box; height:50px; }
 .classroom-setup-content .keyboard-answer { font-size:20px; min-height:52px; }
-.classroom-setup-main .classroom-setup-content > section > :is(.keyboard-answer.primary,.host-setup-fields.grid,.game-type-options.single-mode) { width:240px; margin-inline:auto; }
+.classroom-setup-main .classroom-setup-content > section > :is(.host-launch-actions,.host-setup-fields.grid,.game-type-options.single-mode) { width:240px; margin-inline:auto; }
+.host-launch-actions { display:grid; gap:8px; }
 .host-setup-fields.grid, .game-type-options.single-mode > .game-type-card { padding-inline:0; }
 .game-type-options.single-mode:has(+ .host-setup-fields.grid) { margin-bottom:0; }
 .game-type-options.single-mode + .host-setup-fields.grid { border-top:1px solid #e7e5e4; padding-top:12px; }
-.classroom-setup-main .classroom-setup-content > section > .keyboard-answer.primary,
+.classroom-setup-main .classroom-setup-content .host-launch-actions > .keyboard-answer,
 .lobby-snake[data-started="false"] > .keyboard-answer.primary { font:600 .875rem/1.25rem ui-sans-serif, system-ui, sans-serif; }
 .classroom-setup-content .game-type-card .text-lg,
-.classroom-setup-main .classroom-setup-content > section > .keyboard-answer.primary { font-size:18px; }
+.classroom-setup-main .classroom-setup-content .host-launch-actions > .keyboard-answer { font-size:18px; }
 .classroom-game-main > * { position:relative; }
 .classroom-game-main > .lobby-toolbar { z-index:30; }
 .classroom-race-results-main > .classroom-game-toolbar { margin-bottom:6px; padding-bottom:8px; }
@@ -611,8 +615,11 @@ function GameTypeCard({label,selected,onClick,children}){
   <div className="game-type-card">{content}</div>;
 }
 
-function HostShareButton({disabled,onClick}){
- return <button type="button" className="keyboard-answer primary w-full" disabled={disabled} onClick={onClick}>Share</button>;
+function HostLaunchButtons({disabled,canTest,onLaunch}){
+ return <div className="host-launch-actions">
+  <button type="button" className="keyboard-answer primary w-full" disabled={disabled} onClick={()=>onLaunch(false)}>Share</button>
+  {canTest&&<button type="button" className="keyboard-answer w-full" disabled={disabled} onClick={()=>onLaunch(true)}>Test Offline</button>}
+ </div>;
 }
 
 function StreakRaceFields({targetStreak,setTargetStreak,raceMinutes,setRaceMinutes}){
@@ -627,7 +634,7 @@ function StreakRaceFields({targetStreak,setTargetStreak,raceMinutes,setRaceMinut
  </>;
 }
 
-function LiteracyRaceSetup({activity,busy,onStart,showMode=true}){
+function LiteracyRaceSetup({activity,busy,canTest,onStart,showMode=true}){
  const grids=window.MLH.classroomActivities.isRhythmTimeTrialActivity(activity);
  const [targetStreak,setTargetStreak]=useState(grids?3:10),[raceMinutes,setRaceMinutes]=useState(0);
  return <>
@@ -637,11 +644,11 @@ function LiteracyRaceSetup({activity,busy,onStart,showMode=true}){
   <div className="host-setup-fields grid gap-3 mb-4">
    <StreakRaceFields {...{targetStreak,setTargetStreak,raceMinutes,setRaceMinutes}}/>
   </div>
-  <HostShareButton disabled={busy} onClick={()=>onStart({activity,gameType:'race',nativeStreak:true,targetStreak,raceMinutes})}/>
+  <HostLaunchButtons disabled={busy} canTest={canTest} onLaunch={offlineTest=>onStart({activity,gameType:'race',nativeStreak:true,targetStreak,raceMinutes},null,offlineTest)}/>
  </>;
 }
 
-function AccidentalsHostSetup({setup,busy,onStart}){
+function AccidentalsHostSetup({setup,busy,canTest,onStart}){
  const [mode,setMode]=useState('quiz');
  const [selectedCount,setCount]=useState(null),[questionTime,setQuestionTime]=useState(20);
  const [targetStreak,setTargetStreak]=useState(10),[raceMinutes,setRaceMinutes]=useState(0);
@@ -665,9 +672,9 @@ function AccidentalsHostSetup({setup,busy,onStart}){
     </select></label>
    </>:<StreakRaceFields {...{targetStreak,setTargetStreak,raceMinutes,setRaceMinutes}}/>}
   </div>
-  <HostShareButton disabled={busy||(quiz&&!count)} onClick={()=>onStart({
+  <HostLaunchButtons disabled={busy||(quiz&&!count)} canTest={canTest} onLaunch={offlineTest=>onStart({
    activity,level,gameType:mode,...(quiz?{count,questionTime}:{nativeStreak:true,targetStreak,raceMinutes}),
-  })}/>
+  },null,offlineTest)}/>
  </>;
 }
 
@@ -729,7 +736,7 @@ function HostedAccidentalsQuestion({game,canAnswer,onPlacement,onChoice,question
  </div>;
 }
 
-function HostedQuizSetup({activity,listeningActivity,writtenSetup,busy,onStart,showMode=true}){
+function HostedQuizSetup({activity,listeningActivity,writtenSetup,busy,canTest,onStart,showMode=true}){
  const [bank,setBank]=useState(null),[error,setError]=useState(''),[retry,setRetry]=useState(0);
  const [selectedCount,setSelectedCount]=useState(null),[questionTime,setQuestionTime]=useState(20);
  useEffect(()=>{
@@ -763,12 +770,12 @@ function HostedQuizSetup({activity,listeningActivity,writtenSetup,busy,onStart,s
      {[5,10,15,20,30,45,60,90,120].map(seconds=><option key={seconds} value={seconds}>{seconds} seconds</option>)}
     </select></label>
    </div>}
-  <HostShareButton disabled={busy||!count}
-   onClick={()=>onStart({activity,gameType:'quiz',count,questionTime},bank.material)}/>
+  <HostLaunchButtons disabled={busy||!count} canTest={canTest}
+   onLaunch={offlineTest=>onStart({activity,gameType:'quiz',count,questionTime},bank.material,offlineTest)}/>
  </>;
 }
 
-function LiteracyModeSetup({activity,listeningActivity,writtenSetup,busy,onStart}){
+function LiteracyModeSetup({activity,listeningActivity,writtenSetup,busy,canTest,onStart}){
  const [mode,setMode]=useState('race');
  return <>
   <div className="game-type-options" role="group" aria-label="Game type">
@@ -776,8 +783,8 @@ function LiteracyModeSetup({activity,listeningActivity,writtenSetup,busy,onStart
    <GameTypeCard label="Race" selected={mode==='race'} onClick={()=>setMode('race')}>Be first to reach the correct-answer streak.</GameTypeCard>
   </div>
   {mode==='quiz'
-   ?<HostedQuizSetup {...{activity,listeningActivity,writtenSetup,busy}} showMode={false} onStart={(setup,material)=>onStart({...setup,literacyQuiz:true},material)}/>
-   :<LiteracyRaceSetup {...{activity,busy,onStart}} showMode={false}/>}
+   ?<HostedQuizSetup {...{activity,listeningActivity,writtenSetup,busy,canTest}} showMode={false} onStart={(setup,material,offlineTest)=>onStart({...setup,literacyQuiz:true},material,offlineTest)}/>
+   :<LiteracyRaceSetup {...{activity,busy,canTest,onStart}} showMode={false}/>}
  </>;
 }
 
@@ -1135,6 +1142,39 @@ function recallPracticeUrl(src,deadline){
  return url.pathname+url.search+url.hash;
 }
 
+function HostedRhythmicDictation({rhythm, game, canPlay, canAnswer, onPlaybackComplete, onAnswer}){
+ const frame=useRef(null);
+ const [height,setHeight]=useState(300);
+ let response=null;
+ if(game.phase==='review'&&game.submitted){
+  try{response=typeof game.myAnswer==='string'?JSON.parse(game.myAnswer):game.myAnswer;}catch{}
+ }
+ const state=JSON.stringify({
+  rhythm,host:game.host,phase:game.phase,submitted:game.submitted,correct:game.correct,response,canPlay,canAnswer,
+ });
+ const latest=useRef(null);
+ latest.current={state,onPlaybackComplete,onAnswer,canAnswer,listening:game.host&&game.phase==='listening'};
+ function sendState(){
+  frame.current?.contentWindow?.postMessage({type:'mlh:hosted-rhythm-state',state:JSON.parse(latest.current.state)},location.origin);
+ }
+ useEffect(()=>{
+  function receive(event){
+   if(event.source!==frame.current?.contentWindow||event.origin!==location.origin||event.data?.type!=='mlh:hosted-rhythm')return;
+   const {event:kind,value}=event.data;
+   const current=latest.current;
+   if(kind==='ready')sendState();
+   if(kind==='height'&&Number.isInteger(value)&&value>0&&value<=2000)setHeight(value);
+   if(kind==='playback-complete'&&current.listening)current.onPlaybackComplete();
+   if(kind==='answer'&&current.canAnswer)current.onAnswer(value);
+  }
+  window.addEventListener('message',receive);
+  return ()=>window.removeEventListener('message',receive);
+ },[]);
+ useEffect(sendState,[state]);
+ return <iframe ref={frame} src="./rhythmicdictation.html?hostedRhythm=1" title="Rhythmic Dictation question"
+  onLoad={sendState} className="block w-full border-0" style={{height}}/>;
+}
+
 function PracticeFrame({frameRef,src,title,timeTrial,scrollPractice=false,expired,gameHeading,returnHref,onHeaderReady,showWorksheet}){
  const observer=useRef(null);
  const structureObserver=useRef(null);
@@ -1306,8 +1346,9 @@ function Classroom(){
  const localPage=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
  const canTestOffline=hosting&&localPage;
  const offlinePreview=!hosting&&localPage&&pageParams.get('offlinePreview')==='1';
- const [offline,setOffline]=useState(()=>canTestOffline&&(!pageParams.has('room')&&pageParams.get('offline')!=='0'));
- const [restoredOffline]=useState(()=>offline?loadOfflineRoom(pageParams.get('testRoom'),configuration?.activity):null);
+ const [restoredOffline]=useState(()=>canTestOffline&&!pageParams.has('room')&&pageParams.get('offline')!=='0'
+  ?loadOfflineRoom(pageParams.get('testRoom'),configuration?.activity):null);
+ const [offline,setOffline]=useState(Boolean(restoredOffline));
  const [previewBlocked,setPreviewBlocked]=useState(Boolean(restoredOffline));
  const offlineGame=useRef(null),previewTab=useRef(null),previewWindowName=useRef(restoredOffline?pageParams.get('testRoom'):null);
  const offlineSettings=useRef(restoredOffline?.settings),previewJoined=useRef(restoredOffline?.previewJoined===true);
@@ -1338,19 +1379,6 @@ function Classroom(){
    window.focus();
   }
   setPreviewBlocked(!previewTab.current);
- }
- function changeOffline(checked){
-  const url=new URL(location.href);
-  if(checked){
-   url.searchParams.set('offline','1');
-  }else{
-   url.searchParams.set('offline','0');
-   previewTab.current?.close();
-   previewTab.current=null;
-   setPreviewBlocked(false);
-  }
-  history.replaceState(null,'',url);
-  setOffline(checked);
  }
  const [game,setGame]=useState(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[connected,setConnected]=useState(true);
  const [serviceUnavailable,setServiceUnavailable]=useState(false);
@@ -1512,10 +1540,11 @@ function Classroom(){
   setConnected(true);setError('');failures.current=0;
  }
 
- async function act(action,extra,material){
+ async function act(action,extra,material,offlineTest=false){
   if(actionPending.current)return;actionPending.current=true;setBusy(true);setError('');
+  const startOffline=action==='create'&&offlineTest&&canTestOffline;
   if((action==='start'||action==='replay')&&isWinnerRace(latestGame.current))window.MLH.prepareFeedbackSound?.();
-  if(action==='create'&&offline)openPupilPreview(true);
+  if(startOffline)openPupilPreview(true);
   if(pendingRead.current)await pendingRead.current.catch(()=>{});
   inFlight.current=true;
   try{
@@ -1530,7 +1559,7 @@ function Classroom(){
     }
     identity=joinIdentity.current;
    }
-   if(action==='create'&&offline){
+   if(startOffline){
     offlineSettings.current=extra;
     offlineGame.current=window.MLHClassroomTestGame.create(extra,testParticipants,()=>previewJoined.current,material);
    }
@@ -1550,7 +1579,8 @@ function Classroom(){
     session.current={pin:result.pin,token:result.token};
     if(!offlineGame.current)saveHostSession(session.current);
     else {
-     const url=new URL(location.href);url.searchParams.set('testRoom',previewWindowName.current);history.replaceState(null,'',url);
+     setOffline(true);
+     const url=new URL(location.href);url.searchParams.delete('offline');url.searchParams.set('testRoom',previewWindowName.current);history.replaceState(null,'',url);
     }
    }
    if(action==='join'){
@@ -1559,6 +1589,14 @@ function Classroom(){
    }
    update(result);
   }catch(e){
+   if(startOffline){
+    offlineGame.current=null;
+    offlineSettings.current=null;
+    previewTab.current?.close();
+    previewTab.current=null;
+    previewJoined.current=false;
+    setPreviewBlocked(false);
+   }
    if(action==='read')readFailure(e);
    else if(e.serviceUnavailable)setServiceUnavailable(true);
    else if(action==='join'&&previousPupilActivity?.activity&&e.terminal&&e.message==='Game not found or expired.')endPupilSession(previousPupilActivity.activity);
@@ -1612,9 +1650,10 @@ function Classroom(){
  const participantCount=game?.players.length||0;
  const answeredCount=game?.players.filter(player=>player.answered).length||0;
  const nameDensity=Math.min(1,Math.max(0,(participantCount-5)/15));
- const nameStyle={'--name-font':`${Math.min(16-4*nameDensity,14)}px`,'--long-name-font':`${Math.min(15-4*nameDensity,12)}px`};
+ const nameStyle={'--name-font':`${Math.min(18-4*nameDensity,16)}px`,'--long-name-font':`${Math.min(17-4*nameDensity,14)}px`};
  const question=game?.question;
  const conceptQuestion=question?.type==='concept-quiz';
+ const nativeRhythm=question?.score?.rhythm;
  const nativeDictation=question?.type==='melodic-dictation';
  const scorePlacement=question?.type==='accidental-placement';
  const accidentalsQuestion=scorePlacement||(question?.score?.questionType==='multiple-choice'&&question.score.bars&&!question.score.listening);
@@ -1684,7 +1723,6 @@ function Classroom(){
  const millionaireSetup=sharedActivities.isMillionaireActivity(configuration?.activity);
  const escapeRoomSetup=sharedActivities.isEscapeRoomActivity(configuration?.activity);
  const sharedFinished=sharedGame&&game?.players.length>0&&game.players.every(player=>player.finished);
- const offlineToggle=canTestOffline&&<div className="text-center mt-3"><label className="inline-flex items-center gap-2" style={{fontSize:14,lineHeight:1.5}}><input type="checkbox" checked={offline} onChange={event=>changeOffline(event.target.checked)}/>Offline test mode</label></div>;
  const sharedFrame=useRef(null),pupilNameCard=useRef(null);
  const wordPuzzleRace=isWordPuzzleRace(game);
  const millionaireRace=isMillionaireRace(game);
@@ -1717,10 +1755,9 @@ function Classroom(){
     finishPending.current={correct,millionaireAttempt};
     act('read');
    }else if(escapeRoomRace&&event.data?.type==='mlh:classroom-escape-progress'){
-    const {correct,solved}=event.data;
+    const {correct}=event.data;
     if(!Number.isInteger(correct)||correct<0||correct>6)return;
-    const pending=finishPending.current;
-    finishPending.current={correct:Math.max(correct,pending?.correct??0),solved:solved===false||pending?.solved===false?false:undefined};
+    finishPending.current={correct:Math.max(correct,finishPending.current?.correct??0)};
     act('read');
    }else if(game.nativeStreak){
     if(event.data?.type!=='mlh:classroom-streak')return;
@@ -1736,8 +1773,8 @@ function Classroom(){
    }else if(event.data?.type==='mlh:classroom-finished'){
     if(activityRace){
      if(game.targetCorrect&&!Number.isInteger(event.data.correct))return;
-     if(!game.targetCorrect&&typeof event.data.solved!=='boolean')return;
-     finishPending.current=game.targetCorrect?{correct:Math.max(event.data.correct,finishPending.current?.correct??0)}:{solved:event.data.solved};
+     if(!game.targetCorrect&&event.data.solved!==true)return;
+     finishPending.current=game.targetCorrect?{correct:Math.max(event.data.correct,finishPending.current?.correct??0)}:{solved:true};
     }else finishPending.current=true;
     act('read');
    }
@@ -1866,7 +1903,7 @@ function Classroom(){
      {game.host&&conceptQuestion&&listening&&excerptFailed&&<button type="button" className="keyboard-answer" disabled={busy||!connected} onClick={()=>act('skip-excerpt',{index:game.index})}>Skip Question</button>}
      {game.host&&!sharedGame&&!racing&&(live||game.phase==='review')&&<button type="button" className="keyboard-answer primary" disabled={busy||!connected} onClick={()=>act(live?'reveal':'next')}>{live?'Reveal Answers':game.index+1===game.total?'Finish Game':'Next Question'}</button>}
      {game.host&&!waitingLobby&&<>
-      <button type="button" className="keyboard-answer" disabled={busy||!connected} onClick={()=>act('replay')}>Play Again</button>
+      {(game.phase==='finished'||(game.gameType==='shared'&&sharedFinished))&&<button type="button" className="keyboard-answer" disabled={busy||!connected} onClick={()=>act('replay')}>Play Again</button>}
       <button type="button" className="keyboard-answer primary" disabled={busy||!connected} onClick={requestExit}>End</button>
      </>}
     </div>
@@ -1891,9 +1928,9 @@ function Classroom(){
      {collection.loading?<p role="status">Loading activity…</p>:collection.error?<p role="alert">{collection.error}</p>:
      literacyModeChoice?<LiteracyModeSetup key={configuration.activity} activity={configuration.activity}
       listeningActivity={literacyListeningOptions?configuration.activity:null} writtenSetup={literacyListeningOptions?null:writtenQuizSetup}
-      busy={busy} onStart={(setup,material)=>act('create',{...configuration,...setup},material)}/>:
-     (conceptQuizSetup||listeningSetup)?<HostedQuizSetup activity={configuration.activity} listeningActivity={listeningSetup} busy={busy} onStart={(setup,material)=>act('create',{...configuration,...setup,...(literacyMode==='quiz'?{literacyQuiz:true}:{})},material)}/>:<>
-     {accidentalSetup?<AccidentalsHostSetup setup={accidentalSetup} busy={busy} onStart={setup=>act('create',{...configuration,...setup})}/>:literacyMode==='race'?<LiteracyRaceSetup activity={configuration.activity} busy={busy} onStart={setup=>act('create',{...configuration,...setup})}/>:<>
+      busy={busy} canTest={canTestOffline} onStart={(setup,material,offlineTest)=>act('create',{...configuration,...setup},material,offlineTest)}/>:
+     (conceptQuizSetup||listeningSetup)?<HostedQuizSetup activity={configuration.activity} listeningActivity={listeningSetup} busy={busy} canTest={canTestOffline} onStart={(setup,material,offlineTest)=>act('create',{...configuration,...setup,...(literacyMode==='quiz'?{literacyQuiz:true}:{})},material,offlineTest)}/>:<>
+     {accidentalSetup?<AccidentalsHostSetup setup={accidentalSetup} busy={busy} canTest={canTestOffline} onStart={(setup,material,offlineTest)=>act('create',{...configuration,...setup},material,offlineTest)}/>:literacyMode==='race'?<LiteracyRaceSetup activity={configuration.activity} busy={busy} canTest={canTestOffline} onStart={(setup,material,offlineTest)=>act('create',{...configuration,...setup},material,offlineTest)}/>:<>
      <div className="game-type-options single-mode" role="group" aria-label="Game type">
       <GameTypeCard label={nativePracticeSetup?'Individual Practice':'Race'}>
        {nativePracticeSetup?'Pupils use the original activity and work at their own pace.':recallSetup
@@ -1913,13 +1950,12 @@ function Classroom(){
       {Array.from({length:10},(_,i)=>i+1).map(n=><option key={n} value={n}>{n} {n===1?'minute':'minutes'}</option>)}
      </select></label>
      </div>}
-     <HostShareButton disabled={busy||!configuration} onClick={()=>{
+     <HostLaunchButtons disabled={busy||!configuration} canTest={canTestOffline} onLaunch={offlineTest=>{
       const mode=nativePracticeSetup?{gameType:'shared'}:{gameType:'activity-race',...(recallSetup?{recallMinutes:Number(recallMinutes)}:{}),...(retryRaceSetup?{retryRaceMinutes:Number(retryRaceMinutes)}:{})};
-      act('create',{...configuration,...mode,...(millionaireSetup?{randomiseQuestions}:{})},collection);
+      act('create',{...configuration,...mode,...(millionaireSetup?{randomiseQuestions}:{})},collection,offlineTest);
      }}/>
      </>}
      </>}
-     {offlineToggle}
      {!configuration&&<p className="mt-3">Return to Individual Practice, customise your settings and click Host.</p>}
     </section>:!error&&!serviceUnavailable&&<p role="status" className="py-6 text-center">
      {offlinePreview?'Waiting for the host to open the game…':'Joining game…'}
@@ -1960,6 +1996,12 @@ function Classroom(){
       quiz={question.score.quiz} game={game}
       canAnswer={!game.host&&!busy&&live&&!game.submitted&&connected&&seconds>0}
       onAnswer={response=>act('answer',{response,index:game.index})}/>:
+     nativeRhythm?
+     <HostedRhythmicDictation key={`${game.pin}:${game.replayRound}:${game.index}:${nativeRhythm.id}`}
+      rhythm={nativeRhythm} game={game} canPlay={game.host&&(listening||live||review)&&!busy&&connected}
+      canAnswer={!game.host&&!busy&&live&&!game.submitted&&connected&&seconds>0}
+      onPlaybackComplete={()=>act('audio-ended',{index:game.index})}
+      onAnswer={notes=>act('answer',{notes,index:game.index})}/>:
      nativeDictation?
      <window.MLH.HostedMelodicDictation key={`${game.pin}:${game.replayRound}:${game.index}:${question.score.melody.id}`}
        melody={question.score.melody} phase={game.phase} host={game.host}
@@ -2008,4 +2050,4 @@ if(entryParams.get('mode')==='host'||/^\d{6}$/.test(entryParams.get('pin')||'')|
  location.replace(new URL('./index.html',location.href).href);
 }
 
-</script><script src="./generated-runtimes/keyboardnoteidentificationclassroom-1.js?v=27b60be05382"></script><script src="./footer.js?v=198354610b84"></script></body></html>
+</script><script src="./generated-runtimes/keyboardnoteidentificationclassroom-1.js?v=83057755e43d"></script><script src="./footer.js?v=198354610b84"></script></body></html>

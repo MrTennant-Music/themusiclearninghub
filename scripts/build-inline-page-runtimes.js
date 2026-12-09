@@ -82,4 +82,5 @@ if (migrate) {
   }
 }
 for (const htmlPath of pages) compilePage(htmlPath);
+require("./build-hosted-rhythm-questions.js")(root);
 console.log(`Built local JSX runtimes for ${pages.filter(file => fs.readFileSync(file, "utf8").includes("text/x-mlh-jsx-source")).length} pages.`);
