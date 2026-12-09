@@ -49647,8 +49647,8 @@
           "path": "music-dictionary/music-concepts-data.js",
           "locator": "/concepts/290/definition",
           "line": 4327,
-          "sourceSha256": "b95ba92f00564bbfc9fbce63ad63cf26af7c5cc3bae693eb4b88b51ff277bd8d",
-          "supportingText": "The principal musical theme on which a work or section is based. The term is used especially for the main theme of a fugue and for the first and second subjects in sonata form.",
+          "sourceSha256": "5b69b860d1ad702f5496fbeef4786efeaa31d0652d4d69dc3e1399ae56a4e0e2",
+          "supportingText": "The subject is the main theme of a fugue. It is first stated by one voice, usually alone in the tonic key. The next voice introduces the answer, usually in the dominant key. The subject returns in later entries.",
           "verification": "Checked against current local Dictionary extended definition and listening cues. No recording audition or comprehensive independent musicological verification claimed."
         },
         {
@@ -49684,7 +49684,7 @@
         "listeningRelevance": "Reviewed against the definition and Listen For cues: audible musical features or directly supporting recognition knowledge.",
         "classroomWording": "2026-11-12"
       },
-      "contentSha256": "0a6f6419bf1b672aa0975f90e636a75b378e756bb138c001b05423317af09040"
+      "contentSha256": "721a0b6f548688827899665d3dbd2f629b2b5e5915f753b20d1290504b706069"
     },
     {
       "id": "CQ-AH-MC0296-F03",
@@ -49725,8 +49725,8 @@
           "path": "music-dictionary/music-concepts-data.js",
           "locator": "/concepts/290/definition",
           "line": 4327,
-          "sourceSha256": "b95ba92f00564bbfc9fbce63ad63cf26af7c5cc3bae693eb4b88b51ff277bd8d",
-          "supportingText": "The principal musical theme on which a work or section is based. The term is used especially for the main theme of a fugue and for the first and second subjects in sonata form.",
+          "sourceSha256": "5b69b860d1ad702f5496fbeef4786efeaa31d0652d4d69dc3e1399ae56a4e0e2",
+          "supportingText": "The subject is the main theme of a fugue. It is first stated by one voice, usually alone in the tonic key. The next voice introduces the answer, usually in the dominant key. The subject returns in later entries.",
           "verification": "Checked against current local Dictionary extended definition and listening cues. No recording audition or comprehensive independent musicological verification claimed."
         }
       ],
@@ -49744,7 +49744,7 @@
         "distractors": "not applicable to typed question",
         "teacherReview": "pending"
       },
-      "contentSha256": "c02bc70cf39c11c2addeba4f8c5165d29dd2cfa5b7c464bc4f64e63c1fd756ac"
+      "contentSha256": "f386846c8c31a50c9610d83bee598e7013732a49f3511845217617d91ab67a4e"
     },
     {
       "id": "CQ-AH-000028",
@@ -84312,7 +84312,7 @@
     {
       "id": "CQ-AH-000023",
       "from": "3089ec9158ab0c2bbad12e12469092eab4907e011696a0beabd501d73ef8126c",
-      "to": "0a6f6419bf1b672aa0975f90e636a75b378e756bb138c001b05423317af09040",
+      "to": "721a0b6f548688827899665d3dbd2f629b2b5e5915f753b20d1290504b706069",
       "previous": {
         "prompt": "In a fugue, what is the main theme introduced and developed called? Tick ONE box.",
         "feedback": "The subject is the principal theme on which the fugue is built.",
@@ -106200,7 +106200,7 @@
     {
       "id": "CQ-AH-000023",
       "from": "819108e3b1335d2644499c58763018b27fa699291fa490a83cb5cfe989ccaa1a",
-      "to": "0a6f6419bf1b672aa0975f90e636a75b378e756bb138c001b05423317af09040",
+      "to": "721a0b6f548688827899665d3dbd2f629b2b5e5915f753b20d1290504b706069",
       "sourceMetadataOnly": true,
       "previous": {
         "evidence": [
@@ -106235,7 +106235,7 @@
     {
       "id": "CQ-AH-MC0296-F03",
       "from": "8df220e558b222938634c013a3b66e51c041129cb87ae05057681348b94791d5",
-      "to": "c02bc70cf39c11c2addeba4f8c5165d29dd2cfa5b7c464bc4f64e63c1fd756ac",
+      "to": "f386846c8c31a50c9610d83bee598e7013732a49f3511845217617d91ab67a4e",
       "sourceMetadataOnly": true,
       "previous": {
         "evidence": [
@@ -125630,7 +125630,7 @@
     {
       "id": "CQ-AH-000023",
       "from": "4290345f2c51fa8ad4d41d0e5f9cfcd63bb12a1db2e2de78bb76b404b45aac92",
-      "to": "0a6f6419bf1b672aa0975f90e636a75b378e756bb138c001b05423317af09040",
+      "to": "721a0b6f548688827899665d3dbd2f629b2b5e5915f753b20d1290504b706069",
       "sourceMetadataOnly": true,
       "previous": {
         "evidence": [
@@ -125665,7 +125665,7 @@
     {
       "id": "CQ-AH-MC0296-F03",
       "from": "2bdeaffef36614bf5d3b441f5d3ca41fb12524ecb0b727c015a6226a66e38207",
-      "to": "c02bc70cf39c11c2addeba4f8c5165d29dd2cfa5b7c464bc4f64e63c1fd756ac",
+      "to": "f386846c8c31a50c9610d83bee598e7013732a49f3511845217617d91ab67a4e",
       "sourceMetadataOnly": true,
       "previous": {
         "evidence": [
@@ -152212,7 +152212,7 @@
     {
       "id": "CQ-AH-000023",
       "from": "3c463aa7dbb1454318d5ad2b4eed958afe8fc4ee4953cd770dcd818fd34fbccd",
-      "to": "0a6f6419bf1b672aa0975f90e636a75b378e756bb138c001b05423317af09040",
+      "to": "721a0b6f548688827899665d3dbd2f629b2b5e5915f753b20d1290504b706069",
       "sourceMetadataOnly": true,
       "teacherAuthorizedCorrection": true,
       "previousFieldHashes": {
@@ -152223,7 +152223,7 @@
     {
       "id": "CQ-AH-MC0296-F03",
       "from": "ac073f0beb7a170b4bff54a8f0faba296b4a3034a10af37c2e72fba41512b16c",
-      "to": "c02bc70cf39c11c2addeba4f8c5165d29dd2cfa5b7c464bc4f64e63c1fd756ac",
+      "to": "f386846c8c31a50c9610d83bee598e7013732a49f3511845217617d91ab67a4e",
       "sourceMetadataOnly": true,
       "teacherAuthorizedCorrection": true,
       "previousFieldHashes": {
@@ -159323,7 +159323,7 @@
     {
       "id": "CQ-AH-000023",
       "from": "4cd147bbded34bd2e10d57c8ec9d139e0539fb28c08ed5f2a49fd4e2b9ab4f12",
-      "to": "0a6f6419bf1b672aa0975f90e636a75b378e756bb138c001b05423317af09040",
+      "to": "721a0b6f548688827899665d3dbd2f629b2b5e5915f753b20d1290504b706069",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -159333,7 +159333,7 @@
     {
       "id": "CQ-AH-MC0296-F03",
       "from": "be3024be73fe3af9b7adfb454ea48ae694b06dec5620318058154f6f89775f2d",
-      "to": "c02bc70cf39c11c2addeba4f8c5165d29dd2cfa5b7c464bc4f64e63c1fd756ac",
+      "to": "f386846c8c31a50c9610d83bee598e7013732a49f3511845217617d91ab67a4e",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -166410,7 +166410,7 @@
     {
       "id": "CQ-AH-000023",
       "from": "f53a528169df1aab53afbd702d49e431e264942249ed64aeefccadcf194f9baf",
-      "to": "0a6f6419bf1b672aa0975f90e636a75b378e756bb138c001b05423317af09040",
+      "to": "721a0b6f548688827899665d3dbd2f629b2b5e5915f753b20d1290504b706069",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -166420,7 +166420,7 @@
     {
       "id": "CQ-AH-MC0296-F03",
       "from": "fe6705f915947b356599563d8b3272789fd74b0089e1c5b9fbe88c77628a0a87",
-      "to": "c02bc70cf39c11c2addeba4f8c5165d29dd2cfa5b7c464bc4f64e63c1fd756ac",
+      "to": "f386846c8c31a50c9610d83bee598e7013732a49f3511845217617d91ab67a4e",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -179619,7 +179619,7 @@
     {
       "id": "CQ-AH-000023",
       "from": "5a01ac58e735099fe1edece68e2a5cf024c4906b6620d0b0fc14faaac770813c",
-      "to": "0a6f6419bf1b672aa0975f90e636a75b378e756bb138c001b05423317af09040",
+      "to": "721a0b6f548688827899665d3dbd2f629b2b5e5915f753b20d1290504b706069",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -179629,7 +179629,7 @@
     {
       "id": "CQ-AH-MC0296-F03",
       "from": "9a1d5f436260cd0a41eb4179a7aa15839d2c5cf7b81c6333990d3a92c3bd0afc",
-      "to": "c02bc70cf39c11c2addeba4f8c5165d29dd2cfa5b7c464bc4f64e63c1fd756ac",
+      "to": "f386846c8c31a50c9610d83bee598e7013732a49f3511845217617d91ab67a4e",
       "sourceMetadataOnly": true,
       "previous": {},
       "previousFieldHashes": {
@@ -179834,6 +179834,26 @@
       "previous": {},
       "previousFieldHashes": {
         "evidence": "edc6378466c59863080097cd92d6c09fa106db4a1e966ef928bf60c3ea700e5d"
+      }
+    },
+    {
+      "id": "CQ-AH-000023",
+      "from": "0a6f6419bf1b672aa0975f90e636a75b378e756bb138c001b05423317af09040",
+      "to": "721a0b6f548688827899665d3dbd2f629b2b5e5915f753b20d1290504b706069",
+      "sourceMetadataOnly": true,
+      "previous": {},
+      "previousFieldHashes": {
+        "evidence": "51eeebf3856175208488446ca50cdf2fb5ec30c768a3426bc07bac98c2a635c2"
+      }
+    },
+    {
+      "id": "CQ-AH-MC0296-F03",
+      "from": "c02bc70cf39c11c2addeba4f8c5165d29dd2cfa5b7c464bc4f64e63c1fd756ac",
+      "to": "f386846c8c31a50c9610d83bee598e7013732a49f3511845217617d91ab67a4e",
+      "sourceMetadataOnly": true,
+      "previous": {},
+      "previousFieldHashes": {
+        "evidence": "25725ac93628913c72fd8e1dd59485925b224fea2b82821c94a5d204d853fadf"
       }
     }
   ],

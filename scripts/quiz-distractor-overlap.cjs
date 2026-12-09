@@ -7,6 +7,7 @@ const D=require('../music-dictionary/music-concepts-data.js');
 const normal=text=>String(text).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const names=c=>[c.name,...c.aliases];
 const byId=new Map([...D.concepts,...(D.legacyConcepts||[])].map(c=>[c.id,c]));
+const periodIds=new Set(['MC-0274','MC-0070','MC-0148','MC-0077']);
 const pairs=new Set(),pair=(a,b)=>[a,b].sort().join('|');
 function link(a,others){for(const b of others)pairs.add(pair(a,b));}
 function group(ids){for(const a of ids)link(a,ids);}
@@ -62,10 +63,10 @@ for(const a of D.concepts)for(const b of D.concepts){
  if(names(a).some(n=>names(b).some(m=>normal(n)===normal(m)))||names(b).some(n=>normal(n).length>=5&&contains(a.definition,n)))link(a.id,[b.id]);
 }
 function overlaps(a,b){return a===b||pairs.has(pair(a,b));}
-function recordingConcepts(entry,entries=[]){
+function recordingConcepts(entry,entries=[],includeTitleConcept=()=>true){
  const ids=new Set([entry.conceptId]);
  const related=[entry,...entries.filter(e=>e.sha256===entry.sha256)];
- for(const e of related)for(const c of D.concepts)if(names(c).some(n=>(e.taggedConcepts||[]).some(t=>normal(n)===normal(t))||normal(n).length>=5&&contains(e.recording,n)))ids.add(c.id);
+ for(const e of related)for(const c of D.concepts)if(names(c).some(n=>(e.taggedConcepts||[]).some(t=>normal(n)===normal(t))||includeTitleConcept(c.id)&&normal(n).length>=5&&contains(e.recording,n)))ids.add(c.id);
  return ids;
 }
 function allowedDistractor(target,candidate,known=new Set([target])){return ![...known,target].some(id=>overlaps(id,candidate));}
@@ -73,7 +74,8 @@ function audioOverlapErrors(q,entries){
  if(!q.options)return [];
  const entry=entries.find(e=>e.conceptId===q.conceptId&&e.path===decodeURIComponent(q.media.src).replace(/^\.\//,''));
  if(!entry)return [q.id+': missing audio-selection entry'];
- const known=recordingConcepts(entry,entries);
+ // A title's form, key or instrumentation cannot establish its historical period.
+ const known=recordingConcepts(entry,entries,periodIds.has(q.conceptId)?id=>periodIds.has(id):undefined);
  return q.options.filter(o=>!q.answer.correctOptionIds.includes(o.id)).flatMap(o=>{
   const c=byId.get(o.conceptId),target=byId.get(q.conceptId);
   if(!c||!target)return [q.id+': unknown option concept'];

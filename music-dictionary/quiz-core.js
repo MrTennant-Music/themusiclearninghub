@@ -130,6 +130,11 @@ async function applyReviews(bank,records){
     if(matchesPrevious)item.question[field]=copy(base[field]);
     else if(stable(item.question[field])!==stable(base[field]))throw new Error('Question source metadata changed: '+item.id);
    }
+   for(const change of revision.orderRecordingLabels||[]){
+    const saved=item.question.options?.find(option=>option.id===change.id)?.media;
+    const current=base.options?.find(option=>option.id===change.id)?.media;
+    if(saved&&current&&saved.sha256===current.sha256&&saved.recording===change.from)saved.recording=current.recording;
+   }
    if(revision.acceptedVariantAdditions&&item.question.answer?.acceptedVariants&&
       (!revision.acceptedVariantPrompt||item.question.prompt===revision.acceptedVariantPrompt)){
     for(const value of revision.acceptedVariantAdditions)if(!item.question.answer.acceptedVariants.includes(value))item.question.answer.acceptedVariants.push(value);
