@@ -1,8 +1,6 @@
 const fs = require('node:fs/promises');
-const os = require('node:os');
 const path = require('node:path');
 
-const library = path.join(os.homedir(), 'Library/CloudStorage/OneDrive-GlowScotland/Other/Audio Concept Library');
 const numberedTitle = /^Unnamed (\d+)$/;
 
 function getRenumbering(concept) {
@@ -36,25 +34,24 @@ async function missing(file) {
 async function saveNumbering(projectRoot, catalogue, concepts, removed) {
   const cataloguePath = path.join(projectRoot, 'audio-concept-library-data.json');
   const undo = [];
-  const previews = path.join(projectRoot, '.audio-library-preview');
+  const library = path.resolve(projectRoot, 'audio', 'concept-library', 'excerpts');
   async function moveToArchive(group, oldName, destination) {
-    const source = path.join(library, group, oldName);
-    const oldLink = path.join(previews, group, oldName);
-    if (!(await fs.lstat(oldLink)).isSymbolicLink() || await fs.realpath(oldLink) !== await fs.realpath(source)) {
-      throw Error('The audio preview does not match the OneDrive file for ' + oldName);
+    const source = path.resolve(library, group, oldName);
+    if (path.basename(oldName) !== oldName || !source.startsWith(library + path.sep) ||
+        !(await fs.lstat(source)).isFile() ||
+        !(await fs.realpath(source)).startsWith(await fs.realpath(library) + path.sep)) {
+      throw Error('The excerpt must be an audio file inside the Hub library.');
     }
     if (!await missing(destination)) {
       throw Error('The archive filename is already in use: ' + path.basename(destination));
     }
     await fs.rename(source, destination);
     undo.push(() => fs.rename(destination, source));
-    await fs.unlink(oldLink);
-    undo.push(() => fs.symlink(source, oldLink));
   }
   const temporaryCatalogue = cataloguePath + '.numbering.tmp';
   try {
     if (removed) {
-      const archive = library + ' Removed Excerpts';
+      const archive = path.join(projectRoot, '.audio-library-archive', 'removed-excerpts');
       await fs.mkdir(archive, { recursive: true });
       const folder = await fs.mkdtemp(path.join(archive, 'excerpt-'));
       undo.push(() => fs.rmdir(folder));

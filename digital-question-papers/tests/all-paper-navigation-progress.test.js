@@ -46,3 +46,21 @@ for(const entry of Object.values(registry))test(entry.id+': navigation, draft re
   assert.equal(feedback.attempt.currentQuestion,first);
   [engine,refreshed,resumed,editedResume,feedback].forEach(e=>e.destroy());
 });
+
+test('older paper links retain the requested level, paper and question',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+ const redirect=html.match(/<script id="paper-redirect">([\s\S]+?)<\/script>/)[1];
+ const base='https://example.test/hub/digital-question-papers/';
+ for (const [input,expected] of [
+  ['','?paper=national5-2014'],
+  ['index.html?level=AH','?level=AH'],
+  ['?paper=higher-2022&question=q3#part-a','?paper=higher-2022&question=q3#part-a'],
+  ['index.html?question=q2','?question=q2&paper=national5-2014']
+ ]) {
+  const location=new URL(base+input);
+  let result;
+  location.replace=url=>{result=url;};
+  vm.runInNewContext(redirect,{URL,window:{location}});
+  assert.equal(result,base+'digitalquestionpapers.html'+expected);
+ }
+});

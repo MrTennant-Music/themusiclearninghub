@@ -74,3 +74,35 @@ test('chooser QR shares the selected level and paper QR keeps its question',()=>
  vm.runInNewContext(code+';result=paperShareUrl()',context);
  assert.equal(new URL(context.result).searchParams.get('question'),'q6');
 });
+
+test('an unavailable paper keeps the right chooser level and offers a retry only for a load failure', () => {
+  const source = ui.slice(ui.indexOf('  function renderUnavailablePaper('), ui.indexOf('  function renderPaperChooser('));
+  for (const [id, requested, level, canRetry] of [
+    ['higher-2022', 'N5', 'H', true],
+    ['advanced-higher-2018', null, 'AH', true],
+    ['national5-2014', 'H', 'N5', true],
+    ['retired', 'AH', 'AH', false],
+    ['retired', 'unsupported', 'N5', false],
+  ]) {
+    const main = {};
+    let removed = false;
+    let retry;
+    let reloaded = false;
+    const nodes = {
+      main,
+      '[data-open-qr]': { remove() { removed = true; } },
+      '[data-retry-paper]': { addEventListener(type, fn) { if (type === 'click') retry = fn; } },
+    };
+    vm.runInNewContext(source + ';renderUnavailablePaper(id, requested)', {
+      id, requested, escapeHtml: text => text, $: selector => nodes[selector],
+      root: { InteractiveExamPaperRegistry: registry, location: { reload() { reloaded = true; } } }
+    });
+    assert.equal(removed, true);
+    assert.ok(main.innerHTML.includes('digitalquestionpapers.html?level=' + level + '"'));
+    assert.equal(main.innerHTML.includes('data-retry-paper'), canRetry);
+    if (canRetry) {
+      retry();
+      assert.equal(reloaded, true);
+    }
+  }
+});

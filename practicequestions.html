@@ -5,32 +5,32 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1280" />
   <script src="./shared/hub-layout-viewport.js?v=4cfa2706b637"></script>
-  <link rel="stylesheet" href="./styles/desktop-layout.css?v=269437dbd21d" />
+  <link rel="stylesheet" href="./styles/desktop-layout.css?v=7a09370b38b6" />
   <title>Practice Questions</title>
   <link rel="icon" type="image/svg+xml" href="./app-icons/practice-app-icon.svg?v=14d0b2a52c0a" />
   <link rel="apple-touch-icon" href="./app-icons/practice-app-icon.svg?v=14d0b2a52c0a" />
-  <link rel="stylesheet" href="./vendor/tailwind/site.css?v=ffa55bf40757" />
+  <link rel="stylesheet" href="./vendor/tailwind/site.css?v=23c777924c44" />
   <script src="./desktop-layout.js?v=0dc0d18c3cdb"></script>
-  <link rel="stylesheet" href="./styles/hub-ui.css?v=80984190b487" />
-  <script src="./shared/hub-input.js?v=beee9f4fa7f2"></script>
-  <script src="./shared/hub-audio.js?v=d40eb5d1fa2d"></script>
+  <link rel="stylesheet" href="./styles/hub-ui.css?v=e0874f805a44" />
+  <script src="./shared/hub-input.js?v=298e38675ec9"></script>
+  <script src="./shared/hub-audio.js?v=322f97d6d9ba"></script>
   <script src="./audio/piano/salamander-browser-map.js"></script>
   <script src="./vendor/react/react.production.min.js"></script>
   <script src="./vendor/react/react-dom.production.min.js"></script>
-  <script src="./shared/hub-shell.js?v=1521edc86b5d"></script>
-<script src="./shared/classroom-activities.js?v=c03cb2f6def6"></script>
-  <script src="./shared/hub-menu.js?v=a59a33bee51c"></script>
+  <script src="./shared/hub-shell.js?v=f15e5f7349bd"></script>
+<script src="./shared/classroom-activities.js?v=a28c9d193f9e"></script>
+  <script src="./shared/hub-menu.js?v=5ac48f2890ec"></script>
   <script src="./bravura-symbols.js?v=20261024-learning-hub"></script>
   <script src="./bravura-worksheet-outlines.js?v=20260805-pdf-glyphs"></script>
   <script src="./shared/shared-notation-config.js"></script>
   <script src="./practice-melody-generator.js?v=f095a86a75b8"></script>
   <script src="./shared/escape-literacy-activity.js?v=1a8b8c9ea278"></script>
   <link rel="stylesheet" href="./styles/escape-literacy-activity.css?v=3d4a547d1869" />
-  <script src="./keyboard-notes.js?v=9fbb2942b6a1"></script>
-  <script src="./shared/keyboard-note-keyboard.js?v=1a9d8d753ed3"></script>
+  <script src="./keyboard-notes.js?v=00ef78b50556"></script>
+  <script src="./shared/keyboard-note-keyboard.js?v=9e2bd82073d9"></script>
   <script defer src="./shared/hub-menu-fades.js?v=9f732bc82542"></script>
 <link rel="stylesheet" href="./styles/hub-touch.css?v=45815c4bffba" />
-<script src="./shared/hub-touch.js?v=43d579e0d082"></script>
+<script src="./shared/hub-touch.js?v=11d7dac21c9f"></script>
 <style>
 .escape-practice-embed #resources{display:none!important}
 .escape-practice-embed{--mlh-page-background:#fff}
@@ -374,7 +374,6 @@ const exerciseRandom = window.MLH?.classroomActivities?.exerciseRandom(window.lo
       ["time", "barlines"],
       ["missing", "rhythmicDictation"],
       ["barlines", "rests"],
-      ["rests", "rhythmicDictation"],
       ["triplets", "rhythmicDictation"],
       ["triplets", "barlines"],
       ["triplets", "rhythmIdentification"],
@@ -6415,6 +6414,9 @@ function advancedHigherInversionAnswerLabel(inversion) {
 
     function hasQuestionTypeConflict(ids, level = null) {
       const idSet = new Set(ids);
+      // Rests and rhythm corrections share one placement target and answer map.
+      // A paper with both would leave one of the two questions unanswerable.
+      if (idSet.has("rests") && idSet.has("rhythmicDictation")) return true;
       if (level === "AH") return (idSet.has("ahChordTypes") && idSet.has("cadence"))
         || (idSet.has("ahBassLine") && idSet.has("key"))
         || ["ahBassLine", "barlines", "time"].every((id) => idSet.has(id))
@@ -6974,28 +6976,27 @@ function advancedHigherInversionAnswerLabel(inversion) {
         ? hiddenBarNumbers.filter((barIndex) => !barlineTargets.some((target) => (target.hiddenBarNumbers ?? [target.barIndex])[0] === barIndex))
         : [];
       if (needsBarlines) hiddenBarNumbers.forEach((barIndex) => reserveQuestionBar(barIndex));
-      const dynamicQuestionType = needsDynamic
-        ? enabledQuestionTypes.worksheetWrittenOnly
-          ? randomItem(["dynamicName", "hairpinName"])
-        : level === "N3"
-          ? randomItem(["marking", "dynamicName", "hairpinName"])
-          : level === "N4"
-            ? randomItem(["marking", "dynamicName", "hairpinName"])
-            : level === "N5" && exerciseRandom() < 0.35
-              ? "dynamicName"
-            : "marking"
-        : "marking";
+      const dynamicBarOptions = [2, 3, 4, 5, 6];
+      const hairpinBarOptions = [2, 3, 4, 5];
+      const availableHairpins = hairpinBarOptions.filter((barIndex) => !usedQuestionBars.has(barIndex) && !usedQuestionBars.has(barIndex + 1));
+      let dynamicQuestionType = "marking";
+      if (needsDynamic) {
+        if (enabledQuestionTypes.worksheetWrittenOnly) {
+          dynamicQuestionType = availableHairpins.length ? randomItem(["dynamicName", "hairpinName"]) : "dynamicName";
+        } else if (level === "N3" || level === "N4") {
+          // A hairpin needs two consecutive free bars for the change and its destination.
+          dynamicQuestionType = randomItem(availableHairpins.length ? ["marking", "dynamicName", "hairpinName"] : ["marking", "dynamicName"]);
+        } else if (level === "N5" && exerciseRandom() < 0.35) {
+          dynamicQuestionType = "dynamicName";
+        }
+      }
       const hairpinDetails = dynamicQuestionType === "hairpinName" ? national3HairpinDynamicDetails(randomItem(["crescendo", "diminuendo"])) : null;
       const dynamicMeaningOptions = level === "N5" ? NATIONAL5_DYNAMIC_MEANING_OPTIONS : dynamicOptionsForLevel(level);
       const dynamic = needsDynamic ? hairpinDetails?.dynamic ?? randomItem(dynamicQuestionType === "dynamicName" ? dynamicMeaningOptions : dynamicOptionsForLevel(level)) : null;
       const dynamicNameAnswer = dynamicQuestionType === "dynamicName" ? dynamicNameAnswers(dynamic?.id) : null;
       const startingDynamic = dynamic ? hairpinDetails?.startingDynamic ?? choosePracticeStartingDynamic(dynamic, level) : null;
-      const dynamicBarOptions = [2, 3, 4, 5, 6];
-      const hairpinBarOptions = [2, 3, 4, 5];
-      const dynamicBarCandidates = dynamicQuestionType === "hairpinName"
-        ? hairpinBarOptions.filter((barIndex) => !usedQuestionBars.has(barIndex) && !usedQuestionBars.has(barIndex + 1))
-        : unusedQuestionBars(dynamicBarOptions);
-      const selectedDynamicBar = dynamic ? randomItem(dynamicBarCandidates.length ? dynamicBarCandidates : (dynamicQuestionType === "hairpinName" ? hairpinBarOptions : dynamicBarOptions)) : null;
+      const dynamicBarCandidates = dynamicQuestionType === "hairpinName" ? availableHairpins : unusedQuestionBars(dynamicBarOptions);
+      const selectedDynamicBar = dynamic ? randomItem(dynamicBarCandidates.length ? dynamicBarCandidates : dynamicBarOptions) : null;
       const dynamicBar = dynamicQuestionType === "hairpinName" && Number.isInteger(selectedDynamicBar) ? selectedDynamicBar + 1 : selectedDynamicBar;
       const dynamicHairpinBar = dynamicQuestionType === "hairpinName" ? selectedDynamicBar : null;
       if (needsDynamic) reserveQuestionBar(dynamicBar);
@@ -7073,7 +7074,16 @@ function advancedHigherInversionAnswerLabel(inversion) {
         repeatTargetCanShareQuestionBars(target)
         || repeatTargetOccupiedPlacements(target).every((placement) => !usedQuestionBars.has(placement.barIndex))
       );
-      const unusedNational4RepeatTargets = national4RepeatTargets.filter(repeatTargetFitsUsedBars);
+      let unusedNational4RepeatTargets = national4RepeatTargets.filter(repeatTargetFitsUsedBars);
+      if (level === "N4" && needsRepeatSigns && needsMissing && !unusedNational4RepeatTargets.length) {
+        // A sign on the boundary of the model bar leaves its notes intact.
+        // Prefer that valid pair to drawing a pair over an answer or a hidden barline.
+        unusedNational4RepeatTargets = national4RepeatTargets.filter((target) =>
+          target.placements.every(({ barIndex }) =>
+            !usedQuestionBars.has(barIndex) || (barIndex === question.missingSourceBar && barIndex !== dynamicBar)
+          )
+        );
+      }
       const unusedRepeatTargetOptions = higherRepeatTargetOptions.filter(repeatTargetFitsUsedBars);
       if (needsRepeatSigns && level === "H" && timeSignatureLevel !== "AH" && !unusedRepeatTargetOptions.length) return retryPracticeQuestion();
       const repeatTarget = needsRepeatSigns
@@ -8786,6 +8796,15 @@ function advancedHigherInversionAnswerLabel(inversion) {
       return <MissingNotesScore {...props} />;
     }
 
+    function noteHitArea(positions, index, reach = 24) {
+      // Keep the original reach in open space. Share tight gaps at the midpoint
+      // so the next note cannot capture a click (especially when placing a tie).
+      const x = positions[index];
+      const left = index === 0 ? x - reach : Math.max(x - reach, (positions[index - 1] + x) / 2);
+      const right = index === positions.length - 1 ? x + reach : Math.min(x + reach, (x + positions[index + 1]) / 2);
+      return { x: left, width: right - left };
+    }
+
     function PitchEntryTarget({ label, clef = "treble", indices = [0], minStep = MIN_DISPLAY_STEP, maxStep = MAX_DISPLAY_STEP, enabled, noteAtStep, onPlace, onRemove, onPreview, onSelect, targetRef, ...rectProps }) {
       const [cursor, setCursor] = useState({ position: 0, step: clamp(4, minStep, maxStep) });
       const position = clamp(cursor.position, 0, Math.max(0, indices.length - 1));
@@ -9121,6 +9140,48 @@ function advancedHigherInversionAnswerLabel(inversion) {
         });
       }
 
+      // Draw the armed tool last. Otherwise a rhythm, chord or pitch field
+      // on the same stave can receive the click meant for the repeat sign.
+      function repeatPlacementTargets() {
+        const part = question.subquestions?.[activeIndex];
+        if (feedback || readOnly || (part?.sourceId ?? part?.id) !== "repeatSigns") return null;
+        const { selectedSymbolId } = placementValue(part, {});
+        if (!selectedSymbolId) return null;
+        const label = PRACTICE_REPEAT_SYMBOLS.find((item) => item.id === selectedSymbolId)?.label;
+        return question.bars.map(({ barIndex }) => {
+          const start = barStart(barIndex);
+          const top = scoreSystemTop(barIndex);
+          const width = barWidth(barIndex);
+          const startRepeat = selectedSymbolId === "start-repeat";
+          const atBarline = startRepeat || selectedSymbolId === "end-repeat";
+          return (
+            <rect
+              key={barIndex}
+              x={atBarline ? start + (startRepeat ? 0 : width) - 18 : start}
+              y={top - (atBarline ? 16 : 52)}
+              width={atBarline ? 36 : width}
+              height={atBarline ? 78 : 128}
+              fill="transparent"
+              pointerEvents="all"
+              className="cursor-pointer"
+              data-score-target="true"
+              role="button"
+              tabIndex={0}
+              aria-label={`Place ${label} at bar ${barIndex + 1}`}
+              onKeyDown={(event) => {
+                if (!["Enter", " "].includes(event.key)) return;
+                event.preventDefault();
+                toggleRepeatPlacement(barIndex);
+                document.querySelector(`[data-repeat-tool="${selectedSymbolId}"]`)?.focus({ preventScroll: true });
+              }}
+              onMouseEnter={() => setHoverRepeatPlacement(repeatPlacementForBar(barIndex))}
+              onMouseLeave={() => setHoverRepeatPlacement(null)}
+              onClick={() => toggleRepeatPlacement(barIndex)}
+            />
+          );
+        });
+      }
+
       function repeatPlacementForBar(barIndex) {
         const part = findPartBySource("repeatSigns");
         if (!part) return null;
@@ -9142,6 +9203,7 @@ function advancedHigherInversionAnswerLabel(inversion) {
         const part = findPartBySource("repeatSigns");
         const placement = repeatPlacementForBar(barIndex);
         if (!part || !placement) return;
+        setHoverRepeatPlacement(null);
         const current = placementValue(part, { selectedSymbolId: null, placements: [] });
         const expectedPlacements = question.repeatTarget?.placements ?? [question.repeatTarget];
         if (question.repeatTarget?.symbolId === "repeat-pair") {
@@ -9150,7 +9212,7 @@ function advancedHigherInversionAnswerLabel(inversion) {
           const hasPlacement = (current.placements ?? []).some((item) => repeatPlaceKey(item) === selectedKey);
           const placements = hasPlacement ? sameSymbolRemoved : [...sameSymbolRemoved, placement]
             .filter((item) => expectedPlacements.some((expected) => item.symbolId === expected.symbolId));
-          setPracticeAnswers((answers) => ({ ...answers, [part.id]: { ...current, placements } }));
+          setPracticeAnswers((answers) => ({ ...answers, [part.id]: { ...current, selectedSymbolId: null, placements } }));
           return;
         }
         if (question.repeatTarget?.symbolId === "ds-fine") {
@@ -9159,14 +9221,14 @@ function advancedHigherInversionAnswerLabel(inversion) {
           const hasPlacement = (current.placements ?? []).some((item) => repeatPlaceKey(item) === selectedKey);
           const placements = hasPlacement ? sameSymbolRemoved : [...sameSymbolRemoved, placement]
             .filter((item) => expectedPlacements.some((expected) => item.symbolId === expected.symbolId));
-          setPracticeAnswers((answers) => ({ ...answers, [part.id]: { ...current, placements } }));
+          setPracticeAnswers((answers) => ({ ...answers, [part.id]: { ...current, selectedSymbolId: null, placements } }));
           return;
         }
         setPracticeAnswers((answers) => ({
           ...answers,
           [part.id]: {
             ...current,
-            selectedSymbolId: ["dc", "ds", "fine", "segno"].includes(placement.symbolId) ? null : current.selectedSymbolId,
+            selectedSymbolId: null,
             placements: [placement],
           },
         }));
@@ -9182,25 +9244,6 @@ function advancedHigherInversionAnswerLabel(inversion) {
         const hasPlacement = current.placements?.some((item) => barlinePlacementId(item) === placementId);
         const placements = hasPlacement ? [] : [{ ...placement, type: "single" }];
         setPracticeAnswers((answers) => ({ ...answers, [part.id]: { ...current, placements } }));
-      }
-
-      function rhythmTargetFromPointer(event, bar, positions, top, allowedIndices = null) {
-        const pointer = pointerToSvg(event);
-        const allowed = allowedIndices ? new Set(allowedIndices) : null;
-        let closest = null;
-        let closestDistance = Infinity;
-        positions.forEach((x, index) => {
-          if (allowed && !allowed.has(index)) return;
-          const note = bar.notes[index];
-          if (!note) return;
-          const noteY = yForStep(displayStep(note, question.clef), top);
-          const distance = Math.hypot(pointer.x - x, pointer.y - noteY);
-          if (distance < closestDistance && distance < 34) {
-            closestDistance = distance;
-            closest = { barIndex: bar.barIndex, noteIndex: index };
-          }
-        });
-        return closest;
       }
 
       function activeRhythmPlacementPart() {
@@ -9298,23 +9341,6 @@ function advancedHigherInversionAnswerLabel(inversion) {
         const current = placementValue(part, { circleSelected: false, selected: null });
         if (circleQuestionRequiresTool(question, part) && !current.circleSelected) return;
         setPracticeAnswers((answers) => ({ ...answers, [part.id]: { ...current, circleSelected: false, selected: candidate } }));
-      }
-
-      function accidentalTargetFromPointer(event, bar, positions, top) {
-        const pointer = pointerToSvg(event);
-        let closest = null;
-        let closestDistance = Infinity;
-        positions.forEach((x, noteIndex) => {
-          const note = bar.notes[noteIndex];
-          if (!note || note.rest) return;
-          const noteY = yForStep(displayStep(note, question.clef), top);
-          const distance = Math.hypot(pointer.x - x, pointer.y - noteY);
-          if (distance < closestDistance && distance < 34) {
-            closestDistance = distance;
-            closest = { barIndex: bar.barIndex, noteIndex };
-          }
-        });
-        return closest;
       }
 
       function placeAccidental(target) {
@@ -10244,7 +10270,6 @@ function advancedHigherInversionAnswerLabel(inversion) {
               ? Math.max(58, intervalInsertBoxRight - intervalInsertBoxX)
               : missingNoteBoxWidth;
             const repeatPart = findPartBySource("repeatSigns");
-            const repeatPartIndex = repeatPart ? question.subquestions?.findIndex((part) => part.id === repeatPart.id) ?? -1 : -1;
             const repeatFeedback = sourceIsRevealed("repeatSigns");
             const repeatAnswer = placementValue(repeatPart, { placements: [] });
             const repeatHoverPlacement = hoverRepeatPlacement?.barIndex === bar.barIndex ? hoverRepeatPlacement : null;
@@ -10271,18 +10296,6 @@ function advancedHigherInversionAnswerLabel(inversion) {
             const activeSourceId = activePart?.sourceId ?? activePart?.id;
             const notePlacementPart = notePlacementPartForBar(bar.barIndex);
             const notePlacementCanInteract = Boolean(notePlacementPart && !feedback && !readOnly);
-            const repeatCanInteract = Boolean(repeatPart && activeSourceId === "repeatSigns" && !feedback && !readOnly);
-            const repeatSelectedSymbolId = repeatAnswer.selectedSymbolId;
-            const repeatSelectedIsTimeBar = repeatSelectedSymbolId === "first-time" || repeatSelectedSymbolId === "second-time";
-            const repeatSelectedIsAboveMarking = ["dc", "ds", "fine", "segno"].includes(repeatSelectedSymbolId);
-            const repeatHitBox = repeatSelectedIsAboveMarking
-              ? { x: start, y: top - 52, width: end - start, height: 128 }
-              : {
-                x: repeatSelectedIsTimeBar ? start : repeatSelectedSymbolId === "start-repeat" ? start - 18 : end - 18,
-                y: repeatSelectedIsTimeBar ? top - 52 : top - 16,
-                width: repeatSelectedIsTimeBar ? end - start : 36,
-                height: repeatSelectedIsTimeBar ? 128 : 78,
-              };
             const barlineCanInteract = Boolean(barlinePart && !feedback && !readOnly);
             const accidentalPart = findPartBySource("accidentals");
             const accidentalPartIndex = accidentalPart ? question.subquestions?.findIndex((part) => part.id === accidentalPart.id) ?? -1 : -1;
@@ -10536,6 +10549,8 @@ function advancedHigherInversionAnswerLabel(inversion) {
                   ? positions.slice(0, -1).map((_, index) => index)
                   : []
               : [];
+            const circleBounds = circleSelectionIndexes.map((index) => scotchSelectionBounds(positions, index, top, circleTarget, bar.notes, question.clef));
+            const circleCentres = circleBounds.map((bounds) => bounds.cx);
             const isRhythmTarget = Boolean(
               (rhythmDictationPart?.type === "rhythm" && bar.barIndex === question.rhythmTargetBar)
               || (rhythmDictationPart?.type === "rhythmFix" && isRhythmFixTargetBar)
@@ -11683,34 +11698,6 @@ function advancedHigherInversionAnswerLabel(inversion) {
                 ) : (
                   <line x1={end} x2={end} y1={top} y2={top + STAFF.gap * 4} stroke="currentColor" strokeWidth="1.35" pointerEvents="none" />
                 ))}
-                {repeatCanInteract && (
-                  <rect
-                    x={repeatHitBox.x}
-                    y={repeatHitBox.y}
-                    width={repeatHitBox.width}
-                    height={repeatHitBox.height}
-                    fill="transparent"
-                    pointerEvents="all"
-                    role="button"
-                    tabIndex={repeatAnswer.selectedSymbolId ? 0 : -1}
-                    aria-label={`Place ${repeatAnswer.selectedSymbolId ?? "repeat marking"} at bar ${bar.barIndex + 1}`}
-                    onFocus={() => { if (repeatAnswer.selectedSymbolId) selectQuestionBox("repeatSigns"); }}
-                    onKeyDown={(event) => {
-                      if (!repeatAnswer.selectedSymbolId || !["Enter", " "].includes(event.key)) return;
-                      event.preventDefault();
-                      toggleRepeatPlacement(bar.barIndex);
-                    }}
-                    onMouseEnter={() => setHoverRepeatPlacement(repeatPlacementForBar(bar.barIndex))}
-                    onMouseLeave={() => setHoverRepeatPlacement(null)}
-                    onClick={() => {
-                      if (!repeatAnswer.selectedSymbolId && repeatPartIndex >= 0) {
-                        setActiveIndex(repeatPartIndex);
-                        return;
-                      }
-                      toggleRepeatPlacement(bar.barIndex);
-                    }}
-                  />
-                )}
                 {barlineCanInteract && barlineSlots.map((slot) => (
                   <rect
                     key={`barline-hit-${barlinePlacementId(slot)}`}
@@ -11773,8 +11760,9 @@ function advancedHigherInversionAnswerLabel(inversion) {
                     onBlur={() => setHoverTripletPlacement(null)}
                   />;
                 })}
-                {isRhythmTarget && positions.map((x, index) => {
+                {isRhythmTarget && positions.map((_, index) => {
                   if (isRhythmFixTargetBar && !rhythmFixNoteIndices.includes(index)) return null;
+                  const target = { barIndex: bar.barIndex, noteIndex: index };
                   return (
                     <rect
                       key={`rhythm-hit-top-${index}`}
@@ -11782,20 +11770,19 @@ function advancedHigherInversionAnswerLabel(inversion) {
                         label: `Apply rhythm at note ${index + 1} in bar ${bar.barIndex + 1}`,
                         enabled: rhythmCanInteract && Boolean(rhythmAnswer.selectedRhythm),
                         onSelect: () => selectQuestionBox(rhythmPart?.sourceId ?? rhythmPart?.id),
-                        onActivate: () => placeRhythm({ barIndex: bar.barIndex, noteIndex: index }),
+                        onActivate: () => placeRhythm(target),
                       })}
-                      x={x - 22}
+                      {...noteHitArea(positions, index, 22)}
                       y={top - 24}
-                      width="44"
                       height="92"
                       fill="transparent"
                       pointerEvents={rhythmCanInteract ? "all" : "none"}
-                      onPointerMove={(event) => {
+                      onPointerMove={() => {
                         if (!rhythmCanInteract || !rhythmAnswer.selectedRhythm) {
                           setHoverRhythmTarget(null);
                           return;
                         }
-                        setHoverRhythmTarget(rhythmTargetFromPointer(event, bar, positions, top, isRhythmFixTargetBar ? rhythmFixNoteIndices : null));
+                        setHoverRhythmTarget(target);
                       }}
                       onPointerLeave={() => setHoverRhythmTarget(null)}
                       onPointerDown={(event) => {
@@ -11804,8 +11791,6 @@ function advancedHigherInversionAnswerLabel(inversion) {
                           if (rhythmPartIndex >= 0) setActiveIndex(rhythmPartIndex);
                           return;
                         }
-                        const target = rhythmTargetFromPointer(event, bar, positions, top, isRhythmFixTargetBar ? rhythmFixNoteIndices : null);
-                        if (!target) return;
                         event.preventDefault();
                         setHoverRhythmTarget(target);
                         placeRhythm(target);
@@ -11813,8 +11798,9 @@ function advancedHigherInversionAnswerLabel(inversion) {
                     />
                   );
                 })}
-                {accidentalTarget && positions.map((x, index) => {
+                {accidentalTarget && positions.map((_, index) => {
                   if (bar.notes[index]?.rest) return null;
+                  const target = { barIndex: bar.barIndex, noteIndex: index };
                   return (
                     <rect
                       key={`accidental-hit-${bar.barIndex}-${index}`}
@@ -11822,18 +11808,17 @@ function advancedHigherInversionAnswerLabel(inversion) {
                         label: `Apply accidental at note ${index + 1} in bar ${bar.barIndex + 1}`,
                         enabled: accidentalCanInteract && Boolean(accidentalAnswer.selectedSymbolId),
                         onSelect: () => selectQuestionBox("accidentals"),
-                        onActivate: () => placeAccidental({ barIndex: bar.barIndex, noteIndex: index }),
+                        onActivate: () => placeAccidental(target),
                       })}
-                      x={x - 24}
+                      {...noteHitArea(positions, index)}
                       y={top - 24}
-                      width="48"
                       height="92"
                       fill="transparent"
                       pointerEvents={accidentalCanInteract ? "all" : "none"}
                       className={accidentalCanInteract ? "cursor-pointer" : ""}
-                      onPointerMove={(event) => {
+                      onPointerMove={() => {
                         if (!accidentalCanInteract || !accidentalAnswer.selectedSymbolId) return;
-                        setHoverAccidentalPlacement(accidentalTargetFromPointer(event, bar, positions, top));
+                        setHoverAccidentalPlacement(target);
                       }}
                       onPointerLeave={() => setHoverAccidentalPlacement(null)}
                       onPointerDown={(event) => {
@@ -11842,8 +11827,6 @@ function advancedHigherInversionAnswerLabel(inversion) {
                           if (accidentalPartIndex >= 0) setActiveIndex(accidentalPartIndex);
                           return;
                         }
-                        const target = accidentalTargetFromPointer(event, bar, positions, top);
-                        if (!target) return;
                         event.preventDefault();
                         setHoverAccidentalPlacement(null);
                         placeAccidental(target);
@@ -11851,7 +11834,7 @@ function advancedHigherInversionAnswerLabel(inversion) {
                     />
                   );
                 })}
-                {transpositionTarget?.type === "notes" && positions.map((x, index) => {
+                {transpositionTarget?.type === "notes" && positions.map((_, index) => {
                   if (bar.notes[index]?.rest) return null;
                   return (
                     <PitchEntryTarget
@@ -11868,9 +11851,8 @@ function advancedHigherInversionAnswerLabel(inversion) {
                       onRemove={() => removePlacedPitch("transposition", "notes", index)}
                       onPreview={setHoverTranspositionNote}
                       onSelect={() => selectQuestionBox("transposition")}
-                      x={x - 24}
+                      {...noteHitArea(positions, index)}
                       y={transpositionBoxY + BOX_LABEL_BAND_HEIGHT}
-                      width="48"
                       height={transpositionBoxHeight - BOX_LABEL_BAND_HEIGHT}
                       fill="transparent"
                       pointerEvents={transpositionCanInteract ? "all" : "none"}
@@ -11989,8 +11971,8 @@ function advancedHigherInversionAnswerLabel(inversion) {
                     }}
                   />
                 )}
-                {circleSelectionIndexes.map((index) => {
-                  const bounds = scotchSelectionBounds(positions, index, top, circleTarget, bar.notes, question.clef);
+                {circleSelectionIndexes.map((index, option) => {
+                  const bounds = circleBounds[option];
                   return (
                     <rect
                       key={`scotch-snap-hit-${bar.barIndex}-${index}`}
@@ -12000,9 +11982,8 @@ function advancedHigherInversionAnswerLabel(inversion) {
                         onSelect: () => selectQuestionBox(circlePart?.sourceId ?? circlePart?.id),
                         onActivate: () => selectScotchSnapCandidate({ variant: circleTarget?.variant, barIndex: bar.barIndex, noteIndex: index, startIndex: index, targetRhythm: bar.notes[index]?.rhythm }),
                       })}
-                      x={bounds.x}
+                      {...noteHitArea(circleCentres, option, bounds.rx)}
                       y={bounds.y}
-                      width={bounds.width}
                       height={bounds.height}
                       fill="transparent"
                       pointerEvents={scotchSnapCanInteract ? "all" : "none"}
@@ -12024,6 +12005,7 @@ function advancedHigherInversionAnswerLabel(inversion) {
               </g>
             );
           })}
+          {repeatPlacementTargets()}
           {tempoQuestionRevealed && question.tempoQuestion && (
             <text
               x={STAFF.left + 54}
@@ -12255,6 +12237,7 @@ function advancedHigherInversionAnswerLabel(inversion) {
     function AudioQuestionGlyph() {
       return (
         <span
+          role="img"
           aria-label="Requires audio"
           className="inline-flex items-center justify-center"
           style={{
@@ -12284,7 +12267,7 @@ function advancedHigherInversionAnswerLabel(inversion) {
 
     function AudioQuestionTypeLabel({ type }) {
       if (type.subtitle) {
-        const subtitleClassName = "mt-0.5 text-[12px] font-semibold leading-tight text-slate-500/70";
+        const subtitleClassName = "mt-0.5 text-[12px] font-semibold leading-tight text-slate-600";
         return (
           <span className="flex min-w-0 flex-col leading-tight">
             <span className="inline-flex items-center leading-none">
@@ -12354,7 +12337,7 @@ function advancedHigherInversionAnswerLabel(inversion) {
       return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
     }
 
-    function PracticeScoreTimerPanel({ correct, attempted, totalQuestions = PRACTICE_QUESTION_COUNT, secondsRemaining, timerEnabled, timerPaused, timerLocked, onPauseTimer, confettiKey = 0 }) {
+    function PracticeScoreTimerPanel({ timerButtonRef, correct, attempted, totalQuestions = PRACTICE_QUESTION_COUNT, secondsRemaining, timerEnabled, timerPaused, timerLocked, onPauseTimer, confettiKey = 0 }) {
       const [timerPopoverOpen, setTimerPopoverOpen] = useState(false);
       const timerRef = useRef(null);
       const hasMarks = attempted > 0;
@@ -12371,46 +12354,47 @@ function advancedHigherInversionAnswerLabel(inversion) {
 
       return (
         <div className="grid w-full grid-cols-2 items-center gap-2 md:w-auto md:grid-cols-[84px_72px] lg:grid-cols-[92px_78px]">
-          <section
+          <div
             ref={timerRef}
-            role="button"
-            tabIndex={timerEnabled && !timerPaused && !timerLocked ? "0" : "-1"}
             onPointerDown={(event) => event.stopPropagation()}
-            onClick={() => {
-              if (!timerEnabled || timerPaused || timerLocked) return;
-              setTimerPopoverOpen((value) => !value);
-            }}
             onKeyDown={(event) => {
-              if (event.key !== "Enter" && event.key !== " ") return;
-              event.preventDefault();
-              if (!timerEnabled || timerPaused || timerLocked) return;
-              setTimerPopoverOpen((value) => !value);
+              if (event.key === "Escape" && timerPopoverOpen) {
+                setTimerPopoverOpen(false);
+                event.currentTarget.firstElementChild.focus();
+              }
             }}
             className={`${tile} ${timerPopoverOpen ? active : ""} ${timerEnabled && !timerLocked ? "" : "opacity-45 grayscale"}`}
           >
-            <div className="relative z-10 flex h-full flex-col items-center justify-center pt-[1px] text-center">
+            <button
+              type="button"
+              ref={timerButtonRef}
+              disabled={!timerEnabled || timerPaused || timerLocked}
+              aria-expanded={timerPopoverOpen}
+              onClick={() => setTimerPopoverOpen((value) => !value)}
+              className="hub-score-trigger relative z-10 flex h-full w-full flex-col items-center justify-center rounded-xl text-center"
+            >
               <div className="text-[12px] font-bold uppercase leading-none tracking-[0.08em] text-black sm:text-[11px]">Timer</div>
               <div className={`mt-[3px] text-[20px] font-black leading-none tracking-tight sm:text-[22px] ${timerUrgent ? "text-red-600" : "text-black"}`}>{formatPracticeTimer(secondsRemaining)}</div>
-              {timerPopoverOpen && timerEnabled && !timerPaused && !timerLocked && (
-                <button
-                  type="button"
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    setTimerPopoverOpen(false);
-                    onPauseTimer();
-                  }}
-                  className="fixed-popover-button absolute left-1/2 top-full z-[120] mt-2 flex min-w-[112px] w-full -translate-x-1/2 items-center justify-center gap-1.5 rounded-xl border border-black bg-black px-3 py-2 text-sm font-semibold text-white shadow-[0_14px_34px_rgba(0,0,0,0.28)]"
-                  style={{ animation: "medalPopupIn .28s cubic-bezier(.22,1.25,.32,1)" }}
-                >
-                  <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" />
-                    <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" />
-                  </svg>
-                  <span>Pause</span>
-                </button>
-              )}
-            </div>
-          </section>
+            </button>
+            {timerPopoverOpen && timerEnabled && !timerPaused && !timerLocked && (
+              <button
+                type="button"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setTimerPopoverOpen(false);
+                  onPauseTimer();
+                }}
+                className="fixed-popover-button absolute left-1/2 top-full z-[120] mt-2 flex min-w-[112px] w-full -translate-x-1/2 items-center justify-center gap-1.5 rounded-xl border border-black bg-black px-3 py-2 text-sm font-semibold text-white shadow-[0_14px_34px_rgba(0,0,0,0.28)]"
+                style={{ animation: "medalPopupIn .28s cubic-bezier(.22,1.25,.32,1)" }}
+              >
+                <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" />
+                  <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" />
+                </svg>
+                <span>Pause</span>
+              </button>
+            )}
+          </div>
           <section className={`${tile} overflow-visible`}>
             {confettiKey > 0 && (
               <div key={confettiKey} className="pointer-events-none absolute inset-0 z-20 overflow-visible">
@@ -12441,12 +12425,12 @@ function advancedHigherInversionAnswerLabel(inversion) {
       );
     }
 
-    function usePracticeDialog(onDismiss) {
+    function usePracticeDialog(onDismiss, triggerRef) {
       const dialogRef = useRef(null);
       const dismissRef = useRef(onDismiss);
       dismissRef.current = onDismiss;
       useEffect(() => {
-        const previousFocus = document.activeElement;
+        const previousFocus = triggerRef?.current ?? document.activeElement;
         const controls = () => [...(dialogRef.current?.querySelectorAll('button:not(:disabled), input:not(:disabled), [tabindex="0"]') ?? [])];
         const onKeyDown = (event) => {
           if (event.key === "Escape") {
@@ -12454,13 +12438,7 @@ function advancedHigherInversionAnswerLabel(inversion) {
             event.stopPropagation();
             dismissRef.current?.();
           } else if (event.key === "Tab") {
-            const items = controls();
-            const first = items[0], last = items.at(-1);
-            if (!first) { event.preventDefault(); return; }
-            if (!dialogRef.current?.contains(document.activeElement) || (!event.shiftKey && document.activeElement === last) || (event.shiftKey && document.activeElement === first)) {
-              event.preventDefault();
-              (event.shiftKey ? last : first).focus({ preventScroll: true });
-            }
+            window.MLH.cycleDialogFocus(event, controls());
           }
         };
         document.addEventListener("keydown", onKeyDown, true);
@@ -12473,8 +12451,8 @@ function advancedHigherInversionAnswerLabel(inversion) {
       return dialogRef;
     }
 
-    function TimerPauseOverlay({ onResume }) {
-      const dialogRef = usePracticeDialog(onResume);
+    function TimerPauseOverlay({ onResume, triggerRef }) {
+      const dialogRef = usePracticeDialog(onResume, triggerRef);
       return (
         <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="practice-paused-title" className="fixed inset-0 z-[2000] flex items-center justify-center bg-white/90 px-4 text-center backdrop-blur-sm">
           <div className="flex w-full max-w-sm flex-col items-center px-6 py-7">
@@ -12495,8 +12473,8 @@ function advancedHigherInversionAnswerLabel(inversion) {
       );
     }
 
-    function NewQuestionConfirmOverlay({ onConfirm, onCancel }) {
-      const dialogRef = usePracticeDialog(onCancel);
+    function NewQuestionConfirmOverlay({ onConfirm, onCancel, triggerRef }) {
+      const dialogRef = usePracticeDialog(onCancel, triggerRef);
       return (
         <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="practice-new-question-title" className="fixed inset-0 z-[2000] flex items-center justify-center bg-white/80 px-4 text-center backdrop-blur-sm">
           <div className="flex w-full max-w-sm flex-col items-center rounded-2xl border border-stone-200 bg-white px-6 py-5 shadow-2xl">
@@ -12605,7 +12583,7 @@ function advancedHigherInversionAnswerLabel(inversion) {
         if ((previousPart?.sourceId ?? previousPart?.id) === "repeatSigns") {
           setPracticeAnswers((current) => {
             const answer = makePlacementAnswer(current[previousPart.id], { selectedSymbolId: null, placements: [] });
-            if (answer.selectedSymbolId !== "dc") return current;
+            if (!answer.selectedSymbolId) return current;
             return {
               ...current,
               [previousPart.id]: {
@@ -12638,6 +12616,7 @@ function advancedHigherInversionAnswerLabel(inversion) {
         const src = correct ? ASSET.tick : ASSET.cross;
         return (
           <span
+            role="img"
             aria-label={correct ? "Correct" : "Incorrect"}
             className={`ml-[11px] inline-block ${correct ? "h-6 w-6 align-[-4px] bg-green-700" : "h-7 w-7 align-[-7px] bg-red-700"}`}
             style={{
@@ -12765,7 +12744,7 @@ function advancedHigherInversionAnswerLabel(inversion) {
         if (activePart.type === "rhythm" || activePart.type === "rhythmFix") return Boolean(Object.keys(makePlacementAnswer(practiceAnswers[activePart.id], { placements: {} }).placements ?? {}).length);
         if (activePart.type === "scotchSnap") return Boolean(makePlacementAnswer(practiceAnswers[activePart.id], { selected: null }).selected);
         if (activePart.type === "accidentalPlacement") return Boolean(makePlacementAnswer(practiceAnswers[activePart.id], { placements: [] }).placements?.length);
-        if (activePart.type === "articulationPlacement") return Boolean(makePlacementAnswer(practiceAnswers[activePart.id], { placements: [] }).placements?.length);
+        if (activePart.type === "articulationPlacement") return Boolean(makePlacementAnswer(practiceAnswers[activePart.id], { selectedMarkingId: null }).selectedMarkingId);
         if (activePart.type === "transposition") {
           const value = makePlacementAnswer(practiceAnswers[activePart.id], { notes: {} });
           return Object.keys(value.notes ?? {}).length > 0;
@@ -12829,7 +12808,8 @@ function advancedHigherInversionAnswerLabel(inversion) {
         answerButtonPress(event, action);
       }
 
-      function TimeSignatureChoiceButton({ signature, part, partIndex }) {
+      // Keep the button mounted and focused when the practice timer ticks.
+      function timeSignatureChoiceButton(signature, part, partIndex) {
         const selected = practiceAnswers[part.id] === signature.id;
         const topGlyph = String(signature.top).split("").map((digit) => sharedSymbolForKey(`timeSig${digit}`)).join("");
         const bottomGlyph = sharedSymbolForKey(`timeSig${signature.bottom}`);
@@ -12840,6 +12820,7 @@ function advancedHigherInversionAnswerLabel(inversion) {
         };
         return (
           <button
+            key={signature.id}
             type="button"
             disabled={Boolean(feedback)}
             onPointerDown={(event) => answerButtonPress(event, chooseSignature)}
@@ -13137,7 +13118,7 @@ function advancedHigherInversionAnswerLabel(inversion) {
         if (part.type === "timeChoice") {
           return (
             <div className="flex max-w-full flex-nowrap gap-2 overflow-x-auto pb-1">
-              {part.options.map((signature) => <TimeSignatureChoiceButton key={signature.id} signature={signature} part={part} partIndex={partIndex} />)}
+              {part.options.map((signature) => timeSignatureChoiceButton(signature, part, partIndex))}
             </div>
           );
         }
@@ -13217,12 +13198,14 @@ function advancedHigherInversionAnswerLabel(inversion) {
                 {options.map((symbol) => {
                   const chooseRepeat = () => {
                     setActiveIndex(partIndex);
-                    setPracticeAnswers((current) => ({ ...current, [part.id]: { ...value, selectedSymbolId: symbol.id } }));
+                    setPracticeAnswers((current) => ({ ...current, [part.id]: { ...value, selectedSymbolId: value.selectedSymbolId === symbol.id ? null : symbol.id } }));
                   };
                   return (
                     <button
                       type="button"
                       key={symbol.id}
+                      data-repeat-tool={symbol.id}
+                      aria-pressed={value.selectedSymbolId === symbol.id}
                       disabled={Boolean(feedback)}
                       onPointerDown={(event) => answerButtonPress(event, chooseRepeat)}
                       onClick={(event) => answerButtonKeyboardClick(event, chooseRepeat)}
@@ -13260,6 +13243,7 @@ function advancedHigherInversionAnswerLabel(inversion) {
                       onPointerDown={(event) => answerButtonPress(event, chooseTriplet)}
                       onClick={(event) => answerButtonKeyboardClick(event, chooseTriplet)}
                       className={`answer-choice-button flex ${ANSWER_BUTTON_SIZE_CLASS} items-center justify-center rounded-xl border px-3 transition ${placementButtonState(value.selectedTripletKind === option.id)}`}
+                      aria-pressed={value.selectedTripletKind === option.id}
                       aria-label={option.label}
                     >
                       <TripletChoiceGlyph tripletKind={option.id} />
@@ -13295,6 +13279,7 @@ function advancedHigherInversionAnswerLabel(inversion) {
                       onPointerDown={(event) => answerButtonPress(event, chooseRhythm)}
                       onClick={(event) => answerButtonKeyboardClick(event, chooseRhythm)}
                       className={`answer-choice-button flex ${rhythmButtonSizeClass} items-center justify-center rounded-xl border transition ${placementButtonState(value.selectedRhythm === rhythm)}`}
+                      aria-pressed={value.selectedRhythm === rhythm}
                       aria-label={rhythm === "tie" ? "tie" : rhythmInfo(rhythm).label}
                     >
                       {isRestsQuestion && isRestRhythm(rhythm) ? <RestChoiceGlyph rhythm={rhythm} compact /> : <RhythmChoiceGlyph rhythm={rhythm} />}
@@ -13327,6 +13312,7 @@ function advancedHigherInversionAnswerLabel(inversion) {
                   onPointerDown={(event) => answerButtonPress(event, chooseCircle)}
                   onClick={(event) => answerButtonKeyboardClick(event, chooseCircle)}
                   className={`answer-choice-button flex ${ANSWER_BUTTON_SIZE_CLASS} flex-col items-center justify-center rounded-xl border px-3 transition ${placementButtonState(value.circleSelected)}`}
+                  aria-pressed={value.circleSelected}
                   aria-label="Circle"
                 >
                   <CircleChoiceGlyph />
@@ -13360,6 +13346,7 @@ function advancedHigherInversionAnswerLabel(inversion) {
                       onPointerDown={(event) => answerButtonPress(event, chooseAccidental)}
                       onClick={(event) => answerButtonKeyboardClick(event, chooseAccidental)}
                       className={`answer-choice-button flex ${ANSWER_BUTTON_SIZE_CLASS} items-center justify-center rounded-xl border px-3 transition ${placementButtonState(value.selectedSymbolId === option.id)}`}
+                      aria-pressed={value.selectedSymbolId === option.id}
                       aria-label={option.label}
                     >
                       <AccidentalChoiceGlyph symbolId={option.id} />
@@ -13390,6 +13377,7 @@ function advancedHigherInversionAnswerLabel(inversion) {
                       onPointerDown={(event) => answerButtonPress(event, chooseMarking)}
                       onClick={(event) => answerButtonKeyboardClick(event, chooseMarking)}
                       className={`answer-choice-button relative flex ${ANSWER_BUTTON_SIZE_CLASS} items-center justify-center rounded-xl border px-3 font-bold transition ${placementButtonState(value.selectedMarkingId === marking.id)}`}
+                      aria-pressed={value.selectedMarkingId === marking.id}
                       aria-label={marking.label}
                     >
                       <span className="flex h-full w-full items-center justify-center">
@@ -13425,6 +13413,7 @@ function advancedHigherInversionAnswerLabel(inversion) {
                       onPointerDown={(event) => answerButtonPress(event, chooseTranspositionRhythm)}
                       onClick={(event) => answerButtonKeyboardClick(event, chooseTranspositionRhythm)}
                       className={`answer-choice-button flex ${ANSWER_BUTTON_SIZE_CLASS} items-center justify-center rounded-xl border px-3 transition ${placementButtonState(value.selectedRhythm === rhythm)}`}
+                      aria-pressed={value.selectedRhythm === rhythm}
                       style={{ width: 120, height: 74 }}
                       aria-label={rhythmInfo(rhythm).label}
                     >
@@ -13455,6 +13444,7 @@ function advancedHigherInversionAnswerLabel(inversion) {
                       onPointerDown={(event) => answerButtonPress(event, chooseEnharmonicAccidental)}
                       onClick={(event) => answerButtonKeyboardClick(event, chooseEnharmonicAccidental)}
                       className={`answer-choice-button flex ${ANSWER_BUTTON_SIZE_CLASS} items-center justify-center rounded-xl border px-3 transition ${placementButtonState(value.selectedAccidental === option.value)}`}
+                      aria-pressed={value.selectedAccidental === option.value}
                       aria-label={option.label}
                     >
                       <EnharmonicAccidentalChoiceGlyph symbolId={option.id} />
@@ -13777,7 +13767,7 @@ function advancedHigherInversionAnswerLabel(inversion) {
                 onClick={() => setViewAllQuestions((current) => !current)}
                 className={`${window.MLH.shell.toolbarButtonClass} practice-view-toggle ${viewAllQuestions ? "open" : ""} gap-1 px-3`}
                 aria-expanded={viewAllQuestions}
-                aria-label={viewAllQuestions ? "Show one question" : "View all questions"}
+                aria-label={viewAllQuestions ? "All Questions. Show one question" : `Question ${activeIndex + 1} of ${totalParts}. View all questions`}
               >
                 <span className="practice-view-toggle-label">{viewAllQuestions ? "All Questions" : `Question ${activeIndex + 1} of ${totalParts}`}</span>
                 <ChevronIcon expanded={viewAllQuestions} />
@@ -13796,7 +13786,15 @@ function advancedHigherInversionAnswerLabel(inversion) {
               <button type="button" disabled={Boolean(feedback) || (viewAllQuestions ? !hasAnyAnswer() : !activePartHasAnswer())} onClick={() => viewAllQuestions ? clearAllQuestions() : clearSubquestion(activePart)} className={window.MLH.ClearButtonClass}>
                 Clear
               </button>
-              <window.MLH.ConfirmButton disabled={Boolean(feedback) || !canConfirm} onClick={onConfirm} className={window.MLH.AudioConfirmButtonClass}>
+              <window.MLH.ConfirmButton
+                disabled={Boolean(feedback) || !canConfirm}
+                onClick={(event) => {
+                  // WebKit does not focus clicked buttons before a confirmation opens.
+                  event.currentTarget.focus({ preventScroll: true });
+                  onConfirm();
+                }}
+                className={window.MLH.AudioConfirmButtonClass}
+              >
                 Confirm
               </window.MLH.ConfirmButton>
             </div>
@@ -13816,6 +13814,7 @@ function advancedHigherInversionAnswerLabel(inversion) {
                 {exitingPart && (
                   <div
                     key={`from-${carousel.key}-${exitingPart.id}`}
+                    inert=""
                     className="pointer-events-none absolute inset-x-0 top-0"
                     style={{ animation: `${carousel.direction === "next" ? "questionSlideOutToLeft" : "questionSlideOutToRight"} .22s ease forwards` }}
                   >
@@ -13954,6 +13953,8 @@ function advancedHigherInversionAnswerLabel(inversion) {
       const [timerEnabled, setTimerEnabled] = window.MLH.useProfileState("timerEnabled", true);
       const showAudioQuestionGlyphs = true;
       const [timerPaused, setTimerPaused] = useState(false);
+      const timerButtonRef = useRef(null);
+      const skipButtonRef = useRef(null);
       const [newQuestionConfirmOpen, setNewQuestionConfirmOpen] = useState(false);
       const [incompleteSubmitConfirmOpen, setIncompleteSubmitConfirmOpen] = useState(false);
       const [menu, setMenu] = useState(null);
@@ -15251,6 +15252,7 @@ function advancedHigherInversionAnswerLabel(inversion) {
         <div className="overflow-x-hidden bg-stone-50 pb-10 text-black md:pb-12">
           <window.MLH.AppHeader profileState={{ activeLevel, tempo, followPlayback, enabledQuestionTypes, limitPlays, timerEnabled }} icon={ASSET.appIcon} title="Practice Questions" subtitle="Complete exam-style questions combining multiple music literacy concepts." worksheetConfig={() => buildPracticeWorksheetConfig(activeLevel, enabledQuestionTypes)}>
             <PracticeScoreTimerPanel
+              timerButtonRef={timerButtonRef}
               correct={score.correct}
               attempted={score.attempted}
               totalQuestions={question.questionType === "practicePaper" ? question.subquestions?.length : practiceQuestionCountForLevel(activeLevel)}
@@ -15266,9 +15268,10 @@ function advancedHigherInversionAnswerLabel(inversion) {
             />
           </window.MLH.AppHeader>
 
-          {timerPaused && <TimerPauseOverlay onResume={() => setTimerPaused(false)} />}
+          {timerPaused && <TimerPauseOverlay triggerRef={timerButtonRef} onResume={() => setTimerPaused(false)} />}
           {newQuestionConfirmOpen && (
             <NewQuestionConfirmOverlay
+              triggerRef={skipButtonRef}
               onCancel={() => setNewQuestionConfirmOpen(false)}
               onConfirm={() => {
                 setNewQuestionConfirmOpen(false);
@@ -15344,6 +15347,7 @@ function advancedHigherInversionAnswerLabel(inversion) {
                 <div className="flex justify-end gap-2">
                   {!feedback ? (
                     <window.MLH.SkipButton
+                      buttonRef={skipButtonRef}
                       disabled={!visible}
                       onClick={() => {
                         if (hasQuestionProgress()) {
@@ -15485,8 +15489,8 @@ function advancedHigherInversionAnswerLabel(inversion) {
     } else {
       ReactDOM.createRoot(document.getElementById("root")).render(<App />);
     }
-  </script><script src="./generated-runtimes/practicequestions-1.js?v=c883f7361ba5"></script>
+  </script><script src="./generated-runtimes/practicequestions-1.js?v=244a8e79d572"></script>
 
-  <script src="./footer.js?v=198354610b84"></script>
+  <script src="./footer.js?v=13a03579d935"></script>
 </body>
 </html>

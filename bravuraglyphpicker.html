@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1280" />
   <script src="./shared/hub-layout-viewport.js?v=4cfa2706b637"></script>
-  <link rel="stylesheet" href="./styles/desktop-layout.css?v=269437dbd21d" />
+  <link rel="stylesheet" href="./styles/desktop-layout.css?v=7a09370b38b6" />
   <script src="./desktop-layout.js?v=0dc0d18c3cdb"></script>
   <title>Bravura Glyph Picker</title>
   <script src="./bravura-symbols.js?v=20261024-learning-hub"></script>
@@ -307,7 +307,7 @@
   </style>
   <script defer src="./shared/hub-menu-fades.js?v=9f732bc82542"></script>
 <link rel="stylesheet" href="./styles/hub-touch.css?v=45815c4bffba" />
-<script src="./shared/hub-touch.js?v=43d579e0d082"></script>
+<script src="./shared/hub-touch.js?v=11d7dac21c9f"></script>
 </head>
 <body>
   <header>
@@ -321,7 +321,7 @@
         <div class="search-field">
           <input id="search" type="search" placeholder="Search" autocomplete="off" />
         </div>
-        <select id="category"></select>
+        <select id="category" aria-label="Glyph category"></select>
         <label class="toggle-control">
           <input id="showUnnamed" type="checkbox" />
           Show unnamed
@@ -630,15 +630,22 @@
       }
     }
 
+    const copyStatus = new WeakMap();
     async function copyText(text, button) {
-      const original = button.textContent;
+      const previous = copyStatus.get(button);
+      clearTimeout(previous?.timer);
+      previous?.helper?.remove();
+      const status = { label: previous?.label ?? button.textContent };
+      copyStatus.set(button, status);
       let copied = false;
       try {
         if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable");
         await navigator.clipboard.writeText(text);
         copied = true;
       } catch (error) {
+        if (copyStatus.get(button) !== status) return;
         const helper = document.createElement("textarea");
+        status.helper = helper;
         helper.value = text;
         helper.setAttribute("aria-label", "Text to copy");
         helper.style.position = "fixed";
@@ -651,16 +658,16 @@
         helper.focus();
         helper.select();
         button.textContent = "Press ⌘C or Ctrl+C";
-        setTimeout(() => helper.remove(), 3000);
       }
 
-      if (copied) {
-        button.textContent = "Copied";
-        button.classList.add("copied");
-      }
-      setTimeout(() => {
-        button.textContent = original;
+      if (copyStatus.get(button) !== status) return;
+      if (copied) button.textContent = "Copied";
+      button.classList.toggle("copied", copied);
+      status.timer = setTimeout(() => {
+        status.helper?.remove();
+        button.textContent = status.label;
         button.classList.remove("copied");
+        copyStatus.delete(button);
       }, copied ? 900 : 3000);
     }
 

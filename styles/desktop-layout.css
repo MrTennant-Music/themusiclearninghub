@@ -32,6 +32,12 @@ body {
 }
 
 @media screen {
+  /* Reserve the fixed header when the browser reveals keyboard focus,
+     anchor targets or a question selected from a menu. */
+  html {
+    scroll-padding-top: calc(100px * var(--mlh-desktop-layout-scale, 1));
+  }
+
   body {
     width: var(--mlh-layout-canvas-width, auto);
   }

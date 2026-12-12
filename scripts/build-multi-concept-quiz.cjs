@@ -1,9 +1,11 @@
-/* Import tagged Multiple Concepts recordings from a local copy of the Audio Concept Library. */
+/* Link tagged Multiple Concepts recordings directly to the Hub's library. */
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
 const dictionary = require('../music-dictionary/music-concepts-data.js');
+// Some recordings were shared between levels before their files were consolidated.
+const levelVariants = require('../music-dictionary/quiz-data/multi-concept-levels.json');
 const catalogue = require('../audio-concept-library-data.json');
 const collections = require('../music-dictionary/quiz-collections.js');
 const {overlaps} = require('./quiz-distractor-overlap.cjs');
@@ -12,7 +14,7 @@ const additionalSpellings = require('./musical-features-spellings.cjs');
 
 const root = path.resolve(__dirname, '..');
 const levels = ['N3', 'N4', 'N5', 'H', 'AH'];
-const folder = 'audio/concept-library/multi-concept-quiz';
+const folder = 'audio/concept-library/excerpts';
 const recordingId = bytes => createHash('sha256').update(bytes).digest('hex').slice(0, 20);
 const indexFile = 'music-dictionary/quiz-multi-concept-data.js';
 const normal = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -104,63 +106,75 @@ function build(source) {
   const rows = [];
   const multipleConcepts = catalogue.concepts.filter(entry => entry.category === 'Multiple Concepts');
   for (const entry of multipleConcepts) {
-    const levelRank = dictionary.levels.indexOf(entry.level);
     for (const file of entry.files) {
       const metadata = entry.fileMeta[file];
       const tags = metadata?.concepts || [];
       if (tags.length < 2) continue;
-      const isMusicalFeatures = tags.length > 10;
-      const variableSelection = tags.length >= 5 && !isMusicalFeatures;
-      const answers = [], ambiguous = [];
-      for (const tag of tags) {
-        const answer = resolveTag(tag, tags, levelRank);
-        if (answer && rank(answer) <= levelRank) answers.push(answer);
-        else if (variableSelection && normal(tag) === 'subject') ambiguous.push('MC-0255', 'MC-0296');
-        else throw new Error('Review the concept tag "' + tag + '" for ' + file);
-      }
-      if (new Set(answers).size !== answers.length || (variableSelection && answers.length < 4)) {
-        throw new Error('Review the concept tags for ' + file);
-      }
-      const knownIds = [...answers.map(answer => answer.id), ...ambiguous, ...(additionalTags.get(recordingKey(metadata)) || [])];
-      const input = path.join(source, entry.path, file);
+      const relative = path.posix.join(entry.path, file);
+      const input = path.join(source, relative);
       const bytes = fs.readFileSync(input);
       if (!bytes.length) throw new Error('Empty recording: ' + input);
       const id = recordingId(bytes);
-      const relativeFile = folder + '/' + id + path.extname(file).toLowerCase();
-      rows.push({
-        bytes, id, relativeFile, level: levels[levelRank], knownIds,
-        recording: [metadata.title === 'Example' ? null : metadata.title, metadata.artist].filter(Boolean).join(' — ') || 'Audio Concept Library example',
-        ...(metadata.beatCountLabel ? {beatCountLabel: metadata.beatCountLabel} : {}),
-        ...(isMusicalFeatures
-          ? {features: answers.map(musicalFeature)}
-          : {answerIds: answers.map(answer => answer.id), ...(variableSelection ? {tagCount:tags.length} : {})})
-      });
+      const relativeFile = path.posix.join(folder, relative);
+      const target = path.join(root, relativeFile);
+      if (input !== target && !fs.readFileSync(target).equals(bytes)) throw Error('Source differs from Hub audio: ' + file);
+      const variants = levelVariants[relative] || [{
+        level: levels[dictionary.levels.indexOf(entry.level)],
+        beatCountLabel: metadata.beatCountLabel,
+        musicalFeatures: tags.length > 10,
+        tagCount: tags.length >= 5 && tags.length <= 10 ? tags.length : undefined
+      }];
+      for (const {level, conceptIds, beatCountLabel, musicalFeatures, tagCount} of variants) {
+        const levelRank = levels.indexOf(level);
+        const answers = [], ambiguous = [];
+        for (const tag of conceptIds || tags) {
+          const answer = conceptIds ? byId.get(tag) : resolveTag(tag, tags, levelRank);
+          if (answer && rank(answer) <= levelRank) answers.push(answer);
+          else if (tagCount && normal(tag) === 'subject') ambiguous.push('MC-0255', 'MC-0296');
+          else throw new Error('Review the concept tag "' + tag + '" for ' + file + ' at ' + level);
+        }
+        if (new Set(answers).size !== answers.length || (tagCount && answers.length < 4)) {
+          throw new Error('Review the concept tags for ' + file);
+        }
+        const knownIds = [...answers.map(answer => answer.id), ...ambiguous, ...(additionalTags.get(recordingKey(metadata)) || [])];
+        rows.push({
+          id, relativeFile, level, knownIds,
+          recording: [metadata.title === 'Example' ? null : metadata.title, metadata.artist].filter(Boolean).join(' — ') || 'Audio Concept Library example',
+          ...(beatCountLabel ? {beatCountLabel} : {}),
+          ...(musicalFeatures
+            ? {features: answers.map(musicalFeature)}
+            : {answerIds: answers.map(answer => answer.id), ...(tagCount ? {tagCount} : {})})
+        });
+      }
     }
   }
 
   // Keep the known tags across duplicate audio so none can be offered as distractors.
   const tagsByRecording = new Map();
+  const levelAnswers = new Map();
   for (const row of rows) {
-    const tags = tagsByRecording.get(row.id) || {known:new Set(), answers:new Set(), count:0};
-    for (const id of row.knownIds) tags.known.add(id);
+    const key = row.id + ':' + row.level;
+    const tags = levelAnswers.get(key) || {answers:new Set(), count:0};
+    const known = tagsByRecording.get(row.id) || new Set();
+    for (const id of row.knownIds) known.add(id);
     const sourceIds = row.answerIds || row.features.map(feature => feature.id);
     if (sourceIds.length > 2) {
       for (const id of sourceIds) tags.answers.add(id);
       tags.count = Math.max(tags.count, row.tagCount || sourceIds.length);
     }
-    tagsByRecording.set(row.id, tags);
+    tagsByRecording.set(row.id, known);
+    levelAnswers.set(key, tags);
   }
   const imported = new Set(), output = [];
-  fs.mkdirSync(path.join(root, folder), {recursive: true});
   for (const row of rows) {
     const pair = row.answerIds?.length === 2;
     const key = row.level + ':' + row.id + (pair ? ':pair:' + [...row.answerIds].sort().join(',') : row.features ? ':features' : ':selection');
-    const tags = tagsByRecording.get(row.id);
+    const tags = levelAnswers.get(row.id + ':' + row.level);
     if (row.tagCount && tags.count > 10) continue;
     if (row.answerIds && !row.tagCount && !pair && (row.answerIds.length !== tags.answers.size || row.answerIds.length !== tags.count)) continue;
     if (imported.has(key)) continue;
     imported.add(key);
-    const {bytes, knownIds, ...excerpt} = row;
+    const {knownIds, ...excerpt} = row;
     if (row.answerIds) {
       const answers = row.answerIds.map(id => byId.get(id));
       const levelRank = levels.indexOf(row.level);
@@ -168,7 +182,7 @@ function build(source) {
       const hasVocalTexture = national3Pair && answers.some(answer => national3TextureAnswers.has(answer.id));
       excerpt.candidateIds = concepts.flatMap(candidate => {
         if (incidentalDistractors.has(candidate.id) || rank(candidate) > levelRank ||
-            (hasVocalTexture && candidate.id === 'MC-0048') || [...tags.known].some(id => overlaps(id, candidate.id))) return [];
+            (hasVocalTexture && candidate.id === 'MC-0048') || [...tagsByRecording.get(row.id)].some(id => overlaps(id, candidate.id))) return [];
         const scores = answers.map(answer => {
           const score = similarity(answer, candidate);
           if (score || !national3Pair) return score;
@@ -178,8 +192,6 @@ function build(source) {
         return scores.some(Boolean) ? [[candidate.id, ...scores]] : [];
       });
     }
-    const target = path.join(root, row.relativeFile);
-    if (!fs.existsSync(target) || !fs.readFileSync(target).equals(bytes)) fs.writeFileSync(target, bytes);
     output.push(excerpt);
   }
   const fileContent = '/* Generated by scripts/build-multi-concept-quiz.cjs. */\n' +
@@ -189,5 +201,4 @@ function build(source) {
   console.log('Imported ' + output.length + ' distinct level recordings.');
 }
 
-if (!process.argv[2]) throw new Error('Provide the local Audio Concept Library folder.');
-build(path.resolve(process.argv[2]));
+build(path.resolve(process.argv[2] || path.join(root, folder)));

@@ -13,8 +13,9 @@ test('Episode is taught inside Rondo and cannot return as a standalone concept o
 test('standalone Episode audio is removed while the renamed Rondo library remains playable',()=>{
  const catalog=require('../audio-concept-library-data.json'),selection=require('../music-dictionary/quiz-data/audio-library-selection.json');
  assert(!catalog.concepts.some(c=>c.concept==='Episode'));assert(!selection.entries.some(e=>e.conceptId==='MC-0185'));
- const r=catalog.concepts.find(c=>c.concept===label);assert(r);assert.match(r.path,/Rondo - ABACA - Episode$/);assert.equal(r.files.length,6);
- assert(!fs.existsSync(path.join(__dirname,'../audio/concept-library/03. National 5/04. Texture, Structure and Form/Episode')));
+ const r=catalog.concepts.find(c=>c.concept===label);assert(r);assert.match(r.path,/Rondo - ABACA - Episode$/);assert.equal(new Set(r.files).size,7);
+ for(const file of r.files)assert.ok(r.fileMeta[file].duration>0&&r.fileMeta[file].size>0,file);
+ assert(!fs.existsSync(path.join(__dirname,'../audio/concept-library/excerpts/03. National 5/04. Texture, Structure and Form/Episode')));
  for(const q of audio.questions.filter(q=>q.conceptId==='MC-0189'))assert(fs.existsSync(path.resolve(__dirname,'..',decodeURIComponent(q.media.src))));
 });
 test('retired concept ticks are ignored without finalising the combined concept',async()=>{

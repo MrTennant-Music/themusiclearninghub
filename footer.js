@@ -12,7 +12,7 @@ const hasHubUiStylesheet = Array.from(document.querySelectorAll('link[rel="style
 if (!hasHubUiStylesheet) {
   const hubStyle = document.createElement("link");
   hubStyle.rel = "stylesheet";
-  hubStyle.href = new URL("./styles/hub-ui.css?v=571812c13b47", footerScriptUrl).href;
+  hubStyle.href = new URL("./styles/hub-ui.css?v=e0874f805a44", footerScriptUrl).href;
   document.head.appendChild(hubStyle);
 }
 
@@ -20,7 +20,7 @@ const footerShellClass = window.MLH?.shell?.footerShellClass || "bg-white";
 if (!document.getElementById('mlh-close-controls-script')) {
   const closeControls = document.createElement('script');
   closeControls.id = 'mlh-close-controls-script';
-  closeControls.src = new URL('./shared/hub-close-controls.js?v=61b2567261e4', footerScriptUrl).href;
+  closeControls.src = new URL('./shared/hub-close-controls.js?v=7b23e89e3d9a', footerScriptUrl).href;
   document.head.appendChild(closeControls);
 }
 if (!window.MLHMenuScrollFades && !Array.from(document.scripts).some(script =>
@@ -59,7 +59,7 @@ document.body.insertAdjacentHTML("beforeend", `
     </div>
 
     <div>
-      <h4>About</h4>
+      <h2>About</h2>
       <p>
         Interactive resources for learning and teaching music.
         Find out more
@@ -68,7 +68,7 @@ document.body.insertAdjacentHTML("beforeend", `
     </div>
 
     <div>
-      <h4>Feedback</h4>
+      <h2>Feedback</h2>
       <p>
         If you have any suggestions on how to improve the Hub,
         please click
@@ -82,7 +82,7 @@ document.body.insertAdjacentHTML("beforeend", `
     </div>
 
     <div id="contact">
-      <h4>Contact</h4>
+      <h2>Contact</h2>
       <p>
         Robert Tennant<br />
         Teacher of Music<br />
@@ -93,7 +93,7 @@ document.body.insertAdjacentHTML("beforeend", `
   </div>
 
   <div class="copyright">
-    The Music Learning Hub · <a class="version-link" href="#versionOverlay" data-open="versionOverlay">Version 2.0</a> · 2026
+    The Music Learning Hub · <a class="version-link" href="#versionOverlay" data-open="versionOverlay">Version 2.1</a> · 2026
   </div>
 </footer>
 
@@ -120,6 +120,17 @@ document.body.insertAdjacentHTML("beforeend", `
     <button class="close-btn" type="button" data-close aria-label="Close updates">×</button>
     <h2 id="versionOverlayTitle">Updates</h2>
     <div class="release-notes-content" data-scroll-fade-panel role="region" aria-label="Update history" tabindex="0">
+    <p class="release-notes-version"><strong>Version 2.1 • <time datetime="2026-12">December 2026</time></strong></p>
+    <ul class="release-notes-list">
+      <li>Added three two-player games. Answer music questions in <strong>Dice</strong> and <strong>Snakes and Ladders</strong>, or match notes, rests and beat counts in <strong>Rhythm Snap</strong>.</li>
+      <li>Added a separate <strong>Teacher Controls</strong> window to <strong>Family Fortunes</strong> so teachers can mark spoken answers while pupils see the game board.</li>
+      <li>Expanded <strong>Host</strong> with more classroom activities, including concept quizzes and music literacy questions.</li>
+      <li>Improved the clarity of musical notation in <strong>Digital Question Papers</strong>, including the Higher Music 2026 paper.</li>
+      <li>Extended <strong>Exam Trends</strong> to music literacy in the <strong>Concept Dictionary</strong>. See which skills appeared in past papers and open the relevant questions.</li>
+      <li>Expanded the <strong>Concept Audio Library</strong> with more recordings, fuller titles, artist credits and portraits. Select an artist to explore their other examples.</li>
+      <li>Reorganised <strong>Games</strong> on the homepage into Individual, Multiplayer and Hosted sections, and <strong>Listening</strong> into Revise, Practice and Resources.</li>
+      <li>Bug fixes and improvements across the Hub.</li>
+    </ul>
     <p class="release-notes-version"><strong>Version 2.0 • <time datetime="2026-11">November 2026</time></strong></p>
     <ul class="release-notes-list">
       <li>Updated the name to <strong>The Music Learning Hub</strong>, bringing music literacy, listening, games, performing, composing and teaching tools together.</li>
@@ -301,31 +312,35 @@ footerStyle.textContent = `
 `;
 document.head.appendChild(footerStyle);
 
+let footerOpener = null;
+function closeFooterOverlay(overlay) {
+  if (!overlay?.classList.contains("is-open")) return;
+  overlay.classList.remove("is-open");
+  footerOpener?.focus({ preventScroll: true });
+  footerOpener = null;
+}
+
 document.addEventListener("click", event => {
   const opener = event.target.closest("[data-open='aboutOverlay'], [data-open='versionOverlay']");
-
   if (opener) {
     event.preventDefault();
-    document.getElementById(opener.dataset.open)?.classList.add("is-open");
+    const overlay = document.getElementById(opener.dataset.open);
+    if (!overlay) return;
+    footerOpener = opener;
+    overlay.classList.add("is-open");
+    overlay.querySelector("[data-close]")?.focus({ preventScroll: true });
     return;
   }
-
-  const closeButton = event.target.closest("[data-close]");
-
-  if (closeButton) {
-    closeButton.closest(".overlay")?.classList.remove("is-open");
-    return;
-  }
-
-  if (event.target.classList.contains("overlay")) {
-    event.target.classList.remove("is-open");
-  }
+  const overlay = event.target.closest("#aboutOverlay, #versionOverlay");
+  if (overlay && (event.target === overlay || event.target.closest("[data-close]"))) closeFooterOverlay(overlay);
 });
 
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    document
-      .querySelectorAll(".overlay.is-open")
-      .forEach(overlay => overlay.classList.remove("is-open"));
-  }
-});
+// Handle keys inside the open overlay before they reach activity shortcuts.
+for (const overlay of document.querySelectorAll("#aboutOverlay, #versionOverlay")) {
+  overlay.addEventListener("keydown", event => {
+    if (!overlay.classList.contains("is-open")) return;
+    event.stopPropagation();
+    if (event.key === "Escape") closeFooterOverlay(overlay);
+    if (event.key === "Tab") window.MLH.cycleDialogFocus(event, overlay);
+  });
+}

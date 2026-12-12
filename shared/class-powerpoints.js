@@ -5,7 +5,12 @@
   const { readingOrder, answerBoxes, isListeningQuestion, demonstrationAudioBoxes, markAnswer, currentGrade,
     selectedOptions, wordSelectionGrade, slideScore, deckScore, sectionNavigation, migrateSplitDeckProgress } = window.MLHPowerPointsLayout;
   const playbackGlyph = mode => h('span', { className: 'hub-playback-glyph is-' + mode, 'aria-hidden': true });
-  const route = './class-powerpoints/';
+  const assetRoute = './class-powerpoints/';
+  // The local static preview serves the converted decks directly. The dedicated
+  // viewer (/powerpoints) and public pages use the normal materials handler.
+  const localPreview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) &&
+    location.pathname.endsWith('/powerpoints.html');
+  let route = localPreview ? './.class-powerpoints/' : assetRoute;
   const storageKey = 'mlh:class-powerpoints:1';
   const glyph = (name, className = 'h-5 w-5') => h('img', { src: './ui-icons/' + name + '.svg', alt: '', className });
   const collectionGlyphs = {
@@ -77,7 +82,12 @@
     } } };
   }
   async function fetchData(path, init) {
-    const response = await fetch(route + path, { cache: 'no-store', ...init });
+    const options = { cache: 'no-store', ...init };
+    let response = await fetch(route + path, options);
+    if (response.status === 404 && path === 'catalog.json' && route !== assetRoute) {
+      response = await fetch(assetRoute + path, options);
+      if (response.ok) route = assetRoute;
+    }
     if (!response.ok) throw Object.assign(new Error('The class materials could not be loaded.'), { status: response.status });
     return response.json();
   }
@@ -148,6 +158,7 @@
   }
 
   function prepareSlideArtwork(source, hideChoiceHeading = false, media = []) {
+    if (route !== assetRoute) source = source.replaceAll(assetRoute + 'pictures/', route + 'pictures/');
     const doc = new DOMParser().parseFromString(source, 'image/svg+xml');
     if (doc.documentElement.namespaceURI !== 'http://www.w3.org/2000/svg' ||
         doc.documentElement.localName !== 'svg') throw new Error('Invalid slide artwork');
@@ -717,7 +728,7 @@
       (audioError || videoError) && h('p', { className: 'pp-notice', role: 'status' },
         audioError ? 'Audio could not play. Try the play button again.' : 'Video could not play. Try the play button again.'),
       h('div', { className: 'sr-only', role: 'status' }, dropdownResults),
-      h('div', { className: 'pp-slide', ref: pageRef, 'aria-label': slide.title || deck.title },
+      h('div', { className: 'pp-slide', ref: pageRef, role: 'group', 'aria-label': slide.title || deck.title },
         canvas, audioTray, wordControls, questions,
         h('div', { role: 'status', className: 'pp-marks-status' },
           svg && marks.answered > 0 && marks.total > 0 && h('p', {
@@ -906,7 +917,7 @@
               h('div', { className: 'hub-toolbar pp-toolbar' },
                 h('div', { className: 'hub-toolbar-left' },
                   deckId ? h('button', { type: 'button', className: H.ToolbarButtonClass + ' gap-2',
-                    onClick: () => choose(level), 'aria-label': 'Choose another PowerPoint' },
+                    onClick: () => choose(level), title: 'Choose another PowerPoint' },
                     glyph('next', 'h-[27.8px] w-[27.8px] rotate-180'), h('span', null, 'PowerPoints')) :
                   h(Menu, { ...menuProps, id: 'level', label: catalog.levels[level] || 'Level', current: level, icon: 'levels',
                     content: h(H.LevelMenu, { activeLevel: level, updateUrl: false,

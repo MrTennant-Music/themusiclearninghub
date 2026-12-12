@@ -50,6 +50,22 @@ test('score creates an independent labelled staff for each imported part',()=>{
 test('muting an imported part does not substitute generated chords, bass or drums',()=>{
  const p=data().items[0].project;p.importedParts.forEach(part=>part.muted=true);assert.equal(A.events(p).length,0);
 });
+test('a failed instrument download gives a useful message and can be retried',async()=>{
+ const b={MLH:{ChordGenerator:C}};
+ let attempts=0;
+ vm.runInNewContext(fs.readFileSync(require.resolve('../composition-general-midi'),'utf8'),{
+  window:b,atob:s=>Buffer.from(s,'base64').toString('binary'),
+  fetch:async()=>{
+   if(++attempts===1)throw new TypeError('Failed to fetch');
+   return {ok:true,text:async()=>'MIDI.Soundfont.flute = {"C4":"data:audio/mp3;base64,AAAA"};'};
+  }
+ });
+ const ctx={decodeAudioData:async()=>({duration:1})},events=[{midi:60,program:73}];
+ await assert.rejects(b.MLH.GeneralMidiSampler.prepare(ctx,events),/internet connection and try again/);
+ await b.MLH.GeneralMidiSampler.prepare(ctx,events);
+ assert.equal(attempts,2);
+});
+
 test('General MIDI sampler parses data without executing downloaded scripts and schedules the assigned instrument',async()=>{
  const fetched=[],played=[],b={MLH:{ChordGenerator:C}};
  vm.runInNewContext(fs.readFileSync(require.resolve('../composition-general-midi'),'utf8'),{window:b,atob:s=>Buffer.from(s,'base64').toString('binary'),fetch:async url=>{fetched.push(url);return {ok:true,text:async()=>url.includes('/128')?"var unused={file:'AAAA'};":'if(typeof MIDI === "undefined") var MIDI={}; MIDI.Soundfont.flute = {"C4":"data:audio/mp3;base64,AAAA",};'};}});

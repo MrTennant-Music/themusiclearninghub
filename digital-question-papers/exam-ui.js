@@ -11,8 +11,9 @@
     target.style.setProperty("--user-answer-glimmer-delay", `${-(elapsed % USER_ANSWER_GLIMMER_DURATION)}ms`);
   }
 
+  let lastRemovalTap = null;
   function bindRemovalGesture(target, remove) {
-    let lastTouchEnd = 0;
+    let touchPointer = false;
     const removeOnce = event => {
       if (target.closest(".is-practice-checked")) {
         event?.preventDefault();
@@ -23,16 +24,25 @@
       event?.preventDefault();
       remove();
     };
-    target.addEventListener("dblclick", removeOnce);
+    target.addEventListener("pointerdown", event => {
+      touchPointer = event.pointerType === "touch";
+      if (!touchPointer) lastRemovalTap = null;
+    });
+    target.addEventListener("dblclick", event => {
+      // A touch browser may synthesize a double-click across two nearby
+      // answer lines. Only touchend can confirm two taps on the same line.
+      if (!touchPointer) removeOnce(event);
+    });
     target.addEventListener("contextmenu", removeOnce);
     target.addEventListener("touchend", event => {
       const now = Date.now();
-      if (now - lastTouchEnd <= 350) {
-        lastTouchEnd = 0;
+      touchPointer = true;
+      if (lastRemovalTap?.target === target && now - lastRemovalTap.time <= 350) {
+        lastRemovalTap = null;
         removeOnce(event);
         return;
       }
-      lastTouchEnd = now;
+      lastRemovalTap = { target, time: now };
     }, { passive: false });
     target.addEventListener("keydown", event => {
       if (event.shiftKey && ["Delete", "Backspace"].includes(event.key)) removeOnce(event);
@@ -294,10 +304,12 @@
     const headerStats = timerCard.closest(".exam-header-stats");
     const timerEnabled = Boolean(engine?.attempt?.timer?.enabled);
     const timerVisible = timerEnabled && !submitted;
-    $("[data-toolbar-duration]").textContent = formatTimer(remainingSeconds);
+    const finishingAudio = timerVisible && remainingSeconds === 0 && engine.waitingForAudio;
+    timerCard.querySelector("span").textContent = finishingAudio ? "Audio" : "Time";
+    $("[data-toolbar-duration]").textContent = finishingAudio ? "Playing" : formatTimer(remainingSeconds);
     timerCard.hidden = !timerVisible;
     headerStats.classList.toggle("is-timer-hidden", !timerVisible);
-    timerCard.classList.toggle("is-urgent", timerVisible && remainingSeconds <= 30);
+    timerCard.classList.toggle("is-urgent", timerVisible && !finishingAudio && remainingSeconds <= 30);
   }
 
   function renderCustomiseMenu() {
@@ -1030,6 +1042,7 @@
           if (index === engine.visibleQuestions().length - 1) setExamSubmitVisibility(true);
           card?.scrollIntoView({ behavior: "smooth", block: "start" });
         },
+        onSequenceEnd: () => engine.finishExamAudio(),
         onPlaybackError: openAudioErrorModal,
       });
     }
@@ -1046,19 +1059,33 @@
   function renderPrintPaper() {
     if (document.body.dataset.printFeedback === "true") return;
     const printArea = $("[data-print-paper]");
-    if (!printArea) return;
-    printArea.innerHTML = `<header class="print-paper-header"><h1>${escapeHtml(paper.title)}</h1><span>Total marks: ${paper.totalMarks}</span></header>${paper.questions.map(question => `<article class="question-card print-question-card question-${question.id} ${question.layout ? `question-layout-${question.layout}` : ""}" data-paper-id="${escapeHtml(paper.id)}" data-print-question="${question.id}">
+    if (!printArea || !paper || !engine?.attempt) return;
+    const activeExam = engine.attempt.mode === "exam" && engine.attempt.status === "active" && engine.attempt.examStarted;
+    const questions = engine.visibleQuestions().filter((_, index) =>
+      !activeExam || index <= (engine.attempt.examUnlockedQuestionIndex ?? 0)
+    );
+    printArea.innerHTML = `<header class="print-paper-header"><h1>${escapeHtml(paper.title)}</h1><span>Total marks: ${paper.totalMarks}</span></header>${questions.map(question => `<article class="question-card print-question-card question-${question.id} paper-level-${String(paper.levelCode || "").toLocaleLowerCase("en-GB")} ${question.layout ? `question-layout-${question.layout}` : ""}" data-paper-id="${escapeHtml(paper.id)}" data-print-question="${question.id}">
       <div class="paper-marks-heading">MARKS</div>
+      ${paperOpeningMarkup(question)}
       <header class="question-header"><h2>Question ${question.number}</h2></header>
       <div class="question-intro">${questionIntroMarkup(question)}</div>
       <div class="subquestions">${questionPartsMarkup(question)}</div>
       <div class="question-outro">${questionOutroMarkup(question)}</div>
     </article>`).join("")}`;
-    paper.questions.forEach(question => {
+    questions.forEach(question => {
       const card = printArea.querySelector(`[data-print-question="${question.id}"]`);
       const notation = card?.querySelector("[data-shared-notation]");
       if (notation && root.ExamNotation?.renderSharedScore) root.ExamNotation.renderSharedScore(notation, question, engine.attempt.answers, null);
       renderPartScores(card, question);
+    });
+    // Print preview starts before print styles are applied. Replace only the
+    // filled paper fields so the browser can wrap the complete response.
+    printArea.querySelectorAll("input.text-answer, textarea").forEach(field => {
+      if (!field.value || field.closest("svg")) return;
+      const answer = document.createElement("div");
+      answer.className = `${field.className} print-answer`;
+      answer.textContent = field.value;
+      field.replaceWith(answer);
     });
   }
 
@@ -1079,21 +1106,15 @@
     if (!feedbackPrintState) return;
     document.body.removeAttribute("data-print-feedback");
     document.body.removeAttribute("data-pdf-feedback");
-    $("[data-feedback-export-name]").hidden = true;
+    const nameLine = $("[data-feedback-export-name]");
+    nameLine.hidden = true;
+    nameLine.textContent = "";
     showingAllQuestions = feedbackPrintState.showingAllQuestions;
     engine.attempt.currentQuestion = feedbackPrintState.currentQuestion;
     feedbackPrintState = null;
     renderResultsPaper();
     renderNavigator();
     updateResultNavigation();
-  }
-
-  function createFeedbackPdfWindow() {
-    const pdfWindow = root.open("", "_blank");
-    if (!pdfWindow) throw new Error("Allow pop-ups for The Music Learning Hub, then try Share again.");
-    pdfWindow.document.title = "Preparing feedback PDF…";
-    pdfWindow.document.body.innerHTML = '<p style="font: 16px system-ui; padding: 24px;">Preparing your feedback PDF…</p>';
-    return pdfWindow;
   }
 
   let feedbackTickSvgSource = "";
@@ -1379,6 +1400,9 @@
   }
 
   async function buildFeedbackPdf() {
+    const job = feedbackPrintState;
+    const cancelled = () => job !== feedbackPrintState || !job.preview.pending();
+    if (cancelled()) return null;
     if (!root.html2canvas || !root.jspdf?.jsPDF) throw new Error("The PDF tools could not be loaded. Reload the page and try again.");
     await document.fonts?.load?.("32px Bravura");
     await document.fonts?.ready;
@@ -1403,6 +1427,7 @@
     let pageHasContent = false;
     const captureScale = 2.5;
     for (let index = 0; index < pages.length; index += 1) {
+      if (cancelled()) return null;
       const page = pages[index];
       const canvas = await root.html2canvas(page, {
         scale: captureScale,
@@ -1411,6 +1436,10 @@
         logging: false,
         onclone: clonedDocument => outlineFeedbackBravuraGlyphs(clonedDocument),
       });
+      if (cancelled()) {
+        canvas.width = canvas.height = 0;
+        return null;
+      }
       const breakpoints = feedbackPdfBreakpoints(page, canvas, Math.floor(maxHeight * canvas.width / maxWidth), captureScale);
       // Some score-only answer rows are hidden in the captured view. Select
       // the first visible block by its position, including a shared score.
@@ -1447,6 +1476,7 @@
         slice.getContext("2d").drawImage(canvas, 0, sourceY, canvas.width, sliceHeight, 0, 0, canvas.width, sliceHeight);
         const renderedHeight = sliceHeight * maxWidth / canvas.width;
         pdf.addImage(slice.toDataURL("image/png"), "PNG", (210 - maxWidth) / 2, cursorY, maxWidth, renderedHeight, undefined, "FAST");
+        slice.width = slice.height = 0;
         cursorY += renderedHeight + gap;
         sourceY = sourceEnd;
         pageHasContent = true;
@@ -1455,37 +1485,49 @@
           cursorY = top;
         }
       }
+      canvas.width = canvas.height = 0;
     }
     return pdf.output("blob");
   }
 
   async function shareFeedback(name) {
-    if (engine?.attempt?.status !== "submitted" || !engine.attempt.result) return;
-    let pdfWindow;
+    if (feedbackPrintState || engine?.attempt?.status !== "submitted" || !engine.attempt.result) return;
+    let preview;
     try {
-      pdfWindow = createFeedbackPdfWindow();
+      preview = root.MLH.createPdfPreview({
+        title: "Preparing feedback PDF…",
+        message: "Preparing your feedback PDF…",
+      });
     } catch (error) {
       root.alert(error.message);
       return;
     }
-    const nameLine = $("[data-feedback-export-name]");
-    nameLine.textContent = name ? `Name: ${name}` : "";
-    nameLine.hidden = !name;
-    feedbackPrintState = { showingAllQuestions, currentQuestion: engine.attempt.currentQuestion };
-    showingAllQuestions = true;
-    renderResultsPaper();
-    document.body.dataset.pdfFeedback = "true";
+    const job = { preview, showingAllQuestions, currentQuestion: engine.attempt.currentQuestion };
+    feedbackPrintState = job;
     try {
-      await new Promise(resolve => root.requestAnimationFrame(() => root.requestAnimationFrame(resolve)));
+      const nameLine = $("[data-feedback-export-name]");
+      nameLine.textContent = name ? `Name: ${name}` : "";
+      nameLine.hidden = !name;
+      showingAllQuestions = true;
+      renderResultsPaper();
+      document.body.dataset.pdfFeedback = "true";
+      // The new PDF tab can put this one in the background and stop animation
+      // frames. Let the layout settle without requiring the pupil to switch back.
+      await new Promise(resolve => {
+        const fallback = root.setTimeout(resolve, 150);
+        root.requestAnimationFrame(() => root.requestAnimationFrame(() => {
+          root.clearTimeout(fallback);
+          resolve();
+        }));
+      });
+      if (feedbackPrintState !== job) return;
       const blob = await buildFeedbackPdf();
-      const url = URL.createObjectURL(blob);
-      restoreAfterFeedbackPrint();
-      pdfWindow.location.replace(url);
-      root.setTimeout(() => URL.revokeObjectURL(url), 300000);
+      if (blob) preview.show(blob);
     } catch (error) {
-      restoreAfterFeedbackPrint();
-      pdfWindow.document.title = "Feedback PDF unavailable";
-      pdfWindow.document.body.innerHTML = `<p style="font: 16px system-ui; padding: 24px;">${escapeHtml(error.message)}</p>`;
+      preview.fail(error.message);
+    } finally {
+      if (feedbackPrintState === job) restoreAfterFeedbackPrint();
+      else preview.close();
     }
   }
 
@@ -1504,29 +1546,24 @@
     return url.toString();
   }
 
+  let resetPaperCopy;
   function openQrOverlay() {
     const overlay = $("[data-qr-overlay]");
     const shareUrl = paperShareUrl();
+    resetPaperCopy(shareUrl);
     const title = paper ? `${paper.level} • ${paper.year}` : $("[data-chooser-level]").textContent;
     $("[data-qr-title]").textContent = title;
     const image = $("[data-qr-image]");
-    image.src = `https://api.qrserver.com/v1/create-qr-code/?size=560x560&data=${encodeURIComponent(shareUrl)}`;
+    import("../shared/hub-qr.js").then(module => module.showQr(image, shareUrl))
+      .catch(() => { image.alt = "QR code unavailable. Use Copy Link to share."; });
     image.alt = `QR code linking to ${title}`;
     overlay.classList.add("is-open");
     overlay.querySelector("[data-close-qr]")?.focus();
   }
 
-  function closeQrOverlay() { $("[data-qr-overlay]")?.classList.remove("is-open"); }
-
-  async function copyPaperLink() {
-    const label = $("[data-copy-paper-link] span");
-    try {
-      await navigator.clipboard.writeText(paperShareUrl());
-      label.textContent = "Copied";
-      root.setTimeout(() => { label.textContent = "Copy Link"; }, 1800);
-    } catch {
-      label.textContent = "Copy unavailable";
-    }
+  function closeQrOverlay() {
+    $("[data-qr-overlay]")?.classList.remove("is-open");
+    resetPaperCopy();
   }
 
   function acceptedAnswerDisplay(subquestion) {
@@ -1985,6 +2022,10 @@
 
   function onEngineChange(attempt, reason) {
     if (reason === "submit" || reason === "restore-submit") {
+      // Time can expire with a confirmation or the QR code still open.
+      closeSubmitModal();
+      closeResetModal();
+      closeQrOverlay();
       const savedQuestion = attempt.currentQuestion;
       renderResults();
       if (reason === "submit") {
@@ -2059,11 +2100,14 @@
     clearTransientNotationState();
     root.ExamStorage.deleteDraft(paper.id);
     root.ExamStorage.deleteSubmitted(paper.id);
-    feedbackPrintState = null;
+    if (feedbackPrintState) {
+      feedbackPrintState.preview.close();
+      restoreAfterFeedbackPrint();
+    }
     document.body.dataset.examActive = String(mode === "exam");
     engine.start(mode, false);
     renderCustomiseMenu();
-    if (mode === "exam") engine.beginExamSession();
+    if (mode === "exam") engine.beginExamSession({ continuousAudio: true });
   }
 
   function openSubmitModal() {
@@ -2095,22 +2139,24 @@
     $("[data-reset-overlay]").classList.add("is-open");
   }
   function closeResetModal() { $("[data-reset-overlay]").classList.remove("is-open"); }
+  function audioErrorDetail(error) {
+    const message = error?.message?.trim();
+    return message && message !== "The audio could not be played." ? " " + message : "";
+  }
   function openAudioErrorModal(error) {
     if (engine?.attempt?.mode !== "exam" || engine.attempt.status !== "active") return;
     engine.stopTimer();
     audioErrorContext = "exam";
     failedAudioPlayer = audioPlayer;
     $("[data-audio-error-practice]").textContent = "Exit Exam Mode";
-    const detail = error?.message ? " " + error.message : "";
-    $("[data-audio-error-message]").textContent = "The exam audio could not be played. The timer has been paused." + detail;
+    $("[data-audio-error-message]").textContent = "The exam audio could not be played. The timer has been paused." + audioErrorDetail(error);
     $("[data-audio-error-overlay]").classList.add("is-open");
   }
   function openStandardAudioErrorModal(error, player) {
     audioErrorContext = "standard";
     failedAudioPlayer = player;
     $("[data-audio-error-practice]").textContent = "Close";
-    const detail = error?.message ? " " + error.message : "";
-    $("[data-audio-error-message]").textContent = "The audio could not be played. Please try again." + detail;
+    $("[data-audio-error-message]").textContent = "The audio could not be played. Please try again." + audioErrorDetail(error);
     $("[data-audio-error-overlay]").classList.add("is-open");
   }
   function closeAudioErrorModal() {
@@ -2323,7 +2369,6 @@
     });
     root.addEventListener("beforeprint", renderPrintPaper);
     root.addEventListener("afterprint", () => {
-      restoreAfterFeedbackPrint();
       const printArea = $("[data-print-paper]");
       if (printArea) printArea.innerHTML = "";
     });
@@ -2363,6 +2408,23 @@
     $("[data-start-overlay]").classList.remove("is-open");
     if (!engine.attempt) engine.start("practice", false);
     engine.goToQuestion(questionId);
+  }
+
+  function renderUnavailablePaper(id, requestedLevel) {
+    const registry = root.InteractiveExamPaperRegistry;
+    const entry = registry && Object.hasOwn(registry, id) ? registry[id] : null;
+    const level = entry?.levelCode || (["H", "AH"].includes(requestedLevel) ? requestedLevel : "N5");
+    const retry = entry || !registry;
+    const message = retry
+      ? "We couldn’t load " + (entry ? escapeHtml(entry.title) : "this paper") + ". Check your connection and try again."
+      : "This link does not match an available paper.";
+    // There is no working paper or chooser to share until the pupil recovers.
+    $("[data-open-qr]").remove();
+    $("main").innerHTML = '<section class="empty-state"><h2>Paper unavailable</h2><p>' + message + '</p>'
+      + '<div class="modal-actions"><a class="button button-secondary" href="digitalquestionpapers.html?level=' + level + '">Choose another paper</a>'
+      + (retry ? '<button class="button button-primary" type="button" data-retry-paper>Try again</button>' : '')
+      + '</div></section>';
+    $("[data-retry-paper]")?.addEventListener("click", () => root.location.reload());
   }
 
   function renderPaperChooser(requestedLevel) {
@@ -2433,11 +2495,7 @@
     document.addEventListener("keydown", event => {
       if (!active) return;
       if (event.key === "Tab") {
-        const fields = focusable(active);
-        const first = fields[0], last = fields.at(-1);
-        if (!first) { event.preventDefault(); active.focus(); return; }
-        if (event.shiftKey && (document.activeElement === first || !active.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
-        else if (!event.shiftKey && (document.activeElement === last || !active.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
+        root.MLH.cycleDialogFocus(event, active);
       } else if (event.key === "Escape") {
         const cancel = active.querySelector('[data-cancel-submit], [data-cancel-check-question], [data-cancel-reset], [data-cancel-share-name], [data-close-qr], [data-cancel-start], [data-cancel-mode-change], [data-cancel-new-paper]');
         if (cancel) { event.preventDefault(); event.stopImmediatePropagation(); cancel.click(); }
@@ -2450,7 +2508,8 @@
     installDialogAccessibility();
     $("[data-open-qr]").addEventListener("click", openQrOverlay);
     $("[data-close-qr]").addEventListener("click", closeQrOverlay);
-    $("[data-copy-paper-link]").addEventListener("click", copyPaperLink);
+    resetPaperCopy = root.MLH.bindQrCopy($("[data-copy-paper-link]"), $(".exam-qr-modal .qr-copy-fallback"),
+      url => navigator.clipboard.writeText(url));
     $("[data-qr-overlay]").addEventListener("click", event => { if (event.target === event.currentTarget) closeQrOverlay(); });
     const params = new URLSearchParams(root.location.search);
     const navigationType = root.performance?.getEntriesByType?.("navigation")?.[0]?.type || "navigate";
@@ -2464,7 +2523,7 @@
     }
     paper = root.InteractiveExamPapers?.[id];
     if (!paper) {
-      $("main").innerHTML = '<section class="empty-state"><h1>Paper unavailable</h1><p>This paper is not currently available.</p><a class="button" href="digitalquestionpapers.html">Choose another paper</a></section>';
+      renderUnavailablePaper(id, params.get("level"));
       return;
     }
     engine = new root.ExamEngineCore.ExamEngine(paper, onEngineChange);
@@ -2496,6 +2555,11 @@
       if (event.persisted && engine.attempt?.status === "active" && engine.attempt.mode === "practice") {
         engine.resume(engine.attempt, { navigationType: "back_forward" });
       }
+    });
+    root.addEventListener("pagehide", () => {
+      if (!feedbackPrintState) return;
+      feedbackPrintState.preview.close();
+      restoreAfterFeedbackPrint();
     });
     root.addEventListener("beforeunload", event => {
       if (engine.attempt?.mode === "exam" && engine.attempt.examStarted && engine.attempt.status === "active") {

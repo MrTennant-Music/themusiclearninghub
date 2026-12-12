@@ -142,6 +142,7 @@ function TunerApp(){
     setWheel(previous=>TUNER.wheelMotion(reading,previous.rotation,immediate));
   },[reading]);
   const active=phase==='listening',busy=phase==='requesting';
+  const micAction=busy?'Cancel':active?'Stop':'Start';
   const colour=(instrument?matchedString>=0:note?.inTune)?'#16a34a':'#111';
   const status=note?(note.inTune?'In tune':note.cents<0?'Flat — tune up':'Sharp — tune down'):busy?'Allow microphone access':active?'Listening…':'Ready to tune';
   const profile=instrument?TUNER.INSTRUMENTS[instrument]:null;
@@ -173,7 +174,7 @@ function TunerApp(){
         <div className={`tuner-centre ${active?'is-listening':''} ${profile?'has-instrument':''}`}>
           {profile&&<InstrumentHead kind={instrument} selected={selectedString} completed={completedStrings} onSelect={selectString}/>}
           {!profile&&<div className={`tuner-readout ${active?'is-visible':''}`} aria-live="off" aria-hidden={!active}><div className="tuner-note" style={{color:colour}} aria-label={note?`${note.name}${note.octave}`:'No note detected'}>{note?.name||'–'}{note&&<sub>{note.octave}</sub>}{active&&matchedString>=0&&<span className="tuner-success" role="status" aria-label="String in tune"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true"><path d="m5 12 4 4L20 5"/></svg></span>}</div><div className="tuner-frequency">{note?note.frequency.toFixed(1):'–'} <span>Hz</span></div></div>}
-          {!profile&&<button type="button" className="tuner-start" aria-label={active?'Stop':'Start'} disabled={busy} aria-busy={busy} onClick={active?stop:start}><span>{active?'Stop':'Start'}</span></button>}
+          {!profile&&<button type="button" className="tuner-start" onClick={active||busy?()=>stop():start}><span>{micAction}</span></button>}
           {profile&&<div className="tuner-instrument-actions">{(active||busy)&&<button type="button" className="tuner-instrument-action is-stop" onClick={()=>stop()}>{busy?'Cancel':'Stop'}</button>}<button type="button" className="tuner-instrument-action" disabled={!active&&!busy&&selectedString<0&&completedStrings.length===0} onClick={resetInstrument}>Reset</button></div>}
           <div className={`tuner-microphone ${active?'is-visible':''}`} role="status" aria-hidden={!active}><svg width="14" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg><span>Listening...</span></div>
           <span className="sr-only" role="status">{status}</span>

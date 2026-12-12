@@ -2022,6 +2022,8 @@
   function q3SetRepeatToolArmed(armed, context) {
     q3RepeatArmed = armed;
     const scope = context?.closest?.(".question-card") || document;
+    // The tie crosses the same barline as the repeat targets in AH 2026 Q2.
+    if (armed && scope.dataset?.ahTieTool === "armed") ah2016SetTieTool(scope, false);
     scope.querySelectorAll(".notation-tool-repeat-sign").forEach(button => {
       button.classList.toggle("is-selected", armed);
       button.setAttribute("aria-pressed", String(armed));
@@ -9503,6 +9505,7 @@
 
   function ah2016SetTieTool(card, armed) {
     if (!card) return;
+    if (armed && q3RepeatArmed) q3SetRepeatToolArmed(false, card);
     card.dataset.ahTieTool = armed ? 'armed' : '';
     card.querySelectorAll('[data-ah-tie-tool-button]').forEach(button => {
       button.classList.toggle('is-selected', armed);

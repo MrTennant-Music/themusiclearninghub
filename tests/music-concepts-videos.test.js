@@ -26,7 +26,9 @@ test('every Dictionary concept has a valid local or YouTube example',()=>{
    assert.ok([...source.searchParams.keys()].every(key=>key==='v'||key==='t'));
    if(source.searchParams.has('t'))assert.equal(source.searchParams.get('t'),video.startSeconds+'s');
    }
-   for(const field of ['title','performer','listeningFocus'])assert.ok(video[field].trim(),concept.name+': '+field);
+   const animated=video.src==='music-dictionary/videos/concerto-grosso-animated.mp4';
+   const fields=animated?['title','listeningFocus']:['title','performer','listeningFocus'];
+   for(const field of fields)assert.ok(video[field]?.trim(),concept.name+': '+field);
    if(video.startSeconds!==undefined)assert.ok(Number.isFinite(video.startSeconds)&&video.startSeconds>=0);
    if(video.endSeconds!==undefined)assert.ok(video.endSeconds>(video.startSeconds||0));
   }
@@ -73,6 +75,16 @@ archivedMediaTest('reviewed video explanations are under two minutes and follow 
  }
 });
 
-test('concerto grosso concepts share the captioned local performance',()=>{
- for(const id of ['MC-0249','MC-0258','MC-0260','MC-0253'])assert.equal(videos.concepts[id].src,'music-dictionary/videos/concerto-grosso-performance.mp4');
+test('all five concerto grosso concepts offer the labelled animation alongside the existing example',()=>{
+ const focuses=new Set();
+ for(const id of ['MC-0248','MC-0249','MC-0258','MC-0260','MC-0253']){
+  const [animation,performance]=videos.concepts[id];
+  assert.equal(animation.src,'music-dictionary/videos/concerto-grosso-animated.mp4');
+  assert.equal(animation.title,'Concerto Grosso');
+  assert.doesNotMatch(animation.listeningFocus,/\btutti\b/i);
+  focuses.add(animation.listeningFocus);
+  if(id==='MC-0248')assert.ok(performance.videoId);
+  else assert.equal(performance.src,'music-dictionary/videos/concerto-grosso-performance.mp4');
+ }
+ assert.equal(focuses.size,5);
 });

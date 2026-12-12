@@ -381,7 +381,13 @@
   let question=quizRuntime&&game.phase!=='lobby'?preparedQuestions[game.index]:undefined;
   const choiceAnswers=question=>question.score?.listening&&question.type==='choice'
    ?root.MLH.classroomListening.answers(question):choiceActivity.answers(question);
-  let answers=written?written.answers(options):choiceActivity&&question?choiceAnswers(question):[];
+  function answersFor(item){
+   if(!item||conceptQuiz)return [];
+   if(choiceActivity)return choiceAnswers(item);
+   if(written)return written.answers(options);
+   return K.classroomAnswers(options,item.type==='find');
+  }
+  let answers=answersFor(question);
   const previewAttempt=players.find(player=>player.id==='test-0')?.attempt??0;
   let previewQuestion=racing&&question?preparedQuestions[previewAttempt%preparedQuestions.length]:undefined;
   let deadline=quizRuntime?.deadline??null,startedAt=quizRuntime?.startedAt;
@@ -391,9 +397,7 @@
   function beginQuestion(now,delay=0){
    question=preparedQuestions?preparedQuestions[game.index]:generator.next(options,types,level);
    if(racing)previewQuestion=question;
-   if(conceptQuiz)answers=[];
-   else if(choiceActivity)answers=choiceAnswers(question);
-   else if(!written)answers=K.classroomAnswers(options,question.type==='find');
+   answers=answersFor(question);
    if(question.score?.audio){
     startedAt=null;
     deadline=null;
@@ -473,7 +477,8 @@
   if(replaceCurrentRhythm)beginQuestion(Date.now());
 
   return {
-   snapshot:conceptQuiz||(choiceActivity&&preparedQuestions?.length)?()=>({preparedQuestions,deadline,startedAt,breakdown}):undefined,
+   // Written and keyboard quizzes also need the original shuffled deck on refresh.
+   snapshot:preparedQuestions?.length?()=>({preparedQuestions,deadline,startedAt,breakdown}):undefined,
    request(action,extra={},pupil=false){
     const now=Date.now();
     if(action==='end')return {closed:true};

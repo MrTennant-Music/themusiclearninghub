@@ -21,7 +21,7 @@ test('Saved audio contains no removed uploads or missing local audio files',()=>
  const removed=new Set(['34486e59b492aae01f01','a989036f323a997e4069','f37ac6c3092cba93eeb0']);
  for(const clips of Object.values(data.concepts))for(const clip of clips){
   assert.ok(!removed.has(clip.id),'Unwanted uploads must stay removed');
-  if(clip.src?.startsWith('./'))assert.ok(fs.existsSync(path.resolve(__dirname,'..',clip.src)),clip.name+' needs its local file');
+  if(clip.src?.startsWith('./'))assert.ok(fs.existsSync(new URL(clip.src,require('node:url').pathToFileURL(path.resolve(__dirname,'..')+path.sep))),clip.name+' needs its local file');
  }
  assert.ok(!Object.values(data.concepts).flat().some(c=>c.id==='504e6f81bff8a8dd3636'),'The rejected Russian rock-and-roll recording stays replaced');
 });

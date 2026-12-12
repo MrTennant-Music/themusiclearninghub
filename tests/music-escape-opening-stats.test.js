@@ -4,7 +4,7 @@ const React=require('react'),{renderToStaticMarkup}=require('react-dom/server');
 const core=require('../music-escape/core');
 function sharedPanel(MLH){
  const source=fs.readFileSync('shared/hub-shell.js','utf8'),context={React,MLH,useClickAway(){}};vm.createContext(context);
- vm.runInContext(source.slice(source.indexOf('  function ScoreStreakPanel('),source.indexOf('  MLH.AppHeader ='))+'globalThis.Panel=ScoreStreakPanel;',context);return context.Panel;
+ vm.runInContext(source.slice(source.indexOf('  function MedalConfetti('),source.indexOf('  MLH.AppHeader ='))+'globalThis.Panel=ScoreStreakPanel;',context);return context.Panel;
 }
 test('opening stats show total rooms and unfilled lives before changing to live progress',()=>{
  const source=fs.readFileSync('music-escape/app.js','utf8');
@@ -20,6 +20,6 @@ test('shared medal component supports a single Room card and its established cel
  const MLH={shell:{scoreTileClass:'score-tile'},achievements:{medals:{bronze:{backgroundColor:'bronze-fill',color:'bronze-text'}}}},Panel=sharedPanel(MLH);
  const props={assets:{bronze:'bronze.svg',silver:'silver.svg',gold:'gold.svg',diamond:'diamond.svg'},streak:3,bestStreak:3,correct:3,attempted:3,accuracy:100,resetScore(){},medalEligible:true,medalThresholdValues:[3,4,5,6],streakDisplay:{label:'Room',value:'3/6',subtitle:''}};
  const single=renderToStaticMarkup(React.createElement(Panel,{...props,showScore:false,confettiKey:1}));
- assert.equal((single.match(/role="button"/g)||[]).length,1);assert(single.includes('confettiDrop'));assert(single.includes('bronze-fill'));assert(!single.includes('Highest:'));
- const normal=renderToStaticMarkup(React.createElement(Panel,props));assert.equal((normal.match(/role="button"/g)||[]).length,2);assert(normal.includes('Score'));
+ assert.equal((single.match(/<button /g)||[]).length,1);assert(single.includes('confettiDrop'));assert(single.includes('bronze-fill'));assert(!single.includes('Highest:'));
+ const normal=renderToStaticMarkup(React.createElement(Panel,props));assert.equal((normal.match(/<button /g)||[]).length,2);assert(normal.includes('Score'));
 });

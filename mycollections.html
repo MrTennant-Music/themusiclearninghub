@@ -6,37 +6,37 @@
   <title>Collections</title>
   <link rel="icon" href="./app-icons/my-collections-icon.svg" />
   <script src="./shared/hub-layout-viewport.js?v=4cfa2706b637"></script>
-  <link rel="stylesheet" href="./styles/desktop-layout.css?v=269437dbd21d" />
-  <link rel="stylesheet" href="./vendor/tailwind/site.css" />
+  <link rel="stylesheet" href="./styles/desktop-layout.css?v=7a09370b38b6" />
+  <link rel="stylesheet" href="./vendor/tailwind/site.css?v=23c777924c44" />
   <script src="./desktop-layout.js?v=0dc0d18c3cdb"></script>
   <script src="./vendor/react/react.production.min.js"></script>
   <script src="./vendor/react/react-dom.production.min.js"></script>
-  <script src="./shared/hub-shell.js?v=0c7f193cb991"></script>
+  <script src="./shared/hub-shell.js?v=f15e5f7349bd"></script>
   <script defer src="./vendor/qrcode-generator/qrcode.js?v=79ec86f82856"></script>
-  <script src="./shared/hub-menu.js?v=a59a33bee51c"></script>
+  <script src="./shared/hub-menu.js?v=5ac48f2890ec"></script>
   <script defer src="./shared/hub-menu-fades.js?v=9f732bc82542"></script>
-  <link rel="stylesheet" href="./styles/hub-ui.css?v=80984190b487" />
+  <link rel="stylesheet" href="./styles/hub-ui.css?v=e0874f805a44" />
   <link rel="stylesheet" href="./styles/hub-touch.css?v=45815c4bffba" />
-  <script src="./shared/hub-touch.js?v=43d579e0d082"></script>
-  <link rel="stylesheet" href="./music-dictionary/music-concepts.css?v=e39d09253aa4" />
-  <link rel="stylesheet" href="./music-dictionary/quiz-app.css?v=b06849649fa9" />
-  <link rel="stylesheet" href="./styles/hub-collections.css?v=786146d2cdeb" />
-  <script src="./shared/hub-collections.js?v=36c6f6185053"></script>
-  <script src="./music-games/core.js?v=491308b3efdb"></script>
-  <script src="./shared/music-games-concepts.js"></script>
+  <script src="./shared/hub-touch.js?v=11d7dac21c9f"></script>
+  <link rel="stylesheet" href="./music-dictionary/music-concepts.css?v=b1b5c51acfdc" />
+  <link rel="stylesheet" href="./music-dictionary/quiz-app.css?v=64fa18badc14" />
+  <link rel="stylesheet" href="./styles/hub-collections.css?v=08f22abcef1f" />
+  <script src="./shared/hub-collections.js?v=dc32a8ae3377"></script>
+  <script src="./music-games/core.js?v=1dca1c268135"></script>
+  <script src="./shared/music-games-concepts.js?v=ddc22b581e53"></script>
   <script src="./shared/music-games-literacy.js?v=38dee6d85e7e"></script>
   <script src="./shared/concept-level-priority.js?v=eb4641d340ee"></script>
-<script src="./shared/music-games-collections.js?v=53e9a01093a1"></script>
+<script src="./shared/music-games-collections.js?v=cc2a3d35e4bc"></script>
   <script src="./music-dictionary/music-concepts-data.js?v=5b69b860d1ad"></script>
   <script src="./music-dictionary/music-concepts-progress.js?v=d51c71b9a868"></script>
   <script src="./concept-recall-data.js?v=20261022-dictionary-groups"></script>
-  <script src="./concept-recall-core.js?v=56a0648c50d2"></script>
+  <script src="./concept-recall-core.js?v=c9b6d720e557"></script>
   <script src="./music-dictionary/music-concepts-revision-groups.js?v=0ddb26cbd12b"></script>
   <script src="./music-dictionary/quiz-collections.js?v=594ffa371c10"></script>
   <script src="./music-dictionary/music-concepts-quizzes.js?v=f5068f3b2cf4"></script>
-  <script src="./shared/music-literacy-curriculum.js?v=5057913fe9ce"></script>
-  <script src="./music-dictionary/music-literacy-dictionary.js?v=78791bf1da4d"></script>
-  <script defer src="./shared/hub-collections-page.js?v=1d4692f75a38" data-millionaire-scripts="./whowantstobemillionaire/millionaire-core.js?v=cbe78cfcc3a6 ./whowantstobemillionaire/millionaire-question-bank.js?v=f05927f78594 ./whowantstobemillionaire/millionaire-concept-questions.js?v=ced93014a304"></script>
+  <script src="./shared/music-literacy-curriculum.js?v=9f6c6c1052c7"></script>
+  <script src="./music-dictionary/music-literacy-dictionary.js?v=15a219a0040b"></script>
+  <script defer src="./shared/hub-collections-page.js?v=6d0ea7dc9021" data-millionaire-scripts="./whowantstobemillionaire/millionaire-core.js?v=cbe78cfcc3a6 ./whowantstobemillionaire/millionaire-question-bank.js?v=f05927f78594 ./whowantstobemillionaire/millionaire-concept-questions.js?v=90b64f36cd70"></script>
 </head>
 <body class="collections-page">
   <header class="collections-header">
@@ -92,6 +92,7 @@
         <div id="saved-collections" class="collections-list"></div>
       </section>
     </div>
+    <p id="collections-status" role="status"></p>
     <section id="collections-workspace" aria-labelledby="details-heading" hidden>
       <div id="collection-detail" hidden>
         <h3>Concepts</h3>
@@ -154,7 +155,6 @@
       </div>
       <p id="concept-empty" role="status" hidden>No matching concepts.</p>
     </form>
-    <p id="collections-status" role="status"></p>
   </main>
   <dialog id="delete-confirm" class="collections-panel" aria-labelledby="delete-heading">
     <form method="dialog">
@@ -163,7 +163,7 @@
       <div class="collections-actions"><button value="cancel" class="collections-control" autofocus>Cancel</button><button value="delete" class="collections-control collections-primary">Delete</button></div>
     </form>
   </dialog>
-  <script src="./footer.js"></script>
+  <script src="./footer.js?v=13a03579d935"></script>
   <div id="collection-share-overlay"></div>
 </body>
 </html>

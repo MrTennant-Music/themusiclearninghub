@@ -5,21 +5,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1280" />
   <script src="./shared/hub-layout-viewport.js?v=4cfa2706b637"></script>
-  <link rel="stylesheet" href="./styles/desktop-layout.css?v=269437dbd21d" />
+  <link rel="stylesheet" href="./styles/desktop-layout.css?v=7a09370b38b6" />
   <title>Recall</title>
   <link rel="icon" type="image/svg+xml" href="./app-icons/concept-recall-icon.svg" />
   <link rel="apple-touch-icon" href="./app-icons/concept-recall-icon.svg" />
-  <link rel="stylesheet" href="./vendor/tailwind/site.css?v=ffa55bf40757" />
+  <link rel="stylesheet" href="./vendor/tailwind/site.css?v=23c777924c44" />
   <script src="./desktop-layout.js?v=0dc0d18c3cdb"></script>
-  <link rel="stylesheet" href="./styles/hub-ui.css?v=80984190b487" />
+  <link rel="stylesheet" href="./styles/hub-ui.css?v=e0874f805a44" />
   <script src="./vendor/react/react.production.min.js"></script>
   <script src="./vendor/react/react-dom.production.min.js"></script>
-  <script src="./shared/hub-input.js?v=beee9f4fa7f2"></script>
-  <script src="./shared/hub-audio.js?v=d40eb5d1fa2d"></script>
+  <script src="./shared/hub-input.js?v=298e38675ec9"></script>
+  <script src="./shared/hub-audio.js?v=322f97d6d9ba"></script>
   <script src="./shared/hub-achievements.js?v=9838eea220e9"></script>
-  <script src="./shared/hub-shell.js?v=1521edc86b5d"></script>
-  <script src="./shared/hub-menu.js?v=a59a33bee51c"></script>
-  <script src="./shared/classroom-activities.js?v=c03cb2f6def6"></script>
+  <script src="./shared/hub-shell.js?v=f15e5f7349bd"></script>
+  <script src="./shared/hub-menu.js?v=5ac48f2890ec"></script>
+  <script src="./shared/classroom-activities.js?v=a28c9d193f9e"></script>
   <script src="./concept-recall-data.js?v=20260717-styles"></script>
   <script src="./concept-recall-core.js?v=c9b6d720e557"></script>
   <style>
@@ -50,7 +50,7 @@
     .concept-game-controls-sticky.is-active { position: sticky; top: 8px; }
     .concept-game-controls-sticky.is-idle { transform: translateY(-4px); }
     .concept-game-controls-inner { pointer-events: auto; display: flex; align-items: center; gap: 8px; border: 1px solid rgba(231,229,228,.95); border-radius: 16px; background: rgba(255,255,255,.94); padding: 6px; box-shadow: 0 12px 30px rgba(28,25,23,.14); backdrop-filter: blur(10px); }
-    .concept-end-control { width: 128px; border-color: #dc2626 !important; background: #dc2626 !important; color: #fff !important; }
+    .concept-end-control { width: 88px; border-color: #dc2626 !important; background: #dc2626 !important; color: #fff !important; }
     .concept-game-controls-idle { pointer-events: auto; display: flex; align-items: center; }
     .concept-category-options { gap: 6px; }
     .concept-category-options .hub-toggle-row { margin-bottom: 0; }
@@ -156,7 +156,7 @@
   </style>
   <script defer src="./shared/hub-menu-fades.js?v=9f732bc82542"></script>
 <link rel="stylesheet" href="./styles/hub-touch.css?v=45815c4bffba" />
-<script src="./shared/hub-touch.js?v=43d579e0d082"></script>
+<script src="./shared/hub-touch.js?v=11d7dac21c9f"></script>
 </head>
 <body>
 <div id="root"></div>
@@ -192,8 +192,8 @@ const ASSET = {
 const MEDALS = {
   bronze: { label: "Bronze", icon: ASSET.bronze, sound: "bronze", colour: "#b45309", background: "rgba(180,83,9,.2)" },
   silver: { label: "Silver", icon: ASSET.silver, sound: "silver", colour: "#64748b", background: "rgba(203,213,225,.3)" },
-  gold: { label: "Gold", icon: ASSET.gold, sound: "gold", colour: "#ca8a04", background: "rgba(250,204,21,.25)" },
-  diamond: { label: "Diamond", icon: ASSET.diamond, sound: "platinum", colour: "#0891b2", background: "rgba(34,211,238,.25)" },
+  gold: { label: "Gold", icon: ASSET.gold, sound: "gold", colour: "#eab308", background: "rgba(250,204,21,.25)" },
+  diamond: { label: "Diamond", icon: ASSET.diamond, sound: "platinum", colour: "#06b6d4", background: "rgba(34,211,238,.25)" },
 };
 const PLAYABLE_LEVELS = ["N5", "H", "AH"];
 const CUSTOMISE_STORAGE_KEY = "mlh-concept-recall-customise-v1";
@@ -318,8 +318,15 @@ function HeaderControls({ score, total, elapsedMs, warning, activeLevel, medalEl
     const onPointerDown = (event) => {
       if (timerRef.current && !timerRef.current.contains(event.target)) setMedalsOpen(false);
     };
+    const onEscape = (event) => {
+      if (event.key === "Escape") setMedalsOpen(false);
+    };
     document.addEventListener("pointerdown", onPointerDown, true);
-    return () => document.removeEventListener("pointerdown", onPointerDown, true);
+    document.addEventListener("keydown", onEscape);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown, true);
+      document.removeEventListener("keydown", onEscape);
+    };
   }, []);
 
   useEffect(() => {
@@ -355,15 +362,14 @@ function HeaderControls({ score, total, elapsedMs, warning, activeLevel, medalEl
       <span className="concept-stat-value relative z-10">{score}/{total}</span>
       {bestScore != null && <span className="concept-stat-note relative z-10">Best: {bestScore}</span>}
     </div>
-    <section
+    <div
       ref={timerRef}
       role={classroomRound ? "timer" : "button"}
       tabIndex={classroomRound ? undefined : medalEligible ? 0 : -1}
       aria-disabled={classroomRound ? undefined : !medalEligible}
       aria-expanded={medalEligible ? medalsOpen : undefined}
-      aria-label={classroomRound
-        ? countingDown ? "Time remaining" : "Elapsed time"
-        : `${formatElapsed(elapsedMs)} elapsed${bestTime == null ? "" : `. Best time ${formatElapsed(bestTime)}`}${medalEligible ? ". Show medal times" : ". Medals unavailable with custom categories"}`}
+      aria-label={classroomRound ? (countingDown ? "Time remaining" : "Elapsed time") : undefined}
+      aria-description={classroomRound ? undefined : medalEligible ? "Show medal times" : "Medals unavailable with custom categories"}
       onPointerDown={(event) => event.stopPropagation()}
       onClick={toggleMedals}
       onKeyDown={(event) => {
@@ -406,7 +412,7 @@ function HeaderControls({ score, total, elapsedMs, warning, activeLevel, medalEl
           </div>)}
         </div>
       </div>}
-    </section>
+    </div>
 
   </div>;
 }
@@ -642,7 +648,7 @@ function ConceptCategoryTables({ rows, answeredIds, complete, showHints, recentA
               <div className="concept-answer-cell">
                 {correct && <span className="flex items-center gap-2 text-black"><span className="concept-status-mark concept-status-correct" aria-hidden="true">✓</span><span className="concept-answer-text">{question.answer}</span><span className="sr-only">Correct</span></span>}
                 {missed && <span className="flex items-center gap-2 text-red-700" aria-label={`Incorrect answer: ${question.answer}`}><span className="concept-status-mark concept-status-missed" aria-hidden="true"><span className="concept-status-cross">×</span></span><span className="concept-answer-text" aria-hidden="true">{question.answer}</span></span>}
-                {!correct && !missed && <span aria-label="Unanswered">&nbsp;</span>}
+                {!correct && !missed && <span className="sr-only">Unanswered</span>}
               </div>
               {groupShowsHints && <div className="concept-hint-cell">{question.hint.replaceAll(".", "")}</div>}
             </div>;
@@ -658,7 +664,7 @@ function ConceptCategoryTables({ rows, answeredIds, complete, showHints, recentA
               <td className="concept-answer-cell">
                 {correct && <span className="flex items-center gap-2 text-black"><span className="concept-status-mark concept-status-correct" aria-hidden="true">✓</span><span className="concept-answer-text">{question.answer}</span><span className="sr-only">Correct</span></span>}
                 {missed && <span className="flex items-center gap-2 text-red-700" aria-label={`Incorrect answer: ${question.answer}`}><span className="concept-status-mark concept-status-missed" aria-hidden="true"><span className="concept-status-cross">×</span></span><span className="concept-answer-text" aria-hidden="true">{question.answer}</span></span>}
-                {!correct && !missed && <span aria-label="Unanswered">&nbsp;</span>}
+                {!correct && !missed && <span className="sr-only">Unanswered</span>}
               </td>
               {groupShowsHints && <td className="concept-hint-cell">{question.hint.replaceAll(".", "")}</td>}
             </tr>;
@@ -743,15 +749,7 @@ function useModalAccessibility(dialogRef, onDismiss) {
         dialog.focus();
         return;
       }
-      const first = controls[0];
-      const last = controls[controls.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
+      window.MLH.cycleDialogFocus(event, controls);
     };
     dialog.addEventListener("keydown", onKeyDown);
     return () => {
@@ -803,8 +801,8 @@ function App() {
   const classroomRound = Boolean(classroomProgress);
   const classroomDeadline = classroomRound ? Number(new URLSearchParams(location.search).get("classroomRecallDeadline")) : 0;
   const [initialAnswers] = useState(() => new Set(classroomProgress?.read("answers", []) || []));
-  const saved = useMemo(() => CORE.loadPersistence(window.localStorage), []);
-  const savedCustomise = useMemo(() => sharedCustomisePreferences(loadCustomisePreferences(window.localStorage), initialLevel), []);
+  const saved = useMemo(() => CORE.loadPersistence(window.MLH.browserStorage()), []);
+  const savedCustomise = useMemo(() => sharedCustomisePreferences(loadCustomisePreferences(window.MLH.browserStorage()), initialLevel), []);
   const priorDefaults = new URLSearchParams(location.search).has("categories") ? [] :
     standardCategoriesAtLevel(initialLevel);
   const initialCategories = classroomRound
@@ -857,7 +855,7 @@ function App() {
       },
     };
     customisePreferencesRef.current = nextPreferences;
-    saveCustomisePreferences(window.localStorage, nextPreferences);
+    saveCustomisePreferences(window.MLH.browserStorage(), nextPreferences);
     const url = new URL(window.location.href);
     const savedHintParam = url.searchParams.get("hints");
     const hintParam = showHints ? "1" : "0";
@@ -1015,7 +1013,7 @@ function App() {
     setResultsOpen(true);
     setAnswerInput("");
     if (classroomRound) return;
-    setPersistence((current) => CORE.savePersistence(window.localStorage, CORE.updatePersistence(current, finalResult)));
+    setPersistence((current) => CORE.savePersistence(window.MLH.browserStorage(), CORE.updatePersistence(current, finalResult)));
     if (finalResult.standardGame && finalResult.medalEligible && finalResult.medal) window.MLH.achievements?.award(window.location.pathname, finalResult.level, finalResult.medal);
     if (finalResult.completed) playCompletionChime();
     if (finalResult.medal) window.setTimeout(() => window.MLH.playFeedbackSound?.(true, true, MEDALS[finalResult.medal].sound), 900);
@@ -1206,7 +1204,7 @@ function App() {
 
 ReactDOM.createRoot(document.getElementById("root")).render(<App />);
 window.dispatchEvent(new Event("concept-recall-ready"));
-</script><script src="generated-runtimes/conceptrecall-1.js?v=a32795452712"></script>
-<script src="./footer.js?v=198354610b84"></script>
+</script><script src="generated-runtimes/conceptrecall-1.js?v=8c752a704edb"></script>
+<script src="./footer.js?v=13a03579d935"></script>
 </body>
 </html>

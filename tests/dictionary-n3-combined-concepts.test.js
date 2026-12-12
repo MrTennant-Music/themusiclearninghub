@@ -14,10 +14,10 @@ test('renaming preserves definitions and the retained N3 content; N4 uses its re
 });
 test('audio catalogue uses filesystem-safe folders and active N3 Octave is absent',()=>{
  const catalogue=require('../audio-concept-library-data.json').concepts,n3=catalogue.filter(c=>c.level==='National 3');assert(!n3.some(c=>c.concept==='Octave'));
- const root=path.join(__dirname,'../audio/concept-library'),section='01. National 3/04. Texture, Structure and Form';
+ const root=path.join(__dirname,'../audio/concept-library/excerpts'),section='01. National 3/04. Texture, Structure and Form';
  for(const [label,folder]of [['Harmony / chord','Harmony - Chord'],['Unison / octave','Unison - Octave']]){const c=n3.find(c=>c.concept===label);assert.equal(c.path,section+'/'+folder);assert(fs.statSync(path.join(root,c.path)).isDirectory());}
  for(const old of ['Harmony','Unison','Octave'])assert(!fs.existsSync(path.join(root,section,old)));
- assert(fs.statSync(path.join(__dirname,'../audio/retired-concept-library/National 3/Octave')).isDirectory());
+ assert(!fs.existsSync(path.join(root,'01. National 3/02. Melody and Harmony/Octave')));
  const octave=catalogue.find(c=>c.level==='National 4'&&c.concept==='Octave');assert(octave);assert(fs.statSync(path.join(root,octave.path)).isDirectory());
 });
 test('N3 Chord belongs only to Melody/harmony, retaining the standalone concept and questions',()=>{

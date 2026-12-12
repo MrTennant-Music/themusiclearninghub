@@ -46,7 +46,7 @@ test('the saved catalogue points to local audio without a SoundCloud playback de
   assert.ok(clips.length > 0);
   for (const clip of clips) {
     assert.equal(clip.provider, 'local', clip.title);
-    assert.match(clip.src, /^\.\/music-dictionary\/concept-audio\//);
+    assert.match(clip.src, /^\.\/(?:music-dictionary\/concept-audio|audio\/concept-library)\//);
     assert.doesNotMatch(clip.sourceUrl || '', /soundcloud|sndcdn/i);
   }
   const page = fs.readFileSync('music-dictionary/musicdictionaryconcept.html', 'utf8');

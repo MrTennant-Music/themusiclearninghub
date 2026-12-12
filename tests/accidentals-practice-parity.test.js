@@ -77,7 +77,10 @@ test("Upward quaver stems and beams receive the half-pixel optical nudge", () =>
 });
 
 test("Accidental controls share accessible labels and fixed desktop sizing", () => {
+  const enharmonic = fs.readFileSync(path.join(__dirname, "..", "enharmonicequivalents.html"), "utf8");
   assert.match(notationSource, /aria-label=\{accidental\.name\}/);
+  assert.match(notationSource, /aria-pressed=\{selected\}/);
+  assert.match(enharmonic, /function AccidentalButton\([\s\S]*?aria-pressed=\{selected\}/);
   assert.match(notationSource, /answer-choice-button flex h-\[74px\] w-\[120px\]/);
   assert.match(notationSource, /<svg viewBox="0 0 90 70"[^>]+aria-hidden="true">/);
   assert.doesNotMatch(source, /\b(?:sm|md):/);

@@ -18,7 +18,7 @@
     }
     return lines;
   }
-  function LabelledDiagram({ activity, options = {}, onComplete, onProgress, onSubmitAnswers, onReviewExit, onInteractionSound, clock = { schedule: (callback, delay) => setTimeout(callback, delay), cancel: job => clearTimeout(job) } }) {
+  function LabelledDiagram({ activity, options = {}, onComplete, onProgress, onSubmitAnswers, onReviewExit, reviewActionRef, onInteractionSound, clock = { schedule: (callback, delay) => setTimeout(callback, delay), cancel: job => clearTimeout(job) } }) {
     const items = activity.items, review = !!options.diagramReview;
     const [state, setState] = useState(() => ({ placements: review ? {...options.diagramSubmission?.placements} : {}, order: options.diagramSubmission?.order || items.map(item => item.id) }));
     const [selected, setSelected] = useState(null), [drag, setDrag] = useState(null), [marked, setMarked] = useState(review), [notice, setNotice] = useState('');
@@ -162,7 +162,7 @@
         </g>)}
 
       </svg>
-      {review && onReviewExit && <button type="button" className="ig-learning-primary ig-check-action" onClick={onReviewExit}>Results</button>}
+      {review && onReviewExit && <button type="button" ref={reviewActionRef} className="ig-learning-primary ig-check-action" onClick={onReviewExit}>Results</button>}
       {!review && <button type="button" className="ig-learning-primary ig-check-action" aria-label="Submit" disabled={marked || Object.keys(state.placements).length === 0} onClick={submit}>Submit</button>}
       <p className="ig-pin-status" role="status">{notice || (selected ? 'Choose a target, or drag the pin to the image.' : '')}</p>
     </div>;

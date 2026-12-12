@@ -16,6 +16,22 @@ function storage() {
 }
 const styleIds = ['MC-0001','MC-0002','MC-0003','MC-0069','MC-0070','MC-0074','MC-0076','MC-0150','MC-0151','MC-0221'];
 
+test('blocked storage still opens shared collections and never reports a successful save', () => {
+ const source = fs.readFileSync(require.resolve('../shared/hub-collections'), 'utf8');
+ const sandbox = {module:{exports:{}}, window:{get localStorage(){throw new Error('Storage denied');}}, URL, URLSearchParams};
+ vm.runInNewContext(source,sandbox);
+ const isolated = sandbox.module.exports;
+ const row = {id:'shared',name:'Shared styles',concepts:styleIds};
+ const search = new URL(Hub.launch('charades',row,'N5',{includeSnapshot:true}),'https://hub.test/').search;
+ assert.equal(isolated.selected(search).name,row.name);
+ assert.equal(isolated.list().length,0);
+ assert.doesNotThrow(()=>isolated.importQuizzes());
+ assert.throws(()=>isolated.save(row),/browser allows storage/);
+ const full=storage();
+ full.setItem=()=>{throw new Error('Quota exceeded');};
+ assert.throws(()=>isolated.save(row,full),/space available/);
+});
+
 test('each activity resolves the same saved collection and its subsequent edits', () => {
  const db = storage();
  const row = Hub.save({name:' Listening ', concepts:[...styleIds, 'MC-0001','bogus']}, db);

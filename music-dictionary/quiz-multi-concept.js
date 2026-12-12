@@ -94,7 +94,7 @@
       prompt,
       ...(isFeatures ? {} : {feedback:excerpt.recording}),
       evidence: [{source: 'Audio Concept Library'}],
-      media: {kind: 'audio', src: './' + excerpt.relativeFile, ...(isFeatures ? {} : {recording:excerpt.recording})},
+      media: {kind: 'audio', src: './' + excerpt.relativeFile.split('/').map(encodeURIComponent).join('/'), ...(isFeatures ? {} : {recording:excerpt.recording})},
       ...(excerpt.beatCountLabel ? {beatCountLabel:excerpt.beatCountLabel} : {}),
       answer
     };

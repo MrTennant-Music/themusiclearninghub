@@ -59,7 +59,7 @@ function makeQuestions(source=readSource()){
   if(listening){
    if(q.media?.kind!=='audio'||!q.media.src||!q.media.sha256||!Number.isFinite(q.media.duration)||q.media.duration<=0)throw Error('Invalid audio metadata: '+q.id);
    const file=path.resolve(root,decodeURIComponent(q.media.src));
-   if(!file.startsWith(path.join(root,'audio/concept-library')+path.sep)||!fs.existsSync(file))throw Error('Missing concept recording: '+q.id);
+   if(!file.startsWith(path.join(root,'audio/concept-library/excerpts')+path.sep)||!fs.existsSync(file))throw Error('Missing concept recording: '+q.id);
    if(!audioHashes.has(file))audioHashes.set(file,crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'));
    if(audioHashes.get(file)!==q.media.sha256)throw Error('Recording differs from the reviewed source: '+q.id);
   }

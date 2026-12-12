@@ -35,7 +35,7 @@ const PUBLIC_ROOT_EXTENSIONS = new Set([
   ".css", ".gif", ".html", ".jpeg", ".jpg", ".js", ".jsx", ".m4a", ".mid", ".mp3",
   ".ogg", ".otf", ".pdf", ".png", ".svg", ".ttf", ".wav", ".webp", ".woff", ".woff2",
 ]);
-const NON_PUBLIC_ROOT_FILES = new Set(["conceptlist.pdf", "tailwind.config.js", "tailwind.millionaire.config.js"]);
+const NON_PUBLIC_ROOT_FILES = new Set(["Concerto Grosso.m4a", "The Gilded Court - Concerto Grosso.m4a", "conceptlist.pdf", "tailwind.config.js", "tailwind.millionaire.config.js"]);
 
 function filenameIsPrivate(sourcePath) { return [".command", ".md"].includes(path.extname(sourcePath)); }
 
@@ -45,6 +45,7 @@ function isExcluded(sourcePath) {
   const parts = relativePath.split(path.sep);
   if (parts.some(part => part.startsWith("."))) return true;
   if (sourcePath.endsWith(".test.js")) return true;
+  if (parts[0] === "music-dictionary" && parts[1] === "quiz-data" && /-audit\.(json|txt)$/.test(sourcePath)) return true;
   if (parts[0] === "docs" && parts.length > 1 && !["Music Literacy Question Analysis.pdf", "music-concepts-exam-frequency.pdf"].some(filename => relativePath === path.join("docs", filename))) return true;
   if (parts[0] === "whowantstobemillionaire" && (parts[1] === "question-editor" || filenameIsPrivate(sourcePath))) return true;
   if (parts[0] === "music-games" && (parts[1] === "output" || filenameIsPrivate(sourcePath))) return true;

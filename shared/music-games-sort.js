@@ -7,148 +7,149 @@
  const names=new Map(D.concepts.map(c=>[c.id,c]));
 
  // Catalogue recordings with clear examples of each selected style.
+ // Keep the original recording keys so saved boards and QR codes still work.
  const styleRecordings=[
-  ["01. National 3", "Blues", [
-   "01. Albert King - Born Under A Bad Sign - Blues.m4a",
-   "02. B.B. King - Sweet Little Angel - Blues.m4a",
-   "04. Bessie Smith - St. Louis Blues - Blues.m4a",
+  ["Blues", [
+   ["01","excerpts/01. National 3/01. Styles/Blues/Albert King - Born Under a Bad Sign.m4a"],
+   ["02","excerpts/01. National 3/01. Styles/Blues/B.B. King - Sweet Little Angel.m4a"],
+   ["04","excerpts/01. National 3/01. Styles/Blues/Bessie Smith - St. Louis Blues.m4a"],
   ]],
-  ["01. National 3", "Jazz", [
-   "01. Art Pepper - Birk's Works - Jazz.m4a",
-   "03. Benny Goodman - Sing, Sing, Sing - Jazz.m4a",
-   "04. Billie Holiday - All Of Me - Jazz.m4a",
+  ["Jazz", [
+   ["01","excerpts/01. National 3/01. Styles/Jazz/Art Pepper - Birk's Works.m4a"],
+   ["03","excerpts/01. National 3/01. Styles/Jazz/Benny Goodman - Sing, Sing, Sing (With a Swing).m4a"],
+   ["04","excerpts/01. National 3/01. Styles/Jazz/Billie Holiday - All of Me.m4a"],
   ]],
-  ["01. National 3", "Latin American", [
-   "01. Buena Vista Social Club - Chan Chan - Latin American.m4a",
-   "02. Celia Cruz - La Vida Es Un Carnaval - Latin American.m4a",
-   "03. El Gran Combo - Me Libere - Latin American.m4a",
+  ["Latin American", [
+   ["01","excerpts/01. National 3/01. Styles/Latin American/Buena Vista Social Club - Chan Chan.m4a"],
+   ["02","excerpts/01. National 3/01. Styles/Latin American/Celia Cruz - La Vida Es Un Carnaval.m4a"],
+   ["03","excerpts/01. National 3/01. Styles/Latin American/El Gran Combo - Me liberé.m4a"],
   ]],
-  ["01. National 3", "Musical", [
-   "01. Cats - Memory - Musical.m4a",
-   "02. Fiddler on the Roof - If I Were A Rich Man - Musical.m4a",
-   "03. Hairspray - You Can’t Stop The Beat - Musical.m4a",
+  ["Musical", [
+   ["01","excerpts/01. National 3/01. Styles/Musical/From Cats - Memory.m4a"],
+   ["02","excerpts/01. National 3/01. Styles/Musical/From Fiddler on the Roof - If I Were a Rich Man.m4a"],
+   ["03","excerpts/01. National 3/01. Styles/Musical/From Hairspray - You Can’t Stop the Beat.m4a"],
   ]],
-  ["01. National 3", "Rock", [
-   "01. AC-DC - Back In Black - Rock.m4a",
-   "02. Biffy Clyro - Black Chandelier - Rock.m4a",
-   "03. Bon Jovi - Livin' On A Prayer - Rock.m4a",
+  ["Rock", [
+   ["01","excerpts/01. National 3/01. Styles/Rock/AC – DC - Back in Black.m4a"],
+   ["02","excerpts/01. National 3/01. Styles/Rock/Biffy Clyro - Black Chandelier.m4a"],
+   ["03","excerpts/01. National 3/01. Styles/Rock/Bon Jovi - Livin’ on a Prayer.m4a"],
   ]],
-  ["01. National 3", "Rock 'n' Roll", [
-   "01. Bill Haley And His Comets - Rock Around The Clock - Rock 'n' Roll.m4a",
-   "02. Buddy Holly - Rave On - Rock 'n' Roll.m4a",
-   "03. Carl Perkins - Blue Suede Shoes - Rock 'n' Roll.m4a",
+  ["Rock 'n' Roll", [
+   ["01","excerpts/01. National 3/01. Styles/Rock 'n' Roll/Bill Haley & His Comets - (We’re Gonna) Rock Around the Clock.m4a"],
+   ["02","excerpts/01. National 3/01. Styles/Rock 'n' Roll/Buddy Holly - Rave On.m4a"],
+   ["03","excerpts/01. National 3/01. Styles/Rock 'n' Roll/Carl Perkins - Blue Suede Shoes.m4a"],
   ]],
-  ["02. National 4", "African Music", [
-   "01. Africana Fefeworwor Dance Ensemble - Agbadza - African Music.m4a",
-   "02. Bassidi And Khalifa Kone - Balafon And Djembe Duet - African Music.m4a",
-   "03. Brown Ghanaian Drumming Ensemble - Adowa - African Music.m4a",
+  ["African Music", [
+   ["01","excerpts/02. National 4/01. Styles/African Music/Africana Fefeworwor Dance Ensemble - Agbadza.m4a"],
+   ["02","excerpts/02. National 4/01. Styles/African Music/Bassidi and Khalifa Kone - Balafon and Djembe Duet.m4a"],
+   ["03","excerpts/02. National 4/01. Styles/African Music/Brown Ghanaian Drumming Ensemble - Adowa.m4a"],
   ]],
-  ["02. National 4", "Baroque", [
-   "02. Antonio Vivaldi - Gloria - mvt. I Gloria - Baroque.m4a",
-   "04. Johann Sebastian Bach - Brandenburg Concerto No. 3 - Allegro - Baroque.m4a",
-   "11. Arcangelo Corelli - Concerto Grosso No. 4 - Baroque.m4a",
+  ["Baroque", [
+   ["02","excerpts/02. National 4/01. Styles/Baroque/Antonio Vivaldi - Gloria in D Major, RV 589 - I. Gloria in excelsis Deo.m4a"],
+   ["04","excerpts/02. National 4/01. Styles/Baroque/Johann Sebastian Bach - Brandenburg Concerto No. 3 in G Major, BWV 1048 - I. Allegro.m4a"],
+   ["11","excerpts/02. National 4/01. Styles/Baroque/Arcangelo Corelli - Concerto Grosso in D Major, Op. 6 No. 4 - I. Adagio – Allegro.m4a"],
   ]],
-  ["02. National 4", "Mouth Music", [
-   "03. Brian O Headhra And Fionnag Nicchoinnich - Puirt A Beul - Mouth Music.m4a",
-   "04. Coisir Bun-Sgoil Ghaidhlig Inbhir Nis - Puirt A Beul - Mouth Music.m4a",
+  ["Mouth Music", [
+   ["03","excerpts/02. National 4/01. Styles/Mouth Music/Brian Ó hEadhra - Mouth music – 02.m4a"],
+   ["04","excerpts/02. National 4/01. Styles/Mouth Music/Mac-Talla - Mouth music – 04.m4a"],
   ]],
-  ["02. National 4", "Ragtime", [
-   "01. James Scott - Frog Legs Rag - Ragtime.m4a",
-   "03. Joseph Lamb - American Beauty Rag - Ragtime.m4a",
-   "05. Joshua Rifkin - The Ragtime Dance - Ragtime.m4a",
+  ["Ragtime", [
+   ["01","excerpts/02. National 4/01. Styles/Ragtime/James Scott - Frog Legs Rag.m4a"],
+   ["03","excerpts/02. National 4/01. Styles/Ragtime/Joseph Lamb - American Beauty Rag.m4a"],
+   ["05","excerpts/02. National 4/01. Styles/Ragtime/Scott Joplin - The Ragtime Dance - A Stop-Time Two-Step.m4a"],
   ]],
-  ["02. National 4", "Reggae", [
-   "01. Bob Marley & The Wailers - Could You Be Loved - Reggae.m4a",
-   "03. Bob Marley And The Wailers - Three Little Birds - Reggae.m4a",
-   "04. Burning Spear - Follow Marcus Garvey - Reggae.m4a",
+  ["Reggae", [
+   ["01","excerpts/02. National 4/01. Styles/Reggae/Bob Marley & The Wailers - Could You Be Loved.m4a"],
+   ["03","excerpts/02. National 4/03. Rhythm and Tempo/Syncopation/Bob Marley & The Wailers - Three Little Birds 2.m4a"],
+   ["04","excerpts/02. National 4/01. Styles/Reggae/Burning Spear - Follow Marcus Garvey.m4a"],
   ]],
-  ["03. National 5", "Celtic Rock", [
-   "01. Fiddler's Green - The Congress Reel - Celtic Rock.m4a",
-   "02. Horslips - Dearg Doom - Celtic Rock.m4a",
-   "07. Runrig - Loch Lomond - Celtic Rock.m4a",
+  ["Celtic Rock", [
+   ["01","excerpts/03. National 5/01. Styles/Celtic Rock/Fiddler's Green - The Congress Reel.m4a"],
+   ["02","excerpts/03. National 5/01. Styles/Celtic Rock/Horslips - Dearg Doom.m4a"],
+   ["07","excerpts/03. National 5/01. Styles/Celtic Rock/Runrig - Loch Lomond 2.m4a"],
   ]],
-  ["03. National 5", "Gospel", [
-   "01. 103rd Street Gospel Choir - I'd Sho' Shout About It - Gospel.m4a",
-   "02. ACM Gospel Choir - He Reigns - Gospel.m4a",
-   "03. Aretha Franklin - Mary Dont You Weep - Gospel.m4a",
+  ["Gospel", [
+   ["01","excerpts/03. National 5/01. Styles/Gospel/103rd Street Gospel Choir - I'd Sho' Shout About It.m4a"],
+   ["02","excerpts/03. National 5/01. Styles/Gospel/ACM Gospel Choir - He Reigns.m4a"],
+   ["03","excerpts/03. National 5/01. Styles/Gospel/Aretha Franklin - Mary, Don’t You Weep.m4a"],
   ]],
-  ["03. National 5", "Indian", [
-   "01. Anoushka Shankar - Pancham Se Gara - Indian.m4a",
-   "02. Anupama Bhagwat And Ravindra Yavgal - Raag Mishra Kafi - Indian.m4a",
-   "03. Budhaditya Mukherjee - Raag Darbari Kanada - Indian.m4a",
+  ["Indian", [
+   ["01","excerpts/03. National 5/01. Styles/Indian/Anoushka Shankar - Pancham Se Gara.m4a"],
+   ["02","excerpts/03. National 5/01. Styles/Indian/Anupama Bhagwat - Raag Mishra Kafi.m4a"],
+   ["03","excerpts/03. National 5/01. Styles/Indian/Budhaditya Mukherjee - Raag Darbari Kanada.m4a"],
   ]],
-  ["03. National 5", "Minimalist", [
-   "01. Philip Glass - Akhnaten - Minimalist.m4a",
-   "04. John Adams - Shaker Loops - Shaking And Trembling - Minimalist.m4a",
-   "05. Michael Nyman - Chasing Sheep Is Best Left To Shepherds - Minimalist.m4a",
+  ["Minimalist", [
+   ["01","excerpts/03. National 5/01. Styles/Minimalist/Philip Glass - Glass Pieces – III. Funeral of Amenhotep III (from Akhnaten).m4a"],
+   ["04","excerpts/03. National 5/01. Styles/Minimalist/John Adams - Shaker Loops – I. Shaking and Trembling.m4a"],
+   ["05","excerpts/03. National 5/01. Styles/Minimalist/Michael Nyman - The Draughtsman’s Contract – Chasing Sheep Is Best Left to Shepherds.m4a"],
   ]],
-  ["03. National 5", "Pibroch", [
-   "01. Andrew Carlisle - Farewell To The Laird Of Islay - Pibroch.m4a",
-   "02. Jim McGillivray - His Fathers Lament For Donald Mac Kenzie - Pibroch.m4a",
-   "09. Pipe Major William Livingstone - A Flame Of Wrath For Squinting Patrick - Pibroch.m4a",
+  ["Pibroch", [
+   ["01","excerpts/03. National 5/01. Styles/Pibroch/Andrew Carlisle - Farewell to the Laird of Islay.m4a"],
+   ["02","excerpts/03. National 5/01. Styles/Pibroch/Jim McGillivray - His Fathers Lament for Donald Mac Kenzie.m4a"],
+   ["09","excerpts/03. National 5/01. Styles/Pibroch/Pipe Major William Livingstone - A Flame of Wrath for Squinting Patrick.m4a"],
   ]],
-  ["04. Higher", "Impressionist", [
-   "02. Claude Debussy - Images - Book 2 - mvt. I Cloches À Travers Les Feuilles - Impressionist.m4a",
-   "04. Claude Debussy - La Mer - mvt. II Jeux De Vagues - Impressionist.m4a",
-   "15. Maurice Ravel - Une Barque Sur L'Océan - Très Souple De Rythme - Impressionist.m4a",
+  ["Impressionist", [
+   ["02","excerpts/04. Higher/01. Styles/Impressionist/Claude Debussy - Images, Book II, L. 111 - I. Cloches à travers les feuilles.m4a"],
+   ["04","excerpts/04. Higher/01. Styles/Impressionist/Claude Debussy - La mer, L. 109 - II. Jeux de vagues.m4a"],
+   ["15","excerpts/04. Higher/01. Styles/Impressionist/Maurice Ravel - Miroirs, M. 43 - III. Une barque sur l’océan.m4a"],
   ]],
-  ["04. Higher", "Jazz Funk", [
-   "01. Billy Cobham - Panhandler - Jazz Funk.m4a",
-   "03. Bob James - Nautilus - Jazz Funk.m4a",
-   "04. Deodato - Also Sprach Zarathustra - Jazz Funk.m4a",
+  ["Jazz Funk", [
+   ["01","excerpts/04. Higher/01. Styles/Jazz Funk/Billy Cobham - Panhandler.m4a"],
+   ["03","excerpts/04. Higher/01. Styles/Jazz Funk/Bob James - Nautilus.m4a"],
+   ["04","excerpts/04. Higher/01. Styles/Jazz Funk/Deodato - Also Sprach Zarathustra (2001).m4a"],
   ]],
-  ["04. Higher", "Mass", [
-   "01. Johann Sebastian Bach - In B Minor - Kyrie - Mass.m4a",
-   "02. Ludwig van Beethoven - In C Major - mvt. I Kyrie - Mass.m4a",
-   "03. Leonard Bernstein - mvt. VI Gloria - Gloria Tibi  - Mass.m4a",
+  ["Mass", [
+   ["01","excerpts/04. Higher/01. Styles/Mass/Johann Sebastian Bach - Mass in B Minor, BWV 232 - Kyrie.m4a"],
+   ["02","excerpts/04. Higher/01. Styles/Mass/Ludwig van Beethoven - Mass in C Major, Op. 86 - I. Kyrie.m4a"],
+   ["03","excerpts/04. Higher/01. Styles/Mass/Leonard Bernstein - Mass - VI. Gloria – Gloria Tibi.m4a"],
   ]],
-  ["04. Higher", "Plainchant", [
-   "01. [anonymous] - Ave Maris Stella - Hymnus - Plainchant.m4a",
-   "02. Anonymous - Requiem Aeternam Dona Eis, Domine - Plainchant.m4a",
+  ["Plainchant", [
+   ["01","excerpts/04. Higher/01. Styles/Plainchant/Traditional - Ave maris stella (Hymn).m4a"],
+   ["02","excerpts/04. Higher/01. Styles/Plainchant/Traditional - Requiem aeternam dona eis, Domine.m4a"],
   ]],
-  ["04. Higher", "Soul Music", [
-   "01. Al Green - Lets Stay Together - Soul Music.m4a",
-   "02. Aretha Franklin - Respect - Soul Music.m4a",
-   "06. Etta James - Id Rather Go Blind - Soul Music.m4a",
+  ["Soul Music", [
+   ["01","excerpts/04. Higher/01. Styles/Soul Music/Al Green - Let’s Stay Together.m4a"],
+   ["02","excerpts/04. Higher/01. Styles/Soul Music/Aretha Franklin - Respect 2.m4a"],
+   ["06","excerpts/04. Higher/01. Styles/Soul Music/Etta James - I’d Rather Go Blind.m4a"],
   ]],
-  ["04. Higher", "String Quartet", [
-   "01. Alexander Borodin - String Quartet No. 2 In D - mvt. III Notturno - String Quartet.m4a",
-   "02. Béla Bartók - No. 1 - Lento - String Quartet.m4a",
-   "03. Ludwig van Beethoven - No. 4 - mvt. I - String Quartet.m4a",
+  ["String Quartet", [
+   ["01","excerpts/04. Higher/05. Timbre/String Quartet/Alexander Borodin - String Quartet No. 2 in D Major - III. Nocturne (Andante).m4a"],
+   ["02","excerpts/04. Higher/05. Timbre/String Quartet/Béla Bartók - String Quartet No. 1 in A Minor, Op. 7, Sz. 40, BB 52 – I. Lento.m4a"],
+   ["03","excerpts/04. Higher/05. Timbre/String Quartet/Ludwig van Beethoven - String Quartet No. 4 in C Minor, Op. 18 No. 4 – I. Allegro ma non tanto.m4a"],
   ]],
-  ["05. Advanced Higher", "Ballett", [
-   "01. Thomas Greaves - Comeaway - Ballett.m4a",
-   "02. Thomas Morley - Dainty Fine Sweet Nymph - Ballett.m4a",
-   "12. Thomas Weelkes - Ballets & Madrigals, Vol. 1 - No. 8, Hark, All Ye Lovely Saints Above - Ballett.m4a",
+  ["Ballett", [
+   ["01","excerpts/05. Advanced Higher/01. Styles/Ballett/Thomas Greaves - Come Away, Sweet Love.m4a"],
+   ["02","excerpts/05. Advanced Higher/01. Styles/Ballett/Thomas Morley - The First Book of Ballets to Five Voices – Dainty Fine Sweet Nymph.m4a"],
+   ["12","excerpts/05. Advanced Higher/01. Styles/Ballett/Thomas Weelkes - Ballets & Madrigals, Vol. 1 - No. 8, Hark, All Ye Lovely Saints Above.m4a"],
   ]],
-  ["05. Advanced Higher", "Electronic Dance Music (EDM)", [
-   "01. Avicii - Levels - Electronic Dance Music (EDM).m4a",
-   "02. Calvin Harris - Summer - Electronic Dance Music (EDM).m4a",
-   "03. Chase And Status - End Credits - Electronic Dance Music (EDM).m4a",
+  ["Electronic Dance Music (EDM)", [
+   ["01","excerpts/05. Advanced Higher/01. Styles/Electronic Dance Music (EDM)/Avicii - Levels 2.m4a"],
+   ["02","excerpts/05. Advanced Higher/01. Styles/Electronic Dance Music (EDM)/Calvin Harris - Summer.m4a"],
+   ["03","excerpts/05. Advanced Higher/01. Styles/Electronic Dance Music (EDM)/Chase And Status - End Credits.m4a"],
   ]],
-  ["05. Advanced Higher", "Galliard", [
-   "01. John Dowland - Captain Digorie Pipers Galliard - Galliard.m4a",
-   "08. Orlando Gibbons - For Six Viols - Galliard.m4a",
-   "09. Anthony Holborne - The Fairie Round - Galliard.m4a",
+  ["Galliard", [
+   ["01","excerpts/05. Advanced Higher/01. Styles/Galliard/John Dowland - Captain Digorie Piper’s Galliard, P. 19.m4a"],
+   ["08","excerpts/05. Advanced Higher/01. Styles/Galliard/Orlando Gibbons - Galliard in G for Six Viols, MB 48 - 42.m4a"],
+   ["09","excerpts/05. Advanced Higher/01. Styles/Galliard/Anthony Holborne - The Fairie-Round, No. 63 from Pavans, Galliards, Almains and Other Short Aeirs.m4a"],
   ]],
-  ["05. Advanced Higher", "Pavan", [
-   "01. Thoinot Arbeau - Belle Qui Tiens Ma Vie - Pavane - Pavan.m4a",
-   "02. William Byrd - The Earl Of Salisbury Pavan - Pavan.m4a",
-   "03. John Dowland - Lachrimae Antiquae - Pavan.m4a",
+  ["Pavan", [
+   ["01","excerpts/05. Advanced Higher/01. Styles/Pavan/Thoinot Arbeau - Orchésographie - Belle qui tiens ma vie (Pavane).m4a"],
+   ["02","excerpts/05. Advanced Higher/01. Styles/Pavan/William Byrd - Pavan “The Earl of Salisbury”, BK 15.m4a"],
+   ["03","excerpts/05. Advanced Higher/01. Styles/Pavan/John Dowland - Lachrimae, or Seven Tears Figured in Seven Passionate Pavans - I. Lachrimae antiquae.m4a"],
   ]],
-  ["05. Advanced Higher", "Serial", [
-   "01. Piano Demonstration - Glass Mosaic - Serial.m4a",
-   "05. Alban Berg - Lyric Suite - Allegretto Gioviale - Serial.m4a",
-   "06. Luigi Dallapiccola - Quaderno Musicale Di Annalibera - mvt. VIII Ritmi - Serial.m4a",
+  ["Serial", [
+   ["01","excerpts/05. Advanced Higher/01. Styles/Serial/Arnold Schoenberg - Suite for Piano, Op. 25 - V. Menuett – Trio.m4a"],
+   ["05","excerpts/05. Advanced Higher/01. Styles/Serial/Alban Berg - Lyric Suite for String Quartet – I. Allegretto gioviale.m4a"],
+   ["06","excerpts/05. Advanced Higher/01. Styles/Serial/Luigi Dallapiccola - Quaderno musicale di Annalibera – VIII. Ritmi (Allegro).m4a"],
   ]],
  ];
  const styleConcepts=new Map(D.concepts.filter(concept=>concept.categories.includes('Style')).map(concept=>[concept.name.toLowerCase(),concept]));
- const styles=new Map(styleRecordings.map(([level,folder,files])=>{
+ const styles=new Map(styleRecordings.map(([folder,files])=>{
   const concept=styleConcepts.get(folder.toLowerCase());
-  return [concept.name,files.map(file=>({
-   key:concept.id+':'+file.split('.')[0],
+  return [concept.name,files.map(([key,file])=>({
+   key:concept.id+':'+key,
    conceptId:concept.id,
-   src:'./audio/concept-library/'+[level,'01. Styles',folder,file].map(encodeURIComponent).join('/')
+   src:'./audio/concept-library/'+file.split('/').map(encodeURIComponent).join('/')
   }))];
  }));
  const overlappingStyles=[['Blues','Soul music'],["Rock 'n' roll",'Celtic rock'],['Rock',"Rock 'n' roll"]];

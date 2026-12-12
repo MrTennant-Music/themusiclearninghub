@@ -99,10 +99,16 @@
     if (!source.startsWith(prefix)) return false;
     try {
       const segments = source.slice(prefix.length).split('/').map(decodeURIComponent);
-      return segments.length === 4 && segments.map(encodeURIComponent).join('/') === source.slice(prefix.length) &&
-        ['01. National 3', '02. National 4', '03. National 5', '04. Higher', '05. Advanced Higher'].includes(segments[0]) &&
-        segments[1] === '01. Styles' && segments[3].endsWith('.m4a') &&
-        segments.slice(2).every(segment => segment && segment !== '.' && segment !== '..' && !/[\/\\\x00-\x1f\x7f]/.test(segment));
+      if (segments.map(encodeURIComponent).join('/') !== source.slice(prefix.length)) return false;
+      const shared = segments[0] === 'excerpts';
+      const [level, area, concept, file] = shared ? segments.slice(1) : segments;
+      if (segments.length !== (shared ? 5 : 4) || !file.endsWith('.m4a')) return false;
+      if (!segments.every(segment => segment && segment !== '.' && segment !== '..' && !/[\/\\\x00-\x1f\x7f]/.test(segment))) return false;
+      if (!['01. National 3', '02. National 4', '03. National 5', '04. Higher', '05. Advanced Higher'].includes(level)) return false;
+      // Two Styles examples share recordings catalogued under other musical concepts.
+      return area === '01. Styles' || (shared && (
+        (level === '02. National 4' && area === '03. Rhythm and Tempo' && concept === 'Syncopation') ||
+        (level === '04. Higher' && area === '05. Timbre' && concept === 'String Quartet')));
     } catch { return false; }
   }
   function safeMedia(value) {

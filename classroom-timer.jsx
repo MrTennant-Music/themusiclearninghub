@@ -74,7 +74,10 @@ class TimerAlarms {
       this.active.set(timer.id,active);
     });
   }
-  close() { for(const id of this.active.keys())this.stop(id);(globalThis.MLH?.closeAudioContext?.(this.ctx) || this.ctx?.close()).catch(()=>{}); }
+  close() {
+    for(const id of this.active.keys())this.stop(id);
+    if(this.ctx) (globalThis.MLH?.closeAudioContext?.(this.ctx) || this.ctx.close()).catch(()=>{});
+  }
 }
 
 function TimerCard({timer,now,options,dispatch,patch,remove,canRemove,preview}) {
@@ -134,7 +137,7 @@ function TimerCard({timer,now,options,dispatch,patch,remove,canRemove,preview}) 
         <div className="ct-status" role="status">{timer.status==='paused'?'Paused':timer.status==='running'?(isTimer?'Remaining':'Elapsed'):''}</div>
       </div>
     </div>
-    <div className="ct-extras">{isTimer&&EXTRA_MINUTES.map(minutes=><button key={minutes} className="ct-button" onClick={()=>dispatch(timer.id,'add',minutes*60000)} title={`Add ${minutes} ${minutes===1?'minute':'minutes'}`} aria-label={`Add ${minutes} ${minutes===1?'minute':'minutes'} to ${title}`}>+{minutes}<span className="ct-extra-unit"> {minutes===1?'min':'mins'}</span></button>)}</div>
+    <div className="ct-extras">{isTimer&&EXTRA_MINUTES.map(minutes=><button key={minutes} className="ct-button" onClick={()=>dispatch(timer.id,'add',minutes*60000)} title={`Add ${minutes} ${minutes===1?'minute':'minutes'}`} aria-label={`+${minutes} ${minutes===1?'min':'mins'} to ${title}`}>+{minutes}<span className="ct-extra-unit"> {minutes===1?'min':'mins'}</span></button>)}</div>
     <div className="ct-actions">
       <button className="ct-button ct-reset" aria-label={`Reset ${title}`} title="Reset" onClick={()=>dispatch(timer.id,'reset')}><img src="./ui-icons/restart.svg" alt=""/></button>
       <button className="ct-button ct-primary" disabled={editing&&timer.duration===0} onClick={()=>dispatch(timer.id,timer.status==='running'?'pause':timer.status==='finished'&&!timer.acknowledged?'dismiss':'start')}>
@@ -171,7 +174,9 @@ function ClassroomTimerApp(){
   }
   useEffect(()=>{
     const prepare=()=>{if(alarms.current.ctx?.state!=='running')void alarms.current.unlock(true);};
-    prepare();
+    // Only a restored countdown may need to sound before the first interaction.
+    if (timersRef.current.some(timer => timer.mode === 'timer' && timer.sound !== 'silent' &&
+      (timer.status === 'running' || timer.status === 'finished' && !timer.acknowledged))) prepare();
     const events=['pointerdown','pointerup','keydown'];
     events.forEach(event=>document.addEventListener(event,prepare));
     return()=>events.forEach(event=>document.removeEventListener(event,prepare));

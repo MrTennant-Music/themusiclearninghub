@@ -223,7 +223,10 @@
     return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 11)}`;
   }
 
-  function cloneBlob(blob) {
+  function cloneBlob(blob, type) {
+    // The IndexedDB fallback stores raw bytes, but the editor and package
+    // format always receive real Blobs, just like older saved games.
+    if (blob instanceof ArrayBuffer) return new Blob([blob], { type: type || "" });
     return blob instanceof Blob ? blob.slice(0, blob.size, blob.type) : null;
   }
 
@@ -243,7 +246,7 @@
       type: typeof media.type === "string" ? media.type : media.blob?.type || "",
       size: Number.isFinite(media.size) ? media.size : media.blob?.size || 0,
       duration: Number.isFinite(media.duration) ? media.duration : null,
-      blob: cloneBlob(media.blob),
+      blob: cloneBlob(media.blob, media.type),
       ...mediaAttribution(media),
     };
   }
@@ -574,9 +577,37 @@
     });
   }
 
+  // Compare and write in one transaction. A separate read before opening the
+  // write transaction would let two tabs both pass the same revision check.
+  function changeSet(database, id, expectedUpdatedAt, change) {
+    return new Promise((resolve, reject) => {
+      const transaction = database.transaction(STORE_NAME, "readwrite");
+      transaction.oncomplete = resolve;
+      // The underlying request has the real error before the transaction aborts.
+      transaction.onerror = event => reject(event.target.error || transaction.error || new Error("The game could not be updated."));
+      transaction.onabort = () => reject(transaction.error || new Error("The game could not be updated."));
+      const store = transaction.objectStore(STORE_NAME);
+      if (expectedUpdatedAt === undefined) {
+        change(store);
+        return;
+      }
+      const check = store.get(id);
+      check.onsuccess = () => {
+        if (check.result?.updatedAt !== expectedUpdatedAt) {
+          const error = new Error("Another tab has changed or deleted this game.");
+          error.name = "GameConflictError";
+          reject(error);
+          return;
+        }
+        try { change(store); } catch (error) { reject(error); }
+      };
+    });
+  }
+
   class QuestionSetRepository {
     constructor(indexedDBFactory = globalScope.indexedDB) {
       this.indexedDB = indexedDBFactory;
+      this.storeMediaAsBytes = false;
       this.databasePromise = null;
     }
 
@@ -599,7 +630,11 @@
             database.close();
             return;
           }
-          database.onversionchange = () => database.close();
+          database.onclose = () => { this.databasePromise = null; };
+          database.onversionchange = () => {
+            this.databasePromise = null;
+            database.close();
+          };
           resolve(database);
         };
         request.onerror = () => {
@@ -632,25 +667,37 @@
     async save(set, options = {}) {
       const database = await this.open();
       const value = normaliseSet(set);
-      if (options.touch !== false) value.updatedAt = new Date().toISOString();
-      await new Promise((resolve, reject) => {
-        const transaction = database.transaction(STORE_NAME, "readwrite");
-        transaction.oncomplete = resolve;
-        transaction.onerror = () => reject(transaction.error || new Error("The question set could not be saved."));
-        transaction.onabort = () => reject(transaction.error || new Error("The question set could not be saved."));
-        transaction.objectStore(STORE_NAME).put(value);
-      });
+      if (options.touch !== false) {
+        const previous = Date.parse(options.expectedUpdatedAt);
+        value.updatedAt = new Date(Number.isFinite(previous) ? Math.max(Date.now(), previous + 1) : Date.now()).toISOString();
+      }
+      const put = record => changeSet(database, value.id, options.expectedUpdatedAt, store => store.put(record));
+      const hasMedia = question => question.image?.blob || question.audio?.blob;
+      if (!this.storeMediaAsBytes) {
+        try {
+          await put(value);
+          return value;
+        } catch (error) {
+          if (!["DataCloneError", "UnknownError"].includes(error.name) ||
+              !(value.questions.some(hasMedia) || value.variants.some(group => group.some(hasMedia)))) throw error;
+        }
+      }
+
+      // Some private WebKit sessions support IndexedDB but reject Blob writes.
+      // Read the media before starting the transaction so it cannot auto-close.
+      const stored = normaliseSet(value);
+      await Promise.all([...stored.questions, ...stored.variants.flat()].map(async question => {
+        const media = question.image || question.audio;
+        if (media?.blob) media.blob = await media.blob.arrayBuffer();
+      }));
+      await put(stored);
+      this.storeMediaAsBytes = true;
       return value;
     }
 
-    async delete(id) {
+    async delete(id, expectedUpdatedAt) {
       const database = await this.open();
-      await new Promise((resolve, reject) => {
-        const transaction = database.transaction(STORE_NAME, "readwrite");
-        transaction.oncomplete = resolve;
-        transaction.onerror = () => reject(transaction.error || new Error("The question set could not be deleted."));
-        transaction.objectStore(STORE_NAME).delete(id);
-      });
+      await changeSet(database, id, expectedUpdatedAt, store => store.delete(id));
     }
 
     async duplicate(id) {

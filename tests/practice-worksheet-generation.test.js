@@ -4,11 +4,12 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const source = fs.readFileSync('practicequestions.html', 'utf8');
-const helper = source.slice(source.indexOf('    function makePracticeWorksheetQuestion('), source.indexOf('    async function buildPracticeWorksheetConfig('));
+const audioCheck = source.slice(source.indexOf('    function practicePartRequiresAudio('), source.indexOf('    const PRACTICE_WORKSHEET_PAPER_COUNT'));
+const helper = audioCheck + source.slice(source.indexOf('    function makePracticeWorksheetQuestion('), source.indexOf('    async function buildPracticeWorksheetConfig('));
 function run(makeQuestion, level = 'N3') {
   // This unit isolates bounded candidate retries; the full-source audit tests
   // exercise level-aware written-pool normalisation with the real generator.
-  const context = { makeQuestion, practiceWorksheetQuestionTypes: types => types, level, result: null };
+  const context = { AUDIO_PRACTICE_QUESTION_TYPE_IDS: new Set(['missing', 'rhythmicDictation']), makeInteractivePracticeQuestion: makeQuestion, practiceWorksheetQuestionTypes: types => types, level, result: null };
   vm.runInNewContext(helper + '\nresult = makePracticeWorksheetQuestion(level, {});', context);
   return context.result;
 }

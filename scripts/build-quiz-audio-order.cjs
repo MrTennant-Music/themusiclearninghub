@@ -1,21 +1,30 @@
 /* Author the separate audio-order bank without reusing existing quiz recordings. */
 'use strict';
 const fs=require('fs'),path=require('path'),crypto=require('crypto'),C=require('../music-dictionary/quiz-core'),A=require('../music-dictionary/quiz-audio-order'),D=require('../music-dictionary/music-concepts-data');
-const root=path.resolve(__dirname,'..'),source=process.argv[2]||'/Users/bobbytennant/Library/CloudStorage/OneDrive-GlowScotland/Other/Audio Concept Library',out='music-dictionary/quiz-data/audio-order-question-bank.json';
+const root=path.resolve(__dirname,'..'),source=process.argv[2]||path.join(root,'audio','concept-library','excerpts'),out='music-dictionary/quiz-data/audio-order-question-bank.json';
 const catalogue=require('../audio-concept-library-data.json'),old=require('../music-dictionary/quiz-data/audio-question-bank.json'),previous=fs.existsSync(out)?JSON.parse(fs.readFileSync(out)):null;
 const normal=s=>s.toLowerCase().replace(/[^a-z0-9]/g,''),byName=new Map(D.concepts.map(c=>[normal(c.name),c]));
 const usedHashes=new Set(old.questions.map(q=>q.media.sha256)),usedPaths=new Set(old.questions.map(q=>q.media.libraryPath)),chosenHashes=new Set(),chosen=[];
 const hash=file=>crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'),dictionaryHash=hash('music-dictionary/music-concepts-data.js');
 function evidence(c){return {kind:'repository',path:'music-dictionary/music-concepts-data.js',locator:'/concepts/'+D.concepts.findIndex(x=>x.id===c.id)+'/definition',sourceSha256:dictionaryHash,supportingText:c.definition,verification:'Teacher-requested ordering task; library concept assignments retained for recorded examples.'};}
 function choose(name,previousMedia){
+ if(previousMedia?.kind==='audio' && previousMedia.src.startsWith('./audio/concept-library/excerpts/')){
+  const file=path.resolve(root,decodeURIComponent(previousMedia.src));
+  if(!file.startsWith(path.join(root,'audio','concept-library','excerpts')+path.sep)||hash(file)!==previousMedia.sha256)throw Error('Ordering recording changed: '+name);
+  if(!usedHashes.has(previousMedia.sha256)&&!chosenHashes.has(previousMedia.sha256)){
+   chosenHashes.add(previousMedia.sha256);chosen.push({concept:name,...previousMedia});return previousMedia;
+  }
+ }
  const match=catalogue.concepts.find(c=>normal(c.concept)===normal(name));
  const c=match?.sharedExcerptsFrom ? catalogue.concepts.find(c=>c.path===match.sharedExcerptsFrom) : match;
  if(!c)throw Error('No library folder for '+name);
  let candidates=c.files.filter(f=>!usedPaths.has(c.path+'/'+f)).sort((a,b)=>Number(!/demonstration/i.test(a))-Number(!/demonstration/i.test(b))||Number(/example|unnamed/i.test(a))-Number(/example|unnamed/i.test(b))||a.localeCompare(b,'en',{numeric:true}));
  if(previousMedia?.libraryPath){const filename=previousMedia.libraryPath.slice(c.path.length+1);if(candidates.includes(filename))candidates=[filename,...candidates.filter(f=>f!==filename)];}
  for(const allowRepeat of [false,true])for(const file of candidates){const relative=c.path+'/'+file,src=path.join(source,relative);if(!fs.existsSync(src))continue;const sha=hash(src);if(usedHashes.has(sha)||!allowRepeat&&chosenHashes.has(sha))continue;
-  const dest=path.join(root,'audio/concept-library',relative);fs.mkdirSync(path.dirname(dest),{recursive:true});if(!fs.existsSync(dest)||hash(dest)!==sha)fs.copyFileSync(src,dest);chosenHashes.add(sha);
-  const media={kind:'audio',src:'./audio/concept-library/'+relative.split('/').map(encodeURIComponent).join('/'),libraryPath:relative,recording:file.replace(/^\d+\.\s*/,'').replace(/\.m4a$/i,''),duration:c.fileMeta?.[file]?.duration||45,sha256:sha};chosen.push({concept:name,...media});return media;
+  const dest=path.join(root,'audio/concept-library/excerpts',relative);
+  if(path.resolve(src)!==dest&&hash(dest)!==sha)throw Error('Source differs from the Hub recording: '+relative);
+  chosenHashes.add(sha);
+  const media={kind:'audio',src:'./audio/concept-library/excerpts/'+relative.split('/').map(encodeURIComponent).join('/'),libraryPath:relative,recording:file.replace(/^\d+\.\s*/,'').replace(/\.m4a$/i,''),duration:c.fileMeta?.[file]?.duration||45,sha256:sha};chosen.push({concept:name,...media});return media;
  }
  throw Error('No unused recording for '+name);
 }
@@ -42,5 +51,5 @@ for(const [level,anchorName,topic,names,prompt,generator]of definitions){const a
  if(generator){q.feedback=generator.type==='retrograde'?'Retrograde reverses the original sequence: its last note belongs at the top and its first note at the bottom.':generator.type==='motifs'?(topic==='augmentation'?'Augmentation lengthens note values. These versions keep the same pitches; the longest motif belongs at the top.':'Diminution shortens note values. These versions keep the same pitches; the shortest motif belongs at the top.'):(generator.direction==='high-low'?'The highest-pitched piano note belongs at the top and the lowest at the bottom.':'The lowest-pitched piano note belongs at the top and the highest at the bottom.');}
  q.contentSha256=await C.fingerprint(q);const errors=C.validateQuestion(q);if(errors.length)throw Error(id+': '+errors.join(' '));questions.push(q);
 }
-const bank={schemaVersion:1,bankId:'mlh-concept-quiz-audio-order-1',questions,recordingPolicy:'Every library clip is path- and SHA-distinct from the existing listening-question bank. Prefer different clips between these new questions, too.',recordings:chosen};fs.writeFileSync(out,JSON.stringify(bank,null,2)+'\n');console.log('Audio Order: '+questions.length+' questions, '+chosenHashes.size+' distinct additional library recordings.');
+const bank={schemaVersion:1,bankId:'mlh-concept-quiz-audio-order-1',questions,recordingPolicy:'Every library clip is path- and SHA-distinct from the existing listening-question bank. Prefer different clips between these new questions, too.',recordings:chosen,reviewMigrations:previous?.reviewMigrations||[]};fs.writeFileSync(out,JSON.stringify(bank,null,2)+'\n');console.log('Audio Order: '+questions.length+' questions, '+chosenHashes.size+' distinct additional library recordings.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

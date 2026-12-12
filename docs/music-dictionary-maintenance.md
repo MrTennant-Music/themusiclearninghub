@@ -48,6 +48,30 @@ containing the original reports and run
 `node --test tests/music-concepts-{audio,media-variety,videos}.test.js`.
 An explicitly supplied evidence directory must contain the requested reports.
 
+Store Dictionary examples in `audio/concept-library/excerpts/`. Set `libraryPath`
+relative to that directory and point `src` at the URL-encoded Hub path. Reuse
+an existing artist and work when the movement and passage demonstrate the
+concept. Keep the chosen passage with `startSeconds` and `endSeconds`. Preserve
+recording credits and licences with the audio they describe.
+
+Add new recordings to the relevant collection in `audio-concept-library-data.json`.
+For speech, demonstrations and piano examples use the next available numbered
+title, such as `Interval – 01`, with no library artist or custom portrait.
+Use the same title in the Dictionary's `demoTitle` field. For a named example
+include the artist, work and existing portrait. When another concept uses the
+same new recording, add a `linkedExcerpts` entry there with the original
+`libraryPath` and an optional concept-specific default `title`. Keep both
+Dictionary players linked to that single file.
+
+Quiz recordings use the Hub files under `audio/concept-library/excerpts/`.
+Keep `libraryPath` relative to that folder and `path` relative to the site
+root. The listening and ordering banks, Concept Sort and Dominoes reuse these
+files. For a shorter passage, store the playback bounds in seconds on the quiz
+selection and question media. Leave the source audio intact. The Multiple
+Concepts builder uses `quiz-data/multi-concept-levels.json` to preserve distinct
+answer sets for levels that share a recording. Rebuild Millionaire and Music
+Escape after changing the quiz bank.
+
 Quiz audio distractors pass `scripts/quiz-distractor-overlap.cjs` during both
 audio generation and bank publication. It conservatively excludes equivalent
 terms, parent/member pairs, related concepts named in Dictionary definitions,

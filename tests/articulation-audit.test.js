@@ -59,7 +59,12 @@ test('audio playback applies staccato/legato durations and accents exactly the s
   const question=a.makeQuestion(['aural-articulation'],[id]),sounds=[];
   class AudioContext{constructor(){this.currentTime=10;this.destination={};}createGain(){return {gain:{value:0},connect(){}};}}
   const c=vm.createContext({question,playing:false,audioRef:{current:null},masterRef:{current:null},timerRef:{current:null},highlightTimersRef:{current:[]},stopAudio(){},setPlaying(){},setPromptMessage(){},setActiveNoteId(){},window:{AudioContext,MLH:{prepareAudioPlayback:async()=>true,playPianoFrequency:(...args)=>sounds.push({duration:args[4],volume:args[5]}),naturalPlaybackTailMs:()=>650}},setTimeout:()=>1,freq:()=>440,metronomeEnabled:false,followPlayback:false,tempo:'andante',RH:a.RH,Math});
-  vm.runInContext(source.slice(start,end),c);await vm.runInContext('playAural()',c);
+  vm.runInContext(source.slice(start,end),c);
+  c.questionVisible=false;
+  await vm.runInContext('playAural()',c);
+  assert.equal(c.audioRef.current,null,"A skipped question cannot start playback");
+  c.questionVisible=true;
+  await vm.runInContext('playAural()',c);
   const notes=question.bars.flatMap(b=>b.notes);assert.equal(sounds.length,notes.length);
   sounds.forEach((sound,i)=>assert.ok(Math.abs(sound.duration-a.RH[notes[i].rhythm].beats*60/88*(id==='staccato'?.42:.96))<1e-9));
   if(id==='accent'){assert.equal(sounds.filter(s=>s.volume===.13).length,1);assert.equal(sounds[notes.findIndex(n=>question.target.noteIds.includes(n.id))].volume,.13);}

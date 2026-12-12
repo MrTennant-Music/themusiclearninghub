@@ -37,3 +37,9 @@ test('new app icons use the shared SVG frame in both homepage and app headers',(
  const apps=require('../shared/music-games-apps').apps,home=fs.readFileSync('index.html','utf8');
  for(const id of ['crosswords','connections','wordsearch','conceptsort']){const file=apps[id].icon.replace('./','');assert.ok(file.endsWith('.svg'));assert.ok(home.includes(file));const icon=fs.readFileSync(file,'utf8');assert.match(icon,/data-app-icon-frame="shared"/);assert.match(icon,/stroke="#e5e7eb" stroke-width="1.5"/);}
 });
+test('Escape Room keeps the rectangular bitmap within the rounded app tile',async()=>{
+ const size=128;
+ const image=await sharp('app-icons/music-escape.svg').resize(size,size).ensureAlpha().raw().toBuffer();
+ for(const x of [9,118])for(const y of [9,118])assert.equal(image[(y*size+x)*4+3],0);
+ assert.ok(image[(64*size+64)*4+3]>240);
+});

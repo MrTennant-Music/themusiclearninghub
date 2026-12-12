@@ -21,6 +21,9 @@ test('the homepage and every fitted Hub page load the shared touch stylesheet',(
   if(e.name.startsWith('.')||['node_modules','vendor','dist','tests','fixtures','audit','maintenance'].includes(e.name))continue;
   const file=path.join(dir,e.name);if(e.isDirectory()){walk(file);continue;}if(!file.endsWith('.html'))continue;
   const html=fs.readFileSync(file,'utf8');if(file!=='index.html'&&!html.includes('desktop-layout.css'))continue;
+  // Aliases redirect immediately. The destination supplies the gesture handlers.
+  const alias=html.match(/location\.replace\('\.\/([a-z]+\.html)' \+ location\.search \+ location\.hash\)/);
+  if(alias){assert.ok(fs.readFileSync(path.join(dir,alias[1]),'utf8').includes('shared/hub-touch.js'),file);continue;}
   const href=html.match(/<link[^>]*href="([^"]*styles\/hub-touch\.css[^\"]*)"/)?.[1];
   assert.ok(href,file);
   const url=new URL(file,'https://example.test/'),base=new URL(html.match(/<base[^>]*href="([^"]+)"/)?.[1]||'./',url);

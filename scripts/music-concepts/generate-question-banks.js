@@ -2161,4 +2161,6 @@ function main() {
   console.log(`Authoritative knowledge-bank SHA-256: ${sourceHash}`);
 }
 
-main();
+if (require.main === module) main();
+
+module.exports = { assertKnowledgeBankReady };

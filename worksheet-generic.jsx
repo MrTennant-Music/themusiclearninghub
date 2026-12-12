@@ -2,7 +2,7 @@ const { useEffect: useGenericEffect, useMemo: useGenericMemo, useRef: useGeneric
 
 (() => {
   const CONFIG = (() => { try { return JSON.parse(sessionStorage.getItem("worksheetSourceConfig") || "null"); } catch { return null; } })();
-  if (!CONFIG || CONFIG.version !== 1 || CONFIG.activityId === "intervals") return;
+  if (!CONFIG?.activityId || ["intervals", "music-dictionary"].includes(CONFIG.activityId)) return;
 
   const DEFINITIONS = {
     "keyboard-notes": { title: "Keyboard Note Identification", subtitle: "Identify notes on the keyboard and match written notes to keys.", icon: "app-icons/keyboard-icon.svg?v=20261113-intrinsic", instructions: "Identify notes and mark the requested keys on the keyboard.", response: "text" },
@@ -28,13 +28,19 @@ const { useEffect: useGenericEffect, useMemo: useGenericMemo, useRef: useGeneric
   DEFINITIONS.wordsearch = { title: "Word Search", subtitle: "Find musical terms hidden in the letter grid.", icon: "app-icons/wordsearch-icon.svg", instructions: "Find the musical concepts in the grid." };
   DEFINITIONS.dominoes = { title: "Dominoes", subtitle: "Match musical definitions to build a domino chain.", icon: "app-icons/dominoes-icon.svg", instructions: "Cut out the cards. Read the definition on the Start card aloud. Match it to the concept on the next card and continue until End." };
   const DEF = DEFINITIONS[CONFIG.activityId];
-  if (!DEF) return;
+  if (CONFIG.version !== 1 || !Object.hasOwn(DEFINITIONS, CONFIG.activityId) || !CONFIG.settings) {
+    ReactDOM.createRoot(document.getElementById("root")).render(<window.MLH.WorksheetStart />);
+    return;
+  }
   document.title = CONFIG.pageTitle || DEF.title;
   document.querySelector('link[rel="icon"]').href = new URL(DEF.icon, window.location.href).toString();
   function returnToWorksheetActivity() {
-    const saved = sessionStorage.getItem("worksheetReturnUrl");
+    let saved;
+    try {
+      saved = sessionStorage.getItem("worksheetReturnUrl");
+      if (["chords","accidentals","enharmonics"].includes(CONFIG.activityId)) sessionStorage.setItem("worksheetReturnConfig",JSON.stringify(CONFIG));
+    } catch { /* Returning to the activity still works without saved settings. */ }
     const target = saved || CONFIG.sourceUrl || "index.html";
-    if(["chords","accidentals","enharmonics"].includes(CONFIG.activityId))sessionStorage.setItem("worksheetReturnConfig",JSON.stringify(CONFIG));
     if (["crossword", "wordsearch", "dominoes", "rhythmsums", "rests", "barlines", "transposing", "notenaming", "missingnotes", "keyboard-notes", "keysig", "tonic", "chords", "accidentals", "enharmonics"].includes(CONFIG.activityId)) window.location.href = target;
     else if (saved && window.history.length > 1) window.history.back();
     else window.location.href = target;
@@ -1186,10 +1192,10 @@ const { useEffect: useGenericEffect, useMemo: useGenericMemo, useRef: useGeneric
     return <div className={`worksheet-header-card rounded-xl border border-black p-4 ${className}`}>
       <div className="flex items-center gap-3">
         <img src={DEF.icon} className="worksheet-header-icon h-12 w-12 shrink-0 object-contain" alt=""/>
-        <div className="min-w-0">
+        <window.MLH.WorksheetHeading>
           <h1 className="worksheet-header-title text-xl font-bold leading-tight">{answers ? `${data.title} - Answers` : data.title}</h1>
           {!answers && <p className="worksheet-header-instructions text-sm text-stone-700">{data.instructions}</p>}
-        </div>
+        </window.MLH.WorksheetHeading>
       </div>
       {showPupilDetails && (data.name || data.classField || data.date) && (
         <div className="worksheet-pupil-details mt-4 flex gap-5 text-sm">
@@ -1258,7 +1264,7 @@ const { useEffect: useGenericEffect, useMemo: useGenericMemo, useRef: useGeneric
     const showPupilFields=data.header&&!answers&&(level!=="AH"||pageNumber===1);
     return <article className={`worksheet-page generic-page practice-paper-page ${paper.barCount>8?"practice-paper-page-sixteen":""} ${content==="score"?"practice-paper-score-only-page":""} ${content==="questions"?"practice-paper-questions-only-page":""}`} key={`${answers?"answers":"questions"}-${content}-${paper.id}-${paperIndex}`}>
       {data.header?<div className="worksheet-header-card mb-2 rounded-xl border border-black px-4 py-3">
-        <div className="flex items-center gap-3"><img src={DEF.icon} className="h-10 w-10 object-contain" alt=""/><div className="min-w-0"><h1 className="worksheet-header-title text-lg font-bold leading-tight">{answers ? `${data.title} - Answers` : data.title}</h1>{!answers&&<p className="worksheet-header-instructions text-xs text-stone-700">{data.instructions}</p>}</div></div>
+        <div className="flex items-center gap-3"><img src={DEF.icon} className="worksheet-header-icon h-10 w-10 shrink-0 object-contain" alt=""/><window.MLH.WorksheetHeading><h1 className="worksheet-header-title text-lg font-bold leading-tight">{answers ? `${data.title} - Answers` : data.title}</h1>{!answers&&<p className="worksheet-header-instructions text-xs text-stone-700">{data.instructions}</p>}</window.MLH.WorksheetHeading></div>
         {showPupilFields?<div className="mt-2 flex gap-5 text-xs">{data.name&&<span className="flex min-w-0 flex-[2] items-end gap-2"><span>Name:</span><span className="pupil-detail-line mb-[3px] h-px min-w-8 flex-1 bg-black"/></span>}{data.classField&&<span className="flex min-w-0 flex-1 items-end gap-2"><span>Class:</span><span className="pupil-detail-line mb-[3px] h-px min-w-8 flex-1 bg-black"/></span>}{data.date&&<span className="flex min-w-0 flex-1 items-end gap-2"><span>Date:</span><span className="pupil-detail-line mb-[3px] h-px min-w-8 flex-1 bg-black"/></span>}</div>:null}
       </div>:null}
       {showScore?<div className={`practice-paper-score-frame min-h-0 shrink ${data.gridlines?"with-gridlines":""}`}><PracticePaperScore paper={paper} answers={answers}/></div>:null}
@@ -1282,7 +1288,7 @@ const { useEffect: useGenericEffect, useMemo: useGenericMemo, useRef: useGeneric
     </article>;
   }
 
-  async function buildCapturedWorksheetPdf(pages) {
+  async function buildCapturedWorksheetPdf(pages, printWindow) {
     await document.fonts?.load?.("32px Bravura");
     await document.fonts?.ready;
     const worksheetImages=pages.flatMap(page=>[...page.querySelectorAll("img")]);
@@ -1322,10 +1328,24 @@ const { useEffect: useGenericEffect, useMemo: useGenericMemo, useRef: useGeneric
     try {
       const {jsPDF}=window.jspdf;
       const pdf=new jsPDF({unit:"mm",format:"a4",orientation:"portrait"});
+      const sheets=new Set(pages);
       for(let index=0;index<pages.length;index+=1){
+        if(printWindow&&!printWindow.pending())return null;
         if(index)pdf.addPage();
-        const canvas=await html2canvas(pages[index],{scale:2.5,backgroundColor:"#fff",useCORS:true});
-        pdf.addImage(canvas.toDataURL("image/png"),"PNG",0,0,210,297,undefined,"FAST");
+        // Keep sibling sheets for positioning and :first-of-type header rules.
+        // Skip their contents so html2canvas only clones the current score.
+        const page=pages[index];
+        const canvas=await html2canvas(page,{
+          scale:2.5,backgroundColor:"#fff",useCORS:true,
+          ignoreElements:element=>element.parentElement!==page && sheets.has(element.parentElement)
+        });
+        try {
+          if(printWindow&&!printWindow.pending())return null;
+          pdf.addImage(canvas.toDataURL("image/png"),"PNG",0,0,210,297,undefined,"FAST");
+        } finally {
+          // Release the high-resolution bitmap before preparing another page.
+          canvas.width=canvas.height=0;
+        }
       }
       return pdf;
     } finally {
@@ -1338,14 +1358,16 @@ const { useEffect: useGenericEffect, useMemo: useGenericMemo, useRef: useGeneric
     let printWindow=null;
     if(mode==="print")printWindow=window.MLH.createPdfPrintWindow();
     try {
-      const pdf=await buildCapturedWorksheetPdf(pages);
+      const pdf=await buildCapturedWorksheetPdf(pages,printWindow);
+      if(!pdf)return;
       const filename = `${window.MLH.safePdfTitle(title.trim(), fallbackTitle)}.pdf`;
       pdf.setProperties({ title: filename });
       pdf.viewerPreferences({ DisplayDocTitle: true });
       if(printWindow)window.MLH.openPdfBlobForPrint(pdf.output("blob"),printWindow);
       else pdf.save(filename);
     } catch(error) {
-      try { printWindow?.close(); } catch {}
+      if(printWindow&&!printWindow.pending())return;
+      printWindow?.close();
       throw error;
     }
   }
@@ -1407,7 +1429,7 @@ const { useEffect: useGenericEffect, useMemo: useGenericMemo, useRef: useGeneric
     const data={title,instructions:effectiveInstructions,header,name,classField,date,gridlines:false,numbers:true,marks:true,paperCount:count};
     const refresh=()=>{if(refreshTimer.current)clearTimeout(refreshTimer.current);setPreviewVisible(false);refreshTimer.current=setTimeout(()=>{setBankOffset(current=>nextPracticeWorksheetOffset(current,count,paperBank.length));setPreviewVisible(true);refreshTimer.current=null;},260);};
     useGenericEffect(()=>()=>{if(refreshTimer.current)clearTimeout(refreshTimer.current);},[]);
-    useGenericEffect(()=>{sessionStorage.setItem("worksheetEditorState",JSON.stringify({activityId:CONFIG.activityId,fingerprint:configFingerprint,title,instructions,header,name,classField,date,count,answers:answersOn,audio:audioOn}));},[configFingerprint,title,instructions,header,name,classField,date,count,answersOn,audioOn]);
+    const storageWarning = window.MLH.useWorksheetSettings({activityId:CONFIG.activityId,fingerprint:configFingerprint,title,instructions,header,name,classField,date,count,answers:answersOn,audio:audioOn});
     const check=(label,value,setter,disabled=false)=><label className={`flex items-center gap-2 whitespace-nowrap text-sm ${disabled?"text-stone-400 opacity-60":""}`}><input className="worksheet-checkbox" type="checkbox" checked={value} onChange={event=>setter(event.target.checked)} disabled={disabled}/>{label}</label>;
     const changeHeader=(enabled)=>{setHeader(enabled);if(!enabled){setName(false);setClassField(false);setDate(false);}};
     async function outputPdf(mode){
@@ -1425,7 +1447,7 @@ const { useEffect: useGenericEffect, useMemo: useGenericMemo, useRef: useGeneric
       <PracticePaperPage key={`${answers?"answer-":""}${paper.id}-score`} paper={paper} data={data} paperIndex={index} answers={answers} content="score" pageNumber={(answers?papers.length*2:0)+index*2+1} totalPages={totalPages}/>,
       <PracticePaperPage key={`${answers?"answer-":""}${paper.id}-questions`} paper={paper} data={data} paperIndex={index} answers={answers} content="questions" pageNumber={(answers?papers.length*2:0)+index*2+2} totalPages={totalPages}/>,
     ]:[<PracticePaperPage key={`${answers?"answer-":""}${paper.id}`} paper={paper} data={data} paperIndex={index} answers={answers} pageNumber={(answers?papers.length:0)+index+1} totalPages={totalPages}/>];
-    return <div className={window.MLH.shell.pageShellClass}><window.MLH.AppHeader icon={DEF.icon} title="Create a worksheet" subtitle={CONFIG.subtitle??DEF.subtitle}/><div className={`${window.MLH.shell.pageContentClass} worksheet-page-content`}><main className={`${window.MLH.shell.mainShellClass} worksheet-builder h-auto min-h-0 p-4 md:p-6`}><div className="no-print"><div className="mb-6 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3"><h2 className="flex items-center gap-2 text-xl font-bold"><img src={DEF.icon} className="h-7 w-7 object-contain" alt=""/>{DEF.title} · {LEVEL_NAMES[level]||level}</h2><p className="mt-1 text-sm text-stone-600">Generate complete practice papers using the current activity settings.</p></div><div className="rounded-xl border border-stone-200 bg-stone-50 p-4"><h2 className="flex items-center gap-2 text-xl font-bold"><img src="ui-icons/customise.svg" className="h-6 w-6" alt=""/>Customise</h2><p className="text-sm text-stone-600">Adjust the worksheet content and layout.</p><div className="mt-4 space-y-4"><label className="block text-sm font-semibold">Title<input className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 font-normal" value={title} onChange={event=>setTitle(event.target.value)}/></label><label className="block text-sm font-semibold">Instructions<textarea ref={window.MLH.resizeWorksheetTextarea} rows="2" className="mt-1 min-h-16 w-full resize-none overflow-hidden rounded-lg border border-stone-300 px-3 py-2 font-normal" value={effectiveInstructions} onChange={event=>{window.MLH.resizeWorksheetTextarea(event.currentTarget);setInstructions(event.target.value);}}/></label><div className="flex flex-wrap gap-7">{check("Header",header,changeHeader)}{check("Name",name,setName,!header)}{check("Class",classField,setClassField,!header)}{check("Date",date,setDate,!header)}</div><label className="flex items-center justify-between border-t border-stone-200 pt-4 text-sm font-semibold">Number of Papers<select className="w-32 rounded-lg border border-stone-300 px-3 py-2" value={count} onChange={event=>setCount(Number(event.target.value))}>{Array.from({length:20},(_,index)=>index+1).map(value=><option key={value}>{value}</option>)}</select></label><div className="space-y-1"><label className="flex items-center gap-2 text-sm"><input className="worksheet-checkbox" type="checkbox" checked={audioOn} aria-describedby="practice-worksheet-audio-help" onChange={event=>changeAudio(event.target.checked)}/>Audio</label><p id="practice-worksheet-audio-help" className="pl-6 text-sm text-stone-600">Select this if you can play the music for pupils. Answer sheets are included automatically.</p></div><div className="flex items-center gap-7">{check("Include Answers",includeAnswers,setAnswersOn,audioOn)}</div><div className="grid grid-cols-3 gap-2 border-t border-stone-200 pt-4"><button onClick={refresh} disabled={!previewReady} className="flex h-11 items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white text-sm font-semibold"><img src="ui-icons/restart.svg" className="h-5 w-5" alt=""/>Regenerate</button><button onClick={()=>outputPdf("download")} disabled={Boolean(preparingMode)||!previewReady} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-black text-sm font-semibold text-white"><img src="ui-icons/download.svg" className="h-5 w-5 invert" alt=""/>{preparingMode==="download"?"Preparing…":"Download"}</button><button onClick={()=>outputPdf("print")} disabled={Boolean(preparingMode)||!previewReady} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-black text-sm font-semibold text-white"><img src="ui-icons/worksheet.svg?v=20261103-worksheet-svg-2" className="h-4 w-4 invert" alt=""/>{preparingMode==="print"?"Preparing…":"Print"}</button></div></div></div></div>{audioRequested&&!audioPapers&&!audioError&&<iframe title="Preparing audio questions" src="./practicequestions.html?worksheetAudio=1" aria-hidden="true" tabIndex={-1} className="pointer-events-none absolute h-px w-px border-0 opacity-0" onLoad={loadAudioPapers}/>}<section className="print-area worksheet-preview-panel"><div className="no-print mb-4"><h2 className="flex items-center gap-2 text-xl font-bold"><img src="ui-icons/worksheet.svg?v=20261103-worksheet-svg-2" className="h-6 w-6" alt=""/>Preview</h2><p className="text-sm text-stone-600">Updates automatically as you change the options.</p></div>{!previewReady&&<p role={audioError?"alert":"status"} className="py-6 text-sm">{audioError||"Preparing audio questions…"}</p>}<div className={`transition-opacity duration-300 ${previewVisible?"opacity-100":"opacity-0"}`}>{papers.flatMap((paper,index)=>renderPaperPages(paper,index))}{includeAnswers?<div className="answer-sheet-start-new">{papers.flatMap((paper,index)=>renderPaperPages(paper,index,true))}</div>:null}</div></section></main></div></div>;
+    return <div className={window.MLH.shell.pageShellClass}><window.MLH.AppHeader icon={DEF.icon} title="Create a worksheet" subtitle={CONFIG.subtitle??DEF.subtitle}/><div className={`${window.MLH.shell.pageContentClass} worksheet-page-content`}><main className={`${window.MLH.shell.mainShellClass} worksheet-builder h-auto min-h-0 p-4 md:p-6`}><fieldset className="no-print m-0 min-w-0 border-0 p-0" aria-label="Worksheet settings" disabled={Boolean(preparingMode)}>{storageWarning}<div className="mb-6 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3"><h2 className="flex items-center gap-2 text-xl font-bold"><img src={DEF.icon} className="h-7 w-7 object-contain" alt=""/>{DEF.title} · {LEVEL_NAMES[level]||level}</h2><p className="mt-1 text-sm text-stone-600">Generate complete practice papers using the current activity settings.</p></div><div className="rounded-xl border border-stone-200 bg-stone-50 p-4"><h2 className="flex items-center gap-2 text-xl font-bold"><img src="ui-icons/customise.svg" className="h-6 w-6" alt=""/>Customise</h2><p className="text-sm text-stone-600">Adjust the worksheet content and layout.</p><div className="mt-4 space-y-4"><label className="block text-sm font-semibold">Title<input className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 font-normal" value={title} onChange={event=>setTitle(event.target.value)}/></label><label className="block text-sm font-semibold">Instructions<textarea ref={window.MLH.resizeWorksheetTextarea} rows="2" className="mt-1 min-h-16 w-full resize-none overflow-hidden rounded-lg border border-stone-300 px-3 py-2 font-normal" value={effectiveInstructions} onChange={event=>{window.MLH.resizeWorksheetTextarea(event.currentTarget);setInstructions(event.target.value);}}/></label><div className="flex flex-wrap gap-7">{check("Header",header,changeHeader)}{check("Name",name,setName,!header)}{check("Class",classField,setClassField,!header)}{check("Date",date,setDate,!header)}</div><label className="flex items-center justify-between border-t border-stone-200 pt-4 text-sm font-semibold">Number of Papers<select className="w-32 rounded-lg border border-stone-300 px-3 py-2" value={count} onChange={event=>setCount(Number(event.target.value))}>{Array.from({length:20},(_,index)=>index+1).map(value=><option key={value}>{value}</option>)}</select></label><div className="space-y-1"><label className="flex items-center gap-2 text-sm"><input className="worksheet-checkbox" type="checkbox" checked={audioOn} aria-describedby="practice-worksheet-audio-help" onChange={event=>changeAudio(event.target.checked)}/>Audio</label><p id="practice-worksheet-audio-help" className="pl-6 text-sm text-stone-600">Select this if you can play the music for pupils. Answer sheets are included automatically.</p></div><div className="flex items-center gap-7">{check("Include Answers",includeAnswers,setAnswersOn,audioOn)}</div><div className="grid grid-cols-3 gap-2 border-t border-stone-200 pt-4"><button onClick={refresh} disabled={!previewReady} className="flex h-11 items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white text-sm font-semibold"><img src="ui-icons/restart.svg" className="h-5 w-5" alt=""/>Regenerate</button><button onClick={()=>outputPdf("download")} disabled={Boolean(preparingMode)||!previewReady} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-black text-sm font-semibold text-white"><img src="ui-icons/download.svg" className="h-5 w-5 invert" alt=""/>{preparingMode==="download"?"Preparing…":"Download"}</button><button onClick={()=>outputPdf("print")} disabled={Boolean(preparingMode)||!previewReady} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-black text-sm font-semibold text-white"><img src="ui-icons/worksheet.svg?v=20261103-worksheet-svg-2" className="h-4 w-4 invert" alt=""/>{preparingMode==="print"?"Preparing…":"Print"}</button></div></div></div></fieldset>{audioRequested&&!audioPapers&&!audioError&&<iframe title="Preparing audio questions" src="./practicequestions.html?worksheetAudio=1" aria-hidden="true" tabIndex={-1} className="pointer-events-none absolute h-px w-px border-0 opacity-0" onLoad={loadAudioPapers}/>}<section className="print-area worksheet-preview-panel"><div className="no-print mb-4"><h2 className="flex items-center gap-2 text-xl font-bold"><img src="ui-icons/worksheet.svg?v=20261103-worksheet-svg-2" className="h-6 w-6" alt=""/>Preview</h2><p className="text-sm text-stone-600">Updates automatically as you change the options.</p></div>{!previewReady&&<p role={audioError?"alert":"status"} className="py-6 text-sm">{audioError||"Preparing audio questions…"}</p>}<div className={`transition-opacity duration-300 ${previewVisible?"opacity-100":"opacity-0"}`}>{papers.flatMap((paper,index)=>renderPaperPages(paper,index))}{includeAnswers?<div className="answer-sheet-start-new">{papers.flatMap((paper,index)=>renderPaperPages(paper,index,true))}</div>:null}</div></section></main></div></div>;
   }
 
   function conceptRecallGroups(concepts) {
@@ -1504,10 +1526,10 @@ const { useEffect: useGenericEffect, useMemo: useGenericMemo, useRef: useGeneric
       {data.header ? <div className="worksheet-header-card mb-3 rounded-xl border border-black px-4 py-3">
         <div className="flex items-center gap-3">
           {appIcon}
-          <div className="min-w-0">
+          <window.MLH.WorksheetHeading>
             <h1 className="worksheet-header-title text-lg font-bold leading-tight">{answers ? `${data.title} - Answers` : data.title}</h1>
             {!answers ? <p className="worksheet-header-instructions text-xs text-stone-700">{data.instructions}</p> : null}
-          </div>
+          </window.MLH.WorksheetHeading>
         </div>
         {!answers && pageNumber === 1 ? <div className="mt-3 flex gap-5 text-xs">
           {data.name ? <span className="flex min-w-0 flex-[2] items-end gap-2"><span>Name:</span><span className="pupil-detail-line mb-[3px] h-px min-w-8 flex-1 bg-black" /></span> : null}
@@ -1556,9 +1578,9 @@ const { useEffect: useGenericEffect, useMemo: useGenericMemo, useRef: useGeneric
     const categoryCount = conceptRecallGroups(concepts).length;
     const changeHeader = (enabled) => { setHeader(enabled); if (!enabled) { setName(false); setClassField(false); setDate(false); } };
     const check = (label, value, setter, disabled = false) => <label className={`flex items-center gap-2 whitespace-nowrap text-sm ${disabled ? "text-stone-400 opacity-60" : ""}`}><input className="worksheet-checkbox" type="checkbox" checked={value} onChange={(event) => setter(event.target.checked)} disabled={disabled} />{label}</label>;
-    useGenericEffect(() => {
-      sessionStorage.setItem("worksheetEditorState", JSON.stringify({ activityId: CONFIG.activityId, fingerprint: configFingerprint, conceptRecallLayoutVersion: 2, title, instructions, header, name, classField, date, gridlines, tips: includeTips, answers: answersOn }));
-    }, [configFingerprint, title, instructions, header, name, classField, date, gridlines, includeTips, answersOn]);
+
+    const storageWarning = window.MLH.useWorksheetSettings({ activityId: CONFIG.activityId, fingerprint: configFingerprint, conceptRecallLayoutVersion: 2, title, instructions, header, name, classField, date, gridlines, tips: includeTips, answers: answersOn });
+
     async function outputPdf(mode) {
       if (preparingMode) return;
       setPreparingMode(mode);
@@ -1592,7 +1614,7 @@ const { useEffect: useGenericEffect, useMemo: useGenericMemo, useRef: useGeneric
       <window.MLH.AppHeader icon={DEF.icon} title="Create a worksheet" subtitle={CONFIG.subtitle ?? DEF.subtitle} />
       <div className={`${window.MLH.shell.pageContentClass} worksheet-page-content`}>
         <main className={`${window.MLH.shell.mainShellClass} worksheet-builder h-auto min-h-0 p-4 md:p-6`}>
-          <div className="no-print">
+          <fieldset className="no-print m-0 min-w-0 border-0 p-0" aria-label="Worksheet settings" disabled={Boolean(preparingMode)}>{storageWarning}
             <div className="mb-6 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3"><h2 className="flex items-center gap-2 text-xl font-bold"><img src={DEF.icon} className="h-7 w-7 object-contain" alt="" />{DEF.title} · {LEVEL_NAMES[level] || level}</h2><p className="mt-1 text-sm text-stone-600">{categoryCount} categories · {concepts.length} concepts</p></div>
             <div className="rounded-xl border border-stone-200 bg-stone-50 p-4">
               <h2 className="flex items-center gap-2 text-xl font-bold"><img src="ui-icons/customise.svg" className="h-6 w-6" alt="" />Customise</h2>
@@ -1608,7 +1630,7 @@ const { useEffect: useGenericEffect, useMemo: useGenericMemo, useRef: useGeneric
                 </div>
               </div>
             </div>
-          </div>
+          </fieldset>
           <section className="print-area worksheet-preview-panel">
             <div className="no-print mb-4"><h2 className="flex items-center gap-2 text-xl font-bold"><img src="ui-icons/worksheet.svg?v=20261103-worksheet-svg-2" className="h-6 w-6" alt="" />Preview</h2><p className="text-sm text-stone-600">Updates automatically as you change the options.</p></div>
             {pages.map((columns, pageIndex) => <ConceptRecallPage key={`questions-${pageIndex}`} columns={columns} data={data} pageNumber={pageIndex + 1} totalPages={totalPages} />)}
@@ -1717,10 +1739,10 @@ const { useEffect: useGenericEffect, useMemo: useGenericMemo, useRef: useGeneric
     const pages = (answers=false) => puzzles.map((puzzle,i) => isDomino
       ? <DominoWorksheetPages key={i} puzzle={puzzle} answers={answers}/>
       : <WordPuzzlePage key={`${offset}-${i}`} puzzle={puzzle} data={data} showPupilDetails={i===0&&!answers} answers={answers}/>);
-    useGenericEffect(()=>{
-      const settings=isDomino?{answers:answersOn}:{fingerprint,title,instructions,count,answers:answersOn,header,name,classField,date,wordsOnly};
-      sessionStorage.setItem('worksheetEditorState',JSON.stringify({activityId:CONFIG.activityId,...settings}));
-    },[isDomino,fingerprint,title,instructions,count,answersOn,header,name,classField,date,wordsOnly]);
+
+    const settings=isDomino?{answers:answersOn}:{fingerprint,title,instructions,count,answers:answersOn,header,name,classField,date,wordsOnly};
+    const storageWarning = window.MLH.useWorksheetSettings({activityId:CONFIG.activityId,...settings});
+
     async function output(mode) {
       if(preparing)return; setPreparing(mode);
       try { await outputCapturedWorksheetPdf({pages:[...document.querySelectorAll('.word-puzzle-worksheet-page')],title,fallbackTitle:DEF.title,mode}); }
@@ -1731,7 +1753,7 @@ const { useEffect: useGenericEffect, useMemo: useGenericMemo, useRef: useGeneric
     const check=(label,checked,setter,disabled=false)=><label className="flex items-center gap-2 text-sm"><input className="worksheet-checkbox" type="checkbox" checked={checked} disabled={disabled} onChange={event=>setter(event.target.checked)}/>{label}</label>;
     if(!bank.length)return <p>No puzzle was available. Return to the game and choose a collection.</p>;
     return <div className={window.MLH.shell.pageShellClass}><window.MLH.AppHeader icon={DEF.icon} title="Create a worksheet" subtitle={CONFIG.subtitle??DEF.subtitle}/><div className={`${window.MLH.shell.pageContentClass} worksheet-page-content`}><main className={`${window.MLH.shell.mainShellClass} worksheet-builder h-auto min-h-0 p-6`}>
-      <div className="no-print"><div className="mb-6 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3"><h2 className="flex items-center gap-2 text-xl font-bold"><img src={DEF.icon} className="h-7 w-7 object-contain" alt=""/>{DEF.title} · {LEVEL_NAMES[level]||level}</h2><p className="mt-1 text-sm text-stone-600">{collectionSummary}</p></div>
+      <fieldset className="no-print m-0 min-w-0 border-0 p-0" aria-label="Worksheet settings" disabled={Boolean(preparing)}>{storageWarning}<div className="mb-6 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3"><h2 className="flex items-center gap-2 text-xl font-bold"><img src={DEF.icon} className="h-7 w-7 object-contain" alt=""/>{DEF.title} · {LEVEL_NAMES[level]||level}</h2><p className="mt-1 text-sm text-stone-600">{collectionSummary}</p></div>
         <div className="rounded-xl border border-stone-200 bg-stone-50 p-4"><h2 className="flex items-center gap-2 text-xl font-bold"><img src="ui-icons/customise.svg" className="h-6 w-6" alt=""/>Customise</h2><p className="text-sm text-stone-600">Adjust the worksheet content and layout.</p><div className="mt-4 space-y-4">
           {!isDomino&&<>
           <label className="block text-sm font-semibold">Title<input className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 font-normal" value={title} onChange={event=>setTitle(event.target.value)}/></label>
@@ -1742,7 +1764,7 @@ const { useEffect: useGenericEffect, useMemo: useGenericMemo, useRef: useGeneric
           {check('Include Answers',answersOn,setAnswersOn)}{CONFIG.activityId==='wordsearch'?check('Show Words Instead of Clues',wordsOnly,setWordsOnly):null}
           <div className={`grid ${isDomino?"grid-cols-2":"grid-cols-3"} gap-2 border-t border-stone-200 pt-4`}>{!isDomino&&<button className="flex h-11 items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white text-sm font-semibold" onClick={()=>setOffset(value=>(value+1)%bank.length)}><img src="ui-icons/restart.svg" className="h-5 w-5" alt=""/>Regenerate</button>}<button className="flex h-11 items-center justify-center gap-2 rounded-xl bg-black text-sm font-semibold text-white" disabled={Boolean(preparing)} onClick={()=>output('download')}><img src="ui-icons/download.svg" className="h-5 w-5 invert" alt=""/>{preparing==='download'?'Preparing…':'Download'}</button><button className="flex h-11 items-center justify-center gap-2 rounded-xl bg-black text-sm font-semibold text-white" disabled={Boolean(preparing)} onClick={()=>output('print')}><img src="ui-icons/worksheet.svg?v=20261103-worksheet-svg-2" className="h-4 w-4 invert" alt=""/>{preparing==='print'?'Preparing…':'Print'}</button></div>
         </div></div>
-      </div>
+      </fieldset>
       <section className="print-area worksheet-preview-panel"><div className="no-print mb-4"><h2 className="flex items-center gap-2 text-xl font-bold"><img src="ui-icons/worksheet.svg?v=20261103-worksheet-svg-2" className="h-6 w-6" alt=""/>Preview</h2><p className="text-sm text-stone-600">Updates automatically as you change the options.</p></div>{pages()}{answersOn?<div className="answer-sheet-start-new">{pages(true)}</div>:null}</section>
     </main></div></div>;
   }
@@ -1766,7 +1788,7 @@ const { useEffect: useGenericEffect, useMemo: useGenericMemo, useRef: useGeneric
     const changeCount=(value)=>{const n=Number(value);setCount(n);setQuestions(current=>current.length>=n?current.slice(0,n):[...current,...Array.from({length:n-current.length},(_,i)=>makeQuestion(current.length+i))]);};
     const refresh=()=>{if(refreshTimer.current)clearTimeout(refreshTimer.current);setPreviewVisible(false);refreshTimer.current=setTimeout(()=>{setQuestions(Array.from({length:count},(_,i)=>makeQuestion(i)));setPreviewVisible(true);refreshTimer.current=null;},260);};
     useGenericEffect(()=>()=>{if(refreshTimer.current)clearTimeout(refreshTimer.current);},[]);
-    useGenericEffect(()=>{sessionStorage.setItem("worksheetEditorState",JSON.stringify({activityId:CONFIG.activityId,fingerprint:configFingerprint,title,instructions,header,name,classField,date,count,numbers,marks,gridlines,example:exampleOn,answers:answersOn}));},[configFingerprint,title,instructions,header,name,classField,date,count,numbers,marks,gridlines,exampleOn,answersOn]);
+    const storageWarning = window.MLH.useWorksheetSettings({activityId:CONFIG.activityId,fingerprint:configFingerprint,title,instructions,header,name,classField,date,count,numbers,marks,gridlines,example:exampleOn,answers:answersOn});
     const check=(label,value,setter,disabled=false)=>{const wide=["Question Numbers","Gridlines","Include Answers"].includes(label);const option=<label className={`${wide?"col-span-2":"col-span-1"} flex items-center gap-2 whitespace-nowrap text-sm ${disabled?"text-stone-400 opacity-60":""}`}><input className="worksheet-checkbox" type="checkbox" checked={value} onChange={e=>setter(e.target.checked)} disabled={disabled}/>{label}</label>;return option;};
     const changeHeader=(enabled)=>{setHeader(enabled);if(!enabled){setName(false);setClassField(false);setDate(false);}};
     async function outputPdf(mode){
@@ -1777,7 +1799,7 @@ const { useEffect: useGenericEffect, useMemo: useGenericMemo, useRef: useGeneric
       finally{setPreparingMode(null);}
     }
     window.MLH.worksheetHeaderMode={title:DEF.title,subtitle:CONFIG.subtitle??DEF.subtitle,icon:DEF.icon,assets:{},onExit:returnToWorksheetActivity};
-    return <div className={window.MLH.shell.pageShellClass}><window.MLH.AppHeader icon={DEF.icon} title="Create a worksheet" subtitle={CONFIG.subtitle??DEF.subtitle}/><div className={`${window.MLH.shell.pageContentClass} worksheet-page-content`}><main className={`${window.MLH.shell.mainShellClass} worksheet-builder h-auto min-h-0 p-4 md:p-6`}><div className="no-print"><div className="mb-6 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3"><h2 className="flex items-center gap-2 text-xl font-bold"><img src={DEF.icon} className="h-7 w-7 object-contain" alt=""/>{DEF.title} · {LEVEL_NAMES[level]||level}</h2><p className="mt-1 text-sm text-stone-600">Generate a printable worksheet using the current activity and settings.</p></div><div className="rounded-xl border border-stone-200 bg-stone-50 p-4"><h2 className="flex items-center gap-2 text-xl font-bold"><img src="ui-icons/customise.svg" className="h-6 w-6" alt=""/>Customise</h2><p className="text-sm text-stone-600">Adjust the worksheet content and layout.</p><div className="mt-4 space-y-4"><label className="block text-sm font-semibold">Title<input className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 font-normal" value={title} onChange={e=>setTitle(e.target.value)}/></label><label className="block text-sm font-semibold">Instructions<textarea ref={window.MLH.resizeWorksheetTextarea} rows="2" className="mt-1 min-h-16 w-full resize-none overflow-hidden rounded-lg border border-stone-300 px-3 py-2 font-normal" value={instructions} onChange={e=>{window.MLH.resizeWorksheetTextarea(e.currentTarget);setInstructions(e.target.value);}}/></label><div className="flex flex-wrap gap-7">{check("Header",header,changeHeader)}{check("Name",name,setName,!header)}{check("Class",classField,setClassField,!header)}{check("Date",date,setDate,!header)}</div><label className="flex items-center justify-between border-t border-stone-200 pt-4 text-sm font-semibold">Number of Questions<select className="w-32 rounded-lg border border-stone-300 px-3 py-2" value={count} onChange={e=>changeCount(e.target.value)}>{[10,15,20,25].map(n=><option key={n}>{n}</option>)}</select></label><div className="grid grid-cols-[minmax(0,1fr)_max-content_max-content] gap-x-3 gap-y-3">{check("Question Numbers",numbers,setNumbers)}{check("Marks",marks,setMarks)}{check("Gridlines",gridlines,setGridlines)}{check("Example Answer",exampleOn,setExampleOn)}{check("Include Answers",answersOn,setAnswersOn)}</div><div className="grid grid-cols-3 gap-2 border-t border-stone-200 pt-4"><button onClick={refresh} className="flex h-11 items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white text-sm font-semibold"><img src="ui-icons/restart.svg" className="h-5 w-5" alt=""/>Regenerate</button><button onClick={()=>outputPdf("download")} disabled={Boolean(preparingMode)} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-black text-sm font-semibold text-white"><img src="ui-icons/download.svg" className="h-5 w-5 invert" alt=""/>{preparingMode==="download"?"Preparing…":"Download"}</button><button onClick={()=>outputPdf("print")} disabled={Boolean(preparingMode)} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-black text-sm font-semibold text-white"><img src="ui-icons/worksheet.svg?v=20261103-worksheet-svg-2" className="h-4 w-4 invert" alt=""/>{preparingMode==="print"?"Preparing…":"Print"}</button></div></div></div></div><section className="print-area worksheet-preview-panel"><div className="no-print mb-4"><h2 className="flex items-center gap-2 text-xl font-bold"><img src="ui-icons/worksheet.svg?v=20261103-worksheet-svg-2" className="h-6 w-6" alt=""/>Preview</h2><p className="text-sm text-stone-600">Updates automatically as you change the options.</p></div><div className={`transition-opacity duration-300 ${previewVisible?"opacity-100":"opacity-0"}`}><Pages data={data} total={total}/>{answersOn?<div className="answer-sheet-start-new"><Pages data={{...data,example:null}} answers offset={qPages} total={total}/></div>:null}</div></section></main></div></div>;
+    return <div className={window.MLH.shell.pageShellClass}><window.MLH.AppHeader icon={DEF.icon} title="Create a worksheet" subtitle={CONFIG.subtitle??DEF.subtitle}/><div className={`${window.MLH.shell.pageContentClass} worksheet-page-content`}><main className={`${window.MLH.shell.mainShellClass} worksheet-builder h-auto min-h-0 p-4 md:p-6`}><fieldset className="no-print m-0 min-w-0 border-0 p-0" aria-label="Worksheet settings" disabled={Boolean(preparingMode)}>{storageWarning}<div className="mb-6 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3"><h2 className="flex items-center gap-2 text-xl font-bold"><img src={DEF.icon} className="h-7 w-7 object-contain" alt=""/>{DEF.title} · {LEVEL_NAMES[level]||level}</h2><p className="mt-1 text-sm text-stone-600">Generate a printable worksheet using the current activity and settings.</p></div><div className="rounded-xl border border-stone-200 bg-stone-50 p-4"><h2 className="flex items-center gap-2 text-xl font-bold"><img src="ui-icons/customise.svg" className="h-6 w-6" alt=""/>Customise</h2><p className="text-sm text-stone-600">Adjust the worksheet content and layout.</p><div className="mt-4 space-y-4"><label className="block text-sm font-semibold">Title<input className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 font-normal" value={title} onChange={e=>setTitle(e.target.value)}/></label><label className="block text-sm font-semibold">Instructions<textarea ref={window.MLH.resizeWorksheetTextarea} rows="2" className="mt-1 min-h-16 w-full resize-none overflow-hidden rounded-lg border border-stone-300 px-3 py-2 font-normal" value={instructions} onChange={e=>{window.MLH.resizeWorksheetTextarea(e.currentTarget);setInstructions(e.target.value);}}/></label><div className="flex flex-wrap gap-7">{check("Header",header,changeHeader)}{check("Name",name,setName,!header)}{check("Class",classField,setClassField,!header)}{check("Date",date,setDate,!header)}</div><label className="flex items-center justify-between border-t border-stone-200 pt-4 text-sm font-semibold">Number of Questions<select className="w-32 rounded-lg border border-stone-300 px-3 py-2" value={count} onChange={e=>changeCount(e.target.value)}>{[10,15,20,25].map(n=><option key={n}>{n}</option>)}</select></label><div className="grid grid-cols-[minmax(0,1fr)_max-content_max-content] gap-x-3 gap-y-3">{check("Question Numbers",numbers,setNumbers)}{check("Marks",marks,setMarks)}{check("Gridlines",gridlines,setGridlines)}{check("Example Answer",exampleOn,setExampleOn)}{check("Include Answers",answersOn,setAnswersOn)}</div><div className="grid grid-cols-3 gap-2 border-t border-stone-200 pt-4"><button onClick={refresh} className="flex h-11 items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white text-sm font-semibold"><img src="ui-icons/restart.svg" className="h-5 w-5" alt=""/>Regenerate</button><button onClick={()=>outputPdf("download")} disabled={Boolean(preparingMode)} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-black text-sm font-semibold text-white"><img src="ui-icons/download.svg" className="h-5 w-5 invert" alt=""/>{preparingMode==="download"?"Preparing…":"Download"}</button><button onClick={()=>outputPdf("print")} disabled={Boolean(preparingMode)} className="flex h-11 items-center justify-center gap-2 rounded-xl bg-black text-sm font-semibold text-white"><img src="ui-icons/worksheet.svg?v=20261103-worksheet-svg-2" className="h-4 w-4 invert" alt=""/>{preparingMode==="print"?"Preparing…":"Print"}</button></div></div></div></fieldset><section className="print-area worksheet-preview-panel"><div className="no-print mb-4"><h2 className="flex items-center gap-2 text-xl font-bold"><img src="ui-icons/worksheet.svg?v=20261103-worksheet-svg-2" className="h-6 w-6" alt=""/>Preview</h2><p className="text-sm text-stone-600">Updates automatically as you change the options.</p></div><div className={`transition-opacity duration-300 ${previewVisible?"opacity-100":"opacity-0"}`}><Pages data={data} total={total}/>{answersOn?<div className="answer-sheet-start-new"><Pages data={{...data,example:null}} answers offset={qPages} total={total}/></div>:null}</div></section></main></div></div>;
   }
   window.MLHGenericWorksheetApp=GenericApp;
   ReactDOM.createRoot(document.getElementById("root")).render(<GenericApp />);

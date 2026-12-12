@@ -5,16 +5,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1280" />
   <script src="../shared/hub-layout-viewport.js?v=4cfa2706b637"></script>
-  <link rel="stylesheet" href="../styles/desktop-layout.css?v=269437dbd21d" />
+  <link rel="stylesheet" href="../styles/desktop-layout.css?v=7a09370b38b6" />
   <script src="../desktop-layout.js?v=0dc0d18c3cdb"></script>
-  <meta http-equiv="refresh" content="0; url=digitalquestionpapers.html?paper=national5-2014" />
-  <title>Interactive Exam Papers · The Music Learning Hub</title>
-  <script>window.location.replace("digitalquestionpapers.html?paper=national5-2014");</script>
+  <title>Digital Question Papers · The Music Learning Hub</title>
+  <noscript><meta http-equiv="refresh" content="0; url=digitalquestionpapers.html?paper=national5-2014" /></noscript>
+  <script id="paper-redirect">
+    const destination = new URL("digitalquestionpapers.html", window.location.href);
+    destination.search = window.location.search;
+    destination.hash = window.location.hash;
+    if (!destination.searchParams.get("paper") && !destination.searchParams.get("level")) {
+      destination.searchParams.set("paper", "national5-2014");
+    }
+    window.location.replace(destination.href);
+  </script>
   <script defer src="../shared/hub-menu-fades.js?v=9f732bc82542"></script>
 <link rel="stylesheet" href="../styles/hub-touch.css?v=45815c4bffba" />
-<script src="../shared/hub-touch.js?v=43d579e0d082"></script>
+<script src="../shared/hub-touch.js?v=11d7dac21c9f"></script>
 </head>
 <body>
-  <p><a href="digitalquestionpapers.html?paper=national5-2014">Open Interactive Exam Papers</a></p>
+  <p><a href="digitalquestionpapers.html?paper=national5-2014">Open Digital Question Papers</a></p>
 </body>
 </html>

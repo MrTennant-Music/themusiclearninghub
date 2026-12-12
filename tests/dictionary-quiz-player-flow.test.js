@@ -63,7 +63,10 @@ test('whole-level quizzes mix illustrated Music Literacy into the non-audio mult
  assert.equal(f.summary.questionCount,expected+1);
  f.events.get('beforeprint')();
  const worksheet=f.find(f.render(),n=>n.props.className==='cq-practice-measurements');
- assert.ok(f.find(worksheet,n=>n.tag===f.picture&&literacy.pictureFor(n.props.question)));
+ assert.ok(f.picture);
+ const card=f.find(worksheet,n=>n.props.picture?.tag===f.picture&&literacy.pictureFor(n.props.picture.props.question));
+ assert.ok(card);
+ assert.equal(card.props.picture.props.question, card.props.question);
  for(const changes of [{formats:['short-answer']},{nonAudioQuestions:false},{concepts:['MC-0004']},{savedCollectionId:'saved-1'},{defaultLevelQuiz:false}]){
   const filtered=harness({config:{...config,...changes},literacy});
   await filtered.ready;
@@ -82,9 +85,25 @@ test('whole-level quizzes mix illustrated Music Literacy into the non-audio mult
  const n5Tree=n5.render();
  const earlierPool=literacy.bank.questions.filter(q=>['N3','N4','N5'].includes(q.levelCode));
  assert.equal(n5.summary.questionCount,earlierPool.length+1);
- assert.equal(n5.find(n5Tree,n=>n.tag===n5.picture).props.question.levelCode,'N5');
+ assert.equal(n5.find(n5Tree,n=>n.props.picture?.tag===n5.picture).props.picture.props.question.levelCode,'N5');
  const exact=harness({config:{level:'N5',collectionId:n5Id,concepts:n5Concepts,defaultLevelQuiz:true,selectedLevelOnly:true},literacy});
  await exact.ready;
  exact.render();
  assert.equal(exact.summary.questionCount,earlierPool.filter(q=>q.levelCode==='N5').length);
+});
+
+test('legacy quiz links use the player without diverting Dictionary entries from a collection',()=>{
+ const source=fs.readFileSync('music-dictionary/music-concepts.js','utf8');
+ const start=source.indexOf('function Entry(){'),end=source.indexOf(' const sharedCollection=',start);
+ const route=source.slice(start,end)+' return "dictionary";} Entry()';
+ for(const name of ['musicdictionary','musicdictionaryconcept']){
+  const pathname='/music-dictionary/'+name+'.html';
+  for(const search of ['?view=quiz-review&bank=literacy','?quiz=%7B%7D','?level=N4&literacyQuiz=1','?collection=group&concept=MC-0001','?concept=MC-0001&quizReturn=.%2Fconceptquiz.html']){
+   let target;
+   const result=vm.runInNewContext(route,{quizApp:false,quizPage:'./conceptquiz.html',params:new URLSearchParams(search),location:{pathname,search,replace:url=>{target=url;}}});
+   const redirect=search.includes('view=quiz-review')||search.includes('?quiz=')||search.includes('literacyQuiz=')||name==='musicdictionary'&&search.includes('?collection=');
+   assert.equal(target,redirect?'./conceptquiz.html'+search:undefined);
+   assert.equal(result,redirect?null:'dictionary');
+  }
+ }
 });

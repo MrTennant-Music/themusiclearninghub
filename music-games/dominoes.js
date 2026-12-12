@@ -113,12 +113,12 @@
     // Use a solo tabla recording so the clue cannot also be heard as sitar.
     const tablaSolo = {
       conceptId: 'MC-0211',
-      path: 'audio/concept-library/03. National 5/05. Timbre/Tabla/03. Tabla Demonstration - Solo At Berklee - Tabla.m4a',
-      sha256: '3564c1e4e72a5b994d90ce7cee2b799dcd06ccba18438457fde5c3f69a290bae',
+      path: 'audio/concept-library/excerpts/03. National 5/05. Timbre/Tabla/Zakir Hussain - Tabla Solo at Berklee.m4a',
+      sha256: '9f4a99a1175ca101ebb1387601b85a6b22f0a52c5bd91a0a9fde0f703a69a8e0',
     };
     const preferredRecordings = {
       'MC-0123': 'Domenico Dragonetti - Waltz No. 1 - Double Bass',
-      'MC-0199': 'Clarsach Demonstration - Baz Valan - Clarsach',
+      'MC-0199': 'Clarsach – 01',
     };
     const instrumentEntries = entries.filter(entry => {
       if (entry.category !== 'Timbre' || entry.conceptId === tablaSolo.conceptId) return false;

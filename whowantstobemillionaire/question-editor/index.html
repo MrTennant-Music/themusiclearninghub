@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=1280" />
-  <script src="../../shared/hub-layout-viewport.js?v=3484916be3fb"></script>
-  <link rel="stylesheet" href="../../styles/desktop-layout.css?v=0a8d5c2fa45e" />
-  <script src="../../desktop-layout.js?v=2ba28152c0b9"></script>
+  <script src="../../shared/hub-layout-viewport.js?v=4cfa2706b637"></script>
+  <link rel="stylesheet" href="../../styles/desktop-layout.css?v=7a09370b38b6" />
+  <script src="../../desktop-layout.js?v=0dc0d18c3cdb"></script>
   <title>Millionaire Question Editor</title>
-  <link rel="stylesheet" href="/editor/editor.css">
+  <link rel="stylesheet" href="./editor.css?v=d3f9fabacebf">
   <script defer src="../../shared/hub-menu-fades.js?v=9f732bc82542"></script>
 <link rel="stylesheet" href="../../styles/hub-touch.css?v=45815c4bffba" />
-<script src="../../shared/hub-touch.js?v=43d579e0d082"></script>
+<script src="../../shared/hub-touch.js?v=11d7dac21c9f"></script>
 </head>
 <body>
   <header class="editor-header">
@@ -18,6 +18,7 @@
       <h1>Question Editor</h1>
       <p class="subtitle">Who Wants to Be a Millionaire?</p>
     </div>
+    <p class="subtitle" id="draft-notice" hidden>Drafts are saved in this browser only. The game uses the reviewed Concept Quizzes.</p>
     <div class="header-actions">
       <a id="open-game" class="button secondary" href="/game/whowantstobemillionaire/whowantstobeamillionaire.html?level=N3" target="_blank" rel="noopener">Launch</a>
       <button id="stop-editor" class="button end" type="button">End</button>
@@ -120,6 +121,7 @@
             <div class="save-row">
               <p id="save-note"></p>
               <div class="save-actions">
+                <button id="discard-draft" class="button secondary" type="button" hidden>Discard draft</button>
                 <button id="clear-button" class="button danger" type="button">Clear</button>
                 <button id="save-button" class="button primary" type="submit" disabled>Saved</button>
               </div>
@@ -149,6 +151,22 @@
     </section>
   </main>
 
-  <script src="/editor/editor.js?v=20261024-ui-icons"></script>
+  <template id="editor-launch">
+    <main class="empty-state">
+      <h1>Millionaire Question Editor</h1>
+      <p>Double-click <strong>Edit Millionaire Questions.command</strong> in the <strong>whowantstobemillionaire</strong> folder.</p>
+      <p>The editor will open in a new tab with access to the question bank.</p>
+      <a href="../../index.html">Back to the Music Learning Hub</a>
+    </main>
+  </template>
+  <script>
+    if (location.pathname.includes("/question-editor/") || location.protocol === "file:") {
+      document.body.replaceChildren(document.getElementById("editor-launch").content);
+    } else {
+      const script = document.createElement("script");
+      script.src = "/editor/editor.js?v=20261212-local-drafts";
+      document.body.append(script);
+    }
+  </script>
 </body>
 </html>

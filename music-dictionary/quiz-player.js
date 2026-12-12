@@ -38,10 +38,10 @@ window.MusicDictionaryQuizAudio=function({question,review=false,active=true}){
  const [failed,setFailed]=React.useState(false),host=React.useRef(null),player=React.useRef(null);
  React.useEffect(()=>{
   setFailed(false);
-  const instance=window.ExamAudio.createPlayer(host.current,{clips:[{file:question.media.src,label:'Audio example'}],onPlaybackError:()=>setFailed(true)});
+  const instance=window.ExamAudio.createPlayer(host.current,{clips:[{file:question.media.src,label:'Audio example',excerpt:question.media}],onPlaybackError:()=>setFailed(true)});
   player.current=instance;
   return()=>{instance.destroy();if(player.current===instance)player.current=null;};
- },[question.id,question.media.src,active]);
+ },[question.id,question.media.src,question.media.startSeconds,question.media.endSeconds,active]);
  return h('div',{className:'cq-audio-question'},
   h('div',{ref:host,className:'cq-audio-player',role:'group','aria-label':'Audio example'}),
   failed&&h('div',{className:'cq-audio-error',role:'alert'},h('p',null,'This audio example could not load. Please try again.'),h('button',{type:'button',className:'cq-button',onClick:()=>{setFailed(false);void player.current?.retry();}},'Retry audio')),

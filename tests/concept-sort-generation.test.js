@@ -80,7 +80,9 @@ for (const level of C.qualificationLevels) test(`Styles rounds at ${level} inclu
    assert.equal(item.media.type, 'audio');
    const path = decodeURIComponent(item.media.src);
    assert(exists(path), path);
-   assert(path.startsWith('./audio/concept-library/0' + (sourceIndex + 1) + '. '));
+   assert(path.startsWith('./audio/concept-library/excerpts/'));
+   assert(path.startsWith('./audio/concept-library/excerpts/0' + (sourceIndex + 1) + '. ') ||
+     (path.includes('/02. National 4/03. Rhythm and Tempo/Syncopation/') && path.includes('Bob Marley')));
    assert.equal(source.name, item.group);
    assert(groups.includes(item.group));
    placements[index] = item.group;

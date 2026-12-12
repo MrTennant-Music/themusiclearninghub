@@ -5,22 +5,22 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=1280" />
   <script src="./shared/hub-layout-viewport.js?v=4cfa2706b637"></script>
-  <link rel="stylesheet" href="./styles/desktop-layout.css?v=269437dbd21d" />
+  <link rel="stylesheet" href="./styles/desktop-layout.css?v=7a09370b38b6" />
   <title>Chords</title>
   <link rel="icon" type="image/svg+xml" href="./app-icons/chords-icon.svg" />
   <link rel="apple-touch-icon" href="./app-icons/chords-icon.svg" />
-  <link rel="stylesheet" href="./vendor/tailwind/site.css?v=ffa55bf40757" />
+  <link rel="stylesheet" href="./vendor/tailwind/site.css?v=23c777924c44" />
   <script src="./desktop-layout.js?v=0dc0d18c3cdb"></script>
-  <link rel="stylesheet" href="./styles/hub-ui.css?v=80984190b487" />
+  <link rel="stylesheet" href="./styles/hub-ui.css?v=e0874f805a44" />
   <script src="./vendor/react/react.production.min.js"></script>
   <script src="./vendor/react/react-dom.production.min.js"></script>
-  <script src="./shared/hub-input.js?v=beee9f4fa7f2"></script>
-  <script src="./shared/hub-audio.js?v=d40eb5d1fa2d"></script>
+  <script src="./shared/hub-input.js?v=298e38675ec9"></script>
+  <script src="./shared/hub-audio.js?v=322f97d6d9ba"></script>
   <script src="./shared/hub-progress.js?v=08221067d46a"></script>
   <script src="./shared/hub-achievements.js?v=9838eea220e9"></script>
-  <script src="./shared/hub-shell.js?v=1521edc86b5d"></script>
-<script src="./shared/classroom-activities.js?v=c03cb2f6def6"></script>
-  <script src="./shared/hub-menu.js?v=a59a33bee51c"></script>
+  <script src="./shared/hub-shell.js?v=f15e5f7349bd"></script>
+<script src="./shared/classroom-activities.js?v=a28c9d193f9e"></script>
+  <script src="./shared/hub-menu.js?v=5ac48f2890ec"></script>
   <script src="./shared/escape-literacy-activity.js?v=1a8b8c9ea278"></script>
   <link rel="stylesheet" href="./styles/escape-literacy-activity.css?v=3d4a547d1869" />
   <script src="./shared/chords-selection.js?v=e682f9703438"></script>
@@ -41,7 +41,7 @@
   </style>
   <script defer src="./shared/hub-menu-fades.js?v=9f732bc82542"></script>
 <link rel="stylesheet" href="./styles/hub-touch.css?v=45815c4bffba" />
-<script src="./shared/hub-touch.js?v=43d579e0d082"></script>
+<script src="./shared/hub-touch.js?v=11d7dac21c9f"></script>
 </head>
 <body data-literacy-activity>
 <div id="root"></div>
@@ -1157,7 +1157,7 @@ function DotSymbol({x,yy,step,colour}){
   return <CalibratedSymbol symbolKey={symbolKey} x={x+13} y={dotY} colour={colour}/>;
 }
 function ChordBox({symbol="", chord=null, x, yy, size=30, highlight=false}){ const stroke=highlight?COLOUR.blue:"#444", textColour=highlight?COLOUR.blue:"#111"; return <g><rect x={x} y={yy} width={size} height={size} fill="white" stroke={stroke} strokeWidth="1.5"/><rect x={x} y={yy+size} width={size} height={size} fill="white" stroke={stroke} strokeWidth="1.5"/><text x={x+size/2} y={yy+20} textAnchor="middle" fontSize="14.5" fontWeight="900" fill={textColour}>{getChordShortName(chord)}</text><text x={x+size/2} y={yy+size+20} textAnchor="middle" fontSize="14.5" fontWeight="900" fill={textColour}>{symbol}</text></g>; }
-function AnswerInput({value,disabled,status,onChange}){ const border=status==="correct"?COLOUR.green:status==="incorrect"?COLOUR.red:"#444", bg=status==="correct"?"#dcfce7":status==="incorrect"?"#fee2e2":"white"; return <input value={value} disabled={disabled} onChange={e=>onChange(formatHigherAnswer(e.target.value))} style={{width:"100%",height:"100%",boxSizing:"border-box",border:`1.5px solid ${border}`,background:bg,textAlign:"center",fontWeight:900,fontSize:"16px",outline:"none",animation:disabled?"none":"pulseBorder 1.8s ease-in-out infinite"}}/>; }
+function AnswerInput({barNumber,value,disabled,status,onChange}){ const border=status==="correct"?COLOUR.green:status==="incorrect"?COLOUR.red:"#444", bg=status==="correct"?"#dcfce7":status==="incorrect"?"#fee2e2":"white"; return <input aria-label={`Chord in bar ${barNumber}`} value={value} disabled={disabled} onChange={e=>onChange(formatHigherAnswer(e.target.value))} style={{width:"100%",height:"100%",boxSizing:"border-box",border:`1.5px solid ${border}`,background:bg,textAlign:"center",fontWeight:900,fontSize:"16px",outline:"none",animation:disabled?"none":"pulseBorder 1.8s ease-in-out infinite"}}/>; }
 function HigherMobileAnswerBoxes({question,answers,setAnswers,feedback}){
   return <div className="higher-mobile-answers mt-4 grid-cols-2 gap-3">
     {question.targetBars.map(barIndex=>{
@@ -1221,7 +1221,7 @@ function Score({question,answers,setAnswers,feedback,activeNoteId,activeBarIndex
     {question.bars.map(bar=>{
       const start=getBarStart(bar.barIndex), end=start+barWidth(bar.barIndex), top=getSystemTop(bar.barIndex), pos=getBarNotePositions(bar.barIndex,bar.notes), isAnswer=question.targetBars.includes(bar.barIndex), showBox=[4,5,6].includes(bar.barIndex), typed=answers[bar.barIndex]||"", ok=isAnswerCorrect(typed,bar.chordSymbol,bar.chord), status=feedback&&isAnswer?(ok?"correct":"incorrect"):null, boxX=bar.barIndex===4?start+5:start+25, boxY=top-78, hi=false, gs=quaverGroups(bar.notes);
       return <g key={bar.barIndex}>
-        {showBox && (isAnswer ? <g className="higher-score-answer"><foreignObject x={boxX} y={boxY+12} width="34" height="36"><AnswerInput value={typed} disabled={Boolean(feedback)} status={status} onChange={value=>setAnswers(cur=>({...cur,[bar.barIndex]:value}))}/></foreignObject>{feedback&&!ok&&<text x={boxX+42} y={boxY+36} fontSize="16" fontWeight="900" fill={COLOUR.green}>{`${getChordShortName(bar.chord)} or ${bar.chordSymbol}`}</text>}</g> : <ChordBox symbol={bar.chordSymbol} chord={bar.chord} x={boxX} yy={boxY} highlight={hi}/>) }
+        {showBox && (isAnswer ? <g className="higher-score-answer"><foreignObject x={boxX} y={boxY+12} width="34" height="36"><AnswerInput barNumber={bar.barIndex+1} value={typed} disabled={Boolean(feedback)} status={status} onChange={value=>setAnswers(cur=>({...cur,[bar.barIndex]:value}))}/></foreignObject>{feedback&&!ok&&<text x={boxX+42} y={boxY+36} fontSize="16" fontWeight="900" fill={COLOUR.green}>{`${getChordShortName(bar.chord)} or ${bar.chordSymbol}`}</text>}</g> : <ChordBox symbol={bar.chordSymbol} chord={bar.chord} x={boxX} yy={boxY} highlight={hi}/>) }
         <text x={(bar.barIndex===0||bar.barIndex===4)?start-15:start+5} y={top-18} fontSize="13" fontWeight="600">{bar.barIndex+1}</text>
         {bar.notes.map((note,i)=>{ const g=groupFor(gs,i), beam=g?beamData(bar.notes.slice(g.start,g.end+1),pos.slice(g.start,g.end+1),top):null, stem=beam?stemData(note,pos[i],top,beam.down):null; return <Note key={note.id} note={note} x={pos[i]} top={top} active={activeNoteId===note.id} showFlag={!beam} override={beam?beam.down:null} forced={beam&&stem?beamYAtX(stem.sx,beam):null} accidentalXAdjust={accidentalXAdjust} accidentalYAdjust={accidentalYAdjust} accidentalSizeScale={accidentalSizeScale} showNoteNames={showNoteNames}/>; })}
         {gs.map((g,i)=>{ const beam=beamData(bar.notes.slice(g.start,g.end+1),pos.slice(g.start,g.end+1),top); return <BeamShape key={`beam-${bar.barIndex}-${i}`} beam={beam}/>; })}
@@ -1268,18 +1268,18 @@ function N5ChordSequenceScore({question,answers,setAnswers,feedback}){
         type="button"
         key={option.id}
         aria-disabled={Boolean(feedback)}
-        aria-label={`Option ${index+1}: ${option.symbols.join(", ")}`}
         aria-pressed={selectedOption}
         onClick={()=>{if(!feedback)setAnswers({n5Sequence:option.id});}}
         className={`relative mx-auto flex w-fit max-w-full items-center rounded-xl border px-3 py-3 text-left shadow-sm ${borderColour}`}
       >
+        <span className="sr-only">Option {index+1}: </span>
         <span className="flex min-w-0 justify-center px-1 sm:px-2">
           <span className={`grid w-[232px] grid-cols-4 grid-rows-2 gap-px overflow-hidden rounded-sm border sm:w-[300px] ${tableLines} ${textColour}`}>
             {option.symbols.map(symbol=><span key={`${option.id}-${symbol}-number`} className="flex h-8 items-center justify-center bg-white px-1 text-center text-sm font-bold">{symbol}</span>)}
             {option.symbols.map(symbol=><span key={`${option.id}-${symbol}-name`} className="flex h-8 items-center justify-center bg-white px-1 text-center text-sm font-bold">{question.key.chords[symbol].shortName}</span>)}
           </span>
         </span>
-        <span className={`ml-3 mr-[25px] flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-lg font-black ${showCorrect?"border-green-600 bg-green-600 text-white":showWrong?"border-red-600 bg-red-600 text-white":selectedOption?"border-stone-950 bg-stone-950 text-white":"border-black/20 bg-white text-transparent"}`}>✓</span>
+        <span aria-hidden="true" className={`ml-3 mr-[25px] flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-lg font-black ${showCorrect?"border-green-600 bg-green-600 text-white":showWrong?"border-red-600 bg-red-600 text-white":selectedOption?"border-stone-950 bg-stone-950 text-white":"border-black/20 bg-white text-transparent"}`}>✓</span>
       </button>;
     })}
   </div>;
@@ -1356,17 +1356,18 @@ function AHChordTypedAnswer({question,answers,setAnswers,feedback,onConfirm}){
     {feedback && !ok && <div className="whitespace-nowrap text-base font-bold text-green-600">{question.chordType.label}</div>}
   </div>;
 }
-function AHInversionCell({children,status,muted=false,withArrows=false,onPrev,onNext,disabled=false,compact=false,large=false,scoreOverlay=false}){
+function AHInversionCell({children,status,muted=false,optionLabel,onPrev,onNext,disabled=false,compact=false,large=false,scoreOverlay=false}){
+  const valueId=React.useId();
   const colour=status==="correct"?COLOUR.green:status==="incorrect"?COLOUR.red:muted?"#a8a29e":"#111";
   const arrowSize=scoreOverlay?"3.439cqw":large?"56px":"28px";
   const buttonStyle={height:"100%",width:arrowSize,border:"0",background:"transparent",borderRadius:"0",fontSize:large?"25px":"17px",fontWeight:muted?650:900,lineHeight:"1",color:muted?"#333":"#111",cursor:disabled?"default":"pointer",padding:"0",display:"flex",alignItems:"center",justifyContent:"center",touchAction:"manipulation"};
   const cellWeight=muted?500:compact?600:700;
   const fontSize=scoreOverlay?"1.658cqw":large?"23px":compact?"13px":"13.5px";
   return <td style={{height:scoreOverlay?"4.176cqw":large?"53px":"34px",border:"1.2px solid #111",background:"white",color:colour,fontSize,fontWeight:cellWeight,lineHeight:"1",whiteSpace:"nowrap",overflow:"hidden",padding:"0",cursor:"default"}}>
-    <div className="ah-inversion-cell-inner" style={{height:"100%",display:"grid",gridTemplateColumns:withArrows?`${arrowSize} 1fr ${arrowSize}`:"1fr",alignItems:"center"}}>
-      {withArrows&&<button className="ah-inversion-arrow" type="button" disabled={disabled} onClick={event=>{event.stopPropagation();onPrev();}} style={buttonStyle} aria-label="Previous option"><img src="./ui-icons/next.svg" alt="" aria-hidden="true" style={{width:scoreOverlay?"1.965cqw":"16px",height:scoreOverlay?"1.965cqw":"16px",transform:"rotate(180deg)"}} /></button>}
-      <div style={{display:"flex",alignItems:"center",justifyContent:"center",minWidth:0,padding:"0 3px"}}>{children}</div>
-      {withArrows&&<button className="ah-inversion-arrow" type="button" disabled={disabled} onClick={event=>{event.stopPropagation();onNext();}} style={buttonStyle} aria-label="Next option"><img src="./ui-icons/next.svg" alt="" aria-hidden="true" style={{width:scoreOverlay?"1.965cqw":"16px",height:scoreOverlay?"1.965cqw":"16px"}} /></button>}
+    <div className="ah-inversion-cell-inner" style={{height:"100%",display:"grid",gridTemplateColumns:optionLabel?`${arrowSize} 1fr ${arrowSize}`:"1fr",alignItems:"center"}}>
+      {optionLabel&&<button className="ah-inversion-arrow" type="button" disabled={disabled} onClick={event=>{event.stopPropagation();onPrev();}} style={buttonStyle} aria-label={`Previous ${optionLabel}`} aria-describedby={valueId}><img src="./ui-icons/next.svg" alt="" aria-hidden="true" style={{width:scoreOverlay?"1.965cqw":"16px",height:scoreOverlay?"1.965cqw":"16px",transform:"rotate(180deg)"}} /></button>}
+      <div id={valueId} aria-live={optionLabel?"polite":undefined} style={{display:"flex",alignItems:"center",justifyContent:"center",minWidth:0,padding:"0 3px"}}>{children}</div>
+      {optionLabel&&<button className="ah-inversion-arrow" type="button" disabled={disabled} onClick={event=>{event.stopPropagation();onNext();}} style={buttonStyle} aria-label={`Next ${optionLabel}`} aria-describedby={valueId}><img src="./ui-icons/next.svg" alt="" aria-hidden="true" style={{width:scoreOverlay?"1.965cqw":"16px",height:scoreOverlay?"1.965cqw":"16px"}} /></button>}
     </div>
   </td>;
 }
@@ -1377,7 +1378,7 @@ function AHInversionTable({question,answers,feedback,onCycle,isMobile=false,tabl
       const tableScale=isMobile?0.95:1;
       const tableStyle={borderCollapse:"collapse",tableLayout:"fixed",width:scoreOverlay?"100%":`${resolvedTableWidth}px`,color:"#111",fontSize:isMobile?"21px":"11px",lineHeight:"1"};
       return <div xmlns="http://www.w3.org/1999/xhtml" style={{display:"block",width:scoreOverlay?"100%":`${resolvedTableWidth}px`,transform:`scale(${tableScale})`,transformOrigin:"center center"}}>
-      <table style={tableStyle}>
+      <table aria-label="Chord symbols and positions" style={tableStyle}>
         <colgroup>
           {visibleChords.map(item=><col key={`col-${item.index}`} style={{width:scoreOverlay?`${100/visibleChords.length}%`:`${resolvedColumnWidth}px`}} />)}
         </colgroup>
@@ -1387,7 +1388,7 @@ function AHInversionTable({question,answers,feedback,onCycle,isMobile=false,tabl
               const key=`ah-inv-${index}`, value=answers[key]||null, correct=isAHInversionSelectionCorrect(value,item), status=feedback&&index>0?(correct?"correct":"incorrect"):null, selectedSymbol=normalizeAHInversionSelection(value).symbol, label=index===0?ahSymbolOrChordLabel(question.key,item.symbol,item.chord):ahSymbolOrChordLabel(question.key,selectedSymbol), muted=index>0&&!selectedSymbol;
               return index===0
                 ? <AHInversionCell key={`symbol-${index}`} large={isMobile} scoreOverlay={scoreOverlay}>{label}</AHInversionCell>
-                : <AHInversionCell key={`symbol-${index}`} status={status} muted={muted} withArrows disabled={Boolean(feedback)} onPrev={()=>onCycle(key,"symbol",-1)} onNext={()=>onCycle(key,"symbol",1)} large={isMobile} scoreOverlay={scoreOverlay}>{label}</AHInversionCell>;
+                : <AHInversionCell key={`symbol-${index}`} status={status} muted={muted} optionLabel={`symbol for chord ${index+1}`} disabled={Boolean(feedback)} onPrev={()=>onCycle(key,"symbol",-1)} onNext={()=>onCycle(key,"symbol",1)} large={isMobile} scoreOverlay={scoreOverlay}>{label}</AHInversionCell>;
             })}
           </tr>
           <tr>
@@ -1395,7 +1396,7 @@ function AHInversionTable({question,answers,feedback,onCycle,isMobile=false,tabl
               const key=`ah-inv-${index}`, value=answers[key]||null, correct=isAHInversionSelectionCorrect(value,item), status=feedback&&index>0?(correct?"correct":"incorrect"):null, position=AH_POSITION_PICKER_OPTIONS.find(option=>option.value===item.inversion)?.label || "Root", label=index===0?position:ahPickerLabel(value,"inversion"), muted=index>0&&!Number.isInteger(normalizeAHInversionSelection(value).inversion);
               return index===0
                 ? <AHInversionCell key={`position-${index}`} large={isMobile} scoreOverlay={scoreOverlay}>{label}</AHInversionCell>
-                : <AHInversionCell key={`position-${index}`} status={status} muted={muted} withArrows disabled={Boolean(feedback)} onPrev={()=>onCycle(key,"inversion",-1)} onNext={()=>onCycle(key,"inversion",1)} large={isMobile} scoreOverlay={scoreOverlay}>{label}</AHInversionCell>;
+                : <AHInversionCell key={`position-${index}`} status={status} muted={muted} optionLabel={`position for chord ${index+1}`} disabled={Boolean(feedback)} onPrev={()=>onCycle(key,"inversion",-1)} onNext={()=>onCycle(key,"inversion",1)} large={isMobile} scoreOverlay={scoreOverlay}>{label}</AHInversionCell>;
             })}
           </tr>
         </tbody>
@@ -2310,7 +2311,7 @@ const advancedChord = embed?.request("chordInversion") ?? embed?.request("chordB
 const app = advancedChord ? <EscapeAdvancedChord activity={advancedChord} /> : <App escapeActivity={escapeActivity} />;
 if (ReactDOM.createRoot) ReactDOM.createRoot(root).render(app);
 else ReactDOM.render(app, root);
-</script><script src="./generated-runtimes/chords-1.js?v=1537c67a2610"></script>
-<script src="./footer.js?v=198354610b84"></script>
+</script><script src="./generated-runtimes/chords-1.js?v=67ca8ebc092f"></script>
+<script src="./footer.js?v=13a03579d935"></script>
 </body>
 </html>

@@ -1,6 +1,21 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const {apps,forTemplate,activityUrl}=require('../shared/music-games-apps');
+const {apps,forTemplate,activityUrl,recoveryUrl}=require('../shared/music-games-apps');
 const Core=require('./core');
+
+test('missing shared games return to the correct exercise without retrying a broken link',()=>{
+ const base='https://example.test/hub/';
+ const stale='?level=H&activity=gone&collection=old&source=hub&game=group-sort&classroomSeed=343';
+ for(const app of [apps.crosswords,apps.wordsearch]){
+  const url=recoveryUrl(base,app,stale+'&category=2&includeBelow=1');
+  assert.equal(url.href,base+app.id+'.html?level=H&category=2&includeBelow=1');
+  assert.equal(recoveryUrl(base,app,stale+'&category=3&literacy=cumulative').search,'?level=H&literacy=cumulative');
+  assert.equal(recoveryUrl(base,app,'?level=invalid&category=8&literacy=removed&includeBelow=2').search,'');
+ }
+ assert.equal(recoveryUrl(base,apps.connections,stale+'&selectedLevelOnly=1&category=1').search,'?level=H&selectedLevelOnly=1');
+ assert.equal(recoveryUrl(base,apps.conceptsort,stale+'&type=periods').search,'?level=H&type=periods');
+ assert.equal(recoveryUrl(base,apps.conceptsort,stale+'&type=removed').search,'?level=H');
+});
+
 test('retired games and their collections stay out of the catalogue and generators',()=>{
  const retired=['match-up','quiz','true-or-false','complete-the-sentence'];
  assert(!Core.TEMPLATES.some(t=>retired.includes(t.id)));

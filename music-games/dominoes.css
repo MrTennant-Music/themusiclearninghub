@@ -188,18 +188,19 @@
 .domino-classroom-label { font-size: 14px; font-weight: 600; color: #57534e; }
 .domino-classroom-value { grid-row: 2; }
 .domino-classroom-time { font-size: 68px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.domino-setting-field {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 8px;
+.hub-toggle-row.domino-setting-field {
+  padding-block: 6px;
 }
 .domino-setting-field select {
+  height: 32px;
+  min-width: 54px;
   border: 1px solid #d6d3d1;
   border-radius: 8px;
   background: white;
-  padding: 6px 8px;
+  padding: 0 8px;
+  color: #292524;
+  font: inherit;
+  font-size: 14px;
 }
 .ig-header-game-stats .hub-stat-trigger:hover:not(:active) {
   transform: none;

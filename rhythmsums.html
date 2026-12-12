@@ -5,25 +5,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1280" />
   <script src="./shared/hub-layout-viewport.js?v=4cfa2706b637"></script>
-  <link rel="stylesheet" href="./styles/desktop-layout.css?v=269437dbd21d" />
+  <link rel="stylesheet" href="./styles/desktop-layout.css?v=7a09370b38b6" />
   <title>Rhythm Sums</title>
   <link rel="icon" type="image/svg+xml" href="./app-icons/rhythm-sums-icon.svg" />
   <link rel="apple-touch-icon" href="./app-icons/rhythm-sums-icon.svg" />
-  <link rel="stylesheet" href="./vendor/tailwind/site.css?v=ffa55bf40757" />
+  <link rel="stylesheet" href="./vendor/tailwind/site.css?v=23c777924c44" />
   <script src="./desktop-layout.js?v=0dc0d18c3cdb"></script>
-  <link rel="stylesheet" href="./styles/hub-ui.css?v=80984190b487" />
+  <link rel="stylesheet" href="./styles/hub-ui.css?v=e0874f805a44" />
   <script src="./vendor/react/react.production.min.js"></script>
   <script src="./vendor/react/react-dom.production.min.js"></script>
   <script src="./shared/rhythm-sums-generator.js?v=5af57042439b"></script>
   <script src="./bravura-symbols.js?v=20261024-learning-hub"></script>
   <script src="./shared/shared-notation-config.js?v=20260629"></script>
-  <script src="./shared/hub-input.js?v=beee9f4fa7f2"></script>
-  <script src="./shared/hub-audio.js?v=d40eb5d1fa2d"></script>
+  <script src="./shared/hub-input.js?v=298e38675ec9"></script>
+  <script src="./shared/hub-audio.js?v=322f97d6d9ba"></script>
   <script src="./shared/hub-progress.js?v=08221067d46a"></script>
   <script src="./shared/hub-achievements.js?v=9838eea220e9"></script>
-  <script src="./shared/hub-shell.js?v=1521edc86b5d"></script>
-<script src="./shared/classroom-activities.js?v=c03cb2f6def6"></script>
-  <script src="./shared/hub-menu.js?v=a59a33bee51c"></script>
+  <script src="./shared/hub-shell.js?v=f15e5f7349bd"></script>
+<script src="./shared/classroom-activities.js?v=a28c9d193f9e"></script>
+  <script src="./shared/hub-menu.js?v=5ac48f2890ec"></script>
   <script src="./shared/escape-literacy-activity.js?v=1a8b8c9ea278"></script>
   <link rel="stylesheet" href="./styles/escape-literacy-activity.css?v=3d4a547d1869" />
   <style>
@@ -65,7 +65,7 @@
   </style>
   <script defer src="./shared/hub-menu-fades.js?v=9f732bc82542"></script>
 <link rel="stylesheet" href="./styles/hub-touch.css?v=45815c4bffba" />
-<script src="./shared/hub-touch.js?v=43d579e0d082"></script>
+<script src="./shared/hub-touch.js?v=11d7dac21c9f"></script>
 </head>
 <body data-literacy-activity>
   <div id="root"></div>
@@ -171,7 +171,7 @@ function RhythmOrderBoard({question,rows,setRows,feedback,disabled}) {
     <h2>Order Mode</h2><p>Arrange the rhythms from longest total length to shortest.</p>
     <ol>{rows.map((row,index)=><li key={row.id} ref={element=>{if(element)elements.current.set(row.id,element);else elements.current.delete(row.id);}} data-rhythm-order-row={row.id} className={feedback?(question.answer[index]===row.id?'is-correct':'is-incorrect'):''}>
       <span className="rhythm-order-position">{index+1}</span>
-      <div className="rhythm-order-notes" aria-label={row.items.map(item=>item.label+(item.displayType==='rest'?' rest':'')).join(' + ')}>{row.items.map((item,i)=><React.Fragment key={i}>{i>0&&<span className="rhythm-order-plus" aria-hidden="true">+</span>}<div className="rhythm-order-glyph"><RhythmGlyph item={item} scale={.78}/></div></React.Fragment>)}</div>
+      <div className="rhythm-order-notes" role="img" aria-label={row.items.map(item=>item.label+(item.displayType==='rest'?' rest':'')).join(' + ')}>{row.items.map((item,i)=><React.Fragment key={i}>{i>0&&<span className="rhythm-order-plus" aria-hidden="true">+</span>}<div className="rhythm-order-glyph"><RhythmGlyph item={item} scale={.78}/></div></React.Fragment>)}</div>
       {feedback&&<strong className="rhythm-order-total">{formatBeat(row.beats)} beats</strong>}
       <div className="rhythm-order-arrows"><button type="button" aria-label={`Move rhythm ${index+1} up`} disabled={disabled||index===0} onClick={()=>step(row.id,-1)}>↑</button><button type="button" aria-label={`Move rhythm ${index+1} down`} disabled={disabled||index===rows.length-1} onClick={()=>step(row.id,1)}>↓</button></div>
     </li>)}</ol>
@@ -841,10 +841,11 @@ function GlyphToggleButton({ label, active, disabled = false, onClick, glyph, sh
       onClick={onClick}
       className="hub-toggle-row"
       style={{ marginBottom: 0, padding, overflow: "visible", position: "relative", justifyContent: "flex-start" }}
-      aria-label={`Toggle ${label}`}
+      aria-pressed={active}
+      aria-label={showLabel ? undefined : `Toggle ${label}`}
       title={label}
     >
-      <span className={`flex h-full ${glyphWidth} items-center justify-center overflow-visible`}>
+      <span aria-hidden="true" className={`flex h-full ${glyphWidth} items-center justify-center overflow-visible`}>
         {glyph}
       </span>
       {showLabel && <span className="ml-1 min-w-0 flex-1 truncate text-left text-sm font-semibold leading-none text-stone-900">{label}</span>}
@@ -1292,7 +1293,7 @@ function EscapeRhythmSum({ activity }) {
 
 const escapeActivity = window.MLH.EscapeLiteracyActivity?.request("rhythmSum");
 ReactDOM.createRoot(document.getElementById("root")).render(escapeActivity ? <EscapeRhythmSum activity={escapeActivity} /> : <RhythmSumsGoldenApp />);
-  </script><script src="./generated-runtimes/rhythmsums-1.js?v=ac737bcf8f6c"></script>
-<script src="./footer.js?v=198354610b84"></script>
+  </script><script src="./generated-runtimes/rhythmsums-1.js?v=007abaad7a5a"></script>
+<script src="./footer.js?v=13a03579d935"></script>
 </body>
 </html>

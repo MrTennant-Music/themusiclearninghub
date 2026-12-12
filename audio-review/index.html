@@ -4,17 +4,17 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=1280" />
 <title>Audio Review · Music Learning Hub</title>
-<script src="/shared/hub-layout-viewport.js?v=3484916be3fb"></script>
-<link rel="stylesheet" href="/styles/desktop-layout.css?v=0a8d5c2fa45e" />
-<link rel="stylesheet" href="/review.css" />
-<script src="/desktop-layout.js?v=2ba28152c0b9" defer></script>
-<script src="/music-concepts-data.js" defer></script>
-<script src="/review.js" defer></script>
+<script src="/shared/hub-layout-viewport.js?v=4cfa2706b637"></script>
+<link rel="stylesheet" href="/styles/desktop-layout.css?v=7a09370b38b6" />
+<link rel="stylesheet" href="./review.css" />
+<script src="/desktop-layout.js?v=0dc0d18c3cdb" defer></script>
+<script src="/shared/decode-audio.js" defer></script>
 <link rel="stylesheet" href="../styles/hub-touch.css?v=45815c4bffba" />
-<script src="../shared/hub-touch.js?v=43d579e0d082"></script>
+<script src="../shared/hub-touch.js?v=11d7dac21c9f"></script>
 </head>
 <body>
 <main>
+  <h1 class="tool-page-title">Audio Review</h1>
 
 <button id="undoDelete" hidden>Undo last deletion</button>
 
@@ -30,7 +30,7 @@
 <div class="file-pagination"><button id="filePrev">← Previous page</button><span id="filePage" class="muted"></span><label>Rows per page<select id="filePageSize"><option>50</option><option selected>100</option><option>250</option></select></label><button id="fileNext">Next page →</button></div>
 </section>
 <div class="workspace" id="reviewPanel">
-<aside><div class="list-tools"><input id="search" type="search" placeholder="Search title or concept…" aria-label="Search library" /><select id="reviewScope" aria-label="Files shown"><option value="review">Files for Review</option><option value="all">All Files</option></select><span id="listCount" class="muted"></span></div><div id="list" role="list" aria-label="Files"></div><div class="list-footer"><button id="more" hidden>Show more</button></div></aside>
+<aside><div class="list-tools"><input id="search" type="search" placeholder="Search title or concept…" aria-label="Search library" /><select id="reviewScope" aria-label="Files shown"><option value="review">Files for Review</option><option value="all">All Files</option></select><span id="listCount" class="muted"></span></div><div id="list" role="group" aria-label="Files"></div><div class="list-footer"><button id="more" hidden>Show more</button></div></aside>
 <article id="editor" aria-label="File editor">
 
 <div id="empty" hidden>No files match these filters.</div>
@@ -49,4 +49,25 @@
 <p id="message" role="alert" hidden></p>
 </main>
 
+<template id="review-launch">
+  <main class="review-launch">
+    <h1>Audio Review</h1>
+    <p>To open the library, double-click <strong>Open Audio Review.command</strong> in the Music Learning Hub folder.</p>
+    <p>A new tab will open with access to your local recordings.</p>
+    <a href="../index.html">Back to the Music Learning Hub</a>
+  </main>
+</template>
+<script>
+  // Only the review server provides the catalogue and local audio routes.
+  if (location.pathname.includes("/audio-review/") || location.protocol === "file:") {
+    document.body.replaceChildren(document.getElementById("review-launch").content);
+  } else {
+    for (const src of ["/music-concepts-data.js", "/review.js"]) {
+      const script = document.createElement("script");
+      script.async = false;
+      script.src = src;
+      document.head.append(script);
+    }
+  }
+</script>
 </body></html>

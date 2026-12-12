@@ -130,6 +130,12 @@ async function applyReviews(bank,records){
     if(matchesPrevious)item.question[field]=copy(base[field]);
     else if(stable(item.question[field])!==stable(base[field]))throw new Error('Question source metadata changed: '+item.id);
    }
+   // Only relocate the original ordering clip. Keep the teacher's option order and labels.
+   for(const [id,priorHash] of Object.entries(revision.orderMediaHashes||{})){
+    const option=item.question.options?.find(o=>o.id===id);
+    const current=base.options?.find(o=>o.id===id)?.media;
+    if(option&&current&&await fingerprint({value:option.media})===priorHash)option.media=copy(current);
+   }
    for(const change of revision.orderRecordingLabels||[]){
     const saved=item.question.options?.find(option=>option.id===change.id)?.media;
     const current=base.options?.find(option=>option.id===change.id)?.media;

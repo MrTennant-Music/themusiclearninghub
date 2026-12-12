@@ -7,7 +7,7 @@ const index = fs.readFileSync("index.html", "utf8");
 [
   'READY: "ready"', 'COUNTING: "countingIn"', 'PERFORMING: "performing"', 'CALCULATING: "calculating"', 'RESULTS: "results"', 'REFERENCE: "playingReference"',
   'event.repeat', 'event.button !== 0', 'performance.now()', 'visibilitychange',
-  'playMetronomeClick', 'toggleReference', 'Try Again', 'Next Question', 'ui-icons/restart.svg', 'aria-live="polite"', 'role="region"', 'tabIndex="0"',
+  'playMetronomeClick', 'toggleReference', 'Try Again', 'Next Question', 'ui-icons/restart.svg', 'aria-live="polite"', '<main ref={tapAreaRef} tabIndex="0" aria-label="Reading Rhythms performance area"',
   'reading-score-scroll', 'reading-rhythms-core.js',
   'ui-icons/tap.svg', 'ui-icons/spacebar.svg', 'ui-icons/mouse.svg', 'pulsesPerBar * 2', 'SHARED_NOTATION_CONFIG',
   'quarterNoteStemUp', 'augmentationDot', 'secondaryBeamSegments', 'glyph("tie"',

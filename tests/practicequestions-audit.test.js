@@ -7,7 +7,7 @@ const Babel=require('@babel/standalone');
 const React=require('react');
 const page=fs.readFileSync('practicequestions.html','utf8');
 const source=page.match(/<script type="text\/x-mlh-jsx-source"[^>]*>([\s\S]*?)<\/script>/)[1];
-const exported=['weightedAdvancedHigherChordCandidate','makeTranspositionTarget','plantTranspositionFallbackBar','ADVANCED_HIGHER_TRANSPOSITION_VARIANTS','transpositionNoteFitsClefForQuestion','makeAccidentalQuestionTarget','rhythmTotalPatternCandidates','plantAdjacentRhythmTotalTarget','makeFinalBarNotes','finalPatternForSignature','KEYS','TIME_SIGNATURES','noteByLetter','applyPlaybackRhythmPattern','refitQuestionChordsToMelody','setBarHarmony','transpositionNoteAnswerCorrect','practicePartRequiresAudio','accidentalDisplayValuesForBar','makeQuestion','defaultPracticeQuestionTypesForLevel','timeSignatureForBar','practiceQuestionTypesForLevel','practiceQuestionCountForLevel','practiceWorksheetCompletedState','PracticeScoreTimerPanel','hasQuestionTypeConflict','makeNote','effectiveMidiForNote','rhythmValueAcceptedAnswers','acceptedAnswers','cleanAnswer','Score','effectivePlaybackMidiForNote','effectivePlaybackMidiForStackTone','normalisePracticeQuestionTypes','canBuildPracticeQuestionSelection','makeAdvancedHigherChordVoicing','advancedHigherChordSymbolsForKey','advancedHigherChordInversionOptions','advancedHigherChordTypeSpellingsForQuestion','makeAdvancedHigherChordTypeStack','transpositionMeaningFitsPlaybackRange','circleSelectionCorrectForQuestion','getQuaverGroups','missingNoteIndicesForQuestion','missingNoteRangeForLevel','practiceEntryNoteForStep','practiceWorksheetQuestionTypes','makePracticeWorksheetQuestion'];
+const exported=['noteHitArea','weightedAdvancedHigherChordCandidate','makeTranspositionTarget','plantTranspositionFallbackBar','ADVANCED_HIGHER_TRANSPOSITION_VARIANTS','transpositionNoteFitsClefForQuestion','makeAccidentalQuestionTarget','rhythmTotalPatternCandidates','plantAdjacentRhythmTotalTarget','makeFinalBarNotes','finalPatternForSignature','KEYS','TIME_SIGNATURES','noteByLetter','applyPlaybackRhythmPattern','refitQuestionChordsToMelody','setBarHarmony','transpositionNoteAnswerCorrect','practicePartRequiresAudio','accidentalDisplayValuesForBar','makeQuestion','defaultPracticeQuestionTypesForLevel','timeSignatureForBar','practiceQuestionTypesForLevel','practiceQuestionCountForLevel','practiceWorksheetCompletedState','PracticeScoreTimerPanel','PracticeQuestionPanel','hasQuestionTypeConflict','makeNote','effectiveMidiForNote','rhythmValueAcceptedAnswers','acceptedAnswers','cleanAnswer','Score','effectivePlaybackMidiForNote','effectivePlaybackMidiForStackTone','normalisePracticeQuestionTypes','canBuildPracticeQuestionSelection','makeAdvancedHigherChordVoicing','advancedHigherChordSymbolsForKey','advancedHigherChordInversionOptions','advancedHigherChordTypeSpellingsForQuestion','makeAdvancedHigherChordTypeStack','transpositionMeaningFitsPlaybackRange','circleSelectionCorrectForQuestion','getQuaverGroups','missingNoteIndicesForQuestion','missingNoteRangeForLevel','practiceEntryNoteForStep','practiceWorksheetQuestionTypes','makePracticeWorksheetQuestion'];
 let randomState=1;
 const math=Object.create(Math);
 math.random=()=>{randomState=(Math.imul(randomState,1664525)+1013904223)>>>0;return randomState/4294967296;};
@@ -17,6 +17,55 @@ const context=vm.createContext({window,React,console,performance,Math:math,Date:
 vm.runInContext(Babel.transform(source.replace('ReactDOM.createRoot(document.getElementById("root")).render(<App />);','globalThis.audit={'+exported.join(',')+'};'),{presets:['react'],compact:true}).code,context);
 const a=context.audit;
 const plain=value=>JSON.parse(JSON.stringify(value));
+
+test('practice notation tools expose their selection and allow a whole-bar articulation to be cleared',()=>{
+ const server=require('react-dom/server'),previous=window.MLH;
+ window.MLH={...previous,shell:{},ConfirmButton:()=>null,ClearButtonClass:'practice-clear'};
+ try{
+  const panel=(type,answer,extra={})=>{
+   const part={id:type,type,label:'a',prompt:'Choose a symbol.',...extra};
+   const question={id:'tool',level:'H',practiceLevel:'H',subquestions:[part]};
+   return server.renderToStaticMarkup(React.createElement(a.PracticeQuestionPanel,{
+    activeIndex:0,question,practiceAnswers:{[type]:answer},userNotes:{}
+   }));
+  };
+  const empty=panel('articulationPlacement',null);
+  assert.match(empty,/<button [^>]*disabled=""[^>]*class="practice-clear"/);
+  assert.doesNotMatch(empty,/aria-pressed="true"/);
+  for(const [type,answer,extra] of [
+   ['articulationPlacement',{selectedMarkingId:'accent'}],
+   ['accidentalPlacement',{selectedSymbolId:'sharp'}],
+   ['tripletPlacement',{selectedTripletKind:'quaverTriplet'}],
+   ['rhythm',{selectedRhythm:'quaver'}],
+   ['transposition',{selectedRhythm:'crotchet'}],
+   ['enharmonic',{selectedAccidental:1}],
+   ['timeChoice','4/4',{options:[{id:'3/4',top:3,bottom:4},{id:'4/4',top:4,bottom:4}]}],
+  ]){
+   const markup=panel(type,answer,extra);
+   const tools=markup.match(/<button [^>]*class="answer-choice-button [^>]*>/g)??[];
+   assert.ok(tools.length>0,type);
+   assert.ok(tools.every(button=>button.includes('aria-pressed=')),type);
+   assert.equal(tools.filter(button=>button.includes('aria-pressed="true"')).length,1,type);
+   if(type==='articulationPlacement')assert.doesNotMatch(markup,/<button [^>]*disabled=""[^>]*class="practice-clear"/);
+  }
+ }finally{window.MLH=previous;}
+});
+
+test('neighbouring pitch, rhythm and circle controls each own their centre',()=>{
+ for(const reach of [22,24,47])
+ for(const positions of [[150],[150,202],[152,174.4,196.8,219.2,283],[140,194,210,225,233,310]]){
+  const areas=positions.map((_,i)=>a.noteHitArea(positions,i,reach));
+  for(const [i,{x,width}] of areas.entries()){
+   assert.ok(x<positions[i] && positions[i]<x+width);
+   assert.ok(width<=reach*2+1e-8);
+   if(i>0){
+    const previousEnd=areas[i-1].x+areas[i-1].width;
+    assert.ok(previousEnd<=x+1e-8);
+    if(positions[i]-positions[i-1]<=reach*2)assert.ok(Math.abs(previousEnd-x)<1e-8);
+   }
+  }
+ }
+});
 
 test('hosted Practice Questions races generate full papers without listening tasks at every level',()=>{
  const previous=window.MLH;
@@ -152,11 +201,59 @@ test('incomplete generated papers retry without exposing missing or duplicate qu
  }finally{vm.runInContext('makePracticePaperQuestionAttempt=savedPaperAttempt',context);}
 });
 
+test('rests and rhythmic dictation never compete for the same placement target at Advanced Higher',()=>{
+ const types=['interval','enharmonics','transposition','ahChord','key','repeatSigns','rests','rhythmicDictation'];
+ const options=Object.fromEntries(types.map(id=>[id,true]));
+ assert.equal(a.hasQuestionTypeConflict(types,'AH'),true);
+ assert.equal(a.canBuildPracticeQuestionSelection(options,'AH'),false);
+ for(const exclude of ['rests','rhythmicDictation']){
+  const settings={...options,[exclude]:false,scaleDegrees:true};
+  assert.equal(a.canBuildPracticeQuestionSelection(settings,'AH'),true);
+ }
+ const previous=randomState;
+ try{
+  const found=new Set();
+  for(let seed=2301;seed<=2344;++seed){
+   randomState=seed;
+   const q=a.makeQuestion('AH',0,a.defaultPracticeQuestionTypesForLevel('AH'));
+   assert.equal(q.subquestions.length,8);
+   const rhythm=q.subquestions.filter(part=>['rests','rhythmicDictation'].includes(part.sourceId));
+   assert.ok(rhythm.length<=1,seed);
+   for(const part of rhythm){
+    found.add(part.sourceId);
+    if(part.sourceId==='rests') assert.equal(q.rhythmFixTarget.variant,'rests');
+    else assert.notEqual(q.rhythmFixTarget?.variant,'rests');
+   }
+  }
+  assert.equal(found.size,2);
+ }finally{randomState=previous;}
+});
+
 test('Advanced Higher development selections retain space for complete two-bar questions',()=>{
  assert.equal(a.hasQuestionTypeConflict(['ahBassLine','barlines','time'],'AH'),true);
  for(const pair of [['ahBassLine','barlines'],['ahBassLine','time'],['barlines','time']])assert.equal(a.hasQuestionTypeConflict(pair,'AH'),false);
  assert.equal(a.hasQuestionTypeConflict(['ahChord','ahBassLine','accidentals','time'],'AH'),true);
  assert.equal(a.hasQuestionTypeConflict(['ahChord','ahBassLine','accidentals'],'AH'),false);
+});
+
+test('National 4 fits repeat signs around a sequence and a hidden barline without redrawing the paper repeatedly',()=>{
+ const types=['dynamic','interval','missing','noteIdentification','repeatSigns','barlines'];
+ context.auditPackedTypes=Object.fromEntries(Object.keys(a.defaultPracticeQuestionTypesForLevel('N4')).map(id=>[id,types.includes(id)]));
+ vm.runInContext('globalThis.savedPackedAttempt=makePracticePaperQuestionAttempt;makePracticePaperQuestionAttempt=(...args)=>{packedAttempts++;return savedPackedAttempt(...args)}',context);
+ try{
+  for(const seed of [100034,100046,100092,100113]){
+   randomState=seed;
+   context.packedAttempts=0;
+   const q=vm.runInContext("makePracticePaperQuestion('N4',0,auditPackedTypes,'N4','4/4')",context);
+   assert.deepEqual(plain(q.subquestions.map(part=>part.sourceId)).sort(),[...types].sort());
+   const bars=[q.targetBar,q.dynamicBar,q.intervalTarget.barIndex,(q.noteValueCircleTarget??q.noteTarget).barIndex,
+    ...q.repeatTarget.placements.map(p=>p.barIndex),...q.barlineTargets[0].hiddenBarNumbers];
+   assert.equal(new Set(bars).size,8,`overlapping answers for seed ${seed}`);
+   assert.ok(context.packedAttempts<=16,`seed ${seed} needed ${context.packedAttempts} complete drafts`);
+  }
+ }finally{
+  vm.runInContext('makePracticePaperQuestionAttempt=savedPackedAttempt',context);
+ }
 });
 
 test('National 4 sequence tasks have at least two notes without nested retry exhaustion',()=>{
@@ -229,6 +326,31 @@ test('real marking handles correct, single-error mixed, and blank submissions ac
  }
 });
 
+
+test('practice repeat signs have a single foreground target per bar only while armed',()=>{
+ const server=require('react-dom/server');
+ randomState=4203;
+ let q,activeIndex;
+ for(let n=0;n<50;n++){
+  q=a.makeQuestion('AH',0,a.defaultPracticeQuestionTypesForLevel('AH'));
+  activeIndex=q.subquestions.findIndex(part=>part.type==='repeat');
+  if(activeIndex>=0)break;
+ }
+ assert.ok(activeIndex>=0);
+ const part=q.subquestions[activeIndex];
+ function render(selectedSymbolId,overrides={}){
+  const props={question:q,userNotes:{},setUserNotes:()=>{},setPracticeAnswers:()=>{},setHoverNote:()=>{},activeIndex,
+   practiceAnswers:{[part.id]:{selectedSymbolId,placements:[]}},...overrides};
+  return server.renderToStaticMarkup(React.createElement(a.Score,props));
+ }
+ const armed=render(part.options[0].id);
+ const targets=Array.from(armed.matchAll(/aria-label="Place [^"]+ at bar (\d+)"/g));
+ assert.deepEqual(targets.map(m=>+m[1]),Array.from(q.bars,(_,i)=>i+1));
+ assert.ok(targets[0].index>armed.lastIndexOf('data-pitch-entry'));
+ for(const svg of [render(null),render(part.options[0].id,{activeIndex:(activeIndex+1)%q.subquestions.length}),render(part.options[0].id,{readOnly:true})]){
+  assert.doesNotMatch(svg,/aria-label="Place [^"]+ at bar /);
+ }
+});
 
 test('actual score renderer retains valid SVG and named pitch controls across all five levels',()=>{
  const server=require('react-dom/server');

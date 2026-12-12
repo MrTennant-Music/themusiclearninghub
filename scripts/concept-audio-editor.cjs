@@ -86,10 +86,9 @@ async function saveLibraryReview(cataloguePath, body) {
   if (body.action === 'delete') {
     concept.files = concept.files.filter(file => file !== body.file);
     delete concept.fileMeta[body.file];
-    if (numberedTitle.test(metadata.title || '')) {
-      await saveNumbering(path.dirname(cataloguePath), catalogue, [concept], { concept, file: body.file });
-      return { concept };
-    }
+    const renumber = numberedTitle.test(metadata.title || '') ? [concept] : [];
+    await saveNumbering(path.dirname(cataloguePath), catalogue, renumber, { concept, file: body.file });
+    return { concept };
   } else if (body.action === 'review') {
     if (!['unreviewed', 'checked', 'verified'].includes(body.status)) throw Error('Choose a valid review status.');
     if (body.status === 'unreviewed') delete metadata.reviewStatus;
@@ -123,7 +122,7 @@ async function saveLibraryReview(cataloguePath, body) {
   const temporaryPath = cataloguePath + '.tmp';
   await fs.writeFile(temporaryPath, JSON.stringify(catalogue, null, 2) + '\n');
   await fs.rename(temporaryPath, cataloguePath);
-  return body.action === 'delete' ? {} : { metadata };
+  return { metadata };
 }
 function createAudioServer({ projectRoot = root, resolveAudio = downloadAudio, conceptIds = require('../music-dictionary/music-concepts-data.js').concepts.map(c => c.id) } = {}) {
   const known = new Set(conceptIds), manifestPath = path.join(projectRoot, 'music-dictionary/music-concepts-audio.json');

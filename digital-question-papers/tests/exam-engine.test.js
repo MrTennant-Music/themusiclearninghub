@@ -85,7 +85,7 @@ assert.match(examUiSource, /document\.querySelector\("\[data-exam-mode-warning\]
 assert.doesNotMatch(examHtml, /Work at your own pace, replay audio and move freely between questions\.|Complete the full paper under timed, one-sitting conditions\./, "The two mode buttons should not contain descriptive subtitles.");
 assert.match(examStyles, /\.question-header\s*\{[^}]*min-width:\s*0;/, "Question headers inside the paper should not inherit the page-wide 1280px minimum width.");
 assert.match(examHtml, /styles\/desktop-layout\.css[\s\S]*desktop-layout\.js/, "Interactive papers should use the shared desktop canvas.");
-assert.doesNotMatch(examStyles, /\.exam-site\s*\{[^}]*zoom:/, "The screen paper should share the site-wide zoom.");
+assert.doesNotMatch(examStyles.split("@media print")[0], /\.exam-site\s*\{[^}]*zoom:/, "The screen paper should share the site-wide zoom.");
 assert.match(examStyles, /body\.exam-site\[data-pdf-feedback="true"\]\s*\{[^}]*zoom:\s*1;/, "Feedback PDF capture should retain the full unscaled desktop paper.");
 assert.match(examStyles, /\[data-subquestion="q3d"\] \.notation-clear-button\s*\{[^}]*margin-left:\s*24px;\s*\}/, "The rhythm-correction Clear control should remain separated from the answer buttons while using the shared Clear-button shape.");
 assert.match(examUiSource, /inlineNotationControls[\s\S]*inline-notation-controls[\s\S]*data-notation-container/, "Notation controls should support an inline position beside a question prompt.");
@@ -749,6 +749,25 @@ examEngine.destroy();
   assert.equal(timedExam.attempt.timer.remainingSeconds, 0);
   assert.equal(timedExam.attempt.status, "submitted", "The paper should submit when the actual time expires.");
   assert.equal(timerStopped, true);
+
+  // Exercise both possible finish orders and leaving Exam Mode during playback.
+  for (const ending of ["audio-first", "timer-first", "exit", "manual"]) {
+    timedExam.start("exam");
+    timedExam.beginExamSession({ continuousAudio: true });
+    if (ending === "audio-first") timedExam.finishExamAudio();
+    assert.equal(timedExam.attempt.status, "active");
+    now += 2_700_000;
+    tick();
+    assert.equal(timedExam.timerId, null);
+    if (ending !== "audio-first") {
+      assert.equal(timedExam.attempt.status, "active", "Let the recording finish");
+      if (ending === "exit") timedExam.convertExamToPractice();
+      if (ending === "manual") timedExam.submit();
+      timedExam.finishExamAudio();
+    }
+    assert.equal(timedExam.attempt.status, ending === "exit" ? "active" : "submitted");
+    timedExam.finishExamAudio();
+  }
   storage.deleteSubmitted(paper.id);
 }
 

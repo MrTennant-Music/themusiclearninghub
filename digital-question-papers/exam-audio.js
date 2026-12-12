@@ -67,6 +67,23 @@
     let seekableAudioPromise = null;
     let markerObserver = null;
     let seekVersion = 0;
+    let releaseExcerpt;
+
+    function clipStart() {
+      return clips[clipIndex].excerpt?.startSeconds ?? 0;
+    }
+
+    function clipDuration() {
+      const end = clips[clipIndex].excerpt?.endSeconds ?? audio.duration;
+      return Math.max(0, Math.min(end, audio.duration) - clipStart());
+    }
+
+    function showPosition(progress, elapsed) {
+      const duration = clipDuration();
+      const seconds = Math.max(0, Math.min(duration, audio.currentTime - clipStart()));
+      if (progress) progress.value = duration ? String(Math.round((seconds / duration) * 1000)) : "0";
+      if (elapsed) elapsed.textContent = formatTime(seconds);
+    }
 
     function releaseSeekableAudio() {
       if (seekableObjectUrl) root.URL?.revokeObjectURL?.(seekableObjectUrl);
@@ -94,7 +111,7 @@
       try {
         if (root.MLH?.waitForAudioFade) await root.MLH.waitForAudioFade(targetAudio);
         if (destroyed || audio !== targetAudio) return false;
-        await targetAudio.play();
+        await (root.MLH?.playAudioExcerpt?.(targetAudio) ?? targetAudio.play());
         return true;
       } catch (error) {
         // Pausing or changing question while play() is pending intentionally
@@ -133,7 +150,7 @@
       if (!audio?.duration) return;
       const version = ++seekVersion;
       const targetAudio = audio;
-      const target = Math.min(Math.max(0, Number(seconds)), audio.duration);
+      const target = clipStart() + Math.min(Math.max(0, Number(seconds)), clipDuration());
       const wasPlaying = !audio.paused;
       audio.currentTime = target;
       await new Promise(resolve => root.setTimeout(resolve, 150));
@@ -145,12 +162,12 @@
       }
       const progress = container.querySelector("[data-progress]");
       const elapsed = container.querySelector("[data-elapsed]");
-      if (progress) progress.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
-      if (elapsed) elapsed.textContent = formatTime(audio.currentTime);
+      showPosition(progress, elapsed);
     }
 
     function render() {
       markerObserver?.disconnect();
+      releaseExcerpt?.();
       releaseSeekableAudio();
       const clip = clips[clipIndex];
       const markers = displayedMarkers(clip.markers, config.omitOpeningExcerptMarkers);
@@ -169,6 +186,7 @@
           </div>
         </div>`;
       audio = container.querySelector("audio");
+      releaseExcerpt = clip.excerpt && root.MLH?.bindAudioExcerpt?.(audio, clip.excerpt);
       players.add(audio);
       bind(clip);
       if (autoplay) void playCurrent();
@@ -242,7 +260,8 @@
           if (audio && !audio.ended && audio.readyState < 3) reportPlaybackError(new Error("The audio stopped loading."));
         }, 8000);
       });
-      audio.addEventListener("ended", () => {
+      audio.addEventListener("ended", event => {
+        if (destroyed || event.currentTarget !== audio) return;
         updatePlayButton(false);
         if (continuous) {
           if (clipIndex < clips.length - 1) {
@@ -262,16 +281,13 @@
       });
       audio.addEventListener("play", () => onClipStart?.(clipIndex), { once: true });
       audio.addEventListener("loadedmetadata", () => {
-        duration.textContent = formatTime(audio.duration);
+        duration.textContent = formatTime(clipDuration());
         positionMarkers();
       });
-      audio.addEventListener("timeupdate", () => {
-        elapsed.textContent = formatTime(audio.currentTime);
-        progress.value = audio.duration ? String(Math.round((audio.currentTime / audio.duration) * 1000)) : "0";
-      });
+      audio.addEventListener("timeupdate", () => showPosition(progress, elapsed));
       progress.addEventListener("input", () => {
         if (locked || limitPlayback || !audio.duration) return;
-        void seekTo((Number(progress.value) / 1000) * audio.duration).catch(reportPlaybackError);
+        void seekTo((Number(progress.value) / 1000) * clipDuration()).catch(reportPlaybackError);
       });
       container.querySelectorAll("[data-marker-time]").forEach(marker => marker.addEventListener("click", event => {
         event.preventDefault();
@@ -292,6 +308,7 @@
       destroy() {
         if (destroyed) return;
         destroyed = true;
+        releaseExcerpt?.();
         markerObserver?.disconnect();
         clearStalledTimer();
         releaseSeekableAudio();

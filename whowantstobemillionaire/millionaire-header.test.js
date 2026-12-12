@@ -10,11 +10,12 @@ test('shared stat cards keep the Question medal menu while Time has no reset act
  }
  const tree=render({scoreInteractive:false,scoreDisplay:{label:'Time',value:'1:23',subtitle:'\u00a0',fillPercent:0},streakDisplay:{label:'Question',value:'3/15',subtitle:'Best: 4'}},'score');
  const [time,question]=tree.children;
- assert.equal(time.props.role,undefined);assert.equal(time.props.tabIndex,undefined);assert.equal(time.props.onClick,undefined);
- assert.equal(question.props.role,'button');assert.equal(typeof question.props.onClick,'function');
+ assert.equal(time.type,'div');assert.equal(time.props.role,undefined);assert.equal(time.props.tabIndex,undefined);assert.equal(time.props.onClick,undefined);
+ assert.equal(time.children[0].type,'div');assert.equal(time.children[0].props.onClick,undefined);
+ assert.equal(question.type,'button');assert.equal(typeof question.props.onClick,'function');
  function all(node){return node&&typeof node==='object'?[node,...node.children.flatMap(all)]:[];}
  assert(!all(tree).some(node=>node.type==='button'&&node.children.includes('Reset')));
- assert.equal(render({}).children[0].props.role,'button','Other Hub activities keep their existing score control');
+ assert.equal(render({}).children[0].children[0].type,'button','Other Hub activities keep their existing score control');
  const openMenu=all(render({scoreInteractive:false},'streak'));
  const popup=openMenu.find(node=>node.props.className?.includes('fixed-popover-button'));
  assert.equal(popup.props.style.width,'max-content','The dropdown must not squeeze medal icons to the stat-card width');

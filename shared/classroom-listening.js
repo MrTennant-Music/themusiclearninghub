@@ -152,7 +152,8 @@
     q.format==='multiple-choice'&&q.options?.length>=2&&q.options.length<=6&&safeRecording(q.media?.src)&&q.answer?.correctOptionIds?.length===1)
    .flatMap(q=>{
     const answer=q.options.find(choice=>choice.id===q.answer.correctOptionIds[0])?.text;
-    return answer?[question(q.prompt,answer,q.options.map(choice=>choice.text),{kind:'file',src:q.media.src})]:[];
+    const {src,startSeconds,endSeconds,fadeIn,fadeOut}=q.media;
+    return answer?[question(q.prompt,answer,q.options.map(choice=>choice.text),{kind:'file',src,startSeconds,endSeconds,fadeIn,fadeOut})]:[];
    });
  }
  function collectionQuestions(options,material){

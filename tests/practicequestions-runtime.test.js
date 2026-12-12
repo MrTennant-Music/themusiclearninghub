@@ -44,5 +44,6 @@ test('the shipped browser runtime generates complete papers at every level',()=>
   seed=i;const q=c.shipped.makeQuestion(level,0,c.shipped.defaultPracticeQuestionTypesForLevel(level));assert.equal(q.subquestions.length,level==='AH'?8:6);assert.equal(q.bars.length,['H','AH'].includes(level)?16:8);
   q.bars.forEach((bar,index)=>{const s=c.shipped.timeSignatureForBar(q,index);assert.ok(Math.abs(bar.notes.reduce((n,note)=>n+note.beats,0)-s.top*4/s.bottom)<1e-7);});
  }
- assert.deepEqual([...formats].sort(),['accidentals','articulation','barlines','cadences','chord','chordBassLine','chordInversion','dynamics','enharmonic','follow','interval','key','keyboardNote','keyboardSingle','melodicDictation','noteNames','noteValue','repeats','rest','rhythmDictation','rhythmSum','scaleDegrees','tempo','time','transpose','triplets']);
+ for(const retired of ['cadences','tempo'])assert(!formats.has(retired),retired+' was removed from Escape Room');
+ assert.deepEqual([...formats].sort(),['accidentals','articulation','barlines','chord','chordBassLine','chordInversion','dynamics','enharmonic','follow','interval','key','keyboardNote','keyboardSingle','melodicDictation','noteNames','noteValue','repeats','rest','rhythmDictation','rhythmSum','scaleDegrees','time','transpose','triplets']);
 });

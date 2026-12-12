@@ -1,0 +1,146 @@
+{
+  "id": "hub-collection-h-h-texture-structure-form-wordsearch-1",
+  "level": "H",
+  "title": "Higher – Texture/structure/form",
+  "instructions": "",
+  "description": "Higher – Texture/structure/form: current Music Dictionary definitions.",
+  "folder": "Music Dictionary",
+  "tags": [
+    "Higher – Texture/structure/form",
+    "Higher"
+  ],
+  "template": "wordsearch",
+  "items": [
+    {
+      "id": "hub-collection-h-h-texture-structure-form-wordsearch-1-MC-0248",
+      "prompt": "A low instrument and a chord-playing instrument provide the backing in Baroque music. This is typically a harpsichord and a cello.",
+      "answer": "Basso continuo",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0248"
+    },
+    {
+      "id": "hub-collection-h-h-texture-structure-form-wordsearch-1-MC-0249",
+      "prompt": "A piece where a small group of solo players takes turns with a larger group.",
+      "answer": "Concerto grosso",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0249"
+    },
+    {
+      "id": "hub-collection-h-h-texture-structure-form-wordsearch-1-MC-0253",
+      "prompt": "A returning section for the orchestra, with solo passages in between.",
+      "answer": "Ritornello",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0253"
+    },
+    {
+      "id": "hub-collection-h-h-texture-structure-form-wordsearch-1-MC-0252",
+      "prompt": "The bass line keeps repeating while the music above it changes.",
+      "answer": "Passacaglia",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0252"
+    },
+    {
+      "id": "hub-collection-h-h-texture-structure-form-wordsearch-1-MC-0250",
+      "prompt": "A solo song with three sections: A, B, then A again, often with extra decoration.",
+      "answer": "Da capo aria",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0250"
+    },
+    {
+      "id": "hub-collection-h-h-texture-structure-form-wordsearch-1-MC-0254",
+      "prompt": "Main ideas are introduced, explored and changed, then brought back home.",
+      "answer": "Sonata form",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0254"
+    },
+    {
+      "id": "hub-collection-h-h-texture-structure-form-wordsearch-1-MC-0251",
+      "prompt": "The opening section where the main musical ideas are first introduced.",
+      "answer": "Exposition",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0251"
+    },
+    {
+      "id": "hub-collection-h-h-texture-structure-form-wordsearch-1-MC-0255",
+      "prompt": "The main tune or idea that a piece is built around.",
+      "answer": "Subject",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0255"
+    },
+    {
+      "id": "hub-collection-h-h-texture-structure-form-wordsearch-1-MC-0256",
+      "prompt": "The music keeps moving on to new sections instead of repeating the same verse tune.",
+      "answer": "Through-composed",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0256"
+    }
+  ],
+  "diagram": null,
+  "options": {
+    "shuffle": true,
+    "timer": 0,
+    "difficulty": "normal",
+    "theme": "blue",
+    "sound": true
+  },
+  "revision": 1,
+  "updatedAt": "2026-11-14T00:00:00.000Z",
+  "collectionId": "h-texture-structure-form",
+  "sourceConceptIds": [
+    "MC-0248",
+    "MC-0249",
+    "MC-0253",
+    "MC-0252",
+    "MC-0250",
+    "MC-0254",
+    "MC-0251",
+    "MC-0255",
+    "MC-0256"
+  ],
+  "editorMode": "with-clues"
+}

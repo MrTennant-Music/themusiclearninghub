@@ -239,6 +239,46 @@ test('the selected qualification All Concepts collection comes first at every le
  for(const code of codes){const groups=collections.groupsForLevel(code);assert.equal(groups[0].qualification,code);assert.equal(groups[0].label,dictionary.levels[codes.indexOf(code)]+' — All Concepts');assert.deepEqual(groups.slice(1).filter(g=>!g.cumulative).map(g=>g.label),groups.slice(1).filter(g=>!g.cumulative).map(g=>g.label).sort((a,b)=>a.localeCompare(b,'en-GB')));}
 });
 
+test('reopening a collection link keeps its catalogue title and concepts at every level',()=>{
+ const fs=require('node:fs'),vm=require('node:vm');
+ const source=fs.readFileSync('music-dictionary/music-concepts.js','utf8');
+ const parser=source.slice(source.indexOf('const initialQuizCollection='),source.indexOf('const initialRevisionGroup='));
+ const open=vm.runInNewContext('params=>{'+parser+'return initialQuizCollection;}',{
+  window:{MusicDictionaryQuizCollections:collections},
+  D:dictionary,keys:codes,byId:new Map(dictionary.concepts.map(c=>[c.id,c])),
+  revisionGroups:require('../music-dictionary/music-concepts-revision-groups.js')
+ });
+ for(const level of [...codes,'ALL']){
+  for(const {id,label,conceptIds} of collections.listedGroupsForLevel(level)){
+   const loaded=open(new URLSearchParams({collection:JSON.stringify({id,label,level,conceptIds})}));
+   const context=level+' '+id;
+   assert.equal(loaded?.label,label,context);
+   assert.deepEqual([...loaded.conceptIds].sort(),[...conceptIds].sort(),context);
+  }
+ }
+});
+
+test('All Levels links retain advanced material in the preview, builder and Start selection',()=>{
+ const fs=require('node:fs'),vm=require('node:vm');
+ const source=fs.readFileSync('music-dictionary/music-concepts.js','utf8');
+ const init=source.slice(source.indexOf(' const requestedLevel='),source.indexOf(' const [quizSummary,'));
+ const showAll=vm.runInNewContext('(params,startingCollection,initialRun,initialNavigation,initialRevisionGroup)=>{'+init+'return showAll;}',{
+  React:{useState:value=>[value]},quizApp:true
+ });
+ const all=new URLSearchParams('level=ALL');
+ for(const {id,conceptIds} of collections.listedGroupsForLevel('ALL')){
+  const selection={id,level:'ALL',conceptIds};
+  assert.equal(showAll(all,selection),true,id);
+  assert.equal(showAll(new URLSearchParams(),selection),true,id);
+  assert.equal(showAll(new URLSearchParams('level=N5'),selection),false,id);
+  assert.equal(showAll(new URLSearchParams('level=N5&all=1'),selection),true,id);
+ }
+ assert.equal(showAll(new URLSearchParams('level=ALL&create=1')),true);
+ assert.equal(showAll(all,null,{level:'N4'}),false);
+ assert.equal(showAll(all,null,null,{showAll:false}),false);
+ assert.equal(showAll(all,null,null,null,{id:'brass'}),false);
+});
+
 test('Concept Quizzes opens All Concepts at the selected level and honours collection links',()=>{
  const fs=require('node:fs'),vm=require('node:vm');
  const source=fs.readFileSync('music-dictionary/music-concepts.js','utf8').split('function Entry(){')[1].split('const mount=')[0];

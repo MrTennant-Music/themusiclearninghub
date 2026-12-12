@@ -58,8 +58,8 @@ function browser(entries, currentIndex, storage = new Map()) {
 const entry = (path, index) => ({ url: site + path, key: path, index });
 const entries = [
   entry("?section=listening", 0),
-  entry("music-dictionary/musicdictionary.html", 1),
-  entry("music-dictionary/musicdictionaryconcept.html?literacy=crotchet", 2),
+  entry("mycollections.html", 1),
+  entry("mycollections.html?hubCollection=tempo", 2),
 ];
 
 test("browser Back returns to the existing homepage from both kinds of Hub navigation", () => {
@@ -70,6 +70,17 @@ test("browser Back returns to the existing homepage from both kinds of Hub navig
   const sameDocument = browser(entries, 2);
   sameDocument.changeEntry(1, 2);
   assert.deepEqual(sameDocument.traversals, [entries[0].key]);
+});
+
+test("Back from a linked activity preserves the dictionary list or concept as the destination", () => {
+  const linked = [entries[0], entry("music-dictionary/musicdictionary.html", 1),
+    entry("music-dictionary/musicdictionaryconcept.html?literacy=crotchet", 2), entry("rests.html", 3)];
+  for (const index of [1, 2]) {
+    const app = browser(linked, index);
+    app.activate(index, 3);
+    app.changeEntry(index, 3);
+    assert.deepEqual(app.traversals, []);
+  }
 });
 
 test("an app Back call bypasses the homepage once, including across documents", () => {

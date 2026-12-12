@@ -17,7 +17,9 @@ digital-question-papers/audit/
 
 # Private classroom presentation sources and compiled media.
 /PowerPoints/
-/.class-powerpoints/
+/powerpoints/
+/.class-powerpoints
 
-# Local-only playback links to the synced Audio Concept Library.
+# Keep retired recordings and legacy preview links out of the site source.
+/.audio-library-archive/
 /.audio-library-preview/

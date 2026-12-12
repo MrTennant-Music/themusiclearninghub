@@ -162,13 +162,13 @@ test('Pitched uses the shared stats panel and shared medal sounds only on the fi
 
 test('shared stats display overrides preserve standard labels and popup styling by default',()=>{
  const source=fs.readFileSync('shared/hub-shell.js','utf8'),start=source.indexOf('  function ScoreStreakPanel('),end=source.indexOf('\n  MLH.AppHeader',start);
- function render(props,popover=null){let i=0;const React={createElement:(type,props,...children)=>({type,props:props||{},children:children.flat(Infinity)}),useState:initial=>[i++===0?popover:initial,()=>{}],useRef:initial=>({current:initial}),useEffect(){},useLayoutEffect(){}};const context={React,MLH:{shell:{scoreTileClass:'tile',scoreTileActiveClass:'active'}},useClickAway(){}};vm.runInNewContext(source.slice(start,end)+';this.Panel=ScoreStreakPanel;',context);return context.Panel({assets:{bronze:'b',silver:'s',gold:'g',diamond:'d'},correct:12,attempted:13,accuracy:92,streak:12,bestStreak:12,resetScore(){},...props});}
+ function render(props,popover=null){let i=0;const React={createElement:(type,props,...children)=>typeof type==="function"?type(props):({type,props:props||{},children:children.flat(Infinity)}),useState:initial=>[i++===0?popover:initial,()=>{}],useRef:initial=>({current:initial}),useEffect(){},useLayoutEffect(){}};const context={React,MLH:{shell:{scoreTileClass:'tile',scoreTileActiveClass:'active'}},useClickAway(){}};vm.runInNewContext(source.slice(start,end)+';this.Panel=ScoreStreakPanel;',context);return context.Panel({assets:{bronze:'b',silver:'s',gold:'g',diamond:'d'},correct:12,attempted:13,accuracy:92,streak:12,bestStreak:12,resetScore(){},...props});}
  const flatten=n=>!n||typeof n!=='object'?[n]:[n,...n.children.flatMap(flatten)],text=n=>flatten(n).filter(v=>typeof v==='string').join(' ');
  const standard=render({});assert(text(standard).includes('Accuracy: 92%'));assert(text(standard).includes('Highest: 12'));assert(text(standard).includes('Streak'));
  const pitched=render({scoreDisplay:{label:'Round',value:'4/5',subtitle:' ',fillPercent:0},streakDisplay:{label:'Score',value:'35/50',subtitle:'Best score: 49'},streak:35,medalThresholdValues:[30.01,35,40,49],medalThresholdLabels:[30,35,40,49]},'streak');
  assert(text(pitched).includes('Round'));assert(text(pitched).includes('35/50'));assert(text(pitched).includes('Best score: 49'));assert(!text(pitched).includes('30.01'));assert(flatten(pitched).some(n=>n?.props?.style?.animation?.includes('medalPopupIn')));
  const awaitingMedal=render({streak:49.61,medalColourStreak:40,medalThresholdValues:[30.01,35,40,49]});
- assert.equal(awaitingMedal.children.filter(n=>n?.type==='section').at(-1).props.style.backgroundColor,'rgba(250, 204, 21, .25)');
+ assert.equal(flatten(awaitingMedal).find(n=>n?.type==='button' && n.props.className.includes('hub-streak-trigger')).props.style.backgroundColor,'rgba(250, 204, 21, .25)');
 });
 
 test('target progress empties before the round-four and round-five distractor subtitles appear',()=>{
@@ -193,6 +193,35 @@ test('distractor subtitles shuffle through the full pool before repeating, inclu
  }
 });
 
+function loadDial(){
+ const source=fs.readFileSync('hub-dialed.js','utf8'),start=source.indexOf('function Dial('),end=source.indexOf('function HubDialed(',start);
+ const React={createElement:(type,props,...children)=>({type,props:props||{},children:children.flat(Infinity)})},context={React,C:Core,useRef:()=>({current:null}),hz:v=>`${v.toFixed(1)} Hz`};
+ return vm.runInNewContext(source.slice(start,end)+';Dial;',context);
+}
+
+test('dial drag follows one pointer until release, cancellation or loss of capture',()=>{
+ const Dial=loadDial();
+ for(const finish of ['onPointerUp','onPointerCancel','onLostPointerCapture']){
+  const changes=[],captured=[];
+  const dial=Dial({value:.5,interactive:true,onChange:value=>changes.push(value)}).props;
+  const press={target:{closest:()=>null},currentTarget:{setPointerCapture:id=>captured.push(id)},button:0,isPrimary:true,pointerId:4,clientY:200};
+  const other={...press,pointerId:5,isPrimary:false};
+  for(const button of [1,2])dial.onPointerDown({...press,button});
+  dial.onPointerDown(other);
+  assert.deepEqual(captured,[]);
+  dial.onPointerDown(press);
+  dial.onPointerDown(other);
+  dial.onPointerMove({...other,clientY:70});
+  dial[finish](other);
+  dial.onPointerMove({...press,clientY:135});
+  dial[finish](press);
+  dial.onPointerMove({...press,clientY:330});
+  assert.deepEqual(changes,[.75]);
+  dial.onPointerDown({...press,pointerId:6});
+  assert.deepEqual(captured,[4,6]);
+ }
+});
+
 test('feedback dial uses the matching scale for both pitches and keeps exact matches visible',()=>{
  assert.deepEqual(Core.dialPoint(.5),{x:160,y:65});
  assert(Core.dialPoint(0).x<160);assert(Core.dialPoint(1).x>160);
@@ -201,12 +230,10 @@ test('feedback dial uses the matching scale for both pitches and keeps exact mat
   assert(Math.abs(Math.hypot(pick.x-160,pick.y-148)-83)<1e-10);
   assert(Math.abs((pick.x-160)*(target.y-148)-(pick.y-148)*(target.x-160))<1e-10);
  }
- const source=fs.readFileSync('hub-dialed.js','utf8'),start=source.indexOf('function Dial('),end=source.indexOf('function HubDialed(',start);
- const React={createElement:(type,props,...children)=>({type,props:props||{},children:children.flat(Infinity)})},context={React,C:Core,useRef:()=>({current:null}),hz:v=>`${v.toFixed(1)} Hz`};
- vm.runInNewContext(source.slice(start,end)+';this.Dial=Dial;',context);
+ const Dial=loadDial();
  const flatten=n=>n&&typeof n==='object'?[n,...n.children.flatMap(flatten)]:[n];
  for(const [value,target]of [[.2,.8],[.5,.5]]){
-  const tree=context.Dial({value,comparisonValue:target,interactive:false}),nodes=flatten(tree),needle=nodes.find(n=>n?.props?.className==='hd-dial-needle'),targetNeedle=nodes.find(n=>n?.props?.className==='hd-dial-target');
+  const tree=Dial({value,comparisonValue:target,interactive:false}),nodes=flatten(tree),needle=nodes.find(n=>n?.props?.className==='hd-dial-needle'),targetNeedle=nodes.find(n=>n?.props?.className==='hd-dial-target');
   assert.equal(tree.props.role,'img');assert(!nodes.some(n=>n?.type==='input'));
   assert.equal(needle.props.x2,Core.dialPoint(value).x);assert.equal(targetNeedle.props.x2,Core.dialPoint(target,99).x);
   assert(nodes.some(n=>n?.props?.className==='hd-dial-gap'));

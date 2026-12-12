@@ -1,0 +1,172 @@
+{
+  "id": "hub-collection-n4-n4-timbre-wordsearch-1",
+  "level": "N4",
+  "title": "National 4 – Timbre 1",
+  "instructions": "",
+  "description": "National 4 – Timbre: current Music Dictionary definitions — set 1 of 3.",
+  "folder": "Music Dictionary",
+  "tags": [
+    "National 4 – Timbre",
+    "National 4"
+  ],
+  "template": "wordsearch",
+  "items": [
+    {
+      "id": "hub-collection-n4-n4-timbre-wordsearch-1-MC-0118",
+      "prompt": "A group of brass instruments playing together, usually with percussion.",
+      "answer": "Brass band",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0118"
+    },
+    {
+      "id": "hub-collection-n4-n4-timbre-wordsearch-1-MC-0119",
+      "prompt": "A large string instrument played sitting down, held between the knees.",
+      "answer": "Cello",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0119"
+    },
+    {
+      "id": "hub-collection-n4-n4-timbre-wordsearch-1-MC-0124",
+      "prompt": "A woodwind instrument held sideways, played by blowing across a hole.",
+      "answer": "Flute",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0124"
+    },
+    {
+      "id": "hub-collection-n4-n4-timbre-wordsearch-1-MC-0130",
+      "prompt": "A row of pipes of different lengths that you blow across to play a tune.",
+      "answer": "Pan pipes",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0130"
+    },
+    {
+      "id": "hub-collection-n4-n4-timbre-wordsearch-1-MC-0139",
+      "prompt": "A brass instrument with a slide that moves to change the notes.",
+      "answer": "Trombone",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0139"
+    },
+    {
+      "id": "hub-collection-n4-n4-timbre-wordsearch-1-MC-0116",
+      "prompt": "A big drum that makes a deep boom.",
+      "answer": "Bass drum",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0116"
+    },
+    {
+      "id": "hub-collection-n4-n4-timbre-wordsearch-1-MC-0135",
+      "prompt": "A small handheld drum with metal jingles, played by shaking or hitting.",
+      "answer": "Tambourine",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0135"
+    },
+    {
+      "id": "hub-collection-n4-n4-timbre-wordsearch-1-MC-0125",
+      "prompt": "An instrument with metal bars that make bright, bell-like notes when hit.",
+      "answer": "Glockenspiel",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0125"
+    },
+    {
+      "id": "hub-collection-n4-n4-timbre-wordsearch-1-MC-0122",
+      "prompt": "Changing a sound to make it rough, fuzzy or crunchy.",
+      "answer": "Distortion",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0122"
+    },
+    {
+      "id": "hub-collection-n4-n4-timbre-wordsearch-1-MC-0113",
+      "prompt": "A low female voice, or the low part in a group of higher voices.",
+      "answer": "Alto",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0113"
+    },
+    {
+      "id": "hub-collection-n4-n4-timbre-wordsearch-1-MC-0114",
+      "prompt": "Singers who support the main singer.",
+      "answer": "Backing vocals",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0114"
+    }
+  ],
+  "diagram": null,
+  "options": {
+    "shuffle": true,
+    "timer": 0,
+    "difficulty": "normal",
+    "theme": "blue",
+    "sound": true
+  },
+  "revision": 1,
+  "updatedAt": "2026-11-14T00:00:00.000Z",
+  "collectionId": "n4-timbre",
+  "sourceConceptIds": [
+    "MC-0118",
+    "MC-0119",
+    "MC-0124",
+    "MC-0130",
+    "MC-0139",
+    "MC-0116",
+    "MC-0135",
+    "MC-0125",
+    "MC-0122",
+    "MC-0113",
+    "MC-0114"
+  ],
+  "editorMode": "with-clues"
+}

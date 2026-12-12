@@ -62,3 +62,68 @@ test("floating menus follow the fullscreen host and return to the page body", ()
   document.fullscreenElement=null;listeners.fullscreenchange();assert.equal(render().host,body);
   cleanup();assert.equal(listeners.fullscreenchange,undefined);
 });
+
+test("floating menu Tab order stays beside the toolbar, even when the last control is a select", () => {
+  const effects = [], listeners = {}, attributes = {}, frames = [];
+  let modalOpen = false, clicks = 0;
+  const document = {
+    body: {}, activeElement: null,
+    addEventListener(type, fn) { listeners[type] = fn; },
+    removeEventListener(type, fn) { if (listeners[type] === fn) delete listeners[type]; },
+    querySelectorAll: () => modalOpen ? [{ getClientRects: () => [{}] }] : [],
+  };
+  const context = {
+    document, window: { MLH: {} }, getComputedStyle: () => ({visibility:"visible"}),
+    requestAnimationFrame: fn => frames.push(fn),
+    ReactDOM: { createPortal: panel => panel },
+    React: {
+      Fragment: "fragment", createElement: (type, props, ...children) => ({ type, props, children }),
+      useState: value => [typeof value === "function" ? value() : value, () => {}],
+      useRef: current => ({ current }), useLayoutEffect: fn => effects.push(fn), useEffect() {},
+    },
+  };
+  require("node:vm").runInNewContext(menuSource, context);
+  const [anchor, region] = context.window.MLH.MenuPanel({title:"Customise",variant:"customise"}).children;
+  const trigger = {
+    matches: () => true, click: () => clicks++, focus: () => { document.activeElement = trigger; },
+    setAttribute: (key, value) => { attributes[key] = value; }, getAttribute: key => attributes[key],
+  };
+  const control = disabled => ({
+    tabIndex: 0, matches: () => disabled, closest: () => null, getClientRects: () => [{}],
+    focus() { document.activeElement = this; },
+  });
+  const first = control(false), select = control(false), items = [control(true), first, select, control(true)];
+  anchor.props.ref.current = { previousElementSibling: trigger };
+  region.props.ref.current = { isConnected: true, contains: el => items.includes(el), querySelectorAll: () => items };
+  const cleanup = effects.at(-1)();
+  const key = (target, code, shiftKey = false) => {
+    document.activeElement = target;
+    const event = { target, key: code, shiftKey, preventDefault() { this.defaultPrevented = true; } };
+    listeners.keydown(event);
+    return !!event.defaultPrevented;
+  };
+  assert.equal(key(trigger, "Tab"), true);
+  assert.equal(document.activeElement, first);
+  assert.equal(key(first, "Tab"), false);
+  assert.equal(document.activeElement, first);
+  assert.equal(key(select, "Tab"), false);
+  assert.equal(document.activeElement, trigger);
+  assert.equal(clicks, 0);
+  frames.shift()();
+  assert.equal(clicks, 1);
+  assert.equal(key(first, "Tab", true), true);
+  assert.equal(document.activeElement, trigger);
+  assert.equal(clicks, 2);
+  modalOpen = true;
+  assert.equal(key(first, "Escape"), false);
+  assert.equal(clicks, 2);
+  modalOpen = false;
+  assert.equal(key(select, "Escape"), true);
+  assert.equal(clicks, 3);
+  assert.equal(document.activeElement, trigger);
+  first.focus();
+  cleanup();
+  assert.equal(document.activeElement, trigger);
+  assert.equal(attributes["aria-expanded"], "false");
+  assert.equal(listeners.keydown, undefined);
+});

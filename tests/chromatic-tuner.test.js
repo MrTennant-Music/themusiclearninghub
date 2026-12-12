@@ -33,13 +33,34 @@ test('calibration, enharmonic names and octave boundaries are correct',()=>{
 });
 function harness(getUserMedia,sampleInput=()=>signal(440),instrument=null){
  const states=[],refs=[],cleanups=[],contexts=[],frames=[];let component;
- const React={useState(value){if(states.length===3&&instrument)value=instrument;const slot={value};states.push(slot);return[value,next=>slot.value=typeof next==='function'?next(slot.value):next];},useRef(value){if(instrument&&refs.length===0)value=instrument;if(instrument&&refs.length===3)value=core.createGuidedTuning(core.INSTRUMENTS[instrument].strings);const ref={current:value};refs.push(ref);return ref;},useEffect(fn){cleanups.push(fn());},createElement(type,props,...children){return {type,props:props||{},children};}};
+ let stateIndex=0,refIndex=0,rerender=false;
+ const React={
+  useState(value){
+   const i=stateIndex++;
+   const slot=states[i]??={value:i===3&&instrument?instrument:value};
+   return[slot.value,next=>slot.value=typeof next==='function'?next(slot.value):next];
+  },
+  useRef(value){
+   const i=refIndex++;
+   if(instrument&&i===0)value=instrument;
+   if(instrument&&i===3)value=core.createGuidedTuning(core.INSTRUMENTS[instrument].strings);
+   return refs[i]??={current:value};
+  },
+  useEffect(fn){if(!rerender)cleanups.push(fn());},
+  createElement(type,props,...children){return {type,props:props||{},children};}
+ };
  class AudioContext{constructor(){this.state='running';this.sampleRate=48000;this.currentTime=0;this.destination={};this.voices=[];contexts.push(this);}createOscillator(){const voice={type:'sine',frequency:{setValueAtTime(value){voice.hz=value;}},connect(){},disconnect(){},start(at){voice.startAt=at;},stop(at){voice.endAt=at;}};this.voices.push(voice);return voice;}createGain(){return {gain:{setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){}},connect(){},disconnect(){}};}async resume(){}async close(){this.state='closed';}createAnalyser(){return {fftSize:8192,getFloatTimeDomainData(buffer){buffer.set(sampleInput());}};}createMediaStreamSource(){return {connect(){},disconnect(){}};}}
  const context={React,ReactDOM:{createRoot:()=>({render:element=>component=element.type})},navigator:{mediaDevices:{getUserMedia}},document:{hidden:false,getElementById(){},addEventListener(){},removeEventListener(){}},requestAnimationFrame:fn=>{frames.push(fn);return frames.length;},cancelAnimationFrame(){},setTimeout,clearTimeout,performance,Float32Array,window:{ChromaticTuner:core,isSecureContext:true,AudioContext,MLH:{shell:{},useClickOutside(){},useProfileState:(key,initial)=>React.useState(initial)},addEventListener(){},removeEventListener(){}}};
  const babel=require('@babel/standalone');vm.runInNewContext(babel.transform(fs.readFileSync('chromatic-tuner.js','utf8'),{presets:['react']}).code,context);
  const tree=component();let start,selectString;
  function find(node){if(!node||typeof node!=='object')return;if(node.props?.className==='tuner-start')start=node.props.onClick;if(node.type?.name==='InstrumentHead')selectString=node.props.onSelect;node.children?.flat(Infinity).forEach(find);}
- find(tree);return {start,selectString,states,contexts,refs,cleanups,frames};
+ function currentMicButton(){
+  let button;
+  stateIndex=refIndex=0;rerender=true;
+  function visit(node){if(!node||typeof node!=='object')return;if(node.props?.className==='tuner-start')button=node;node.children?.flat(Infinity).forEach(visit);}
+  visit(component());return button;
+ }
+ find(tree);return {start,selectString,states,contexts,refs,cleanups,frames,currentMicButton};
 }
 test('microphone rejection shows clear feedback and releases its audio context',async()=>{
  const h=harness(async()=>{throw Object.assign(Error('denied'),{name:'NotAllowedError'});});await h.start();
@@ -49,6 +70,19 @@ test('leaving while microphone permission is pending stops the late stream',asyn
  let resolve,stopped=0;const track={stop(){stopped++;}},h=harness(()=>new Promise(r=>resolve=r));
  const pending=h.start();for(let i=0;i<5&&!resolve;i++)await Promise.resolve();h.cleanups[0]();resolve({getTracks:()=>[track]});await pending;
  assert.equal(stopped,1);assert.equal(h.contexts[0].state,'closed');
+});
+test('the chromatic button cancels an unanswered microphone request and ignores a late grant',async()=>{
+ let resolve,stopped=0;const track={stop(){stopped++;}},h=harness(()=>new Promise(r=>resolve=r));
+ const pending=h.start();
+ for(let i=0;i<5&&!resolve;i++)await Promise.resolve();
+ const cancel=h.currentMicButton();
+ assert.equal(cancel.children[0].children[0],'Cancel');
+ assert.ok(!cancel.props.disabled);
+ cancel.props.onClick();
+ assert.equal(h.currentMicButton().children[0].children[0],'Start');
+ assert.equal(h.contexts[0].state,'closed');
+ resolve({getTracks:()=>[track]});await pending;
+ assert.equal(stopped,1);assert.equal(h.frames.length,0);assert.equal(h.states[0].value,'ready');
 });
 test('page and homepage share identity and the tuner is directly available under Tools',()=>{
  const page=fs.readFileSync('chromatictuner.html','utf8'),app=fs.readFileSync('chromatic-tuner.js','utf8'),index=fs.readFileSync('index.html','utf8');

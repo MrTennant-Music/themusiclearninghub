@@ -39,9 +39,9 @@ if(escapeEmbed){
 const sharedQuiz=window.MusicDictionaryQuizzes?.readShared(params);if(sharedQuiz)params.set('quiz',JSON.stringify(sharedQuiz));
 const revisionLevel=revisionGroups.supportedLevels.includes(params.get('revision'))?params.get('revision'):params.get('level');
 // Carry the collection preview through concept links and refreshes.
-const initialQuizCollection=(()=>{try{const x=JSON.parse(params.get('collection')||new URL(JSON.parse(params.get('quiz')||'null')?.returnTo||location.href,document.baseURI).searchParams.get('collection'));if(!x||typeof x.label!=='string'||!Array.isArray(x.conceptIds)||![...keys,'ALL'].includes(x.level))return null;if(['world-music','texture-structure'].includes(x.id)&&x.level==='N3')return null;if(x.id==='renaissance-music'&&['N3','N4','N5','H'].includes(x.level))return null;if(x.id==='playing-techniques-ornaments'){x.id='playing-techniques';x.label='Playing Techniques';const ornamentIds=new Set(revisionGroups.groupsForLevel('AH').find(g=>g.id==='ornaments')?.conceptIds||[]);x.conceptIds=x.conceptIds.filter(id=>!ornamentIds.has(id));}if(x.id==='playing-techniques')x.conceptIds=x.conceptIds.filter(id=>!['MC-0053','MC-0060','MC-0091'].includes(id));if(x.id==='instruments-ensembles'&&x.label==='Orchestra')x.id='orchestra';if(x.id==='orchestra'){x.label='Orchestra';x.conceptIds=(revisionGroups.groupsForLevel('AH').find(g=>g.id==='orchestra')?.conceptIds||[]).filter(id=>id!=='MC-0132');}else if(x.id==='instruments-ensembles'){const collection=window.MusicDictionaryQuizCollections?.groupsForLevel(x.level).find(g=>g.id===x.id);x.conceptIds=collection?.conceptIds||[...x.conceptIds,...(revisionGroups.groupsForLevel('AH').find(g=>g.id==='orchestra')?.conceptIds||[])];}if(x.id==='voices-vocal-music')x.conceptIds=[...x.conceptIds,'MC-0034','MC-0035','MC-0038','MC-0041'].filter(id=>!['MC-0072','MC-0078','MC-0145','MC-0149','MC-0153','MC-0155'].includes(id));if(x.id==='world-music')x.conceptIds=x.conceptIds.filter(id=>!['MC-0014','MC-0017','MC-0089'].includes(id));if(x.id==='romantic')x.conceptIds=x.conceptIds.filter(id=>id!=='MC-0261');if(x.id==='scottish-music')x.conceptIds=x.conceptIds.filter(id=>!['MC-0016','MC-0040'].includes(id));if(x.id==='pitch-melody-scales'){x.label='Pitch and Melody';const scaleIds=new Set(revisionGroups.groupsForLevel('AH').find(g=>g.id==='scales')?.conceptIds||[]);x.conceptIds=x.conceptIds.filter(id=>!['MC-0036','MC-0014','MC-0093'].includes(id)&&!scaleIds.has(id));}if(x.id==='rhythm-metre')x.conceptIds=x.conceptIds.filter(id=>!['MC-0017','MC-0025','MC-0027','MC-0031','MC-0033','MC-0100','MC-0104'].includes(id));if(x.id==='articulation')x.conceptIds=[...x.conceptIds,'MC-0021'];const stylesLevel=({'n3-styles':'N3','n4-styles':'N4','national-5-styles':'N5','higher-styles':'H','advanced-higher-styles':'AH'})[x.id];if(stylesLevel)x.conceptIds=D.concepts.filter(c=>D.levels.indexOf(c.level)===keys.indexOf(stylesLevel)&&c.categories.includes('Styles')).map(c=>c.id);if(x.id==='key-tonality')x.id='tonality';if(x.id==='tonality'){x.label='Tonality';x.conceptIds=revisionGroups.groupsForLevel('AH').find(g=>g.id==='tonalities')?.conceptIds||[];}if(x.id==='cadences'){x.label='Cadences';x.conceptIds=revisionGroups.groupsForLevel('AH').find(g=>g.id==='cadences')?.conceptIds||[];}if(x.id==='harmony'&&x.level==='N3')x.id='chords';if(x.id==='chords'){x.label='Chords';x.conceptIds=[...(revisionGroups.groupsForLevel('AH').find(g=>g.id==='chords')?.conceptIds||[]),'MC-0011','MC-0013','MC-0080','MC-0159'];}if(x.id==='harmony'){x.label='Harmony';const collection=window.MusicDictionaryQuizCollections?.groupsForLevel(x.level).find(g=>g.id==='harmony');x.conceptIds=(collection?.conceptIds||x.conceptIds).filter(id=>id!=='MC-0035');}if(x.id==='texture-structure'){x.label='Structure and Form';x.conceptIds=[...x.conceptIds,'MC-0181','MC-0191','MC-0186'];const textureIds=new Set([...(revisionGroups.groupsForLevel('AH').find(g=>g.id==='textures')?.conceptIds||[]),'MC-0035','MC-0041']);x.conceptIds=x.conceptIds.filter(id=>!textureIds.has(id)&&!['MC-0016','MC-0018','MC-0034','MC-0036','MC-0039','MC-0040','MC-0160','MC-0161','MC-0162','MC-0237'].includes(id));}if(x.id!=='scottish-music'&&!x.id?.startsWith('saved-'))x.conceptIds=x.conceptIds.filter(id=>id!=='MC-0083');if(!x.id?.startsWith('saved-')){const current=window.MusicDictionaryQuizCollections?.groupsForLevel(x.level).find(g=>g.id===x.id);if(current){x.label=current.label;x.conceptIds=current.conceptIds;}}const ids=[...new Set(x.conceptIds)].filter(id=>byId.has(id)&&(x.level==='ALL'||D.levels.indexOf(byId.get(id).level)<=keys.indexOf(x.level)));return ids.length?{id:typeof x.id==='string'?x.id:'collection',label:x.id==='voices-vocal-music'?'Vocal Texture':x.id==='instruments-ensembles'?'Instruments and Ensembles':x.label.slice(0,160),level:x.level,tableLevel:keys.includes(x.tableLevel)?x.tableLevel:params.get('level'),conceptIds:ids,savedName:typeof x.savedName==='string'?x.savedName:typeof x.name==='string'?x.name:undefined,savedLevel:typeof x.savedLevel==='string'?x.savedLevel:x.level}:null;}catch{return null;}})();
+const initialQuizCollection=(()=>{try{const x=JSON.parse(params.get('collection')||new URL(JSON.parse(params.get('quiz')||'null')?.returnTo||location.href,document.baseURI).searchParams.get('collection'));if(!x||typeof x.label!=='string'||!Array.isArray(x.conceptIds)||![...keys,'ALL'].includes(x.level))return null;if(['world-music','texture-structure'].includes(x.id)&&x.level==='N3')return null;if(x.id==='renaissance-music'&&['N3','N4','N5','H'].includes(x.level))return null;if(x.id==='playing-techniques-ornaments'){x.id='playing-techniques';x.label='Playing Techniques';const ornamentIds=new Set(revisionGroups.groupsForLevel('AH').find(g=>g.id==='ornaments')?.conceptIds||[]);x.conceptIds=x.conceptIds.filter(id=>!ornamentIds.has(id));}if(x.id==='playing-techniques')x.conceptIds=x.conceptIds.filter(id=>!['MC-0053','MC-0060','MC-0091'].includes(id));if(x.id==='instruments-ensembles'&&x.label==='Orchestra')x.id='orchestra';if(x.id==='orchestra'){x.label='Orchestra';x.conceptIds=(revisionGroups.groupsForLevel('AH').find(g=>g.id==='orchestra')?.conceptIds||[]).filter(id=>id!=='MC-0132');}else if(x.id==='instruments-ensembles'){const collection=window.MusicDictionaryQuizCollections?.groupsForLevel(x.level).find(g=>g.id===x.id);x.conceptIds=collection?.conceptIds||[...x.conceptIds,...(revisionGroups.groupsForLevel('AH').find(g=>g.id==='orchestra')?.conceptIds||[])];}if(x.id==='voices-vocal-music')x.conceptIds=[...x.conceptIds,'MC-0034','MC-0035','MC-0038','MC-0041'].filter(id=>!['MC-0072','MC-0078','MC-0145','MC-0149','MC-0153','MC-0155'].includes(id));if(x.id==='world-music')x.conceptIds=x.conceptIds.filter(id=>!['MC-0014','MC-0017','MC-0089'].includes(id));if(x.id==='romantic')x.conceptIds=x.conceptIds.filter(id=>id!=='MC-0261');if(x.id==='scottish-music')x.conceptIds=x.conceptIds.filter(id=>!['MC-0016','MC-0040'].includes(id));if(x.id==='pitch-melody-scales'){x.label='Pitch and Melody';const scaleIds=new Set(revisionGroups.groupsForLevel('AH').find(g=>g.id==='scales')?.conceptIds||[]);x.conceptIds=x.conceptIds.filter(id=>!['MC-0036','MC-0014','MC-0093'].includes(id)&&!scaleIds.has(id));}if(x.id==='rhythm-metre')x.conceptIds=x.conceptIds.filter(id=>!['MC-0017','MC-0025','MC-0027','MC-0031','MC-0033','MC-0100','MC-0104'].includes(id));if(x.id==='articulation')x.conceptIds=[...x.conceptIds,'MC-0021'];const stylesLevel=({'n3-styles':'N3','n4-styles':'N4','national-5-styles':'N5','higher-styles':'H','advanced-higher-styles':'AH'})[x.id];if(stylesLevel)x.conceptIds=D.concepts.filter(c=>D.levels.indexOf(c.level)===keys.indexOf(stylesLevel)&&c.categories.includes('Styles')).map(c=>c.id);if(x.id==='key-tonality')x.id='tonality';if(x.id==='tonality'){x.label='Tonality';x.conceptIds=revisionGroups.groupsForLevel('AH').find(g=>g.id==='tonalities')?.conceptIds||[];}if(x.id==='cadences'){x.label='Cadences';x.conceptIds=revisionGroups.groupsForLevel('AH').find(g=>g.id==='cadences')?.conceptIds||[];}if(x.id==='harmony'&&x.level==='N3')x.id='chords';if(x.id==='chords'){x.label='Chords';x.conceptIds=[...(revisionGroups.groupsForLevel('AH').find(g=>g.id==='chords')?.conceptIds||[]),'MC-0011','MC-0013','MC-0080','MC-0159'];}if(x.id==='harmony'){x.label='Harmony';const collection=window.MusicDictionaryQuizCollections?.groupsForLevel(x.level).find(g=>g.id==='harmony');x.conceptIds=(collection?.conceptIds||x.conceptIds).filter(id=>id!=='MC-0035');}if(x.id==='texture-structure'){x.label='Structure and Form';x.conceptIds=[...x.conceptIds,'MC-0181','MC-0191','MC-0186'];const textureIds=new Set([...(revisionGroups.groupsForLevel('AH').find(g=>g.id==='textures')?.conceptIds||[]),'MC-0035','MC-0041']);x.conceptIds=x.conceptIds.filter(id=>!textureIds.has(id)&&!['MC-0016','MC-0018','MC-0034','MC-0036','MC-0039','MC-0040','MC-0160','MC-0161','MC-0162','MC-0237'].includes(id));}if(x.id!=='scottish-music'&&!x.id?.startsWith('saved-'))x.conceptIds=x.conceptIds.filter(id=>id!=='MC-0083');if(!x.id?.startsWith('saved-')){const current=window.MusicDictionaryQuizCollections?.groupsForLevel(x.level).find(g=>g.id===x.id);if(current){x.label=current.label;x.conceptIds=current.conceptIds;}}const ids=[...new Set(x.conceptIds)].filter(id=>byId.has(id)&&(x.level==='ALL'||D.levels.indexOf(byId.get(id).level)<=keys.indexOf(x.level)));return ids.length?{id:typeof x.id==='string'?x.id:'collection',label:x.label.slice(0,160),level:x.level,tableLevel:keys.includes(x.tableLevel)?x.tableLevel:params.get('level'),conceptIds:ids,savedName:typeof x.savedName==='string'?x.savedName:typeof x.name==='string'?x.name:undefined,savedLevel:typeof x.savedLevel==='string'?x.savedLevel:x.level}:null;}catch{return null;}})();
 const initialRevisionGroup=revisionGroups.groupsForLevel(revisionLevel).find(group=>group.id===params.get('group'));
-const validLevel=initialRevisionGroup?D.levels[keys.indexOf(revisionLevel)]:D.levels[keys.indexOf(initialQuizCollection?.tableLevel||params.get('level'))]||D.levels.find(l=>l===params.get('level'))||'National 5';
+const validLevel=initialRevisionGroup?D.levels[keys.indexOf(revisionLevel)]:D.levels[keys.indexOf(initialQuizCollection?.tableLevel||params.get('level')||initialQuizCollection?.level)]||D.levels.find(l=>l===params.get('level'))||'National 5';
 function tableUrl(level,search='',showAll=false,frequency=false,exam='N5',bands=[],groupId='',collection=null,builder=null){const p=new URLSearchParams({level:keys[D.levels.indexOf(level)]});if(escapeEmbed)p.set('embed','escape');if(search)p.set('q',search);if(showAll)p.set('all','1');if(groupId)p.set('group',groupId);if(frequency){p.set('frequency','1');p.set('exam',exam);if(bands.length)p.set('bands',bands.join(','));}if(collection){p.set('collection',JSON.stringify(collection));if(keys.includes(collection.tableLevel))p.set('level',collection.tableLevel);}if(builder){p.set('create','1');p.set('selection',JSON.stringify(builder.ids));if(builder.name)p.set('name',builder.name);}return (quizApp||params.get('quizApp')==='1'||collection?quizPage:'./music-dictionary/musicdictionary.html')+'?'+p;}
 function detailUrl(c,search='',showAll=false,frequency=false,exam='N5',bands=[],column=null,groupId='',groupLevel='',collection=null,quizReturn=null){const p=new URLSearchParams({concept:c.id,level:keys[D.levels.indexOf(c.level)]});if(escapeEmbed)p.set('embed','escape');if(search)p.set('q',search);if(showAll)p.set('all','1');if(groupId)p.set('group',groupId);if(frequency){p.set('frequency','1');p.set('exam',exam);if(bands.length)p.set('bands',bands.join(','));}if(groupId)p.set('revision',groupLevel);if(Number.isInteger(column)&&column>=0&&column<D.categories.length)p.set('column',column);if(collection)p.set('collection',JSON.stringify(collection));if(quizApp||params.get('quizApp')==='1')p.set('quizApp','1');if(quizReturn||params.get('quizReturn'))p.set('quizReturn',quizReturn||params.get('quizReturn'));if(collectionsReturn)p.set('collectionsReturn',collectionsReturn);return './music-dictionary/musicdictionaryconcept.html?'+p;}
 function normal(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
@@ -150,6 +150,14 @@ function ConceptPhoto({photo}){
   },caption):caption));
 }
 const backGlyph=h('img',{src:'./ui-icons/next.svg',alt:'','aria-hidden':true,className:'h-[27.8px] w-[27.8px] rotate-180'});
+// A pupil can switch between video and audio examples in the same article.
+function playArticleExample(event){
+ const current=event.target;
+ if(current.paused)return;
+ for(const other of event.currentTarget.querySelectorAll('audio,video')){
+  if(other!==current&&!other.paused)void window.MLH.fadeOutAudio(other);
+ }
+}
 function ConceptVideo({concept,lesson}){
  const entry=lesson||window.MUSIC_CONCEPT_VIDEOS?.concepts[concept.id];
  const videos=entry?(Array.isArray(entry)?entry:[entry]):[];
@@ -157,7 +165,7 @@ function ConceptVideo({concept,lesson}){
  return h('section',{className:'mc-video-example','aria-labelledby':'mc-video-title'},
   h('h2',{id:'mc-video-title',className:'mc-section-heading'},viewGlyph('video'),lesson?'Video Explanation':videos.length>1?'Video Examples':'Video Example'),
   videos.map(video=>h(React.Fragment,{key:video.videoId||video.src},video.src?h('div',{className:'mc-video-player'},h('video',{src:video.src,poster:video.poster,controls:true,preload:'metadata',playsInline:true,'aria-label':concept.name+' example: '+video.title})):video.externalOnly?h('a',{className:'mc-video-player mc-video-external',href:video.sourceUrl,target:'_blank',rel:'noopener noreferrer','aria-label':'Watch '+video.title+' on YouTube (opens in a new tab)'},
-   h('img',{className:'mc-video-thumbnail',src:'https://i.ytimg.com/vi/'+video.videoId+'/hqdefault.jpg',alt:'',loading:'lazy'}),
+   h('img',{className:'mc-video-thumbnail',src:'https://i.ytimg.com/vi/'+video.videoId+'/hqdefault.jpg',alt:'',loading:'lazy',onError:event=>{event.currentTarget.style.display='none';}}),
    h('span',{className:'mc-video-external-title'},video.title),
    h('span',{className:'mc-video-play','aria-hidden':true},h('svg',{viewBox:'0 0 68 48'},h('rect',{width:68,height:48,rx:12,fill:'#f03'}),h('path',{d:'M27 14 45 24 27 34Z',fill:'#fff'}))),
    h('span',{className:'mc-video-external-label'},'Watch on YouTube ↗')):h('div',{className:'mc-video-player'},h('iframe',{
@@ -313,7 +321,7 @@ function LiteracyDetail({entry,level,showAll,query,views,setViews,progressContro
      title:literacyTitle(item),'aria-label':(index?'Next: ':'Previous: ')+literacyTitle(item)},
     !index&&h('span',{'aria-hidden':true},'←'),h('span',{className:'mc-concept-nav-label'},literacyTitle(item)),index===1&&h('span',{'aria-hidden':true},'→'))))),
   progressError&&h('p',{className:'mc-progress-error',role:'alert'},progressError),
-  h('article',{className:'mc-article'},
+  h('article',{className:'mc-article',onPlayCapture:playArticleExample},
    h('div',{className:'mc-title-row'},h('h1',{dangerouslySetInnerHTML:{__html:entry.markup}}),h('p',{className:'mc-meta'},bank.levelName(entry.level)+' · '+heading)),
    views.definition&&h('div',{className:'mc-definition-heading'},h('h2',{className:'mc-section-heading'},viewGlyph('definition'),'Definition')),
    (views.definition||showPicture)&&h('div',{className:'mc-definition-layout'+(showPicture?'':' mc-definition-without-photo')+(!views.definition?' mc-definition-image-only':'')},
@@ -340,6 +348,38 @@ function RevisionGroupsMenu({levels,groupId,selectedLevel,onSelect}){
    revisionGroups.groupsForLevel(level).map(group=>h('button',{key:group.id,type:'button',className:'mc-revision-option','aria-pressed':selectedLevel===level&&groupId===group.id,onClick:()=>onSelect(group)},
     h('span',null,group.label),h('span',{className:'mc-revision-count'},group.conceptIds.length)))))));
 }
+// Dictionary browsing needs the collection controls, but only inline play needs the bank.
+// The standalone quiz page loads its own player and prepares saved edits before mounting.
+let inlineQuizLoad;
+function loadInlineQuiz(){
+ if(!inlineQuizLoad)inlineQuizLoad=(async()=>{
+  const template=document.getElementById('inline-quiz-scripts');
+  for(const source of template.content.querySelectorAll('script')){
+   if(window[source.dataset.provides])continue;
+   await new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src=source.getAttribute('src');
+    script.onload=()=>window[source.dataset.provides]?resolve():reject(new Error('Quiz script failed to initialise'));
+    script.onerror=()=>reject(new Error('Quiz script failed to load'));
+    document.head.appendChild(script);
+   });
+  }
+  await window.MusicDictionaryQuizReady;
+ })().catch(error=>{inlineQuizLoad=null;throw error;});
+ return inlineQuizLoad;
+}
+function useQuizPlayer(active){
+ const [state,setState]=React.useState(()=>window.MusicDictionaryQuizPlayer?'ready':'idle');
+ React.useEffect(()=>{
+  if(!active||state!=='idle')return;
+  let cancelled=false;
+  loadInlineQuiz().then(()=>{if(!cancelled)setState('ready');},()=>{if(!cancelled)setState('error');});
+  return ()=>{cancelled=true;};
+ },[active,state]);
+ return {ready:state==='ready',pending:state==='error'
+  ?h('p',{role:'alert'},'The quiz could not load. ',h('button',{type:'button',onClick:()=>setState('idle')},'Try again'))
+  :active&&state!=='ready'?h('p',{role:'status'},'Loading quiz…'):null};
+}
 function App({initialRun=null,initialNavigation=null}){
  React.useLayoutEffect(()=>{const root=document.getElementById('root');root.removeAttribute('data-cq-refresh-preview');root.removeAttribute('aria-busy');root.inert=false;},[]);
  let builderIds=[];try{const ids=JSON.parse(params.get('selection'));if(Array.isArray(ids))builderIds=ids.filter(id=>byId.has(id));}catch{}
@@ -353,9 +393,12 @@ function App({initialRun=null,initialNavigation=null}){
  const showListSwitch=!quizApp&&!isDetail&&Boolean(window.MLHMusicLiteracyCurriculum&&window.MLHMusicLiteracyDictionary);
  const [conceptList,setConceptList]=React.useState(initialNavigation?.conceptList??(params.get('list')==='literacy'?'literacy':'concepts'));
  const literacyList=showListSwitch&&conceptList==='literacy';
- const [showAll,setShowAll]=React.useState(initialNavigation?.showAll??(!initialRevisionGroup&&(params.get('all')==='1'||initialRun?.level==='ALL')));
+ // Direct collection and builder links can use level=ALL without the table's all=1 flag.
+ const requestedLevel=initialRun?.level||params.get('level')||startingCollection?.tableLevel||startingCollection?.level;
+ const [showAll,setShowAll]=React.useState(initialNavigation?.showAll??(!initialRevisionGroup&&(params.get('all')==='1'||requestedLevel==='ALL')));
  const [quizSummary,setQuizSummary]=React.useState(null);
  const [runningQuiz,setRunningQuiz]=React.useState(initialRun?MusicDictionaryQuizzes.normaliseSettings(initialRun):null),[quizLeaving,setQuizLeaving]=React.useState(false),[quizReturning,setQuizReturning]=React.useState(false),[quizEntering,setQuizEntering]=React.useState(false);
+ const quizPlayer=useQuizPlayer(!!runningQuiz);
  const quizTransition=React.useRef(null);
  React.useEffect(()=>()=>clearTimeout(quizTransition.current),[]);
  function animateQuizScreen(update){
@@ -390,7 +433,7 @@ function App({initialRun=null,initialNavigation=null}){
  const [exam,setExam]=React.useState(initialNavigation?.exam||(['N5','H','AH'].includes(params.get('exam'))?params.get('exam'):F.defaultExam(validLevel)));
  const [selectedBands,setSelectedBands]=React.useState(()=>initialNavigation?.selectedBands||readBands('bands'));
  const P=window.MusicConceptProgress;
- const [progress,setProgress]=React.useState(()=>P.read(window.localStorage));
+ const [progress,setProgress]=React.useState(()=>P.read(window.MLH.browserStorage()));
  const [progressError,setProgressError]=React.useState('');
  const [progressAnimating,setProgressAnimating]=React.useState(false);
  const statusFor=id=>P.statusFor(progress,id);
@@ -399,27 +442,27 @@ function App({initialRun=null,initialNavigation=null}){
  const toggleProgress=()=>{
   const wasConfident=detailProgressStatus==='known';
   setProgressAnimating(!wasConfident);
-  const result=P.update(window.localStorage,detailProgressKey,wasConfident?'learning':'known',progress);
+  const result=P.update(window.MLH.browserStorage(),detailProgressKey,wasConfident?'learning':'known',progress);
   setProgress(result.progress);
   setProgressError(result.saved?'':'Progress could not be saved in this browser.');
  };
- React.useEffect(()=>{const sync=event=>{if(event.key===P.key||event.key===null)setProgress(P.read(window.localStorage));};window.addEventListener('storage',sync);return()=>window.removeEventListener('storage',sync);},[]);
+ React.useEffect(()=>{const sync=event=>{if(event.key===P.key||event.key===null)setProgress(P.read(window.MLH.browserStorage()));};window.addEventListener('storage',sync);return()=>window.removeEventListener('storage',sync);},[]);
  const [customiseOpen,setCustomiseOpen]=React.useState(false);
  const [extendedMeaning,setExtendedMeaning]=React.useState(false);
  const viewOptions=[['progress','My Progress'],['definition','Definition'],['image','Image'],['listen','Listen For'],['video','Video Examples'],['audio','Audio Examples'],['trends','Exam Trends'],['related','Related Concepts'],['games','Practice']];
- const [savedViews,setViews]=window.MLH.useProfileState("dictionaryViews",()=>{const saved=P.readViews(window.localStorage);return Object.fromEntries(viewOptions.map(([key])=>[key,key==='progress'&&frequency?false:typeof saved[key]==='boolean'?saved[key]:key!=='progress']));});
+ const [savedViews,setViews]=window.MLH.useProfileState("dictionaryViews",()=>{const saved=P.readViews(window.MLH.browserStorage());return Object.fromEntries(viewOptions.map(([key])=>[key,key==='progress'&&frequency?false:typeof saved[key]==='boolean'?saved[key]:key!=='progress']));});
  const views=escapeEmbed?{definition:true,image:true,listen:true,video:true,audio:true}:savedViews;
  const progressControl=views.progress&&detailProgressKey&&h('button',{
   type:'button',className:window.MLH.ToolbarButtonClass+' mc-progress-button mc-progress-button-'+detailProgressStatus+(progressAnimating?' mc-progress-animating':''),
   'aria-pressed':detailProgressStatus==='known',onClick:toggleProgress,onAnimationEnd:event=>{if(event.animationName==='mc-progress-fill')setProgressAnimating(false);}
  },detailProgressStatus==='known'?h('svg',{viewBox:'0 0 25 25',fill:'none','aria-hidden':true,className:'mc-view-glyph mc-progress-tick'},h('path',{d:'M5.5 11.5L10.5 16.5L19.5 7.60001',stroke:'#121923',strokeWidth:1.2,pathLength:1})):viewGlyph('progress'),
  h('span',null,P.options.find(option=>option.key===detailProgressStatus).label));
- React.useEffect(()=>{if(!escapeEmbed)P.saveViews(window.localStorage,savedViews);},[savedViews]);
+ React.useEffect(()=>{if(!escapeEmbed)P.saveViews(window.MLH.browserStorage(),savedViews);},[savedViews]);
  React.useEffect(()=>{
   if(escapeEmbed)return;
   const sync=event=>{
    if(event.key!==P.viewsKey&&event.key!==null)return;
-   const showProgress=P.readViews(window.localStorage).progress===true;
+   const showProgress=P.readViews(window.MLH.browserStorage()).progress===true;
    if(showProgress)setFrequency(false);
    setViews(current=>current.progress===showProgress?current:{...current,progress:showProgress});
   };
@@ -427,15 +470,20 @@ function App({initialRun=null,initialNavigation=null}){
   return()=>window.removeEventListener('storage',sync);
  },[]);
  const menu=React.useRef(null),customiseMenu=React.useRef(null),groupsMenu=React.useRef(null);
- React.useEffect(()=>{
+ React.useLayoutEffect(()=>{
   if(quizApp)return;
   const key=()=> 'mlh:music-dictionary-scroll:v1:'+location.pathname+location.search;
   const save=()=>{try{sessionStorage.setItem(key(),String(window.scrollY));}catch(_){}};
   let saveFrame=0;
   const onScroll=()=>{if(saveFrame)return;saveFrame=requestAnimationFrame(()=>{saveFrame=0;save();});};
   let saved=null;
-  try{saved=Number(sessionStorage.getItem(key()));}catch(_){}
-  if(Number.isFinite(saved)&&saved>0)requestAnimationFrame(()=>requestAnimationFrame(()=>window.scrollTo(0,saved)));
+  try{
+   saved=Number(sessionStorage.getItem(key()));
+   // The literacy Back button uses history. Let this list restore its position once.
+   if(!params.has('concept')&&!params.has('literacy'))history.scrollRestoration='manual';
+  }catch(_){}
+  // Restore before the first paint so a late scroll cannot move the next link under the pointer.
+  if(Number.isFinite(saved)&&saved>0)window.scrollTo({top:saved,left:0,behavior:'instant'});
   window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('pagehide',save);
   return()=>{window.removeEventListener('scroll',onScroll);window.removeEventListener('pagehide',save);if(saveFrame)cancelAnimationFrame(saveFrame);};
@@ -593,7 +641,7 @@ function App({initialRun=null,initialNavigation=null}){
       customiseOpen&&h(window.MLH.MenuPanel,{title:'Customise',position:'left-0',variant:'customise',dataMenuPanel:true},h('div',{className:'mc-category-options'},h(window.MLH.MenuSubheading,null,'Views'),viewOptions.filter(([key])=>key!=='progress').map(([key,label])=>h(window.MLH.MenuToggleRow,{key,label,glyph:viewGlyph(key),profileKey:false,checked:views[key],onChange:()=>setViews(current=>({...current,[key]:!current[key]}))}))))),
      progressControl,conceptNavigation),
     views.progress&&progressError&&h('p',{className:'mc-progress-error',role:'alert'},progressError),
-    h('article',{className:'mc-article'},
+    h('article',{className:'mc-article',onPlayCapture:playArticleExample},
     h('div',{className:'mc-title-row'},h('h1',null,concept.name),h('p',{className:'mc-meta'},concept.level+' · '+concept.categories.join(' · '))),
     views.definition&&h('div',{className:'mc-definition-heading'},h('h2',{className:'mc-section-heading'},viewGlyph('definition'),'Definition',h('span',{className:'mc-definition-meaning-control'+(extendedMeaning?' is-extended':'')},h('button',{type:'button',className:'mc-definition-meaning-toggle','aria-label':extendedMeaning?'Show short definition':'Show extended meaning',title:extendedMeaning?'Show short definition':'Show extended meaning','aria-pressed':extendedMeaning,'aria-controls':'mc-definition-text',onClick:()=>setExtendedMeaning(value=>!value)},viewGlyph('simple'),h('span',{className:'mc-definition-extended-label','aria-hidden':true},'Extended'))))),
     (views.definition||showPhoto)&&h('div',{className:'mc-definition-layout'+(showPhoto?'':' mc-definition-without-photo')+(!views.definition?' mc-definition-image-only':'')},views.definition&&h('p',{id:'mc-definition-text',className:'mc-definition'},extendedMeaning?concept.definition:(window.MUSIC_CONCEPTS_SIMPLE[concept.id]||concept.definition)),showPhoto&&h(ConceptPhoto,{photo})),
@@ -629,7 +677,7 @@ function App({initialRun=null,initialNavigation=null}){
    quizApp&&quizSelecting&&!standardLevelQuiz&&!collectionLink&&h('h1',{className:'cq-toolbar-title'+(!collectionBuilder?' has-collection-glyph':'')},collectionGlyph,h('span',null,toolbarTitle)),
    runningQuiz?h('div',{id:'cq-question-navigation-host',className:'cq-question-navigation-host'}):quizApp&&quizSelecting&&!collectionBuilder?h('div',{className:'mc-quiz-selection-actions cq-toolbar-launch-actions'},h(React.Fragment,null,h('button',{type:'button',className:window.MLH.ToolbarButtonClass+' mc-quiz-start',disabled:!quizIds.some(id=>cols.flat().some(c=>c.id===id)),onClick:()=>startInlineQuiz({concepts:quizIds.filter(id=>cols.flat().some(c=>c.id===id)),level:showAll?'ALL':groupLevel,name:quizName.trim()||'Quiz',settings:quizSettings,returnTo:tableUrl(level,query,showAll,frequency,exam,selectedBands,groupId,quizSelecting?quizCollection:null)})},'Start'))):quizApp&&collectionBuilder?h('div',{className:'cq-toolbar-launch-actions'},h('button',{type:'button',className:MLH.ToolbarButtonClass+' mc-quiz-save',disabled:!quizName.trim()||!selectedQuizIds.length,onClick:saveCollection},'Save')):h('label',{className:'mc-search'},h('img',{src:'./ui-icons/search.svg',alt:''}),h('input',{type:'search',autoFocus:escapeEmbed,'aria-label':showAll?'Search concepts across all levels':'Search concepts at this level',placeholder:'Search',value:query,onChange:e=>setQuery(e.target.value)}))),
   activeGroup&&!literacyList&&!runningQuiz&&h('div',{className:'mc-revision-selection'},h('h1',null,activeGroup.label)),
-  runningQuiz?h(MusicDictionaryQuizPlayer,{key:JSON.stringify(runningQuiz),config:runningQuiz,embedded:true,exiting:quizLeaving,onSummary:setQuizSummary,onExit:backFromInlineQuiz}):quizApp&&!quizSelecting?h(MusicDictionaryQuizzes.Home,{level:showAll?'ALL':groupLevel,query,groups:quizGroups,onCreate:createQuiz,onLaunch:previewCollection}):literacyList?h(LiteracyConceptList,{level,showAll,query,progressStatus:views.progress&&statusFor,exam:literacyTrends&&!escapeEmbed&&literacyExam,setExam:setLiteracyExam,selectedBands:literacyBands,setSelectedBands:setLiteracyBands}):h('div',{className:'mc-quiz-preview-body'+(quizLeaving?' is-leaving':'')+(quizReturning?' is-returning':''),'aria-busy':quizLeaving},
+  runningQuiz?quizPlayer.pending||h(MusicDictionaryQuizPlayer,{key:JSON.stringify(runningQuiz),config:runningQuiz,embedded:true,exiting:quizLeaving,onSummary:setQuizSummary,onExit:backFromInlineQuiz}):quizApp&&!quizSelecting?h(MusicDictionaryQuizzes.Home,{level:showAll?'ALL':groupLevel,query,groups:quizGroups,onCreate:createQuiz,onLaunch:previewCollection}):literacyList?h(LiteracyConceptList,{level,showAll,query,progressStatus:views.progress&&statusFor,exam:literacyTrends&&!escapeEmbed&&literacyExam,setExam:setLiteracyExam,selectedBands:literacyBands,setSelectedBands:setLiteracyBands}):h('div',{className:'mc-quiz-preview-body'+(quizLeaving?' is-leaving':'')+(quizReturning?' is-returning':''),'aria-busy':quizLeaving},
   frequency&&trendsAvailable&&h(ExamFrequencyControls,{exam,setExam,showAll,reports:frequencyData.reports,selectedBands,setSelectedBands,
    description:'Each percentage shows how often a concept was an accepted answer in '+frequencyData.reports[exam].years.length+' '+D.levels[keys.indexOf(exam)]+' Music papers between '+frequencyData.reports[exam].years[0]+'-'+frequencyData.reports[exam].years.at(-1)+':'}),
   quizSelecting&&collectionBuilder&&h('div',{className:'mc-quiz-selection-footer is-above-grid'+(collectionBuilder?' is-collection-builder':' is-collection-preview')},
@@ -646,13 +694,20 @@ function App({initialRun=null,initialNavigation=null}){
 
   count===0&&h('p',{className:'mc-empty',role:'status'},frequency&&selectedBands.length?'No concepts found. Try another percentage range or search.':'No concepts found. Try another search or choose a different level.')));
  if(escapeEmbed)return h('main',{className:'mc-main mc-escape-embed'},content);
- return h('div',{className:window.MLH.shell.pageShellClass},h(window.MLH.AppHeader,{icon:quizApp?'./app-icons/concept-quiz-icon.svg':'./app-icons/music-concepts-icon.svg?v=20261105-dictionary-icon',title:quizApp?'Quizzes':'Concept Dictionary',classroomActivityUrl:classroomQuizUrl?.href,subtitle:quizApp?'Quick questions to strengthen your musical knowledge.':'Explore musical concepts, definitions and examples.',profileUsesSharedSettings:false,profileShowLabel:false,profileState:{dictionaryViews:views,dictionaryQuizSettings:quizSettings},profileShareUrl:runningQuiz?.literacyQuiz?new URL(literacyQuizUrl(runningQuiz.level),document.baseURI).toString():runningQuiz?new URL(MusicDictionaryQuizzes.shareUrl({concepts:runningQuiz.concepts,level:runningQuiz.level,name:runningQuiz.name,settings:runningQuiz,returnTo:runningQuiz.returnTo}),document.baseURI).toString():!isDetail&&quizSelecting&&quizIds.some(id=>cols.flat().some(c=>c.id===id))?new URL(MusicDictionaryQuizzes.shareUrl({concepts:quizIds.filter(id=>cols.flat().some(c=>c.id===id)),level:showAll?'ALL':groupLevel,name:quizName.trim()||'Quiz',settings:quizSettings,returnTo:tableUrl(level,query,showAll,frequency,exam,selectedBands,groupId,quizSelecting?quizCollection:null,quizSelecting&&!quizCollection?{ids:quizIds,name:quizName}:null)}),document.baseURI).toString():new URL(isDetail?(literacyEntry&&!escapeEmbed?literacyDetailUrl(literacyTrends&&literacyExam):location.href):tableUrl(level,query,showAll,frequency,exam,selectedBands,groupId,quizSelecting?quizCollection:null,quizSelecting&&!quizCollection?{ids:quizIds,name:quizName}:null)+(literacyList?'&list=literacy'+literacyTrendQuery(literacyTrends&&literacyExam,literacyBands):''),document.baseURI).toString(),worksheetConfig:literacyEntry||literacyList?undefined:runningQuiz?(runningQuiz.literacyQuiz?undefined:activeQuizSummary&&activeQuizSummary.questionCount>0&&!activeQuizSummary.hasAudio?()=>{activeQuizSummary.openWorksheet();return null;}:undefined):quizApp||showAll?undefined:()=>({version:1,activityId:'music-dictionary',settings:{level:keys[D.levels.indexOf(level)],views:{...views}}})},h(React.Fragment,null,runningQuiz&&h(window.MusicDictionaryQuizStats,{summary:activeQuizSummary}))),h('div',{className:window.MLH.shell.pageContentClass},h('main',{className:window.MLH.shell.mainShellClass+' mc-main'+(quizApp?' cq-screen-transition'+(quizLeaving?' is-quiz-leaving':'')+(quizEntering?' is-quiz-entering':''):'')},content,
+ return h('div',{className:window.MLH.shell.pageShellClass},h(window.MLH.AppHeader,{icon:quizApp?'./app-icons/concept-quiz-icon.svg':'./app-icons/music-concepts-icon.svg?v=20261105-dictionary-icon',title:quizApp?'Quizzes':'Concept Dictionary',classroomActivityUrl:classroomQuizUrl?.href,subtitle:quizApp?'Quick questions to strengthen your musical knowledge.':'Explore musical concepts, definitions and examples.',profileUsesSharedSettings:false,profileShowLabel:false,profileState:{dictionaryViews:views,dictionaryQuizSettings:quizSettings},profileShareUrl:runningQuiz?.literacyQuiz?new URL(literacyQuizUrl(runningQuiz.level),document.baseURI).toString():runningQuiz?new URL(MusicDictionaryQuizzes.shareUrl({concepts:runningQuiz.concepts,level:runningQuiz.level,name:runningQuiz.name,settings:runningQuiz,returnTo:runningQuiz.returnTo}),document.baseURI).toString():!isDetail&&quizSelecting&&quizIds.some(id=>cols.flat().some(c=>c.id===id))?new URL(MusicDictionaryQuizzes.shareUrl({concepts:quizIds.filter(id=>cols.flat().some(c=>c.id===id)),level:showAll?'ALL':groupLevel,name:quizName.trim()||'Quiz',settings:quizSettings,returnTo:tableUrl(level,query,showAll,frequency,exam,selectedBands,groupId,quizSelecting?quizCollection:null,quizSelecting&&!quizCollection?{ids:quizIds,name:quizName}:null)}),document.baseURI).toString():new URL(isDetail?(literacyEntry&&!escapeEmbed?literacyDetailUrl(literacyTrends&&literacyExam):location.href):tableUrl(level,query,showAll,frequency,exam,selectedBands,groupId,quizSelecting?quizCollection:null,quizSelecting&&!quizCollection?{ids:quizIds,name:quizName}:null)+(literacyList?'&list=literacy'+literacyTrendQuery(literacyTrends&&literacyExam,literacyBands):''),document.baseURI).toString(),worksheetConfig:literacyEntry||literacyList?undefined:runningQuiz?(runningQuiz.literacyQuiz?undefined:activeQuizSummary&&activeQuizSummary.questionCount>0&&!activeQuizSummary.hasAudio?()=>{activeQuizSummary.openWorksheet();return null;}:undefined):quizApp||showAll?undefined:()=>({version:1,activityId:'music-dictionary',settings:{level:keys[D.levels.indexOf(level)],views:{...views}}})},h(React.Fragment,null,runningQuiz&&quizPlayer.ready&&h(window.MusicDictionaryQuizStats,{summary:activeQuizSummary}))),h('div',{className:window.MLH.shell.pageContentClass},h('main',{className:window.MLH.shell.mainShellClass+' mc-main'+(quizApp?' cq-screen-transition'+(quizLeaving?' is-quiz-leaving':'')+(quizEntering?' is-quiz-entering':''):'')},content,
   )),
   isDetail&&h('aside',{className:'mc-legal-attribution','aria-label':'Educational use and copyright'},
    h('p',null,'Independent, non-commercial educational resource for music teaching and study. Third-party music, recordings and images remain the property of their respective rights holders. Examples illustrate musical concepts; no affiliation or endorsement is implied.')));
 }
 function Entry(){
- if(!quizApp&&!location.pathname.endsWith('/music-dictionary/musicdictionaryconcept.html')&&(params.has('quiz')||params.has('collection')||params.get('view')==='quiz-review')){location.replace(quizPage+location.search);return null;}
+ const detailPage=location.pathname.endsWith('/music-dictionary/musicdictionaryconcept.html');
+ // Concept pages can carry a collection for the Back button. Only Quizzes
+ // loads the player, literacy quiz bank and question review editor.
+ const quizLink=params.has('quiz')||params.get('view')==='quiz-review'||params.get('literacyQuiz')==='1';
+ if(!quizApp&&(quizLink||(!detailPage&&params.has('collection')))){
+  location.replace(quizPage+location.search);
+  return null;
+ }
  const sharedCollection=quizApp&&window.HubCollections?.selected();
  if(sharedCollection){
   const level=keys.includes(params.get('level'))?params.get('level'):'ALL';
@@ -671,7 +726,7 @@ function Entry(){
   return h(App,{initialRun:{v:1,start:true,literacyQuiz:true,level,name:'Music Literacy',
    concepts:window.MLHMusicLiteracyQuiz.bank.questions.filter(q=>level==='ALL'||q.levelCode===level).map(q=>q.conceptId)}});
  }
- const navigation=!location.pathname.endsWith('/music-dictionary/musicdictionaryconcept.html')&&history.state?.mlhDictionaryQuizNavigation;
+ const navigation=!detailPage&&history.state?.mlhDictionaryQuizNavigation;
  if(navigation?.version===1)return h(App,{initialRun:navigation.runningQuiz,initialNavigation:navigation});
  if(config)return h(App,{initialRun:config});
  if(quizApp&&!initialQuizCollection&&params.get('create')!=='1'){

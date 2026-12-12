@@ -5,19 +5,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1280" />
   <script src="./shared/hub-layout-viewport.js?v=4cfa2706b637"></script>
-  <link rel="stylesheet" href="./styles/desktop-layout.css?v=269437dbd21d" />
+  <link rel="stylesheet" href="./styles/desktop-layout.css?v=7a09370b38b6" />
   <title>Name Randomiser</title>
   <link rel="icon" type="image/svg+xml" href="./app-icons/names-icon.svg" />
   <link rel="apple-touch-icon" href="./app-icons/names-icon.svg" />
-  <link rel="stylesheet" href="./vendor/tailwind/site.css?v=ffa55bf40757" />
+  <link rel="stylesheet" href="./vendor/tailwind/site.css?v=23c777924c44" />
   <script src="./desktop-layout.js?v=0dc0d18c3cdb"></script>
-  <link rel="stylesheet" href="./styles/hub-ui.css?v=80984190b487" />
+  <link rel="stylesheet" href="./styles/hub-ui.css?v=e0874f805a44" />
   <script src="./vendor/react/react.production.min.js"></script>
   <script src="./vendor/react/react-dom.production.min.js"></script>
-  <script src="./shared/hub-input.js?v=beee9f4fa7f2"></script>
-  <script src="./shared/hub-audio.js?v=d40eb5d1fa2d"></script>
-  <script src="./shared/hub-shell.js?v=1521edc86b5d"></script>
-  <script src="./shared/hub-menu.js?v=a59a33bee51c"></script>
+  <script src="./shared/hub-input.js?v=298e38675ec9"></script>
+  <script src="./shared/hub-audio.js?v=322f97d6d9ba"></script>
+  <script src="./shared/hub-shell.js?v=f15e5f7349bd"></script>
+  <script src="./shared/hub-menu.js?v=5ac48f2890ec"></script>
   <script src="./name-randomiser-core.js?v=20261014-safe-class-storage"></script>
   <style>
     @font-face { font-family: "Bravura"; src: url("./fonts/Bravura.otf") format("opentype"); font-display: block; }
@@ -49,7 +49,8 @@
     .names-add-group { position: absolute; left: 50%; display: flex; align-items: flex-start; gap: 8px; transform: translateX(-130px); }
     .names-add-field-wrap { position: relative; width: 260px; }
     .names-duplicate-message { position: absolute; top: calc(100% + 7px); left: 0; width: 100%; margin: 0; color: #dc2626; font-size: 12px; font-weight: 800; line-height: 1.2; text-align: center; white-space: nowrap; animation: namesDuplicateShake .38s ease-in-out; }
-    .names-wheel-stage { position: relative; box-sizing: border-box; display: flex; min-width: 0; min-height: 610px; flex: 1; flex-direction: column; align-items: center; justify-content: center; padding: 14px; }
+    /* The frame already leaves 26px below it. Reserve the rest of the 44px action row and a 16px gap. */
+    .names-wheel-stage { --names-action-space: 34px; position: relative; box-sizing: border-box; display: flex; min-width: 0; min-height: 610px; flex: 1; flex-direction: column; align-items: center; justify-content: center; padding: 14px 14px calc(14px + var(--names-action-space)); }
     .names-wheel-wrap { position: relative; width: auto; height: min(calc(100% - 24px), 850px); max-width: 100%; aspect-ratio: 1; margin: 0 auto; }
     .names-wheel { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 18px 20px rgba(28,25,23,.24)); }
     .names-wheel-rotor { transform-origin: 300px 300px; will-change: transform; }
@@ -170,6 +171,10 @@
     .names-winner { margin: 18px 0 0; color: #111; font-size: 2.4rem; font-weight: 900; letter-spacing: -.035em; line-height: 1.08; }
     .names-winner span { display: block; transform-origin: center; animation: namesWinnerPulse .9s ease-in-out infinite; }
     .names-winner-panel { position: absolute; z-index: 6; top: 50%; left: 50%; box-sizing: border-box; width: 420px; max-width: calc(100% - 40px); transform: translate(-50%, -50%); border: 1px solid #e7e5e4; border-radius: 18px; background: white; padding: 18px; box-shadow: var(--names-shared-shadow); text-align: center; }
+    /* This dialog is inside the fitted wheel, not a page-wide backdrop. */
+    .names-wheel-stage > .names-winner-panel { min-width: 0; }
+    .names-wheel-stage > .names-winner-colour-card { top: calc((100% - var(--names-action-space)) / 2); }
+    .names-winner-panel, .names-wheel-popover-card { scroll-margin-block: 4px 16px; }
     .names-winner-panel .names-winner { margin-top: 0; }
     .names-winner-panel .names-dialog-actions { flex-direction: row; flex-wrap: nowrap; margin-top: 16px; }
     .names-winner-panel .names-dialog-actions button { width: auto; flex: 1; }
@@ -183,7 +188,7 @@
     .names-wheel-confirm-panel .names-dialog-actions { flex-direction: row; }
     .names-wheel-confirm-panel .names-dialog-actions button { width: auto; flex: 1; }
     .names-wheel-stage > .names-wheel-popover { inset: 0; display: flex; width: auto !important; max-width: none !important; align-items: center; justify-content: center; transform: none; border: 0; background: transparent; padding: 20px; box-shadow: none; }
-    .names-wheel-popover-card { box-sizing: border-box; width: 420px; max-width: 100%; max-height: calc(100% - 40px); overflow-y: auto; border: 1px solid #e7e5e4; border-radius: 18px; background: #fff; padding: 18px; box-shadow: var(--names-shared-shadow); }
+    .names-wheel-popover-card { box-sizing: border-box; width: 420px; max-width: 100%; max-height: min(calc(100% - 40px), calc(100vh - 120px)); overflow-y: auto; border: 1px solid #e7e5e4; border-radius: 18px; background: #fff; padding: 18px; box-shadow: var(--names-shared-shadow); }
     .names-wheel-popover h2 { margin: 0; padding: 0 32px; color: #111; font-size: 1.2rem; font-weight: 900; line-height: 1.2; text-align: center; }
     .names-wheel-popover-body { margin-top: 12px; text-align: left; }
     .names-wheel-popover-body > p { margin: 0; color: #57534e; font-size: 14px; line-height: 1.45; text-align: center; }
@@ -207,7 +212,7 @@
     @keyframes namesConfettiFall { 0% { opacity: 1; transform: translate3d(0,-5vh,0) rotate(0); } 100% { opacity: 0; transform: translate3d(var(--drift),105vh,0) rotate(680deg); } }
     .names-main:fullscreen { width: 1280px; min-height: 100vh !important; border: 0; border-radius: 0; background: #fff; padding: 0; }
     .names-main:fullscreen .hub-toolbar, .names-main:fullscreen .names-saved-actions, .names-main:fullscreen .names-clear-actions { display: none !important; }
-    .names-main:fullscreen .names-wheel-stage { min-height: 100vh; padding: 24px; }
+    .names-main:fullscreen .names-wheel-stage { --names-action-space: 0px; min-height: 100vh; padding: 24px; }
     .names-main:fullscreen .names-wheel-stage.is-rows .names-slots-wrap { transform: translateX(60px); }
     .names-main:fullscreen .names-wheel-stage.is-rows .names-winner-panel { left: calc(50% + 60px); }
     .names-main:fullscreen .names-wheel-stage.is-wheel .names-wheel-wrap { transform: translateX(60px); }
@@ -215,7 +220,7 @@
   </style>
   <script defer src="./shared/hub-menu-fades.js?v=9f732bc82542"></script>
 <link rel="stylesheet" href="./styles/hub-touch.css?v=45815c4bffba" />
-<script src="./shared/hub-touch.js?v=43d579e0d082"></script>
+<script src="./shared/hub-touch.js?v=11d7dac21c9f"></script>
 </head>
 <body>
   <div id="root"></div>
@@ -251,15 +256,12 @@ function useModalFocus(active, panelRef, onClose) {
     const previous = document.activeElement;
     const panel = panelRef.current;
     const focusable = () => [...(panel?.querySelectorAll('button:not(:disabled),input:not(:disabled),textarea:not(:disabled),select:not(:disabled),[tabindex]:not([tabindex="-1"])') || [])];
-    focusable()[0]?.focus();
+    focusable()[0]?.focus({ preventScroll: true });
+    panel?.scrollIntoView({ block: "nearest", inline: "nearest" });
     const onKeyDown = (event) => {
       if (event.key === "Escape") { event.preventDefault(); closeRef.current?.(); return; }
       if (event.key !== "Tab") return;
-      const items = focusable();
-      if (!items.length) return;
-      const first = items[0], last = items.at(-1);
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      window.MLH.cycleDialogFocus(event, focusable());
     };
     document.addEventListener("keydown", onKeyDown);
     return () => { document.removeEventListener("keydown", onKeyDown); previous?.focus?.(); };
@@ -363,6 +365,7 @@ function randomiserMethodLabel(method) {
 function Wheel({ segments, rotation, spinning, needleEngaged, locked, selectedColour, onRemove, onSpin, spinDisabled, tonearmEditor, tonearmCalibration, tonearmPreview, onTonearmChange }) {
   const [armedRemoveId, setArmedRemoveId] = useState(null);
   const tonearmDragRef = useRef(null);
+  const segmentPointerType = useRef("");
   const count = segments.length;
   const slice = count ? 360 / count : 360;
   const sliceRadians = slice * Math.PI / 180;
@@ -380,7 +383,7 @@ function Wheel({ segments, rotation, spinning, needleEngaged, locked, selectedCo
     transform: `translate(${activeTonearm.x}px, ${activeTonearm.y}px) rotate(${activeTonearm.rotation}deg) scale(${activeTonearm.scale})`
   } : undefined;
   const beginTonearmDrag = (event) => {
-    if (!tonearmEditor) return;
+    if (!tonearmEditor || tonearmDragRef.current || event.button !== 0 || event.isPrimary === false) return;
     event.preventDefault();
     event.currentTarget.setPointerCapture?.(event.pointerId);
     tonearmDragRef.current = { pointerId: event.pointerId, clientX: event.clientX, clientY: event.clientY, x: activeTonearm.x, y: activeTonearm.y };
@@ -394,7 +397,7 @@ function Wheel({ segments, rotation, spinning, needleEngaged, locked, selectedCo
     if (tonearmDragRef.current?.pointerId === event.pointerId) tonearmDragRef.current = null;
   };
   return <div className="names-wheel-wrap">
-    <svg className="names-wheel" viewBox="0 0 600 600" role="img" aria-label={count ? `Vinyl containing ${count} ${count === 1 ? "name" : "names"}` : "Empty Vinyl"}>
+    <svg className="names-wheel" viewBox="0 0 600 600" role="group" aria-label={count ? `Vinyl containing ${count} ${count === 1 ? "name" : "names"}` : "Empty Vinyl"}>
       <defs>
         <mask id="names-vinyl-record-cutout" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="600">
           <rect width="600" height="600" fill="#fff" />
@@ -420,14 +423,18 @@ function Wheel({ segments, rotation, spinning, needleEngaged, locked, selectedCo
           const requestRemove = (event) => {
             if (!removable) return;
             event.stopPropagation();
-            if (event.pointerType === "touch") {
+            // A tap dispatches a click after pointerup. Wait for the click so it
+            // cannot land on the newly opened confirmation button underneath.
+            const pointerType = event.nativeEvent.pointerType || (event.detail ? segmentPointerType.current : "");
+            segmentPointerType.current = "";
+            if (pointerType === "touch") {
               if (armedRemoveId === segment.id) { setArmedRemoveId(null); onRemove(segment.id); }
               else setArmedRemoveId(segment.id);
               return;
             }
             onRemove(segment.id);
           };
-          return <g key={segment.id} className={`names-wheel-segment ${segment.preview ? "is-preview" : ""} ${removable ? "is-removable" : ""} ${armedRemoveId === segment.id ? "is-remove-armed" : ""}`} role={!segment.preview ? "button" : undefined} tabIndex={removable ? 0 : -1} aria-label={!segment.preview ? `Remove ${segment.names[0]}` : undefined} aria-disabled={!segment.preview && !removable ? "true" : undefined} onPointerUp={requestRemove} onClick={(event) => { if (event.detail === 0) requestRemove(event); }} onKeyDown={(event) => { if (removable && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); event.stopPropagation(); onRemove(segment.id); } }}>
+          return <g key={segment.id} className={`names-wheel-segment ${segment.preview ? "is-preview" : ""} ${removable ? "is-removable" : ""} ${armedRemoveId === segment.id ? "is-remove-armed" : ""}`} role={!segment.preview ? "button" : undefined} tabIndex={removable ? 0 : -1} aria-label={!segment.preview ? `Remove ${segment.names[0]}` : undefined} aria-disabled={!segment.preview && !removable ? "true" : undefined} onPointerDown={(event) => { segmentPointerType.current = event.pointerType; }} onClick={requestRemove} onKeyDown={(event) => { if (removable && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); event.stopPropagation(); onRemove(segment.id); } }}>
             {count === 1
               ? <circle cx="300" cy="300" r="259" fill={segmentFill} />
               : <path d={wedgePath(start, end)} fill={segmentFill} />}
@@ -489,7 +496,7 @@ function Wheel({ segments, rotation, spinning, needleEngaged, locked, selectedCo
     </div>}
     <div className="names-wheel-pointer-group">
       <button type="button" className="names-primary-button names-spin-button" style={{ backgroundColor: spinButtonColour, borderColor: "#111", color: segmentTextColour(spinButtonColour), fontSize: "28px", fontWeight: 800 }} disabled={spinDisabled} onClick={onSpin}>Spin</button>
-      <svg className={`names-vinyl-tonearm ${needleEngaged ? "is-playing" : ""} ${tonearmEditor ? "is-editing" : ""}`} style={tonearmStyle} viewBox="0 0 80 260" aria-hidden="true" onPointerDown={beginTonearmDrag} onPointerMove={moveTonearm} onPointerUp={endTonearmDrag} onPointerCancel={endTonearmDrag}>
+      <svg className={`names-vinyl-tonearm ${needleEngaged ? "is-playing" : ""} ${tonearmEditor ? "is-editing" : ""}`} style={tonearmStyle} viewBox="0 0 80 260" aria-hidden="true" onPointerDown={beginTonearmDrag} onPointerMove={moveTonearm} onPointerUp={endTonearmDrag} onPointerCancel={endTonearmDrag} onLostPointerCapture={endTonearmDrag}>
         <circle cx="12" cy="35" r="16" fill="#111" stroke="#57534e" strokeWidth="2" />
         <circle cx="12" cy="35" r="9.5" fill="#d6d3d1" stroke="#f5f5f4" strokeWidth="1.5" />
         <g transform="rotate(-14 12 35)">
@@ -601,27 +608,26 @@ function WheelPopover({ title, children, actions, onClose, labelledBy = "names-w
   const popoverRef = useRef(null);
   useEffect(() => {
     const previous = document.activeElement;
-    popoverRef.current?.querySelector("input, textarea, button")?.focus();
+    const popover = popoverRef.current;
+    const returnTo = previous?.isConnected && previous !== document.body && !popover.contains(previous)
+      ? previous : popover.closest(".names-wheel-stage")?.querySelector(".names-toolbar-saved");
+    popover.querySelector("input, textarea, button")?.focus({ preventScroll: true });
+    popover.querySelector(".names-wheel-popover-card")?.scrollIntoView({ block: "nearest", inline: "nearest" });
     const onKeyDown = (event) => {
       if (event.key === "Escape") { event.preventDefault(); onClose?.(); }
       if (event.key !== "Tab") return;
-      const controls = [...(popoverRef.current?.querySelectorAll('input:not(:disabled), textarea:not(:disabled), button:not(:disabled), [tabindex="0"]') || [])];
-      const first = controls[0], last = controls[controls.length - 1];
-      if (!first) { event.preventDefault(); return; }
-      if (!popoverRef.current.contains(document.activeElement) || (event.shiftKey ? document.activeElement === first : document.activeElement === last)) {
-        event.preventDefault(); (event.shiftKey ? last : first).focus();
-      }
+      window.MLH.cycleDialogFocus(event, popover);
     };
     document.addEventListener("keydown", onKeyDown);
-    return () => { document.removeEventListener("keydown", onKeyDown); previous?.focus?.(); };
+    return () => { document.removeEventListener("keydown", onKeyDown); returnTo?.focus(); };
   }, [title]);
-  return <aside ref={popoverRef} className="names-winner-panel names-wheel-confirm-panel names-wheel-popover" role="dialog" aria-modal="true" aria-labelledby={labelledBy}>
+  return <div ref={popoverRef} className="names-winner-panel names-wheel-confirm-panel names-wheel-popover" role="dialog" aria-modal="true" aria-labelledby={labelledBy}>
     <div className="names-wheel-popover-card">
       <h2 id={labelledBy}>{title}</h2>
       <div className="names-wheel-popover-body">{children}</div>
       {actions && <div className="names-dialog-actions">{actions}</div>}
     </div>
-  </aside>;
+  </div>;
 }
 
 function NumberedClassTextarea({ id, value, onChange, rows, autoFocus = false, placeholder, existingSegments = [] }) {
@@ -1152,20 +1158,20 @@ function App() {
             {dialog?.type === "load" && <WheelPopover title="Load List" onClose={() => setDialog(null)} actions={<><button type="button" className="names-secondary-button" onClick={() => setDialog(null)}>Cancel</button><button type="button" className="names-primary-button" onClick={dialog.confirm}>Load</button></>}><p>Loading <strong>{dialog.list.title}</strong> will replace the current wheel.</p></WheelPopover>}
             {dialog?.type === "clear" && <WheelPopover title="Are you sure?" onClose={() => setDialog(null)} actions={<><button type="button" className="names-secondary-button" onClick={() => setDialog(null)}>Cancel</button><button type="button" className="names-primary-button" onClick={() => { setSegments([]); setActiveSavedId(null); setDraftName(""); setDuplicateErrorKey(0); setDialog(null); setStatus("Wheel cleared."); }}>Clear</button></>}><p>This will remove every name currently added.</p></WheelPopover>}
             {dialog?.type === "delete" && <WheelPopover title="Are you sure?" onClose={() => setDialog(null)} actions={<><button type="button" className="names-secondary-button" onClick={() => setDialog(null)}>Cancel</button><button type="button" className="names-primary-button" onClick={() => deleteStoredClass(dialog.list)}>Delete</button></>}><p>Delete <strong>{dialog.list.title}</strong>? This cannot be undone.</p></WheelPopover>}
-            {winner && <aside ref={winnerPanelRef} className={`names-winner-panel names-winner-colour-card ${winner.colour === "#111111" ? "is-dark" : ""}`} style={{ "--winner-card-colour": winner.colour, "--winner-text-colour": segmentTextColour(winner.colour) }} role="dialog" aria-modal="true" aria-label="Selected name">
+            {winner && <div ref={winnerPanelRef} className={`names-winner-panel names-winner-colour-card ${winner.colour === "#111111" ? "is-dark" : ""}`} style={{ "--winner-card-colour": winner.colour, "--winner-text-colour": segmentTextColour(winner.colour) }} role="dialog" aria-modal="true" aria-label="Selected name">
               <div className="names-winner">{winner.names.map((name, index) => <span key={`${name}-${index}`}>{name}</span>)}</div>
               <div className="names-dialog-actions">
                 <button type="button" className="names-primary-button" onClick={removeSelectedName}>Remove Name</button>
                 <button type="button" className="names-secondary-button" style={{ backgroundColor: segmentColour === CORE.MULTI_SEGMENT_COLOUR ? "#ffffff" : winnerLightAccentColour(winner.colour), borderColor: segmentColour === CORE.MULTI_SEGMENT_COLOUR ? "#ffffff" : winnerLightAccentColour(winner.colour), color: "#111" }} onClick={() => setWinner(null)}>Continue</button>
               </div>
-            </aside>}
-            {pendingRemoval && <aside ref={removalPanelRef} className="names-winner-panel names-wheel-confirm-panel" role="dialog" aria-modal="true" aria-labelledby="names-remove-title">
+            </div>}
+            {pendingRemoval && <div ref={removalPanelRef} className="names-winner-panel names-wheel-confirm-panel" role="dialog" aria-modal="true" aria-labelledby="names-remove-title">
               <h2 id="names-remove-title">Remove {pendingRemoval.names.join(" and ")}?</h2>
               <div className="names-dialog-actions">
                 <button type="button" className="names-secondary-button" onClick={() => setPendingRemoval(null)}>Cancel</button>
                 <button type="button" className="names-primary-button" onClick={confirmRemoveSegment}>Confirm</button>
               </div>
-            </aside>}
+            </div>}
             <p className="sr-only" role="status" aria-live="polite">{status}</p>
           </section>
         </div>
@@ -1181,7 +1187,7 @@ function App() {
 
 ReactDOM.createRoot(document.getElementById("root")).render(<App />);
   </script>
-  <script src="./name-randomiser-runtime.js?v=20261127-control-layout"></script>
-  <script src="./footer.js?v=198354610b84"></script>
+  <script src="./name-randomiser-runtime.js?v=e03e9ba53384"></script>
+  <script src="./footer.js?v=13a03579d935"></script>
 </body>
 </html>

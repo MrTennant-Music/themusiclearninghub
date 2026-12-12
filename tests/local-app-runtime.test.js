@@ -112,3 +112,18 @@ test("worksheet generators do not render optional QR codes", () => {
     assert.doesNotMatch(source, /QR Code|WorksheetQr|includeQr|setQr|showQr|qrserver\.com/, file);
   }
 });
+
+test("dynamically loaded footer, quiz and worksheet assets match the current files", () => {
+  const version = file => require("node:crypto").createHash("sha256")
+    .update(fs.readFileSync(path.join(root, file))).digest("hex").slice(0, 12);
+  for (const [loader, ...assets] of [
+    ["footer.js", "styles/hub-ui.css", "shared/hub-close-controls.js"],
+    ["shared/hub-collections.js", "music-dictionary/music-concepts-quizzes.js"],
+    ["music-dictionary/music-concepts-booklet.js", "music-dictionary/music-concepts.css"],
+  ]) {
+    const script = fs.readFileSync(path.join(root, loader), "utf8");
+    for (const asset of assets) {
+      assert.ok(script.includes(asset + "?v=" + version(asset)), loader + " must load the current " + asset);
+    }
+  }
+});

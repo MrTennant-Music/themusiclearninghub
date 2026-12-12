@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const libraryPath = '/personal/gw19tennantrobert1_glow_sch_uk/Documents/Other/Audio Concept Library/';
+  const libraryPath = 'audio/concept-library/excerpts/';
   const $ = id => document.getElementById(id);
   const h = React.createElement;
   const levelKeys = {'National 3':'N3','National 4':'N4','National 5':'N5','Higher':'H','Advanced Higher':'AH'};
@@ -16,18 +16,41 @@
   renderHeader();
   const starPath='m12 3 2.8 5.7 6.3.9-4.5 4.4 1 6.3-5.6-3-5.6 3 1-6.3L2.9 9.6l6.3-.9z';
   const conceptsByPath = new Map();
-  const excerptCollection = concept => conceptsByPath.get(concept.sharedExcerptsFrom || concept.path) || concept;
-  const favouriteKey=(concept,file)=>excerptCollection(concept).path+'/'+file;
+  const excerptCollection = concept => conceptsByPath.get(concept.sharedExcerptsFrom) || concept;
+  const favouriteKey = (concept, file) => concept.fileMeta?.[file]?.linkedPath || excerptCollection(concept).path + '/' + file;
+  // A single recording can illustrate two concepts without sharing their entire collections.
+  // Expand these links only in concept views so the combined lists contain the original once.
+  function withLinkedExcerpts(concept) {
+    if (!concept.linkedExcerpts?.length) return concept;
+    const files = [...concept.files];
+    const fileMeta = {...concept.fileMeta};
+    for (const {libraryPath, title} of concept.linkedExcerpts) {
+      const split = libraryPath.lastIndexOf('/');
+      const source = conceptsByPath.get(libraryPath.slice(0, split));
+      const filename = libraryPath.slice(split + 1);
+      const metadata = source?.fileMeta?.[filename];
+      if (!metadata) continue;
+      const file = title ? title.replaceAll('/', '-') + '.m4a' : filename;
+      if (fileMeta[file]) continue;
+      files.push(file);
+      fileMeta[file] = {...metadata, title: title || metadata.title, concepts: [conceptName(concept.concept)],
+        linkedPath: libraryPath, originalFilename: file};
+    }
+    return {...concept, files, fileMeta};
+  }
   let favourites=new Set();
   try {
     const stored=JSON.parse(window.localStorage.getItem('mlh-concept-audio-favourites') || '[]');
     if(Array.isArray(stored)) favourites=new Set(stored.filter(value=>typeof value==='string'));
   } catch {}
-  // Shared favourites describe the sender's selected view, overriding this device's list.
+  // A shared list is a view of the sender's selection. Keep the recipient's
+  // own stars available in the rest of the catalogue.
+  let sharedFavourites=null;
+  const visibleFavourites=()=>sharedFavourites && $('library-favourites').value==='favourites' ? sharedFavourites : favourites;
   try {
     const params=new URLSearchParams(window.location.search);
     const shared=JSON.parse(params.get('favourites') || 'null');
-    if(params.get('show')==='favourites' && Array.isArray(shared) && shared.every(key=>typeof key==='string')) favourites=new Set(shared);
+    if(params.get('show')==='favourites' && Array.isArray(shared) && shared.every(key=>typeof key==='string')) sharedFavourites=new Set(shared);
   } catch {}
   function FilterMenu({id, title: menuTitle, glyph}) {
     const [open,setOpen] = React.useState(false);
@@ -251,8 +274,14 @@
     const quaver = isDemonstration(sourceName,artist) ||
       (isUnattributedArtist(artist) && !musicalTitle) ||
       (!trackArtwork?.dictionaryOverride && usesQuaverArtwork(sourceName,heading,artist));
+    // A recording or artist image takes precedence over regional fallback artwork.
+    const creditedArtwork = !quaver && excerptArtwork(artist,musicalTitle);
     let artwork;
-    if (concept.concept === 'Mouth Music' || concept.path === '03. National 5/01. Styles/Waulking Song' ||
+    if (hasTrackArtwork && trackArtwork.kind !== 'flag' && (trackArtwork.dictionaryOverride || !quaver)) {
+      artwork = trackArtwork;
+    } else if (creditedArtwork?.src) {
+      artwork = creditedArtwork;
+    } else if (concept.concept === 'Mouth Music' || concept.path === '03. National 5/01. Styles/Waulking Song' ||
       (concept.concept === 'Bothy Ballad' && artist.trim().toLowerCase() !== 'jimmy macbeath') ||
       (concept.path === '03. National 5/01. Styles/Pibroch' && artist.trim().toLowerCase() !== 'jim mcgillivray')) {
       artwork = scottishFlag;
@@ -268,7 +297,7 @@
       artwork = trackArtwork;
     } else if (trackArtwork?.kind !== 'placeholder') {
       if (!quaver) {
-        artwork = hasTrackArtwork ? trackArtwork : excerptArtwork(artist,musicalTitle);
+        artwork = hasTrackArtwork ? trackArtwork : creditedArtwork;
         if (!artwork?.src && concept.concept === 'Scottish') artwork = scottishFlag;
       }
       if (!artwork?.src) artwork = concept.fallbackArtwork;
@@ -300,40 +329,49 @@
       : '';
     const image = `<img class="library-artwork${artwork?.src ? '' : ' library-artwork-placeholder'}${containArtwork ? ' library-artwork-poster' : ''}" src="${escape(artwork?.src || quaverArtwork)}" alt="${escape(alt)}" loading="lazy" decoding="async" data-library-artwork${fallbackAttribute} style="object-position:${escape(artwork?.position || '50% 35%')}" />`;
     const credit = artworkCreditText(artwork);
-    const imageCell = `<span class="library-artwork-wrap"${credit ? ` title="${escape(credit)}"` : ''}>${image}</span>`;
-    const saved=favourites.has(savedExcerptKey(concept,filename));
+    const key = favouriteKey(concept,filename);
+    const {duration,trim} = concept.fileMeta?.[filename] || {};
+    const play = `<button type="button" class="library-artwork-play" id="preview-play-${escape(encodeURIComponent(key))}"
+      data-preview-excerpt="${escape(key)}" data-preview-src="${escape(fileUrl(concept,filename))}"
+      data-preview-start="${trim?.startSeconds ?? 0}" data-preview-end="${trim?.endSeconds ?? ''}"
+      data-preview-duration="${duration}" aria-label="Play ${escape(heading || 'Example')}"></button>`;
+    const imageCell = `<span class="library-artwork-wrap"${credit ? ` title="${escape(credit)}"` : ''}>${image}${play}</span>`;
+    const saved=visibleFavourites().has(savedExcerptKey(concept,filename));
     const star=`<button type="button" class="library-favourite" data-favourite-key="${escape(savedExcerptKey(concept,filename))}" aria-pressed="${saved}" aria-label="${escape((saved?'Remove ':'Add ')+heading+(saved?' from':' to')+' favourites')}" title="${saved?'Remove from favourites':'Add to favourites'}"><svg viewBox="0 0 24 24" width="22" height="22" fill="${saved?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="${starPath}"/></svg></button>`;
-    return `<div class="library-excerpt-heading">${imageCell}<span class="library-excerpt-label"><a class="library-excerpt-link" href="${escape(fileUrl(concept,filename))}" target="_blank" rel="noopener noreferrer">${escape(heading || 'Example')}</a><span class="library-excerpt-concepts">${escape(subtitle)}</span></span>${showFavourite ? star : ''}</div>`;
+    const titleButton = `<button type="button" class="library-excerpt-title" aria-label="Play ${escape(heading || 'Example')}">${escape(heading || 'Example')}</button>`;
+    return `<div class="library-excerpt-heading">${imageCell}<span class="library-excerpt-label">${titleButton}<span class="library-excerpt-detail"><span class="library-excerpt-concepts">${escape(subtitle)}</span></span></span>${showFavourite ? star : ''}</div>`;
   }
   const fileUrl = (concept, file) => {
-    const url = new URL('https://glowscotland-my.sharepoint.com/my');
-    url.searchParams.set('id', libraryPath + favouriteKey(concept,file));
-    url.searchParams.set('parent', libraryPath + excerptCollection(concept).path);
-    return url.href;
-  };
-  const downloadUrl = (concept,file) => {
-    const url=new URL('https://glowscotland-my.sharepoint.com/personal/gw19tennantrobert1_glow_sch_uk/_layouts/15/download.aspx');
-    const path=libraryPath+favouriteKey(concept,file);
-    url.searchParams.set('SourceUrl',path);
-    return url.href;
+    const relative = favouriteKey(concept,file).split('/').map(encodeURIComponent).join('/');
+    return new URL(libraryPath + relative, window.location.href).href;
   };
   const previewAudio = $('library-preview-audio');
+  const playerControls = $('library-player-controls');
+  const scrubber = $('library-scrubber');
+  const seek = $('library-seek');
+  const elapsedLabel = $('library-elapsed');
+  const totalLabel = $('library-total');
+  const waves = $('library-playing-waves');
+  const playbackStatus = $('library-playback-status');
   let playingExcerpt = '';
   let playRequest = 0;
-  let listTrim;
-  const previewSource = excerpt => '.audio-library-preview/'+excerpt.split('/').map(encodeURIComponent).join('/');
-  function stopAtTrimEnd(player, selectedTrim) {
+  let listTrim, previewLoad, localSource;
+  function stopAtTrimEnd(player, selectedTrim, onEnd, onFrame) {
     let frame;
     function enforceEnd() {
       const end=selectedTrim()?.endSeconds;
-      if(Number.isFinite(end) && player.currentTime>=end) {
+      // Seeking also fires timeupdate. Never seek again after the cut has stopped.
+      if(!player.paused && Number.isFinite(end) && player.currentTime>=end) {
         player.pause();
-        player.currentTime=end;
+        if(player.currentTime>end) player.currentTime=end;
+        onEnd?.();
       }
     }
     function checkFrame() {
       enforceEnd();
-      if(!player.paused && Number.isFinite(selectedTrim()?.endSeconds)) frame=requestAnimationFrame(checkFrame);
+      if(player.paused) return;
+      onFrame?.();
+      if(onFrame || Number.isFinite(selectedTrim()?.endSeconds)) frame=requestAnimationFrame(checkFrame);
     }
     player.addEventListener('play',()=>{
       cancelAnimationFrame(frame);
@@ -342,25 +380,140 @@
     player.addEventListener('pause',()=>cancelAnimationFrame(frame));
     player.addEventListener('timeupdate',enforceEnd);
   }
-  stopAtTrimEnd(previewAudio,()=>listTrim);
-  function setPlayButton(button, playing) {
-    button.textContent=playing ? 'Pause' : 'Play';
-    button.setAttribute('aria-label',button.textContent+' '+button.dataset.excerptTitle);
+  stopAtTrimEnd(previewAudio,()=>listTrim,stopListPreview,updateProgress);
+  const activeButton = () => playingExcerpt && $('preview-play-'+encodeURIComponent(playingExcerpt));
+  const previewTitle = button => button.closest('tr').querySelector('.library-excerpt-title').textContent;
+
+  function updatePlayButton(playing = !previewAudio.paused && !previewAudio.ended) {
+    const button=activeButton();
+    if(!button) return;
+    const label=playing ? 'Pause' : 'Play';
+    const description=label+' '+previewTitle(button);
+    button.classList.toggle('is-playing',playing);
+    button.setAttribute('aria-label',description);
+    const row=button.closest('tr');
+    row.querySelector('.library-excerpt-title').setAttribute('aria-label',description);
+    const review=row.querySelector('.library-play');
+    if(review) {
+      review.textContent=label;
+      review.setAttribute('aria-label',description);
+    }
   }
-  function updatePlayButton() {
-    const button=$('preview-play-'+encodeURIComponent(playingExcerpt));
-    if(button) setPlayButton(button,!previewAudio.paused && !previewAudio.ended);
+  function updateProgress() {
+    if(!listTrim) return;
+    const length=Number(seek.max);
+    const elapsed=seek.disabled ? 0 : Math.min(length,Math.max(0,previewAudio.currentTime-listTrim.startSeconds));
+    if(seek.valueAsNumber!==elapsed) seek.value=String(elapsed);
+    seek.style.setProperty('--played',(length ? 100*elapsed/length : 0)+'%');
+    const now=durationLabel(Math.floor(elapsed));
+    if(elapsedLabel.textContent!==now || !seek.hasAttribute('aria-valuetext')) {
+      elapsedLabel.textContent=now;
+      seek.setAttribute('aria-valuetext',now+' of '+totalLabel.textContent);
+    }
+  }
+  function updateScrubber() {
+    if(!listTrim) return;
+    const {startSeconds,endSeconds,duration}=listTrim;
+    const ready=previewAudio.readyState>=1 && Number.isFinite(previewAudio.duration);
+    const end=Math.min(endSeconds ?? Infinity, ready ? previewAudio.duration : duration);
+    const length=Number.isFinite(end) ? Math.max(0,end-startSeconds) : 0;
+    seek.disabled=!ready || !length;
+    seek.max=String(length);
+    totalLabel.textContent=durationLabel(length);
+    seek.removeAttribute('aria-valuetext');
+    updateProgress();
+  }
+  // Move the same controls into the current row, including after a sort or search.
+  function showScrubber() {
+    const button=activeButton();
+    if(!button) return;
+    const heading=button.closest('.library-excerpt-heading');
+    heading.classList.add('library-player-open');
+    button.append(waves);
+    heading.querySelector('.library-excerpt-detail').append(scrubber);
+    seek.setAttribute('aria-label','Seek in '+previewTitle(button));
+    updatePlayButton();
+    updateScrubber();
+  }
+  function stopListPreview() {
+    ++playRequest;
+    previewLoad?.abort();
+    previewLoad=null;
+    const button=activeButton();
+    if(button) {
+      if(scrubber.contains(document.activeElement)) button.focus({preventScroll:true});
+      updatePlayButton(false);
+      button.closest('.library-excerpt-heading').classList.remove('library-player-open');
+    }
+    playerControls.append(scrubber,waves);
+    playingExcerpt='';
+    listTrim=null;
+    const release=localSource;
+    localSource=null;
+    void window.MLH.fadeOutAudio(previewAudio).then(()=>{
+      if(!playingExcerpt && previewAudio.hasAttribute('src')) {
+        previewAudio.removeAttribute('src');
+        previewAudio.load();
+      }
+      if(release) URL.revokeObjectURL(release);
+    });
+  }
+  function playbackFailed() {
+    const button=activeButton();
+    if(!button) return;
+    playbackStatus.textContent='Could not play '+previewTitle(button)+'.';
+    playbackStatus.hidden=false;
+    stopListPreview();
+  }
+  async function togglePreview(button) {
+    const {previewExcerpt,previewSrc,previewStart,previewEnd,previewDuration}=button.dataset;
+    const change=previewExcerpt!==playingExcerpt;
+    playbackStatus.hidden=true;
+    if(change && playingExcerpt) stopListPreview();
+    const request=++playRequest;
+    if(!change && previewLoad) {
+      stopListPreview();
+      return;
+    }
+    if(!change && button.classList.contains('is-playing')) {
+      updatePlayButton(false);
+      void window.MLH.fadeOutAudio(previewAudio);
+      return;
+    }
+    await window.MLH.waitForAudioFade(previewAudio);
+    if(request!==playRequest || !$(button.id)) return;
+    try {
+      if(change) {
+        playingExcerpt=previewExcerpt;
+        listTrim={startSeconds:Number(previewStart),endSeconds:previewEnd ? Number(previewEnd) : null,duration:Number(previewDuration)};
+        showScrubber();
+        let source=previewSrc;
+        // The local static server can serve a whole M4A without supporting range requests.
+        if(localLibrary) {
+          previewLoad=new AbortController();
+          const response=await fetch(source,{signal:previewLoad.signal});
+          if(!response.ok) throw Error();
+          const blob=await response.blob();
+          if(request!==playRequest) return;
+          previewLoad=null;
+          source=localSource=URL.createObjectURL(blob);
+        }
+        previewAudio.src=source;
+      }
+      if(change || previewAudio.ended || previewAudio.currentTime<listTrim.startSeconds ||
+         (listTrim.endSeconds!==null && previewAudio.currentTime>=listTrim.endSeconds)) {
+        previewAudio.currentTime=listTrim.startSeconds;
+      }
+      await previewAudio.play();
+    } catch {
+      if(request===playRequest) playbackFailed();
+    }
   }
   function playbackCell(item, preview) {
     if(!preview) {
-      return `<a class="library-download" href="${escape(downloadUrl(item.concept,item.file))}" target="_blank" rel="noopener noreferrer" aria-label="${escape('Download '+item.info.heading)}"><img src="ui-icons/audio-library-download.svg" alt="" aria-hidden="true" /></a>`;
+      return `<a class="library-download" href="${escape(fileUrl(item.concept,item.file))}" download="${escape(item.file)}" aria-label="${escape('Download '+item.info.heading)}"><img src="ui-icons/audio-library-download.svg" alt="" aria-hidden="true" /></a>`;
     }
-    const excerpt=favouriteKey(item.concept,item.file);
-    const src=previewSource(excerpt);
-    const start=item.trim?.startSeconds ?? 0;
-    const end=item.trim?.endSeconds ?? '';
-    const label=playingExcerpt===excerpt && !previewAudio.paused && !previewAudio.ended ? 'Pause' : 'Play';
-    return `<button class="library-button library-play" type="button" id="${escape('preview-play-'+encodeURIComponent(excerpt))}" data-preview-excerpt="${escape(excerpt)}" data-preview-src="${escape(src)}" data-preview-start="${start}" data-preview-end="${end}" data-excerpt-title="${escape(item.info.heading)}" aria-label="${escape(label+' '+item.info.heading)}">${label}</button>`;
+    return `<button class="library-button library-play" type="button" aria-label="${escape('Play '+item.info.heading)}">Play</button>`;
   }
   const localLibrary = ['127.0.0.1', 'localhost'].includes(window.location.hostname);
   const libraryEditorUrl='http://127.0.0.1:8766/library-review';
@@ -387,14 +540,31 @@
     error.textContent=message;
     error.hidden=!message;
   }
+  function clearTrimAudio() {
+    trimLoad?.abort();
+    trimLoad=null;
+    previewCut=null;
+    if(!trimSource) return;
+    const source=trimSource;
+    trimSource=null;
+    window.MLH.fadeOutAudio(trimAudio).then(()=>{
+      if(trimAudio.getAttribute('src')===source) {
+        trimAudio.removeAttribute('src');
+        trimAudio.load();
+      }
+      URL.revokeObjectURL(source);
+    });
+  }
   async function loadTrimAudio(excerpt) {
+    clearTrimAudio();
     const controller=new AbortController();
     trimLoad=controller;
     trimControls.forEach(button=>{button.disabled=true;});
     try {
-      const response=await fetch(previewSource(favouriteKey(excerpt.concept,excerpt.file)),{signal:controller.signal});
+      const response=await fetch(fileUrl(excerpt.concept,excerpt.file),{signal:controller.signal});
       if(!response.ok) throw Error();
       const blob=await response.blob();
+      await window.MLH.waitForAudioFade(trimAudio);
       if(controller.signal.aborted) return;
       trimSource=URL.createObjectURL(blob);
       trimAudio.src=trimSource;
@@ -403,12 +573,26 @@
       if(!controller.signal.aborted) trimMessage('The original audio could not be loaded.');
     }
   }
+  // Sorting and searching replace the rows while a local save can still be pending.
+  const pendingReviews=new Map();
+  const reviewed=status=>status==='checked' || status==='verified';
+  function setReviewPending({concept,file},pending) {
+    const key=encodeURIComponent(favouriteKey(concept,file));
+    if(pending) pendingReviews.set(key,pending);
+    else pendingReviews.delete(key);
+    const row=$('library-edit-'+key)?.closest('tr');
+    if(!row) return;
+    row.querySelectorAll('[data-review-check],[data-review-action]').forEach(control=>{control.disabled=Boolean(pending);});
+    row.querySelector('[data-review-check]').checked=reviewed(pending?.status ?? concept.fileMeta[file]?.reviewStatus);
+  }
   function reviewCells(item) {
     const key=encodeURIComponent(favouriteKey(item.concept,item.file));
+    const pending=pendingReviews.get(key);
+    const disabled=pending ? ' disabled' : '';
     const heading=escape(item.info.heading);
-    return `<td class="library-review-cell library-review-mark"><input type="checkbox" data-review-check aria-label="Reviewed ${heading}"${item.reviewStatus==='checked' || item.reviewStatus==='verified' ? ' checked' : ''} /></td><td class="library-review-cell"><div class="library-row-actions">
-      <button type="button" class="library-button" id="library-edit-${escape(key)}" data-review-action="rename" aria-label="Edit ${heading}">Edit</button>
-      <button type="button" class="library-button library-review-delete" data-review-action="delete" aria-label="Delete ${heading}">Delete</button>
+    return `<td class="library-review-cell library-review-mark"><input type="checkbox" data-review-check aria-label="Reviewed ${heading}"${reviewed(pending?.status ?? item.reviewStatus) ? ' checked' : ''}${disabled} /></td><td class="library-review-cell"><div class="library-row-actions">
+      <button type="button" class="library-button" id="library-edit-${escape(key)}" data-review-action="rename" aria-label="Edit ${heading}"${disabled}>Edit</button>
+      <button type="button" class="library-button library-review-delete" data-review-action="delete" aria-label="Delete ${heading}"${disabled}>Delete</button>
     </div></td>`;
   }
   function reviewedExcerpt(row) {
@@ -449,11 +633,22 @@
   const countLabel = (count,singular) => `${count.toLocaleString()} ${singular}${count===1 ? '' : 's'}`;
   let concepts = [], selectedPath = new URLSearchParams(window.location.search).get('concept');
   let selectedArtist = new URLSearchParams(window.location.search).get('artist') || '';
-  const artistHistory=[];
+  const detailHistory=[];
   let favouritesReturnView=null;
   const sameArtist = (a,b) => a.trim().toLocaleLowerCase()===b.trim().toLocaleLowerCase();
-  function rememberArtistView() {
-    artistHistory.push({path:selectedPath,artist:selectedArtist,level:$('library-level').value,query:$('library-search').value,scroll:window.scrollY});
+  function currentView() {
+    return {path:selectedPath,artist:selectedArtist,level:$('library-level').value,query:$('library-search').value,
+      show:$('library-favourites').value,sort:excerptSort,scroll:window.scrollY};
+  }
+  function restoreView(view) {
+    selectedPath=view?.path || null;
+    selectedArtist=view?.artist || '';
+    $('library-level').value=view?.level || '';
+    $('library-search').value=view?.query || '';
+    $('library-favourites').value=view?.show || '';
+    excerptSort=view?.sort || {key:'name',direction:1};
+    render();
+    window.scrollTo({top:view?.scroll || 0,behavior:'instant'});
   }
   function searchTerms(value) {
     // Keep commas inside recognised names, such as Simple time (2/4, 3/4 and 4/4).
@@ -486,12 +681,6 @@
     const reviewMode=allExcerptsSelected && localLibrary;
     const missing=allExcerptsSelected ? metadataFilter.value : '';
     $('library-metadata-controls').hidden=!allExcerptsSelected;
-    if(!reviewMode && playingExcerpt) {
-      ++playRequest;
-      previewAudio.pause();
-      playingExcerpt='';
-      $('library-playback-status').hidden=true;
-    }
     const combinedList=allExcerptsSelected || multipleSelected || artistSelected || favouritesSelected;
     const filterByConceptCount=multipleSelected || !combinedList;
     const terms=searchTerms(query);
@@ -499,13 +688,14 @@
       (!level || c.level===level) &&
       (!selectedPath || allExcerptsSelected || multipleSelected || c.path===selectedPath) &&
       (combinedList || c.category!=='Multiple Concepts')
-    ).map(c => {
+    ).map(item => {
+      const c = combinedList ? item : withLinkedExcerpts(item);
       const conceptMatches = !multipleSelected && `${c.concept} ${c.level} ${c.category}`.toLocaleLowerCase().includes(query);
       const collection=excerptCollection(c);
       const visibleFiles=collection.files.filter(f=>{
         const showInConcept = !multipleSelected && collection.fileMeta?.[f]?.showInConcept === true;
         if(filterByConceptCount && !showInConcept && isMultiConceptExcerpt(collection,f)!==multipleSelected) return false;
-        if(favouritesOnly && !favourites.has(savedExcerptKey(c,f))) return false;
+        if(favouritesOnly && !visibleFavourites().has(savedExcerptKey(c,f))) return false;
         if(selectedArtist && !sameArtist(excerptInfo(f,c).artist,selectedArtist)) return false;
         if(missing && !matchesMetadataFilter(missing,f,c,excerptInfo(f,c))) return false;
         return true;
@@ -528,6 +718,10 @@
         if(!matchingExcerpts.has(key) || !concept.sharedExcerptsFrom) matchingExcerpts.set(key,{concept,file});
       }
     }
+    if(playingExcerpt && ((!selected && !combinedList) || !matchingExcerpts.has(playingExcerpt))) {
+      stopListPreview();
+    }
+    playbackStatus.hidden=true;
     if(combinedList) {
       const artistHeading=musicalCredits.has(selectedArtist.toLocaleLowerCase()) ? `From ${selectedArtist}` : selectedArtist;
       const heading=allExcerptsSelected ? 'All Excerpts' : multipleSelected ? 'Multiple Concepts' : favouritesSelected ? 'Favourites' : artistHeading;
@@ -543,7 +737,7 @@
     else pageUrl.searchParams.delete('artist');
     if(favouritesOnly) {
       pageUrl.searchParams.set('show','favourites');
-      pageUrl.searchParams.set('favourites',JSON.stringify([...favourites]));
+      pageUrl.searchParams.set('favourites',JSON.stringify([...visibleFavourites()]));
     } else {
       pageUrl.searchParams.delete('show');
       pageUrl.searchParams.delete('favourites');
@@ -572,7 +766,7 @@
       const excerpts=combinedList ? [...matchingExcerpts.values()] : selected.files.map(file=>({concept:selected,file}));
       const files=excerpts.map(({concept,file},index)=>{
         const item={file,concept,info:excerptInfo(file,concept),...(concept.fileMeta?.[file] || {})};
-        const duration=reviewMode && item.trim
+        const duration=item.trim
           ? (item.trim.endSeconds ?? item.duration)-item.trim.startSeconds
           : item.duration;
         return {...item,index,duration};
@@ -595,6 +789,17 @@
       });
       const columns=[['name','Title'],['artist','Artist'],['duration','Duration'],['size','Size'],...(showLevels ? [['level','Level']] : [])];
       $('library-results').innerHTML = `<div class="mc-table-wrap"><table class="mc-table library-excerpt-table${showLevels ? ' library-excerpt-levels' : ''}${reviewMode ? ' library-review-table' : ''}"><caption class="sr-only">${escape(conceptName(selected.concept))} excerpts</caption><thead><tr><th scope="col" class="library-number-column"><span class="sr-only">Number</span></th>${columns.map(([key,label])=>`<th scope="col"${key==='level' ? ' class="library-level-heading"' : ''} aria-sort="${excerptSort.key===key ? excerptSort.direction===1 ? 'ascending' : 'descending' : 'none'}"><button type="button" data-excerpt-sort="${key}" aria-label="Sort by ${label}">${label}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${excerptSort.key===key ? excerptSort.direction===1 ? 'M12 19V5m-5 5 5-5 5 5' : 'M12 5v14m-5-5 5 5 5-5' : 'M8 19V5m-4 4 4-4 4 4m4-4v14m-4-4 4 4 4-4'}"/></svg></button></th>`).join('')}<th scope="col" class="library-download-heading">${reviewMode ? 'Playback' : 'Download'}</th>${reviewMode ? '<th scope="col" class="library-review-heading">Review</th><th scope="col" class="library-review-heading">Actions</th>' : ''}</tr></thead><tbody>${files.length ? files.map((item,index)=>`<tr${reviewMode ? ` data-review-path="${escape(item.concept.path)}" data-review-file="${escape(item.file)}"` : ''}><td class="library-number-column">${index+1}</td><td>${excerptLabel(item.file,item.concept,item.info,!allExcerptsSelected)}</td><td>${artistLabel(item.info,!artistSelected)}</td><td>${durationLabel(item.duration)}</td><td>${sizeLabel(item.size)}</td>${showLevels ? `<td class="library-excerpt-level"><span class="mc-level-badge" title="${escape(item.concept.level)}" aria-label="${escape(item.concept.level)}">${escape(levelKeys[item.concept.level])}</span></td>` : ''}<td>${playbackCell(item,reviewMode)}</td>${reviewMode ? reviewCells(item) : ''}</tr>`).join('') : `<tr><td colspan="${(showLevels ? 7 : 6)+(reviewMode ? 2 : 0)}">${query ? artistSelected ? 'No matching excerpts for this artist. Try another search.' : multipleSelected && terms.length>1 ? 'No excerpts feature all these concepts. Remove a concept or try another search.' : 'No matching excerpts in this concept. Try another search.' : missing ? 'No excerpts match this filter.' : favouritesOnly ? 'No favourites here yet.' : 'No excerpts catalogued yet.'}</td></tr>`}</tbody></table></div>`;
+      if(playingExcerpt) showScrubber();
+      const related = (selected.relatedConcepts || [])
+        .map(path => conceptsByPath.get(path))
+        .filter(Boolean);
+      if (related.length) {
+        const links = related.map(concept => {
+          const params = new URLSearchParams({level:levelKeys[level] || 'ALL',concept:concept.path});
+          return `<a href="?${escape(params.toString())}" data-concept-path="${escape(concept.path)}">${escape(conceptName(concept.concept))}</a>`;
+        });
+        $('library-results').insertAdjacentHTML('afterbegin', `<nav aria-label="Related concepts"><p class="library-access-note">Related concepts · ${links.join(' · ')}</p></nav>`);
+      }
       return;
     }
     const categories = ['Styles','Melody and Harmony','Rhythm and Tempo','Texture, Structure and Form','Timbre'];
@@ -605,13 +810,11 @@
   }
   $('library-favourites-button').addEventListener('click',()=>{
     if($('library-favourites').value==='favourites') {
-      $('library-favourites').value='';
-      const previous=favouritesReturnView;
-      selectedPath=previous?.path || null;selectedArtist=previous?.artist || '';
-      $('library-level').value=previous?.level || '';$('library-search').value=previous?.query || '';
-      favouritesReturnView=null;render();window.scrollTo({top:previous?.scroll || 0,behavior:'instant'});
+      sharedFavourites=null;
+      restoreView(favouritesReturnView);
+      favouritesReturnView=null;
     } else {
-      favouritesReturnView={path:selectedPath,artist:selectedArtist,level:$('library-level').value,query:$('library-search').value,scroll:window.scrollY};
+      favouritesReturnView=currentView();
       $('library-favourites').value='favourites';selectedPath=null;selectedArtist='';
       $('library-level').value='';$('library-search').value='';excerptSort={key:'name',direction:1};
       render();window.scrollTo({top:0,behavior:'instant'});
@@ -628,15 +831,12 @@
     if(renameForm.querySelector('[type="submit"]').disabled) event.preventDefault();
   });
   renameDialog.addEventListener('close',()=>{
-    trimLoad?.abort();
-    previewCut=null;
-    trimAudio.pause();
-    trimAudio.removeAttribute('src');
-    trimAudio.load();
-    if(trimSource) URL.revokeObjectURL(trimSource);
-    trimSource=null;
+    // A queued close event can arrive after the next excerpt has opened.
+    if(!renameDialog.open) clearTrimAudio();
   });
-  trimAudio.addEventListener('loadedmetadata',()=>trimControls.forEach(button=>{button.disabled=false;}));
+  trimAudio.addEventListener('loadedmetadata',()=>{
+    if(trimSource && renameDialog.open) trimControls.forEach(button=>{button.disabled=false;});
+  });
   trimAudio.addEventListener('pause',()=>{
     if(previewCut?.endSeconds!=null && trimAudio.currentTime>=previewCut.endSeconds) previewCut=null;
   });
@@ -695,20 +895,39 @@
     if(!control) return;
     const row=control.closest('tr');
     const excerpt=reviewedExcerpt(row);
-    const status=control.checked ? 'verified' : 'unreviewed';
-    control.disabled=true;
+    const change={action:'review',status:control.checked ? 'verified' : 'unreviewed'};
+    setReviewPending(excerpt,change);
     try {
-      await saveReview(excerpt,{action:'review',status});
+      await saveReview(excerpt,change);
       setReviewMessage('');
     } catch(e) {
-      const saved=excerpt.concept.fileMeta[excerpt.file]?.reviewStatus;
-      control.checked=saved==='checked' || saved==='verified';
       setReviewMessage(e.message);
     } finally {
-      control.disabled=false;
+      setReviewPending(excerpt,null);
     }
   });
-  for(const event of ['play','pause','ended']) previewAudio.addEventListener(event,updatePlayButton);
+  for(const event of ['play','pause']) previewAudio.addEventListener(event,()=>updatePlayButton());
+  for(const event of ['loadedmetadata','durationchange']) {
+    previewAudio.addEventListener(event,updateScrubber);
+  }
+  for(const event of ['timeupdate','seeked','pause']) previewAudio.addEventListener(event,updateProgress);
+  previewAudio.addEventListener('ended',()=>{
+    if(playingExcerpt && previewAudio.ended) stopListPreview();
+  });
+  previewAudio.addEventListener('error',()=>{
+    if(previewAudio.error) playbackFailed();
+  });
+  seek.addEventListener('input',()=>{
+    if(!listTrim || seek.disabled) return;
+    previewAudio.currentTime=listTrim.startSeconds+seek.valueAsNumber;
+    updateProgress();
+  });
+  $('library-results').addEventListener('keydown',event=>{
+    if(event.key==='Escape' && event.target.closest('.library-player-open')) {
+      event.preventDefault();
+      stopListPreview();
+    }
+  });
   $('library-results').addEventListener('error', event => {
     const image=event.target;
     if (!image.hasAttribute?.('data-library-artwork') || image.getAttribute('src')===quaverArtwork) return;
@@ -740,76 +959,51 @@
       if(action.dataset.reviewAction==='rename') {
         renamingExcerpt=excerpt;
         const trim=concept.fileMeta[file].trim;
-        ++playRequest;
-        previewAudio.pause();
-        updatePlayButton();
-        playingExcerpt='';
+        stopListPreview();
         renameForm.elements.title.value=info.rawHeading;
         renameForm.elements.artist.value=info.artist;
         renameForm.elements.trimStart.value=timing.format(trim?.startSeconds ?? 0);
         renameForm.elements.trimEnd.value=trim?.endSeconds==null ? '' : timing.format(trim.endSeconds);
         trimMessage('');
+        action.focus({preventScroll:true});
         renameDialog.showModal();
         void loadTrimAudio(excerpt);
         renameForm.elements.title.select();
         return;
       }
       const numbered=/^Unnamed \d+$/.test(concept.fileMeta[file]?.title || '');
-      const detail=numbered
-        ? ' The remaining Unnamed excerpts will be renumbered. The removed audio will be moved to Audio Concept Library Removed Excerpts in OneDrive.'
-        : ' The audio file stays in OneDrive.';
+      const detail=' The audio file will move to the Hub’s local archive.' +
+        (numbered ? ' The remaining unnamed excerpts will be renumbered.' : '');
       if(!window.confirm('Delete “'+info.heading+'” from the Audio Library catalogue?'+detail)) return;
-      action.disabled=true;
+      const change={action:'delete'};
+      setReviewPending(excerpt,change);
       try {
-        await saveReview(excerpt,{action:'delete'});
+        await saveReview(excerpt,change);
         if(playingExcerpt===favouriteKey(concept,file) || numbered && playingExcerpt.startsWith(concept.path+'/')) {
-          ++playRequest;
-          previewAudio.pause();
-          playingExcerpt='';
+          stopListPreview();
         }
         render();
         setReviewMessage('');
       } catch(e) {
-        action.disabled=false;
         setReviewMessage(e.message);
+      } finally {
+        setReviewPending(excerpt,null);
       }
       return;
     }
-    const play=event.target.closest('[data-preview-excerpt]');
+    const play=event.target.closest('.library-artwork-play, .library-excerpt-title, .library-play');
     if(play) {
-      const request=++playRequest;
-      const status=$('library-playback-status');
-      status.hidden=true;
-      const excerpt=play.dataset.previewExcerpt;
-      if(playingExcerpt===excerpt && !previewAudio.paused) {
-        previewAudio.pause();
-        return;
-      }
-      if(playingExcerpt!==excerpt) {
-        const previous=$('preview-play-'+encodeURIComponent(playingExcerpt));
-        if(previous) setPlayButton(previous,false);
-        playingExcerpt=excerpt;
-        listTrim={startSeconds:Number(play.dataset.previewStart),endSeconds:play.dataset.previewEnd ? Number(play.dataset.previewEnd) : null};
-        const fragment=listTrim.startSeconds || listTrim.endSeconds!==null ? '#t='+listTrim.startSeconds+(listTrim.endSeconds===null ? '' : ','+listTrim.endSeconds) : '';
-        previewAudio.src=play.dataset.previewSrc+fragment;
-      }
-      if(previewAudio.currentTime<listTrim.startSeconds ||
-         (listTrim.endSeconds!==null && previewAudio.currentTime>=listTrim.endSeconds)) {
-        previewAudio.currentTime=listTrim.startSeconds;
-      }
-      previewAudio.play().catch(() => {
-        if(request!==playRequest) return;
-        updatePlayButton();
-        status.textContent='Could not play '+play.dataset.excerptTitle+'.';
-        status.hidden=false;
-      });
+      await togglePreview(play.closest('tr').querySelector('.library-artwork-play'));
       return;
     }
     const favourite=event.target.closest('[data-favourite-key]');
     if(favourite) {
       const key=favourite.dataset.favouriteKey;
-      if(favourites.has(key)) favourites.delete(key);else favourites.add(key);
-      try {window.localStorage.setItem('mlh-concept-audio-favourites',JSON.stringify([...favourites]));} catch {}
+      const list=visibleFavourites();
+      if(list.has(key)) list.delete(key);else list.add(key);
+      if(list===favourites) {
+        try {window.localStorage.setItem('mlh-concept-audio-favourites',JSON.stringify([...favourites]));} catch {}
+      }
       render();
       Array.from($('library-results').querySelectorAll('[data-favourite-key]')).find(button=>button.dataset.favouriteKey===key)?.focus({preventScroll:true});
       return;
@@ -817,7 +1011,7 @@
     const artist=event.target.closest('[data-library-artist]');
     if(artist) {
       if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();rememberArtistView();
+      event.preventDefault();detailHistory.push(currentView());
       selectedArtist=artist.dataset.libraryArtist;selectedPath=null;
       $('library-level').value='';$('library-search').value='';
       render();$('library-back').focus({preventScroll:true});
@@ -835,9 +1029,13 @@
     if (concept) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      if(selectedArtist) {rememberArtistView();$('library-level').value=concept.dataset.conceptLevel || ''; }
-      catalogueScrollPosition=window.scrollY;
-      catalogueQuery=$('library-search').value;
+      if(selectedArtist || selectedPath || $('library-favourites').value==='favourites') {
+        detailHistory.push(currentView());
+        if(selectedArtist) $('library-level').value=concept.dataset.conceptLevel || '';
+      } else {
+        catalogueScrollPosition=window.scrollY;
+        catalogueQuery=$('library-search').value;
+      }
       $('library-search').value='';
       excerptSort={key:'name',direction:1};
       selectedPath=concept.dataset.conceptPath;
@@ -848,10 +1046,9 @@
   });
   $('library-back').classList.add(...window.MLH.ToolbarButtonClass.split(' '));
   $('library-back').addEventListener('click', () => {
-    if(artistHistory.length) {
-      const previous=artistHistory.pop();selectedPath=previous.path;selectedArtist=previous.artist;
-      $('library-level').value=previous.level;$('library-search').value=previous.query;
-      render();window.scrollTo({top:previous.scroll,behavior:'instant'});return;
+    if(detailHistory.length) {
+      restoreView(detailHistory.pop());
+      return;
     }
     if(selectedArtist) {
       if(selectedPath) selectedPath=null;else selectedArtist='';
@@ -866,7 +1063,7 @@
     returnControl?.focus({preventScroll:true});
     window.scrollTo({top:catalogueScrollPosition,behavior:'instant'});
   });
-  fetch('audio-concept-library-data.json?v=eea04f3a6d66', {cache:'reload'}).then(response => {
+  fetch('audio-concept-library-data.json?v=f9beaef7d89d', {cache:'reload'}).then(response => {
     if (!response.ok) throw new Error('Catalogue unavailable');
     return response.json();
   }).then(data => {
@@ -896,7 +1093,13 @@
         if(previous) renamedFavourites.set(favouriteKey(concept,previous),key);
       }
     }
-    favourites=new Set([...favourites].map(key=>renamedFavourites.get(key) || oldFavourites.get(key) || key));
+    const migrateKeys=keys=>new Set([...keys].map(key=>renamedFavourites.get(key) || oldFavourites.get(key) || key));
+    favourites=migrateKeys(favourites);
+    if(sharedFavourites) {
+      sharedFavourites=migrateKeys(sharedFavourites);
+      // Reloading your own Favourites page should still edit your saved list.
+      if(sharedFavourites.size===favourites.size && [...sharedFavourites].every(key=>favourites.has(key))) sharedFavourites=null;
+    }
     if(selectedPath && !['multiple-concepts','all-excerpts'].includes(selectedPath) && !concepts.some(c=>c.path===selectedPath)) selectedPath=null;
     for (const [id, key] of [['library-level','level']]) {
       [...new Set(concepts.map(c=>c[key]))].forEach(value => $(id).add(new Option(value,value)));

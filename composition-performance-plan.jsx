@@ -2,7 +2,6 @@
  function PerformancePlan({items,playing=false,beat=-1,loading=false,onPlay,onClose,onChange}){
   const C=window.MLH.ChordGenerator;
   const [mode,setMode]=React.useState(()=>items.some(item=>item.project.lyricSheet?.some(line=>line?.text))?'view':'write'),[selected,setSelected]=React.useState(null);
-  React.useEffect(()=>{const close=e=>{if(e.key==='Escape'){e.preventDefault();onClose();}};document.addEventListener('keydown',close);return()=>document.removeEventListener('keydown',close);},[onClose]);
   let offset=0,barOffset=0;
   const sections=items.map(item=>{const p=item.project,barBeats=Number(p.timeSignature.split('/')[0])*4/Number(p.timeSignature.split('/')[1]),section={...item,offset,barOffset,barBeats,chords:C.timeline(p)};offset+=C.totalBeats(p);barOffset+=p.progressionBars;return section;});
   const locked=playing||loading||!onChange;

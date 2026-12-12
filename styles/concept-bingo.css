@@ -39,7 +39,7 @@
 .bingo-role-grid strong { font-size: 23px; font-weight: 700; }
 .bingo-role-icon { width: 56px; height: 56px; object-fit: contain; }
 .bingo-card-glyph {
-  background: url("../app-icons/concept-bingo-icon.png") center / 140% no-repeat;
+  background: url("../app-icons/concept-bingo-icon.svg") center / 140% no-repeat;
   mix-blend-mode: multiply;
 }
 .bingo-intro-glyph {

@@ -20,7 +20,13 @@
   };
 
   // Match the compact stave and note spacing in Enharmonic Equivalents.
-  const COMPACT_STAFF = { left: 230, top: 100, width: 470, scale: 21 / STAFF.gap };
+  const COMPACT_GAP = 21;
+  const COMPACT_STAFF = {
+    left: 230,
+    top: VIEWBOX_HEIGHT / 2 - 2 * COMPACT_GAP,
+    width: 470,
+    scale: COMPACT_GAP / STAFF.gap,
+  };
   const COMPACT_NOTE_POSITIONS = [155, 355].map(x => x / COMPACT_STAFF.scale);
 
   const NOTE = {
@@ -504,7 +510,7 @@
   }
 
   function QuestionScore({visible=true, scoreRef, ...scoreProps}) {
-    return <div ref={scoreRef} className={`relative -top-[6px] block h-[280px] flex-none overflow-hidden transition-opacity duration-300 ${visible ? "opacity-100" : "opacity-0"}`}>
+    return <div ref={scoreRef} className={`relative -top-[6px] block flex-none overflow-hidden transition-opacity duration-300 ${visible ? "opacity-100" : "opacity-0"}`}>
       <Score {...scoreProps} />
     </div>;
   }
@@ -522,7 +528,7 @@
       <window.MLH.ConfirmButton disabled={disabled || Boolean(feedback) || !hasPlacement} onClick={onConfirm}
         className={audio ? window.MLH.AudioConfirmButtonClass : undefined}>Confirm</window.MLH.ConfirmButton>
     </>;
-    return <div ref={panelRef} className="relative z-10 mx-3 mb-0 mt-[50px] h-auto min-h-0 overflow-hidden rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 shadow-md">
+    return <div ref={panelRef} className="relative z-10 mx-3 mb-0 h-auto min-h-0 overflow-hidden rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 shadow-md">
       <div className="flex items-start justify-between gap-3 text-stone-900">
         <div className={isChoice ? "pb-3" : "pb-2"}>
           <p className="text-base font-semibold leading-none" dangerouslySetInnerHTML={{ __html: question.prompt }} />

@@ -26,15 +26,21 @@ a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible {
 .library-search input:focus-visible { outline:none; }
 .library-note a { color:#2563eb; text-decoration:underline; }
 
-#library-filters { scroll-margin-top:104px; }
+#library-filters { scroll-margin-top:4px; }
 #library-results { overflow-anchor:none; }
 
 .library-excerpt-label { display:flex; flex-direction:column; gap:4px; }
-.library-excerpt-link { align-self:flex-start; font-size:15px; font-weight:700; color:#2563eb; text-decoration:none; }
-.library-excerpt-link:hover { text-decoration:underline; }
-.library-excerpt-table a.library-excerpt-link { display:inline; padding:0; border-radius:0; }
-.library-excerpt-table a.library-excerpt-link:hover { background:transparent; transform:none; filter:none; box-shadow:none; }
-.library-excerpt-concepts { color:#78716c; font-size:13px; font-weight:400; }
+.library-excerpt-table .library-excerpt-title {
+  align-self:flex-start; max-width:100%; padding:0; border:0; background:none;
+  font:inherit; font-size:15px; font-weight:700; color:#2563eb; text-align:left;
+  overflow-wrap:anywhere; cursor:pointer; transform:none; filter:none; box-shadow:none;
+}
+.library-excerpt-title:is(:hover,:focus-visible),
+.library-artwork-wrap:has(.library-artwork-play:is(:hover,:focus-visible)) + .library-excerpt-label .library-excerpt-title { text-decoration:underline; }
+.library-excerpt-title:focus-visible { outline:3px solid #2563eb; outline-offset:3px; }
+.library-excerpt-detail { position:relative; min-height:19.5px; font-size:13px; }
+.library-excerpt-concepts { display:block; color:#78716c; font-weight:400; transition:opacity .15s ease, transform .15s ease, visibility .15s; }
+.library-player-open .library-excerpt-concepts { opacity:0; visibility:hidden; transform:translateY(-4px); }
 
 .library-excerpt-table th:first-child { width:5%; }
 .library-excerpt-table th:nth-child(2) { width:42%; }
@@ -132,6 +138,68 @@ a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible {
 }
 .library-artwork-placeholder{object-fit:contain;padding:8px;opacity:.55}
 .library-excerpt-heading .library-excerpt-label{align-self:center}
+
+/* Keep the full artwork as the hit area, including when a portrait is missing. */
+.library-excerpt-table .library-artwork-play {
+  position:absolute; inset:0; display:grid; place-items:center; width:100%; height:100%;
+  padding:0; border:0; border-radius:inherit; color:white; background:rgb(0 0 0 / 50%);
+  opacity:0; transition:opacity .16s ease; transform:none; box-shadow:none; filter:none;
+}
+.library-artwork-play::before {
+  content:""; width:36px; height:36px; background:currentColor;
+  mask:center / contain no-repeat url("../ui-icons/play.svg");
+  transform:scale(.78); transition:transform .18s ease, opacity .15s ease;
+}
+.library-player-open .library-artwork-play,
+.library-artwork-play:focus-visible { opacity:1; }
+.library-artwork-play:focus-visible { outline:2px solid white; outline-offset:-3px; }
+.library-artwork-play.is-playing::before { width:24px; height:24px; mask-image:url("../ui-icons/pause.svg"); }
+.library-artwork-play .mc-audio-waves { background:transparent; opacity:0; transition:opacity .15s ease; }
+.library-artwork-play .mc-audio-waves i { height:21px; }
+.library-artwork-play:not(.is-playing) .mc-audio-waves i { animation-play-state:paused; }
+@media (hover:hover) and (pointer:fine) {
+  .library-excerpt-table tr:hover .library-artwork-play { opacity:1; }
+  .library-artwork-play.is-playing:not(:hover):not(:focus-visible)::before { opacity:0; }
+  .library-artwork-play.is-playing:not(:hover):not(:focus-visible) .mc-audio-waves { opacity:1; }
+}
+@media (hover:none), (pointer:coarse) {
+  .library-excerpt-table .library-artwork-play {
+    opacity:1; background:radial-gradient(circle at center,rgb(0 0 0 / 62%) 13px,transparent 14px);
+  }
+}
+.library-artwork-play:hover::before, .library-artwork-play:focus-visible::before,
+.library-player-open .library-artwork-play::before { transform:scale(1); }
+.library-excerpt-table .library-artwork-play:active::before { transform:scale(.8); }
+
+/* The original subtitle still sizes the row, so long lists of concepts do not jump. */
+.library-scrubber {
+  position:absolute; inset:0 0 auto; height:19.5px; display:flex; align-items:center; gap:7px;
+  color:#57534e; font-size:11px; line-height:1; font-variant-numeric:tabular-nums;
+  animation:library-reveal .2s ease-out;
+}
+@keyframes library-reveal {
+  from { opacity:0; transform:translateY(5px); }
+  to { opacity:1; transform:translateY(0); }
+}
+#library-seek {
+  --played:0%; --track:linear-gradient(to right,#2563eb var(--played),#d6d3d1 var(--played));
+  appearance:none; flex:1; width:0; min-width:0; height:24px; min-height:0; padding:0; margin:0;
+  border:0; border-radius:4px; background:transparent; cursor:pointer; touch-action:pan-y;
+}
+#library-seek:disabled { opacity:.55; cursor:wait; }
+#library-seek::-webkit-slider-runnable-track { height:4px; background:var(--track); border-radius:3px; }
+#library-seek::-moz-range-track { height:4px; background:var(--track); border-radius:3px; }
+#library-seek::-webkit-slider-thumb {
+  appearance:none; width:11px; height:11px; margin-top:-3.5px; border-radius:50%; background:#2563eb;
+}
+#library-seek::-moz-range-thumb { width:11px; height:11px; border:0; border-radius:50%; background:#2563eb; }
+@media (prefers-reduced-motion:reduce) {
+  .library-excerpt-table .library-artwork-play, .library-artwork-play::before,
+  .library-artwork-play .mc-audio-waves, .library-excerpt-concepts { transition:none; }
+  .library-scrubber, .library-artwork-play .mc-audio-waves i { animation:none; }
+  .library-artwork-play.is-playing:not(:hover):not(:focus-visible)::before { opacity:1; }
+  .library-artwork-play.is-playing:not(:hover):not(:focus-visible) .mc-audio-waves { opacity:0; }
+}
 
 .library-excerpt-table .library-artist-credit{font-size:15px;line-height:1.5}
 .library-excerpt-table a.library-artist-link{display:inline;color:inherit;font-weight:inherit;text-decoration:none;padding:0;transform:none;box-shadow:none;background:none}

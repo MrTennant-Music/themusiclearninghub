@@ -70,7 +70,7 @@ function playerHarness(mode, activity, deferredTimers = false, controlled, testO
   function nodes(node = tree) { if (!node || typeof node !== 'object') return []; return [node, ...node.props.children.flatMap(child => child == null ? [] : nodes(child))]; }
   function text(node) { return typeof node === 'object' && node ? node.props.children.map(text).join('') : node == null || typeof node === 'boolean' ? '' : String(node); }
   function click(label) { const button = nodes().find(n => n.type === 'button' && text(n) === label); assert.ok(button, `Missing ${label}`); button.props.onClick({detail:0}); render(); }
-  render(); return { flushEffects(){while(effects.length)effects.shift()();}, click, nodes, text, render, completed, progress, enableDocument(hitTest) { context.document = { elementFromPoint:hitTest, addEventListener(type, handler) { documentListeners.set(type, handler); }, removeEventListener(type, handler) { if (documentListeners.get(type) === handler) documentListeners.delete(type); } }; }, dispatchDocument(type, event) { documentListeners.get(type)?.(event); }, advanceBy(ms) { const end=now+ms; let entry; while((entry=[...timers].sort((a,b)=>a[1].at-b[1].at)[0])&&entry[1].at<=end){timers.delete(entry[0]);now=entry[1].at;entry[1].fn();render();}now=end;render(); }, advance() { assert.ok(timers.size); const [id,timer]=[...timers].sort((a,b)=>a[1].at-b[1].at)[0]; timers.delete(id); now=timer.at; timer.fn(); render(); } };
+  render(); return { flushEffects(){while(effects.length)effects.shift()();}, click, nodes, text, render, completed, progress, enableDocument(hitTest) { context.getComputedStyle = () => []; context.document = { documentElement:{appendChild(node){ node.isConnected=true; }}, elementFromPoint:hitTest, addEventListener(type, handler) { documentListeners.set(type, handler); }, removeEventListener(type, handler) { if (documentListeners.get(type) === handler) documentListeners.delete(type); } }; }, dispatchDocument(type, event) { documentListeners.get(type)?.(event); }, advanceBy(ms) { const end=now+ms; let entry; while((entry=[...timers].sort((a,b)=>a[1].at-b[1].at)[0])&&entry[1].at<=end){timers.delete(entry[0]);now=entry[1].at;entry[1].fn();render();}now=end;render(); }, advance() { assert.ok(timers.size); const [id,timer]=[...timers].sort((a,b)=>a[1].at-b[1].at)[0]; timers.delete(id); now=timer.at; timer.fn(); render(); } };
 }
 test('quiz commits accurate scores, reveals feedback and finishes only once', () => {
   const activity = { items: [{ prompt: 'First?', answer: 'One', distractors: ['Wrong'] }, { prompt: 'Second?', answer: 'Two', distractors: ['Wrong'] }] };
@@ -282,9 +282,14 @@ test('Sort overlays answer marks without changing the concept text', () => {
   const cards = game.nodes().filter(node => node.type === 'p' && (node.props.className || '').includes('ig-sort-card'));
   assert.deepEqual(cards.map(game.text), ['Flute', 'Violin', 'Trumpet']);
   for (const [index, card] of cards.entries()) {
-    const spans = card.props.children.filter(child => child?.type === 'span');
-    assert.equal(spans.length, 2);
-    assert.ok(spans[1].props.className.includes(index === 2 ? 'is-correct' : 'is-incorrect'));
+    const labels = game.nodes(card).filter(n => n.props.className === 'ig-sort-label');
+    const marks = game.nodes(card).filter(n => n.props.className?.includes('ig-sort-feedback-marker'));
+    assert.equal(labels.length, 1);
+    assert.equal(game.text(labels[0]), game.text(card));
+    assert.equal(marks.length, 1);
+    const correct = index === 2;
+    assert.ok(marks[0].props.className.includes(correct ? 'is-correct' : 'is-incorrect'));
+    assert.equal(card.props['aria-label'], game.text(card) + (correct ? ' — Correct' : ' — Incorrect'));
   }
 });
 test('Sort dropping onto an existing card finds a free place without displacing it',()=>{
@@ -311,6 +316,20 @@ test('Sort keeps one empty group box and retains it after cards are added',()=>{
  assert.ok(byClass(game,'ig-sort-slots').props.className.includes('has-concepts'));
  assert.equal(game.nodes().filter(n=>(n.props.className||'').includes('ig-sort-group-placeholder')).length,0);
 });
+// A drag draws an inert copy above the clipped card bank while the original
+// supplies the drop geometry. Model both DOM nodes, including preview cleanup.
+function withDragPreview(node) {
+  node.querySelectorAll=()=>[];
+  node.cloneNode=()=>node.preview={
+    style:{ setProperty(name,value){ this[name]=value; } },
+    querySelectorAll:()=>[],
+    setAttribute(name,value){ this[name]=value; },
+    removeAttribute(name){ delete this[name]; },
+    remove(){ this.isConnected=false; },
+    animate:node.animate,
+  };
+  return node;
+}
 test('Sort moves the original card and drops by card overlap even when the pointer is outside the slot', () => {
   const activity = { items: [{ prompt: 'Alpha', group: 'Group A' }, { prompt: 'Bravo', group: 'Group B' }] };
   const game = playerHarness('group-sort', activity);
@@ -328,7 +347,7 @@ test('Sort moves the original card and drops by card overlap even when the point
       return { left, top, right: left + 80, bottom: top + 40, width: 80, height: 40 };
     }
   };
-  alpha.props.onPointerDown({ currentTarget: draggedNode, pointerId: 1, pointerType: 'mouse', button: 0, clientX: 70, clientY: 30 });
+  alpha.props.onPointerDown({ currentTarget: withDragPreview(draggedNode), pointerId: 1, pointerType: 'mouse', button: 0, clientX: 70, clientY: 30 });
   assert.equal(capturedPointer, 1, 'The card captures the active pointer for the full drag');
   const candidates = game.nodes().filter(node => node.props['data-sort-group-target']).map(node => ({
     dataset: { sortGroupTarget:node.props['data-sort-group-target'], sortTarget: node.props['data-sort-target'], sortType: node.props['data-sort-type'], sortGroup: node.props['data-sort-group'], sortSlot: node.props['data-sort-slot'], sortIndex: node.props['data-sort-index'] },
@@ -337,6 +356,11 @@ test('Sort moves the original card and drops by card overlap even when the point
   const root = { classList: { contains: value => value === 'ig-group-sort-layout' }, closest() { return this; }, querySelectorAll: () => candidates };
   byClass(game, 'ig-sort-groups').props.ref.current = root;
   game.dispatchDocument('pointermove', { currentTarget: {}, pointerId: 1, clientX: 95, clientY: 95, preventDefault() {} });
+  assert.equal(draggedNode.preview.isConnected,true);
+  assert.equal(draggedNode.preview['aria-hidden'],'true');
+  assert.equal(draggedNode.preview.inert,'');
+  assert.equal(draggedNode.preview.style.left,style.left);
+  assert.equal(style.opacity,'0');
   assert.equal(style.left, '25px', 'The original card moves despite the shared !important transform');
   assert.equal(style.top, '65px');
   game.render();
@@ -346,6 +370,7 @@ test('Sort moves the original card and drops by card overlap even when the point
   assert.ok(placed, 'The card is placed into the overlapped slot');
   assert.equal(style.left, '', 'A successfully placed card resumes its normal layout position');
   assert.ok(alphaIndex >= 0);
+  assert.equal(draggedNode.preview.isConnected,false);
 });
 test('Sort supports mouse dragging when pointer events are unavailable', () => {
   const game = playerHarness('group-sort', { items: [{ prompt: 'Alpha', group: 'Group A' }] });
@@ -359,7 +384,7 @@ test('Sort supports mouse dragging when pointer events are unavailable', () => {
       return { left, top, right: left + 80, bottom: top + 40, width: 80, height: 40 };
     }
   };
-  alpha.props.onMouseDown({ type: 'mousedown', currentTarget: draggedNode, button: 0, clientX: 70, clientY: 30 });
+  alpha.props.onMouseDown({ type: 'mousedown', currentTarget: withDragPreview(draggedNode), button: 0, clientX: 70, clientY: 30 });
   const slotNode = game.nodes().find(node => node.props['data-sort-group-target']);
   const candidate = {
     dataset: { sortGroupTarget:slotNode.props['data-sort-group-target'], sortTarget: slotNode.props['data-sort-target'], sortType: slotNode.props['data-sort-type'], sortGroup: slotNode.props['data-sort-group'], sortSlot: slotNode.props['data-sort-slot'] },
@@ -373,7 +398,7 @@ test('Sort supports mouse dragging when pointer events are unavailable', () => {
   game.render();
   assert.ok(game.nodes().some(node => node.type === 'p' && (node.props.className || '').includes('ig-sort-card') && game.text(node) === 'Alpha'));
 });
-test('Sort bounces the original card back when released without a slot', async () => {
+test('Sort animates the preview back and restores the original when released without a slot', async () => {
   const game = playerHarness('group-sort', { items: [{ prompt: 'Alpha', group: 'Group A' }] });
   game.enableDocument();
   const alpha = byClass(game, 'ig-sort-pool').props.children.find(node => node && game.text(node) === 'Alpha');
@@ -386,19 +411,23 @@ test('Sort bounces the original card back when released without a slot', async (
     },
     animate(frames, options) { animations.push({ frames, options }); return { finished: Promise.resolve() }; }
   };
-  alpha.props.onPointerDown({ currentTarget: draggedNode, pointerId: 2, pointerType: 'mouse', button: 0, clientX: 20, clientY: 20 });
+  alpha.props.onPointerDown({ currentTarget: withDragPreview(draggedNode), pointerId: 2, pointerType: 'mouse', button: 0, clientX: 20, clientY: 20 });
   const root = { classList: { contains: value => value === 'ig-group-sort-layout' }, closest() { return this; }, querySelectorAll: () => [] };
   game.dispatchDocument('pointermove', { currentTarget: root, pointerId: 2, clientX: 90, clientY: 90, preventDefault() {} });
   game.dispatchDocument('pointerup', { currentTarget: root, pointerId: 2, clientX: 90, clientY: 90, preventDefault() {} });
   assert.equal(animations.length, 1, 'An invalid release starts the return animation');
   assert.equal(animations[0].frames[0].left, '70px');
   assert.equal(animations[0].frames[0].top, '70px');
-  assert.ok(parseFloat(animations[0].frames[1].left) < 0, 'The return overshoots its origin for a small bounce');
+  assert.equal(animations[0].frames.at(-1).left,'0px');
+  assert.equal(animations[0].frames.at(-1).top,'0px');
+  assert.equal(draggedNode.preview.isConnected,true);
   await Promise.resolve();
   await Promise.resolve();
   await Promise.resolve();
   assert.equal(style.left, '', 'The original card returns to its exact starting position');
   assert.equal(style.position, '', 'Temporary drag styles are removed afterward');
+  assert.equal(style.opacity,'');
+  assert.equal(draggedNode.preview.isConnected,false);
 });
 test('Sort returns individually selected cards to the bank',()=>{
  const game=playerHarness('group-sort',{items:[{prompt:'Alpha',group:'Group'}]});
@@ -407,7 +436,7 @@ test('Sort returns individually selected cards to the bank',()=>{
  byClass(game,'ig-sort-pool').props.onDrop({preventDefault(){},dataTransfer:{getData:()=>String(card.props['data-sort-index'])}});game.render();
  assert.ok(byClass(game,'ig-sort-pool').props.children.some(n=>n&&game.text(n)==='Alpha'));
 });
-test('Sort provides full-row capacity without exceeding ten concepts per group',()=>{
+test('Sort provides full-row capacity for uneven group sizes',()=>{
  const game=playerHarness('group-sort',{items:Array.from({length:9},(_,i)=>({prompt:'Concept '+i,group:i<6?'First':'Second'}))});
  const slots=game.nodes().filter(n=>n.props['data-sort-capacity']);
  assert.ok(slots.every(n=>n.props['data-sort-capacity']===8));
@@ -422,7 +451,9 @@ test('large Sort activities expose a denser layout and retain every card and slo
   const sections = game.nodes().filter(node => node.type === 'section');
   const slotCounts = sections.map(section => Number(section.props.children[1].props['data-sort-capacity']));
   const answerCounts = ['Nouns', 'Verbs', 'Adjectives'].map(group => activity.items.filter(item => item.group === group).length);
-  assert.ok(slotCounts.every(count => count === Math.max(...answerCounts)), 'The denser large-game layout gives every heading exactly the largest answer count');
+  const fullRows = 4 * Math.ceil(Math.max(...answerCounts) / 4);
+  assert.equal(slotCounts.length, answerCounts.length);
+  assert.ok(slotCounts.every(count => count === fullRows), 'Every group fits the largest answer set in complete rows of four');
 });
 test('rank order can be reordered with arrows and checks the current order', () => {
   const game = playerHarness('rank-order', shortActivity);

@@ -262,6 +262,75 @@ test("export and import preserve all question fields and packaged media", async 
   assert.equal(playOnlyImported.set.playOnly, true);
 });
 
+function editorFunctions(context = {}) {
+  const vm = require("node:vm");
+  const {parser, traverse} = require("@babel/standalone").packages;
+  const source = fs.readFileSync("whowantstobemillionaire/millionaire-creator.js", "utf8");
+  const functions = [];
+  traverse.default(parser.parse(source, {plugins: ["jsx"]}), {
+    FunctionDeclaration({node}) {
+      if (["saveDraft", "flushSave", "questionVersion"].includes(node.id?.name)) {
+        functions.push(source.slice(node.start, node.end));
+      }
+    }
+  });
+  return vm.runInNewContext(functions.join("\n") + "\n({saveDraft, flushSave, questionVersion})", context);
+}
+
+test("finishing a delayed save preserves edits made while it is pending and flushes them before leaving", async () => {
+  const first = {prompt: "First draft"}, latest = {prompt: "First draft plus edits"};
+  const currentSetRef = {current: first}, writes = [], statuses = [];
+  let finish;
+  const delayed = new Promise(resolve => { finish = resolve; });
+  const editor = editorFunctions({
+    currentSetRef, pendingSave: {current: Promise.resolve()}, lastSaved: {current:null}, saveTimerRef: {}, window: {clearTimeout},
+    repositoryRef: {current: {async save(draft) {
+      writes.push(draft);
+      if (draft === first) await delayed;
+      return {...draft};
+    }}},
+    setSaveState: state => statuses.push(state), handleError: error => { throw error; }
+  });
+  const saving = editor.flushSave();
+  await Promise.resolve();
+  currentSetRef.current = latest;
+  finish();
+  const saved = await saving;
+  assert.equal(saved.prompt, latest.prompt);
+  assert.deepEqual(writes, [first, latest]);
+  assert.equal(currentSetRef.current, latest);
+  assert.deepEqual(statuses, ["Saving…", "Saved."]);
+});
+
+test("Done in an unchanged editor never writes over work saved in another tab", async () => {
+  const draft = {id:"game", updatedAt:"2026-01-01T00:00:00.000Z"};
+  const currentSetRef = {current:draft};
+  const saves = [];
+  const editor = editorFunctions({
+    currentSetRef, pendingSave:{current:Promise.resolve()}, lastSaved:{current:{draft, saved:draft}},
+    saveTimerRef:{}, window:{clearTimeout}, setSaveState(){}, handleError:error=>{throw error;},
+    repositoryRef:{current:{async save(value, options){
+      saves.push(options.expectedUpdatedAt);
+      return {...value, updatedAt:"saved-" + saves.length};
+    }}}
+  });
+  await editor.flushSave();
+  assert.deepEqual(saves, []);
+  currentSetRef.current = {...draft, title:"A"};
+  await editor.flushSave();
+  await editor.flushSave();
+  currentSetRef.current = {...draft, title:"B"};
+  await editor.flushSave();
+  assert.deepEqual(saves, [draft.updatedAt, "saved-1"]);
+});
+
+test("the editor reads media from the active version at the chosen prize level", () => {
+  const {questionVersion} = editorFunctions();
+  const set = completeSet("Alternatives");
+  assert.equal(questionVersion(set, 12, 0), set.questions[12]);
+  assert.equal(questionVersion(set, 12, 1), set.variants[12][0]);
+});
+
 test("runtime keeps each ladder question's versions together for the Switch lifeline", () => {
   const source = completeSet("Runtime");
   const runtime = customSets.runtimeSet(source);
@@ -380,6 +449,104 @@ test("Millionaire page integrates the creator and uses local runtime dependencie
   assert.doesNotMatch(creator, /Review this package before saving/);
   assert.ok(creator.includes(">Play<") && creator.includes(">Play &amp; Edit<"), "Downloads should offer play-only and editable files.");
   assert.ok(creator.includes('document.addEventListener("pointerdown", dismissDownloadMenu)'), "The download menu should close when the user taps outside it.");
+  assert.match(creator, /aria-haspopup="menu" aria-expanded=\{open\}/);
+  assert.ok(creator.includes('menu.querySelector("button").focus('));
+  assert.ok(creator.includes('trigger.current.focus('));
+  assert.match(creator, /ArrowDown: index \+ 1, ArrowUp: index - 1, Home: 0, End: items.length - 1/);
+  assert.ok(creator.includes('if (event.key === "Escape") { event.preventDefault(); closeRef.current?.(); return; }'), "Escape cancels even a delete confirmation.");
   assert.ok(creator.includes('exportSet(set, undefined, { playOnly: true })'), "The play-only download should be an importable Millionaire game file.");
-  assert.ok(creator.includes('!set.playOnly && <button') && creator.includes('if (set.playOnly) throw new Error("This is a play-only game and cannot be edited.")'), "Imported play-only games should not expose editing controls.");
+  for (const label of ["Edit", "Duplicate"]) {
+    assert.match(creator, new RegExp('aria-label="' + label + '"[^>]*disabled=\\{set\\.playOnly\\}'));
+  }
+  assert.ok(creator.includes('<SetDownloadMenu disabled={set.playOnly}'));
+  assert.ok(creator.includes('title={disabled ? "Play-only games cannot be downloaded." : "Download"} disabled={disabled}'));
+  assert.ok(creator.includes('if (set.playOnly) throw new Error("This is a play-only game and cannot be edited.")'), "Imported play-only games should not expose editing controls.");
+});
+
+function mediaRepository(failure) {
+  const records = new Map(), attempts = [];
+  const repository = new customSets.QuestionSetRepository({});
+  repository.open = async () => ({
+    transaction() {
+      const tx = {
+        objectStore: () => ({
+          put(value) {
+            attempts.push(value);
+            queueMicrotask(() => {
+              const error = failure(value);
+              if (error) {
+                tx.onerror({ target: { error } });
+                tx.onabort();
+              } else {
+                records.set(value.id, value);
+                tx.oncomplete();
+              }
+            });
+          },
+          get(id) { return read(records.get(id)); },
+          getAll() { return read([...records.values()]); },
+          delete(id) { records.delete(id); queueMicrotask(() => tx.oncomplete()); },
+        }),
+      };
+      return tx;
+    },
+  });
+  function read(result) {
+    const request = { result };
+    queueMicrotask(() => request.onsuccess());
+    return request;
+  }
+  return { repository, attempts };
+}
+
+test("stale editors cannot overwrite a newer game, delete it or restore a deleted game", async () => {
+  const {repository} = mediaRepository(() => null);
+  const original = customSets.createSet("Class game");
+  original.updatedAt = "2080-01-01T00:00:00.000Z";
+  const first = await repository.save(original, {touch:false});
+  const stale = {expectedUpdatedAt:first.updatedAt};
+  const newer = await repository.save({...first, title:"New title"}, stale);
+  assert.ok(newer.updatedAt > first.updatedAt, "revisions advance even if the clock goes backwards");
+  const conflict = {name:"GameConflictError"};
+  await assert.rejects(repository.save(first, stale), conflict);
+  await assert.rejects(repository.delete(first.id, first.updatedAt), conflict);
+  assert.equal((await repository.get(first.id)).title, "New title");
+  await repository.delete(first.id, newer.updatedAt);
+  await assert.rejects(repository.save(newer, {expectedUpdatedAt:newer.updatedAt}), conflict);
+  assert.equal(await repository.get(first.id), null);
+});
+
+test("media survives private-browser saves, reads and copies when IndexedDB rejects Blobs", async () => {
+  const { repository, attempts } = mediaRepository(value => value.questions[0].image.blob instanceof Blob
+    ? new DOMException("Error preparing Blob/File data", "UnknownError") : null);
+  const set = completeSet();
+  const media = (name, type, data) => ({ name, type, blob: new Blob([data], { type }) });
+  Object.assign(set.questions[0], { type: "image", image: media("pic.png", "image/png", "image data") });
+  Object.assign(set.variants[1][0], { type: "audio", audio: media("clip.wav", "audio/wav", "sound data") });
+  const saved = await repository.save(set, { touch: false });
+  assert.equal(saved.updatedAt, set.updatedAt);
+  assert.equal(attempts.length, 2);
+  assert.ok(attempts[1].questions[0].image.blob instanceof ArrayBuffer);
+  assert.ok(attempts[1].variants[1][0].audio.blob instanceof ArrayBuffer);
+  const copy = await repository.duplicate(saved.id);
+  assert.notEqual(copy.id, saved.id);
+  assert.equal(attempts.length, 3);
+  for (const row of [set, saved, await repository.get(set.id), copy, ...await repository.list()]) {
+    const image = row.questions[0].image.blob, audio = row.variants[1][0].audio.blob;
+    assert.equal(image.type, "image/png");
+    assert.equal(audio.type, "audio/wav");
+    assert.equal(await image.text(), "image data");
+    assert.equal(await audio.text(), "sound data");
+  }
+});
+
+test("normal IndexedDB writes stay native and quota errors reach the editor without retries", async () => {
+  const set = completeSet();
+  Object.assign(set.questions[0], { type: "image", image: { blob: new Blob(["content"], { type: "image/png" }) } });
+  const { repository, attempts } = mediaRepository(() => null);
+  await repository.save(set);
+  assert.ok(attempts[0].questions[0].image.blob instanceof Blob);
+  const full = mediaRepository(() => new DOMException("Full", "QuotaExceededError"));
+  await assert.rejects(full.repository.save(set), { name: "QuotaExceededError" });
+  assert.equal(full.attempts.length, 1);
 });

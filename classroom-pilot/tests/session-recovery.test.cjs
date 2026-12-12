@@ -819,3 +819,58 @@ test('race attempt times show tenths and only include minutes when needed',()=>{
  assert.equal(format(60000),'1:00.0');
  assert.equal(format(63000),'1:03.0');
 });
+
+for(const kind of ['written','name','find']){
+ test('offline note quizzes resume the same '+kind+' question, answers and deadline after refresh',()=>{
+  const K=require('../../keyboard-notes.js'),written=require('../../shared/classroom-written-notes.js');
+  const name=kind==='written'?'noteidentification.html':'keyboardnoteidentification.html';
+  const profile={version:2,activity:name,state:{questionTypes:{name:kind==='name',find:kind==='find'}}};
+  const activity='/'+name+'?level=N5&settings='+Buffer.from(JSON.stringify(profile)).toString('base64url');
+  const setup={activity,gameType:'quiz',literacyQuiz:true,count:5,questionTime:20};
+  const players=[{name:'Tempo Fox'},{name:'Jazz Penguin'}];
+  let now=100;
+  const context={URL,Date:{now:()=>now},KeyboardNotes:K,MLH:{
+   classroomActivities:require('../../shared/classroom-activities.js'),classroomWrittenNotes:written
+  }};
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../shared/classroom-test-game.js'),'utf8'),context);
+  const open=state=>context.MLHClassroomTestGame.create(setup,players,()=>true,undefined,state);
+  let quiz=open();
+  const restore=()=>{quiz=open(JSON.parse(JSON.stringify(quiz.snapshot())));return quiz.request('read');};
+  const first=quiz.request('start');
+  assert.equal(first.question.type,kind);
+  now+=100;
+  const restored=restore();
+  assert.equal(JSON.stringify(restored.question),JSON.stringify(first.question));
+  assert.equal(restored.deadline,first.deadline);
+  const choices=kind==='written'?written.answers(first.options):K.classroomAnswers(first.options,kind==='find');
+  const answer=choices.find(option=>K.classroomCorrect(option,first.question));
+  assert.equal(quiz.pupil('answer',{index:0,answer:answer.id}).submitted,true);
+  restore();
+  assert.equal(quiz.pupil('read').myAnswer,answer.id);
+  const review=quiz.request('reveal');
+  assert.equal(review.breakdown.find(b=>b.answer===answer.id).count,1);
+  assert.equal(restore().phase,'review');
+  const next=quiz.request('next');
+  assert.equal(restore().phase,'countdown');
+  now+=3200;
+  const second=restore();
+  assert.equal(second.index,1);
+  assert.equal(second.phase,'question');
+  assert.equal(JSON.stringify(second.question),JSON.stringify(next.question));
+  assert.equal(quiz.pupil('read').quizRuntime,undefined);
+ });
+}
+
+test('practice frame observers ignore detached and replaced documents',()=>{
+ const source=html.slice(html.indexOf('function practiceFrameWindow('),html.indexOf('function PracticeFrame('));
+ const activeWindow=vm.runInNewContext(source+';practiceFrameWindow');
+ const doc={},view={scrollY:18};
+ const frame={isConnected:true,contentWindow:view,contentDocument:doc};
+ assert.equal(activeWindow(frame,doc),view);
+ assert.equal(activeWindow(frame,{}),null);
+ frame.isConnected=false;
+ assert.equal(activeWindow(frame,doc),null);
+ frame.contentWindow=null;
+ assert.equal(activeWindow(frame,doc),null);
+ assert.equal(activeWindow(null,doc),null);
+});

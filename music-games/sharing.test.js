@@ -74,3 +74,19 @@ test('Connections carries its collection through QR opening and the next board',
   assert.ok(opened.tags.includes('literacy-connections'));
  }
 });
+
+test('QR and classroom links round-trip the same musical text when Blob streams cannot be read',async t=>{
+ const vm=require('node:vm'),fs=require('node:fs');
+ const location={href:'https://example.test/host.html?mode=host'},MLH={};
+ vm.runInNewContext(fs.readFileSync('shared/classroom-playback.js','utf8'),{
+  MLH,location,URL,atob,Uint8Array,Response,DecompressionStream,TextDecoder,Blob
+ });
+ t.mock.method(Blob.prototype,'stream',()=>{throw new Error('Blob stream unavailable')});
+ const original=C.makeActivity({title:'Écouter 🎵',items:[{prompt:'Très doux – 静か',answer:'Pianissimo',distractors:['Forte']}]});
+ const href=await sharing.createUrl('https://example.test/wordsearch.html',original);
+ const game=await sharing.readHash(new URL(href).hash);
+ const data=await MLH.classroomPlayback.loadCollection(href);
+ assert.equal(game.title,original.title);
+ assert.equal(data.activities[0].title,original.title);
+ assert.deepEqual(JSON.parse(JSON.stringify(data.activities[0].items)),game.items);
+});

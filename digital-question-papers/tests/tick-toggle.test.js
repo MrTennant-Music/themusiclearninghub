@@ -21,10 +21,46 @@ test('a new selection retains normal native activation and can then be cleared w
 test('disabled and checked Practice answers remain locked',()=>{
  for(const lock of ['disabled','practice']){const h=harness();if(lock==='disabled')h.input.disabled=true;else h.lock();assert.equal(h.click().prevented,undefined);assert.equal(h.jobs.length,0);}
 });
+test('the context menu gesture clears selected single and multiple answers once',()=>{
+ for(const type of ['radio','checkbox']){
+  const h=harness(type);
+  let cancelled=false;
+  h.labelEvents.contextmenu({preventDefault(){cancelled=true;}});
+  assert.equal(cancelled,true);
+  assert.equal(h.cleared,1);
+  assert.equal(h.input.checked,false);
+ }
+});
 test('checkbox and comparison ticks keep native single-click toggling without double-tap handlers',()=>{
  const h=harness('checkbox');assert.equal(h.inputEvents.click,undefined);assert.equal(h.labelEvents.touchend,undefined);assert.equal(h.labelEvents.dblclick,undefined);
  assert.equal(typeof h.labelEvents.contextmenu,'function');
  h.labelEvents.keydown({shiftKey:true,key:'Delete',preventDefault(){}});assert.equal(h.input.checked,false);
  assert.equal((source.match(/bindTickRemoval\(input,/g)||[]).length,4,'the helper plus radio, checkbox and comparison bindings');
  assert.match(source,/Tap or click a ticked box once to remove the tick/);
+});
+
+test('rapid taps on neighbouring answer lines retain the second answer, even with a synthetic double-click', () => {
+  const context = {};
+  vm.createContext(context);
+  vm.runInContext(source.slice(source.indexOf('  let lastRemovalTap'), source.indexOf('  function bindTickRemoval(')) + ';this.bind=bindRemovalGesture', context);
+  function line() {
+    const events = {};
+    const target = { value: 'Jig', closest: () => null, addEventListener: (name, fn) => { events[name] = fn; } };
+    context.bind(target, () => { target.value = ''; });
+    return { target, events };
+  }
+  const touch = { pointerType: 'touch', preventDefault() {} };
+  const a = line(), b = line();
+  for (const {events} of [a, b, a]) {
+    events.pointerdown(touch);
+    events.touchend(touch);
+    events.dblclick(touch);
+  }
+  assert.equal(a.target.value, 'Jig');
+  assert.equal(b.target.value, 'Jig');
+  a.events.touchend(touch);
+  assert.equal(a.target.value, '');
+  b.events.pointerdown({ pointerType: 'mouse' });
+  b.events.dblclick({ preventDefault() {} });
+  assert.equal(b.target.value, '');
 });

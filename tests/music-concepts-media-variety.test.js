@@ -58,10 +58,14 @@ test('specialised replacements retain different, explicitly identified musical e
  assert.deepEqual(audio.concepts['MC-0072'].map(c=>c.title),['Bean an droch nàdair','Puirt-à-beul']);
 });
 
-test('mouth music uses two local excerpts of Gaelic singing',()=>{
+test('mouth music plays both Gaelic singers directly from the Concept Audio Library',()=>{
  const mouth=audio.concepts['MC-0072'];
  assert.deepEqual(mouth.map(clip=>clip.artist),['Gillebrìde MacMillan','Elena Piras']);
- assert.ok(mouth.every(clip=>clip.provider==='local' && clip.src.startsWith('./music-dictionary/concept-audio/')));
+ for(const clip of mouth){
+  assert.equal(clip.provider,'local');
+  assert.match(clip.libraryPath,/\/Mouth Music\//);
+  assert.equal(decodeURIComponent(clip.src),'./audio/concept-library/excerpts/'+clip.libraryPath);
+ }
  assert.match(mouth[1].sourceUrl,/^https:\/\/elenapiras\.bandcamp\.com\/track\//);
 });
 

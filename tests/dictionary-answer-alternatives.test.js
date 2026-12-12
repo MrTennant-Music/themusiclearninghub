@@ -1,12 +1,13 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..'),C=require('../music-dictionary/quiz-core.js'),bank=require('../music-dictionary/quiz-data/question-bank.json'),review=require('../music-dictionary/quiz-data/typed-answer-alternatives.json');
+const checkRevision=require('./helpers/quiz-revision.cjs');
 const typed=id=>bank.questions.find(q=>q.conceptId===id&&q.format==='short-answer');
 test('all 297 typed answers retain reviewed alternatives and the current plain-language definitions',()=>{
  const retired=(bank.retiredQuestions||[]).filter(q=>q.format==='short-answer').length;
  assert.equal(review.questions.length+retired,297);assert.equal(new Set(review.questions.map(q=>q.questionId)).size,review.questions.length);
  const definitions=bank.questions.filter(q=>!q.options).map(q=>({id:q.id,prompt:q.prompt,canonical:q.answer.canonical,feedback:q.feedback}));
  assert.equal(crypto.createHash('sha256').update(C.stable(definitions)).digest('hex'),review.definitionBaselineSha256);
- for(const row of review.questions){const q=typed(row.conceptId);assert.equal(q.id,row.questionId);assert.equal(q.contentSha256,row.questionContentSha256);assert.equal(q.answer.matching.fuzzyMatching,false);for(const answer of row.addedVariants)assert(C.isCorrect(q,answer),q.id+': '+answer);}
+ for(const row of review.questions){const q=typed(row.conceptId);checkRevision(bank,q,row);assert.equal(q.answer.matching.fuzzyMatching,false);for(const answer of row.addedVariants)assert(C.isCorrect(q,answer),q.id+': '+answer);}
 });
 test('common word forms, spelling mistakes and spacing variants receive credit',()=>{
  for(const [id,answers] of [

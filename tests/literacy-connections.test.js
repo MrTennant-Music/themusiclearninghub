@@ -32,3 +32,18 @@ test('Connections has no concepts/literacy selector and ignores the former liter
  context.setSelectedLevelOnly = noop;
  vm.runInNewContext(nextSource+';this.next=nextConnection',context);await context.next();assert.equal(draws,1);assert(shown.tags.includes('mixed-connections'));assert.equal(new URL(url).searchParams.has('collection'),false);
 });
+
+test('Connections uses Dictionary labels and retains the literacy IDs used by saved games',()=>{
+ const dictionary=new Map(require('../music-dictionary/music-concepts-data').concepts.map(item=>[item.id,item.name]));
+ for(const {id,name} of require('../shared/music-games-concepts').concepts)assert.equal(name,dictionary.get(id),id);
+ const labels=level=>L.create(level).items;
+ const group=(level,heading)=>labels(level).filter(item=>item.group===heading).map(item=>item.answer);
+ assert.deepEqual(group('H','Intervals'),['2nd','3rd','6th','7th']);
+ assert.deepEqual(group('AH','Intervals'),['4th','5th','Augmented 4th','Diminished 5th']);
+ assert.deepEqual(group('AH','Chord types'),['Augmented triad','Diminished 7th','Dominant 7th','Added 6th']);
+ for(const [level,id,name] of [['H','literacy-h-third','3rd'],['AH','literacy-ah-added-sixth','Added 6th']]){
+  const card=labels(level).find(item=>item.sourceConceptId===id);
+  assert.equal(card.prompt,name);
+  assert.equal(card.answer,name);
+ }
+});

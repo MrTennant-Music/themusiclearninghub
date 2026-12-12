@@ -9,7 +9,8 @@ module.exports = {
     "./*.js",
     "./*.jsx",
     "./digital-question-papers/**/*.js",
-    "./shared/**/*.js",
+    "./familyfortunes/familyfortunes.html",
+    "./shared/**/*.{js,jsx}",
     "./music-dictionary/**/*.js",
   ],
   theme: {

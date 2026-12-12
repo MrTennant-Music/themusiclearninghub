@@ -329,11 +329,23 @@
       await ctx.resume();
       if(token!==this.token)return;
       if (!project.importedParts && !project.bassAsPiano && root.MLH.BassSampler) await root.MLH.BassSampler.prepare(ctx);
-      if(!project.importedParts&&project.melodyInstrument&&project.melodyInstrument!=='piano')await root.MLH.MelodySampler.prepare(ctx,project.melodyInstrument);
-      if(!project.importedParts&&project.accompanimentInstrument&&project.accompanimentInstrument!=='piano')await root.MLH.MelodySampler.prepare(ctx,project.accompanimentInstrument);
+      let list = options.events || events(project);
+      const instruments = new Set();
+      if (!project.importedParts) {
+        // Empty parts can receive notes as soon as the recording clock starts.
+        for (const lane of C().melodyLanes(project)) instruments.add(lane.instrument);
+        instruments.add(project.accompanimentInstrument);
+      }
+      for (const event of list) {
+        if (event.track === 'melody') instruments.add(event.instrument);
+        if (event.track === 'chords') instruments.add(event.instrument || project.accompanimentInstrument || project.instrument);
+      }
+      for (const instrument of instruments) {
+        if (!instrument || instrument === 'piano') continue;
+        if (token !== this.token) return;
+        await root.MLH.MelodySampler.prepare(ctx, instrument);
+      }
       if (!project.importedParts && root.MLH.DrumAudio?.prepare) await root.MLH.DrumAudio.prepare(ctx);
-      for(const instrument of new Set((options.events||events(project)).filter(e=>['chords','melody'].includes(e.track)).map(e=>e.instrument).filter(i=>i&&i!=='piano')))await root.MLH.MelodySampler.prepare(ctx,instrument);
-      let list = options.events||events(project);
       if(list.some(e=>e.track==='imported'))await root.MLH.GeneralMidiSampler.prepare(ctx,list.filter(e=>e.track==='imported'));
       if(token!==this.token)return;
       const seconds = 60 / project.tempo,
@@ -393,8 +405,17 @@
         const piano = newPianoFrequencies();
         if (piano.length) root.MLH.prepareAudioPlayback?.(ctx, {piano}).catch(() => {});
       };
-      let instrumentRequest=0;
-      this.setMelodyInstrument=async (instrument,layerId='main')=>{const request=++instrumentRequest;await root.MLH.MelodySampler.prepare(ctx,instrument);if(token===this.token&&request===instrumentRequest){if(layerId==='main')project.melodyInstrument=instrument;else project.counterMelodies=project.counterMelodies.map(p=>p.id===layerId?{...p,instrument}:p);refresh();}};
+      const instrumentRequests = new Map();
+      this.setMelodyInstrument = async (instrument, layerId = 'main') => {
+        const request = (instrumentRequests.get(layerId) || 0) + 1;
+        instrumentRequests.set(layerId, request);
+        await root.MLH.MelodySampler.prepare(ctx, instrument);
+        if (token !== this.token || request !== instrumentRequests.get(layerId)) return;
+        if (layerId === 'main') project.melodyInstrument = instrument;
+        else project.counterMelodies = project.counterMelodies.map(p => p.id === layerId ? {...p, instrument} : p);
+        refresh();
+        prepareNewPianoNotes();
+      };
       this.refreshHarmony = ({sections, key, mode, style, bass, accompaniment}) => {
         if (token !== this.token || !this.playing) return;
         Object.assign(project, {sections, key, mode, style, bass, accompaniment});

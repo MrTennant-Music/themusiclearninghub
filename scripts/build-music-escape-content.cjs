@@ -18,7 +18,7 @@ const questions = bank.questions.filter(q => q.format === 'multiple-choice' && q
 const knowledge = questions.filter(q => q.modality === 'text').map(q => ({questionId:q.id,level:q.levelCode,conceptId:q.conceptId,prompt:q.prompt,options:q.options.map(({id,text})=>({id,text})),correctOptionIds:q.answer.correctOptionIds,feedback:q.feedback}));
 const audio = questions.filter(q => q.modality === 'audio').map(q => {
   const media = q.media, file = path.resolve(root, decodeURIComponent(media.src));
-  if (!file.startsWith(root + path.sep) || !fs.existsSync(file)) throw Error('Missing local recording: ' + media.src);
+  if (!file.startsWith(path.join(root, 'audio/concept-library/excerpts') + path.sep) || !fs.existsSync(file)) throw Error('Missing local recording: ' + media.src);
   const bytes = fs.readFileSync(file);
   const duration = path.extname(file).toLowerCase() === '.m4a' ? m4aDuration(bytes) : media.duration;
   const sha256 = crypto.createHash('sha256').update(bytes).digest('hex');
@@ -26,7 +26,7 @@ const audio = questions.filter(q => q.modality === 'audio').map(q => {
   const start = media.startSeconds ?? media.start ?? 0;
   const end = Math.min(media.endSeconds ?? media.end ?? media.duration, duration);
   if (!(Number.isFinite(start) && Number.isFinite(end) && start >= 0 && end > start && end <= media.duration)) throw Error('Invalid recording window: ' + q.id);
-  return {conceptId:q.conceptId,src:media.src,start,end,credit:media.recording,level:q.levelCode,questionId:q.id,prompt:q.prompt,options:q.options.map(({id,text})=>({id,text})),correctOptionIds:q.answer.correctOptionIds,feedback:q.feedback,sha256,finalisedAt:q.review?.finalisedAt};
+  return {conceptId:q.conceptId,src:media.src,start,end,fadeIn:media.fadeIn,fadeOut:media.fadeOut,credit:media.recording,level:q.levelCode,questionId:q.id,prompt:q.prompt,options:q.options.map(({id,text})=>({id,text})),correctOptionIds:q.answer.correctOptionIds,feedback:q.feedback,sha256,finalisedAt:q.review?.finalisedAt};
 });
 for (const level of levels) if (knowledge.filter(q=>q.level===level).length < 6 || audio.filter(q=>q.level===level).length < 6) throw Error('Insufficient questions for '+level);
 const content = {version:2,levels,concepts,knowledge,audio};

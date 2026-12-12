@@ -144,7 +144,7 @@
           clearInterval(timer);
           const ordered = sharedCollection || options.selectedLevelOnly ? C.shuffle(deck) : C.standardDeck(data, literacy, options.level);
           const next = C.createRound(ordered, performance.now(), options.seconds);
-          roundRef.current = next; setRound(next); inputAt.current = performance.now();
+          roundRef.current = next; setRound(next); inputAt.current = 0;
           changePhase('playing');
         } else if (left !== previous) { previous = left; setCountdown(left); sound(left === 1 ? 'countFinal' : 'count'); }
       }, 40);

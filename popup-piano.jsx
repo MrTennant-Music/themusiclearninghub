@@ -24,6 +24,13 @@ function readPianoSettings(){
     return {config,sustain:saved.sustain===true,guide:saved.guide===true};
   }catch{return {config:{},sustain:false,guide:false};}
 }
+function canPlayShortcut(event){
+  if(event.defaultPrevented||event.repeat||event.isComposing||event.ctrlKey||event.metaKey||event.altKey)return false;
+  const target=event.target;
+  if(target.closest?.('input,select,textarea,[contenteditable],dialog,[role="dialog"],.hub-menu-panel'))return false;
+  // Letter keys still play after using the toolbar. Space activates the focused control.
+  return event.code!=='Space'||!target.closest?.('button,[role="button"]');
+}
 function App(){
   const [savedSettings]=useState(readPianoSettings);
   const [config,setConfig]=useState(()=>{const initial=window.MLH.profileInitial('piano',{octave:3,octaves:2,labels:true,shortcuts:false,...savedSettings.config});return {octave:Math.min(5,Math.max(1,Math.round(Number(initial.octave)||3))),octaves:Math.min(2,Math.max(1,Math.round(Number(initial.octaves)||2))),labels:initial.labels!==false,shortcuts:initial.shortcuts===true};});
@@ -47,7 +54,7 @@ function App(){
   },[config.shortcuts]);
   useEffect(()=>{
     const keydown=e=>{
-      if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,select,textarea,button,[contenteditable]'))return;
+      if(!canPlayShortcut(e))return;
       if(!configRef.current.shortcuts)return;
       if(e.code==='Space'){e.preventDefault();pedal.current=true;sound.current.setSustain(true);return;}
       const index=SHORTCUTS.indexOf(e.code);
@@ -67,12 +74,12 @@ function App(){
   const start=12*(config.octave+1),end=start+config.octaves*12,notes=Array.from({length:config.octaves*12+1},(_,i)=>start+i),whites=notes.filter(n=>!NAMES[n%12].includes('♯')),shortcutStart=start+shortcutOffset(config.octaves);
   function keyButton(midi,black){const shortcutIndex=midi-shortcutStart,index=whites.filter(n=>n<midi).length,blackWidth=62.7/whites.length,leftBlack=notes.includes(midi-1)&&NAMES[(midi-1)%12].includes('♯'),rightBlack=notes.includes(midi+1)&&NAMES[(midi+1)%12].includes('♯'),labelPosition=50+(Number(leftBlack)-Number(rightBlack))*15.675;
     const flatName=FLAT_NAMES[midi%12];
-    const label=flatName?`${nameOf(midi)} or ${flatName}${Math.floor(midi/12)-1}`:nameOf(midi);
+    const label=flatName?`${NAMES[midi%12]}, ${flatName}, octave ${Math.floor(midi/12)-1}`:nameOf(midi);
     return <button key={midi} data-midi={midi} type="button" className={`piano-key ${black?'black':'white'} ${active.includes(midi)?'is-playing':''}`} style={black?{left:`${index/whites.length*100-blackWidth/2}%`,width:`${blackWidth}%`}:{'--piano-label-position':`${labelPosition}%`}} aria-label={label} aria-pressed={active.includes(midi)} onKeyDown={e=>{if(['Space','Enter'].includes(e.code)){e.preventDefault();if(!e.repeat){keyboardClicks.current.add(midi);press(`focus:${midi}`,midi);}}}} onKeyUp={e=>{if(['Space','Enter'].includes(e.code)){e.preventDefault();release(`focus:${midi}`);setTimeout(()=>keyboardClicks.current.delete(midi),0);}}} onClick={e=>{if(e.detail!==0)return;if(keyboardClicks.current.delete(midi))return;const id=`activate:${midi}:${++activation.current}`;press(id,midi);setTimeout(()=>release(id),250);}} onBlur={()=>{keyboardClicks.current.delete(midi);release(`focus:${midi}`);}}>
-    <span>
+    <span aria-hidden="true">
       {config.labels?renderNoteName(NAMES[midi%12]):'\u00a0'}
       {config.labels&&flatName&&<span className="piano-key-flat">{renderNoteName(flatName)}</span>}
-    </span>{config.shortcuts&&<kbd>{KEY_LABELS[shortcutIndex]||'\u00a0'}</kbd>}
+    </span>{config.shortcuts&&<kbd aria-hidden="true">{KEY_LABELS[shortcutIndex]||'\u00a0'}</kbd>}
   </button>;}
   return <div className={window.MLH.shell.pageShellClass}>
     <window.MLH.AppHeader icon="./app-icons/keyboard-icon.svg" title="Interactive Piano" subtitle="Play a piano keyboard with your mouse, touchscreen or computer keys." profileState={{piano:config,sustain,guide}} profileUsesSharedSettings={false} profileShowLabel={false}/>

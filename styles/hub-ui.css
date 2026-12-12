@@ -317,6 +317,25 @@ body[data-literacy-activity] .hub-menu-panel-customise .hub-toggle-track {
   transform: translateX(20px);
 }
 
+.hub-score-trigger,
+.hub-streak-trigger {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.hub-score-trigger {
+  border: 0;
+  background: transparent;
+}
+
+.hub-score-trigger:focus-visible,
+.hub-streak-trigger:focus-visible {
+  outline: 2px solid var(--mlh-focus-color, #2563eb);
+  outline-offset: 2px;
+}
+
 .hub-reset-score-row {
   display: flex;
   min-height: 44px;
@@ -466,7 +485,7 @@ body[data-literacy-activity] .hub-menu-panel-customise .hub-toggle-track {
   transform: translateX(-2px);
 }
 
-.footer h4 {
+.footer h2 {
   margin: 0 0 10px;
   color: #0f172a;
   font-size: .92rem;

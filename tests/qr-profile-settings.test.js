@@ -19,6 +19,25 @@ function runtime(href, { localStorage, sessionStorage, react } = {}) {
   return window.MLH;
 }
 
+test("The share dialog handles keys before the activity can play a note, call Snap or save", () => {
+  const react = {
+    createElement: require("react").createElement,
+    useState: initial => [initial, () => {}],
+    useRef: current => ({ current }),
+    useEffect() {},
+  };
+  const shareUrl = "https://example.test/rhythmsnap.html";
+  const hub = runtime(shareUrl, { react });
+  let closed = false;
+  const dialog = hub.ProfileQrOverlay({ shareUrl, onClose() { closed = true; } });
+  for (const key of ["a", "l", "s", "Escape"]) {
+    let stopped = false;
+    dialog.props.onKeyDown({ key, ctrlKey: key === "s", stopPropagation() { stopped = true; } });
+    assert.equal(stopped, true);
+    assert.equal(closed, key === "Escape");
+  }
+});
+
 test("Help choices persist per activity and shared links keep their own edits", () => {
   const makeStorage = () => {
     const entries = new Map();
@@ -131,6 +150,24 @@ for (const { file, states, sources = [] } of activities) {
   });
 }
 
+test("word puzzle URLs preserve both level-only and cumulative choices, including categories", () => {
+  const app = fs.readFileSync("music-games/app.jsx", "utf8");
+  const wordPuzzleUrl = vm.runInNewContext(
+    "(" + app.slice(app.indexOf("function wordPuzzleUrl("), app.indexOf("function selectWordPuzzleLevel(")) + ")",
+    { URL, catalogueHref: "crosswords.html", document: { baseURI: "https://hub.test/" } }
+  );
+  for (const withBelow of [true, false]) {
+    const query = category => wordPuzzleUrl("H", category, withBelow).search;
+    assert.equal(query(null), withBelow ? "?level=H" : "?level=H&selectedLevelOnly=1");
+    for (let category = 0; category < 5; category++) {
+      assert.equal(query(category), "?level=H&category=" + category + "&includeBelow=" + Number(withBelow));
+    }
+    assert.equal(query(5), "?level=H&literacy=" + (withBelow ? "cumulative" : "level"));
+  }
+  assert.match(app, /wordPuzzleParams\.get\('includeBelow'\) === '1'/);
+  assert.match(app, /initialWordCategory === null \? !selectedLevelOnly/);
+});
+
 test("game and classroom QR profiles exclude pupil rosters and attempt progress", () => {
   for (const file of ["namerandomiser.html", "familyfortunes/familyfortunes.js", "classroom-timer.jsx", "whowantstobemillionaire/millionaire.js"]) {
     const source = fs.readFileSync(file, "utf8");
@@ -196,10 +233,15 @@ test('Composition Studio QR links encode the current complete project and sectio
 });
 
 test('homepage QR captures the current section and search when opened', () => {
-  const image = {};
-  const context = { URL, window: { location: new URL('https://example.test/?section=literacy&medals=0') }, activeHomeSection: 'listening', document: { getElementById: () => ({ value: '  rhythm  ' }), querySelector: () => image } };
-  loadFunction('index.html', 'refreshHomeShareUrl', context)();
-  const url = new URL(new URL(image.src).searchParams.get('data'));
+  const input = { value: '  rhythm  ' };
+  const context = { URL, window: { location: new URL('https://example.test/?section=literacy&medals=0') }, activeHomeSection: 'listening', document: { getElementById: () => input }, menuSearchQuery: '' };
+  const currentUrl = loadFunction('index.html', 'currentHomeShareUrl', context);
+  const url = new URL(currentUrl());
+  input.value = '';
+  context.menuSearchQuery = 'rhythm';
+  assert.equal(currentUrl(), url.href, 'Opening the share menu preserves the search term');
+  context.menuSearchQuery = '';
+  assert.equal(new URL(currentUrl()).searchParams.has('q'), false);
   assert.equal(url.searchParams.get('section'), 'listening');
   assert.equal(url.searchParams.get('q'), 'rhythm');
   assert.equal(url.searchParams.has('medals'), false);

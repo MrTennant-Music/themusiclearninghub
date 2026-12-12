@@ -98,6 +98,7 @@
  }
  function bingoClue({name,definition}){
   if(name==='Allegro')return 'The Italian word for a fast tempo.';
+  if(name==='Basso continuo')return 'Baroque accompaniment with a bass line and chords, often played by cello and harpsichord.';
   if(!definition?.trim())return '';
   const terms=name.split(' — ').at(-1).replace(/\s*\([^)]*\)$/, '')
    .split(/ \/ | or /i).map(term=>term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));

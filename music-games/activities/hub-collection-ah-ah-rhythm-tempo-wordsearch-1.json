@@ -1,0 +1,42 @@
+{
+  "id": "hub-collection-ah-ah-rhythm-tempo-wordsearch-1",
+  "level": "AH",
+  "title": "Advanced Higher – Rhythm/tempo",
+  "instructions": "",
+  "description": "Advanced Higher – Rhythm/tempo: current Music Dictionary definitions.",
+  "folder": "Music Dictionary",
+  "tags": [
+    "Advanced Higher – Rhythm/tempo",
+    "Advanced Higher"
+  ],
+  "template": "wordsearch",
+  "items": [
+    {
+      "id": "hub-collection-ah-ah-rhythm-tempo-wordsearch-1-MC-0285",
+      "prompt": "A rhythm feels grouped as two threes, then three twos, or the other way round.",
+      "answer": "Hemiola",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0285"
+    }
+  ],
+  "diagram": null,
+  "options": {
+    "shuffle": true,
+    "timer": 0,
+    "difficulty": "normal",
+    "theme": "blue",
+    "sound": true
+  },
+  "revision": 1,
+  "updatedAt": "2026-11-14T00:00:00.000Z",
+  "collectionId": "ah-rhythm-tempo",
+  "sourceConceptIds": [
+    "MC-0285"
+  ],
+  "editorMode": "with-clues"
+}

@@ -5,22 +5,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1280" />
   <script src="./shared/hub-layout-viewport.js?v=4cfa2706b637"></script>
-  <link rel="stylesheet" href="./styles/desktop-layout.css?v=269437dbd21d" />
+  <link rel="stylesheet" href="./styles/desktop-layout.css?v=7a09370b38b6" />
   <title>Rhythm Identification</title>
   <link rel="icon" type="image/svg+xml" href="./app-icons/rhythm-groups-icon.svg" />
   <link rel="apple-touch-icon" href="./app-icons/rhythm-groups-icon.svg" />
-  <link rel="stylesheet" href="./vendor/tailwind/site.css?v=ffa55bf40757" />
+  <link rel="stylesheet" href="./vendor/tailwind/site.css?v=23c777924c44" />
   <script src="./desktop-layout.js?v=0dc0d18c3cdb"></script>
-  <link rel="stylesheet" href="./styles/hub-ui.css?v=80984190b487" />
+  <link rel="stylesheet" href="./styles/hub-ui.css?v=e0874f805a44" />
   <script src="./vendor/react/react.production.min.js"></script>
   <script src="./vendor/react/react-dom.production.min.js"></script>
   <script src="./bravura-symbols.js?v=20261024-learning-hub"></script>
   <script src="./shared/shared-notation-config.js?v=20260629"></script>
-  <script src="./shared/hub-input.js?v=beee9f4fa7f2"></script>
-  <script src="./shared/hub-audio.js?v=d40eb5d1fa2d"></script>
-  <script src="./shared/hub-shell.js?v=1521edc86b5d"></script>
-<script src="./shared/classroom-activities.js?v=c03cb2f6def6"></script>
-  <script src="./shared/hub-menu.js?v=a59a33bee51c"></script>
+  <script src="./shared/hub-input.js?v=298e38675ec9"></script>
+  <script src="./shared/hub-audio.js?v=322f97d6d9ba"></script>
+  <script src="./shared/hub-shell.js?v=f15e5f7349bd"></script>
+<script src="./shared/classroom-activities.js?v=a28c9d193f9e"></script>
+  <script src="./shared/hub-menu.js?v=5ac48f2890ec"></script>
   <script src="./shared/escape-literacy-activity.js?v=1a8b8c9ea278"></script>
   <link rel="stylesheet" href="./styles/escape-literacy-activity.css?v=3d4a547d1869" />
   <style>
@@ -53,7 +53,7 @@
   </style>
   <script defer src="./shared/hub-menu-fades.js?v=9f732bc82542"></script>
 <link rel="stylesheet" href="./styles/hub-touch.css?v=45815c4bffba" />
-<script src="./shared/hub-touch.js?v=43d579e0d082"></script>
+<script src="./shared/hub-touch.js?v=11d7dac21c9f"></script>
 </head>
 <body data-literacy-activity>
   <div id="root"></div>
@@ -453,13 +453,27 @@ function HeaderTimePanel({ elapsed, bestTime, bestMedal, onResetTime, activeRhyt
     const onPointerDown = (event) => {
       if (ref.current && !ref.current.contains(event.target)) setPopover(null);
     };
+    const onEscape = (event) => { if (event.key === "Escape") setPopover(null); };
     document.addEventListener("pointerdown", onPointerDown, true);
-    return () => document.removeEventListener("pointerdown", onPointerDown, true);
+    document.addEventListener("keydown", onEscape);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown, true);
+      document.removeEventListener("keydown", onEscape);
+    };
   }, []);
 
   useEffect(() => {
-    if (!medalDisabled && confettiKey > 0) setPopover("best");
+    if (medalDisabled || !confettiKey) {
+      setPopover(null);
+      return;
+    }
+    setPopover("automatic");
+    const timer = window.setTimeout(() => {
+      setPopover((value) => value === "automatic" ? null : value);
+    }, 2600);
+    return () => window.clearTimeout(timer);
   }, [confettiKey, medalDisabled]);
+  const bestOpen = !medalDisabled && (popover === "best" || popover === "automatic");
 
   const tile = window.MLH.shell.scoreTileClass;
   const active = window.MLH.shell.scoreTileActiveClass;
@@ -477,23 +491,31 @@ function HeaderTimePanel({ elapsed, bestTime, bestMedal, onResetTime, activeRhyt
 
   return (
     <div ref={ref} className="grid w-full grid-cols-2 gap-2 md:w-auto md:grid-cols-[112px_112px] lg:grid-cols-[124px_124px]">
-      <section
-        role="button"
-        onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); event.currentTarget.click(); } }}
-        tabIndex="0"
-        onPointerDown={(event) => event.stopPropagation()}
-        onClick={() => setPopover((value) => value === "time" ? null : "time")}
+      <div
         className={`${tile} ${popover === "time" ? active : ""}`}
+        onPointerDown={(event) => event.stopPropagation()}
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && popover === "time") {
+            setPopover(null);
+            event.currentTarget.firstElementChild.focus();
+          }
+        }}
       >
-        <div className="relative z-10 flex h-full flex-col items-center justify-start pt-[7px] text-center sm:pt-[8px]">
-          <div className="text-[12px] font-bold uppercase leading-none tracking-[0.08em] text-black sm:text-[11px]">Time</div>
-          <div className="mt-[6px] text-[20px] font-black leading-none tracking-tight text-black sm:mt-[7px] sm:text-[22px]">{secondsToTime(elapsed)}</div>
-        </div>
+        <button type="button" className="hub-score-trigger relative h-full w-full rounded-xl"
+          aria-expanded={popover === "time"}
+          onClick={() => setPopover((value) => value === "time" ? null : "time")}
+        >
+          <div className="relative z-10 flex h-full flex-col items-center justify-start pt-[7px] text-center sm:pt-[8px]">
+            <div className="text-[12px] font-bold uppercase leading-none tracking-[0.08em] text-black sm:text-[11px]">Time</div>
+            <div className="mt-[6px] text-[20px] font-black leading-none tracking-tight text-black sm:mt-[7px] sm:text-[22px]">{secondsToTime(elapsed)}</div>
+          </div>
+        </button>
         {popover === "time" && (
           <button
             type="button"
             onClick={(event) => {
               event.stopPropagation();
+              event.currentTarget.previousElementSibling?.focus();
               onResetTime();
               setPopover(null);
             }}
@@ -503,17 +525,17 @@ function HeaderTimePanel({ elapsed, bestTime, bestMedal, onResetTime, activeRhyt
             Reset
           </button>
         )}
-      </section>
-      <section
-        role="button"
-        onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); event.currentTarget.click(); } }}
+      </div>
+      <button
+        type="button"
+        aria-expanded={bestOpen}
         tabIndex={medalDisabled ? -1 : 0}
         aria-disabled={medalDisabled}
         onPointerDown={(event) => event.stopPropagation()}
         onClick={() => {
-          if (!medalDisabled) setPopover((value) => value === "best" ? null : "best");
+          if (!medalDisabled) setPopover(bestOpen ? null : "best");
         }}
-        className={`${tile} overflow-visible ${!medalDisabled && popover === "best" ? active : ""} ${medalDisabled ? "cursor-default opacity-45 grayscale" : ""}`}
+        className={`hub-streak-trigger ${tile} overflow-visible ${bestOpen ? active : ""} ${medalDisabled ? "cursor-default opacity-45 grayscale" : ""}`}
         style={medalStyle}
       >
         <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
@@ -540,10 +562,12 @@ function HeaderTimePanel({ elapsed, bestTime, bestMedal, onResetTime, activeRhyt
           <div className="text-[11px] font-bold uppercase leading-none tracking-[0.08em] text-black sm:text-[10px]">Best Time</div>
           <div className={`mt-[6px] text-[20px] font-black leading-none tracking-tight sm:mt-[7px] sm:text-[22px] ${medalDisabled ? "text-stone-500" : bestMedal ? bestMedal.text : "text-black"}`}>{medalDisabled || bestTime == null ? "–" : secondsToTime(bestTime)}</div>
         </div>
-        {!medalDisabled && popover === "best" && (
+        {bestOpen && (
           <div
             className="fixed-popover-button absolute left-1/2 top-full z-[120] mt-2 flex w-full min-w-0 -translate-x-1/2 items-center justify-center rounded-xl border border-stone-200 bg-white px-2 py-3 text-[12px] leading-none text-stone-700 shadow-lg sm:text-[13px]"
-            style={{ animation: "medalPopupIn .28s cubic-bezier(.22,1.25,.32,1)" }}
+            style={{ animation: popover === "automatic"
+              ? "medalPopupIn .28s cubic-bezier(.22,1.25,.32,1), medalPopupOut .24s ease-in 2.36s forwards"
+              : "medalPopupIn .28s cubic-bezier(.22,1.25,.32,1)" }}
           >
             <div className="flex w-full items-end justify-center gap-3 sm:gap-1.5">
               {thresholds.map((item) => (
@@ -555,7 +579,7 @@ function HeaderTimePanel({ elapsed, bestTime, bestMedal, onResetTime, activeRhyt
             </div>
           </div>
         )}
-      </section>
+      </button>
     </div>
   );
 }
@@ -607,10 +631,11 @@ function GlyphToggleButton({ label, active, disabled = false, onClick, glyph, sh
       onClick={onClick}
       className={`hub-toggle-row ${showLabel ? "card-option-toggle" : ""}`}
       style={{ marginBottom: 0, padding, overflow: "visible", position: "relative", justifyContent: "flex-start" }}
-      aria-label={`Toggle ${label}`}
+      aria-pressed={active}
+      aria-label={showLabel ? undefined : `Toggle ${label}`}
       title={label}
     >
-      <span className={`flex h-full ${glyphWidth} items-center justify-center overflow-visible`} style={{ transform: `translate(4px, ${glyphShiftY}px)` }}>
+      <span aria-hidden="true" className={`flex h-full ${glyphWidth} items-center justify-center overflow-visible`} style={{ transform: `translate(4px, ${glyphShiftY}px)` }}>
         {glyph}
       </span>
       {showLabel && <span className="ml-1 min-w-0 flex-1 truncate text-left text-sm font-semibold leading-none text-stone-900" style={labelShiftX ? { transform: `translateX(${-labelShiftX}px)` } : null}>{label}</span>}
@@ -1126,7 +1151,7 @@ const escape = window.MLH.EscapeLiteracyActivity;
 const escapeActivity = escape?.request("rest") ?? escape?.request("noteValue");
 root.render(escapeActivity ? <EscapeRhythmIdentification activity={escapeActivity} /> : <RhythmGroupsLandscapeApp />);
 
-  </script><script src="./generated-runtimes/rhythmidentification-1.js?v=83997864f3fc"></script>
-<script src="./footer.js?v=198354610b84"></script>
+  </script><script src="./generated-runtimes/rhythmidentification-1.js?v=394b343b965d"></script>
+<script src="./footer.js?v=13a03579d935"></script>
 </body>
 </html>

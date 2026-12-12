@@ -191,7 +191,24 @@
  const ScoreSystem=React.memo(ScoreSystemContent,(a,b)=>a.score===b.score&&a.system===b.system&&a.layout===b.layout&&a.playing===b.playing&&a.selectedBeat===b.selectedBeat&&a.barNumberOffset===b.barNumberOffset&&!!a.onSelectBar===!!b.onSelectBar&&!!a.onChange===!!b.onChange&&(!b.playing||Math.floor(a.beat*4)===Math.floor(b.beat*4)));
  function CompositionScoreMenu({project,onChange}){
   const [open,setOpen]=useState(false),anchor=useRef(null),display=displayFor(project);
-  useEffect(()=>{if(!open)return;const dismiss=e=>{if(!anchor.current?.contains(e.target))setOpen(false);};window.addEventListener('pointerdown',dismiss);return()=>window.removeEventListener('pointerdown',dismiss);},[open]);
+  useEffect(()=>{
+   if(!open)return;
+   const dismiss=event=>{if(!anchor.current?.contains(event.target))setOpen(false);};
+   const escape=event=>{
+    if(event.key!=='Escape'||event.defaultPrevented||event.isComposing)return;
+    event.preventDefault();
+    setOpen(false);
+    anchor.current?.querySelector('button[aria-expanded]')?.focus({preventScroll:true});
+   };
+   document.addEventListener('keydown',escape);
+   window.addEventListener('pointerdown',dismiss);
+   window.addEventListener('focusin',dismiss);
+   return ()=>{
+    document.removeEventListener('keydown',escape);
+    window.removeEventListener('pointerdown',dismiss);
+    window.removeEventListener('focusin',dismiss);
+   };
+  },[open]);
   return <div className="studio-score-menu-anchor" ref={anchor}><button type="button" aria-expanded={open} aria-controls="studio-score-customise-menu" onClick={()=>setOpen(value=>!value)}><img src="ui-icons/customise.svg" width="20" height="20" alt="" aria-hidden="true"/>Customise</button>{open&&<div className="studio-score-customise-menu" id="studio-score-customise-menu" role="group" aria-label="Score display options"><h3>Customise</h3><div><window.MLH.MenuSubheading>Show</window.MLH.MenuSubheading></div>{displayOptions.map(([key,label])=><button key={key} type="button" className="hub-toggle-row" role="switch" aria-checked={display[key]} onClick={()=>onChange({scoreDisplay:{...display,[key]:!display[key]}})}><span className="hub-toggle-label">{label}</span><span className={`hub-toggle-track ${display[key]?'is-on':''}`} aria-hidden="true"><span className="hub-toggle-thumb"/></span></button>)}</div>}</div>;
  }
  function CompositionScore({project,onChange,playing=false,beat=-1,showHeading=true,barNumberOffset=0,finalBarline=true,selectedBeat=null,onSelectBar}){
@@ -218,6 +235,34 @@
   const pulse = score.compound ? 1.5 : 1, displayTempo = score.pulseTempo;
   return <div ref={paper} className="studio-score" role="document" aria-label="Arrangement score">{showHeading&&(display.title||display.composer||display.tempo)&&<header className="studio-score-heading">{display.title&&<input className="studio-score-title" aria-label="Score title" readOnly={!onChange} value={['My progression','Title'].includes(project.title)?'':project.title||''} placeholder="Title" maxLength="120" onChange={e=>onChange?.({title:e.target.value})}/>} {display.composer&&<input className="studio-score-composer" aria-label="Composer" readOnly={!onChange} value={project.composer||''} placeholder="Composer" maxLength="120" onChange={e=>onChange?.({composer:e.target.value})}/>} {display.tempo&&<p className="studio-score-tempo">{pulse===1.5?"♩.":"♩"} = {onChange?<ScoreTempo value={displayTempo} pulse={pulse} onCommit={tempo=>onChange({tempo:tempo*pulse})}/>:<span>{displayTempo}</span>}{score.swing&&pulse===1?' · Swing':''}</p>}</header>}{score.staff.length?systems.map(system=><ScoreSystem key={system.first} score={score} system={system} layout={layout} playing={playing} beat={beat} selectedBeat={selectedBeat} onSelectBar={onSelectBar} onChange={onChange} barNumberOffset={barNumberOffset}/>):<p className="studio-score-empty">Choose a part in Customise to show it on the score.</p>}</div>;
  }
+ function ScoreToolbar({playing,loading,onPlay,onClose,source,error,onError,children}){
+  const [exporting,setExporting]=useState(false);
+  async function savePdf(){
+   if(exporting)return;
+   setExporting(true);
+   onError('');
+   try{await window.MLH.downloadCompositionScore(source());}
+   catch(err){onError(err.message||'The score could not be saved. Please try again.');}
+   finally{setExporting(false);}
+  }
+  return <>
+   <div className="studio-score-dialog-toolbar">
+    <div className="row studio-score-actions">
+     <button type="button" className="primary" onClick={onPlay}>
+      {loading?'Cancel':<><span className={`hub-playback-glyph ${playing?'is-stop':'is-play'}`} aria-hidden="true"></span><span>{playing?'Stop':'Play'}</span></>}
+     </button>
+     <button type="button" onClick={savePdf} disabled={exporting} aria-busy={exporting}>
+      <img src="ui-icons/download.svg" width="20" height="20" alt="" aria-hidden="true"/>Download PDF
+     </button>
+     {children}
+    </div>
+    <h2>View Score</h2>
+    <button type="button" className="dialog-close" aria-label="Close" title="Close" autoFocus onClick={onClose}>×</button>
+   </div>
+   {error&&<p role="alert" className="toast error">{error}</p>}
+  </>;
+ }
+ window.MLH.CompositionScoreToolbar=ScoreToolbar;
  window.MLH.CompositionScore=CompositionScore;
  window.MLH.CompositionScoreMenu=CompositionScoreMenu;
 })();

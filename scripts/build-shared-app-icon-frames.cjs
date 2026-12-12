@@ -21,7 +21,11 @@ function build(){
  fs.writeFileSync(path.join(dir,'connections-grid-icon.svg'),tile(`<defs><clipPath id="connections-grid-corners"><rect x="25.5" y="25.5" width="77" height="77" rx="8.5"/></clipPath></defs><g fill="#000" clip-path="url(#connections-grid-corners)">${connections}</g>`));
  for(const name of ['pitched-icon','music-escape']){
   const raster=fs.readFileSync(path.join(dir,`${name}.png`)).toString('base64');
-  fs.writeFileSync(path.join(dir,`${name}.svg`),tile(`<image x="8" y="8" width="112" height="112" href="data:image/png;base64,${raster}"/>`));
+  // The Escape Room bitmap has opaque corners, so inset it inside the frame.
+  const inset=name==='music-escape';
+  const defs=inset?'<defs><clipPath id="artwork-inset"><rect x="7" y="7" width="114" height="114" rx="27"/></clipPath></defs>':'';
+  const clip=inset?' clip-path="url(#artwork-inset)"':'';
+  fs.writeFileSync(path.join(dir,`${name}.svg`),tile(`${defs}<image${clip} x="8" y="8" width="112" height="112" href="data:image/png;base64,${raster}"/>`));
  }
  for(const name of ['composition-studio-icon.svg','bass-patterns-icon.svg']){
   const file=path.join(dir,name),source=fs.readFileSync(file,'utf8');

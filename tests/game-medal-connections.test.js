@@ -37,7 +37,7 @@ test('Concept Recall only exports an existing eligible result medal',()=>{
  const fn=functions(source,'finishGame');
  for(const [standardGame,medalEligible,medal,expected]of [[true,true,'gold',1],[false,false,null,0],[false,true,'gold',0],[true,false,'gold',0],[true,true,null,0]]){
   const calls=[],noop=()=>{};
-  const context={CORE:{elapsedMilliseconds:()=>45000,createResult:()=>({level:'H',standardGame,medalEligible,medal})},finishLockRef:{current:false},answeredRef:{current:new Set()},timerRef:{current:{durationMs:600000}},activeLevel:'H',activeQuestions:[],standardGame,medalEligible,commitTimer:noop,setResult:noop,setGameState:noop,setResultsOpen:noop,setAnswerInput:noop,setPersistence:noop,playCompletionChime:noop,window:{location:{pathname:'/conceptrecall.html'},MLH:{achievements:{award:(...args)=>calls.push(args)}},setTimeout:noop}};
+  const context={classroomRound:false,CORE:{elapsedMilliseconds:()=>45000,createResult:()=>({level:'H',standardGame,medalEligible,medal})},finishLockRef:{current:false},answeredRef:{current:new Set()},timerRef:{current:{durationMs:600000}},activeLevel:'H',activeQuestions:[],standardGame,medalEligible,commitTimer:noop,setResult:noop,setGameState:noop,setResultsOpen:noop,setAnswerInput:noop,setPersistence:noop,playCompletionChime:noop,window:{location:{pathname:'/conceptrecall.html'},MLH:{achievements:{award:(...args)=>calls.push(args)}},setTimeout:noop}};
   vm.runInNewContext(fn+';finishGame()',context);assert.equal(calls.length,expected);
  }
 });
@@ -45,7 +45,7 @@ test('Millionaire exports medals at its existing milestones and only for eligibl
  const fn=functions(read('whowantstobemillionaire/millionaire.js'),'handleCorrectAnswer');
  for(const medalEligible of [true,false])for(const [stage,tier]of [[3,'bronze'],[5,'silver'],[10,'gold'],[15,'diamond']]){
   const calls=[],noop=()=>{};
-  const context={currentIndex:stage-1,correctCount:stage-1,medalEligible,settings:{level:'AH'},gameOperation:{current:1},QUESTION_REWARDS:{[stage]:{tier}},CORE:{PRIZE_LADDER:Array(15).fill(100),formatPrize:String},setCorrectRevealSkippable:noop,setCorrectCount:noop,setAnnouncement:noop,setOutcome:noop,setFinalPrize:noop,setHighestReached:noop,setMilestone:noop,setScreen:noop,goToQuestion:noop,audioDirector:{current:{playOutcome:async()=>{}}},window:{location:{pathname:'/whowantstobemillionaire/whowantstobeamillionaire.html'},MLH:{achievements:{award:(...args)=>calls.push(args)}}}};
+  const context={reportRaceProgress:noop,currentIndex:stage-1,correctCount:stage-1,medalEligible,settings:{level:'AH'},gameOperation:{current:1},QUESTION_REWARDS:{[stage]:{tier}},CORE:{PRIZE_LADDER:Array(15).fill(100),formatPrize:String},setCorrectRevealSkippable:noop,setCorrectCount:noop,setAnnouncement:noop,setOutcome:noop,setFinalPrize:noop,setHighestReached:noop,setMilestone:noop,setScreen:noop,goToQuestion:noop,audioDirector:{current:{playOutcome:async()=>{}}},window:{location:{pathname:'/whowantstobemillionaire/whowantstobeamillionaire.html'},MLH:{achievements:{award:(...args)=>calls.push(args)}}}};
   await vm.runInNewContext(fn+';handleCorrectAnswer({})',context);assert.equal(calls.length,medalEligible?1:0);
   if(medalEligible)assert.equal(calls[0][2],tier);
  }

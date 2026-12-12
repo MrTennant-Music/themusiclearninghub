@@ -1,12 +1,12 @@
 {
   "id": "hub-collection-h-bass-lines-crossword-1",
   "level": "H",
-  "title": "Bass Lines",
+  "title": "Bass Lines and Patterns",
   "instructions": "",
-  "description": "Bass Lines: current Music Dictionary definitions.",
+  "description": "Bass Lines and Patterns: current Music Dictionary definitions.",
   "folder": "Music Dictionary",
   "tags": [
-    "Bass Lines",
+    "Bass Lines and Patterns",
     "Higher"
   ],
   "template": "crossword",
@@ -49,7 +49,7 @@
     },
     {
       "id": "hub-collection-h-bass-lines-crossword-1-MC-0248",
-      "prompt": "A low instrument and a chord-playing instrument provide the backing in Baroque music.",
+      "prompt": "A low instrument and a chord-playing instrument provide the backing in Baroque music. This is typically a harpsichord and a cello.",
       "answer": "Basso continuo",
       "distractors": [],
       "group": "",

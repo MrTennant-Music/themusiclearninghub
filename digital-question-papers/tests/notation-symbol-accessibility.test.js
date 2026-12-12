@@ -105,6 +105,38 @@ test('armed repeat targets take input priority over overlapping missing-note ent
  context.arm(false);assert.equal(attributes['aria-disabled'],'true');assert.equal(attributes.tabindex,'-1');
 });
 
+test('selecting Tie or Repeat releases the other tool at a shared barline',()=>{
+ const control = () => ({
+   attrs: {}, selected: false,
+   setAttribute(key,value) { this.attrs[key]=value; },
+   hasAttribute(key) { return key in this.attrs; }
+ });
+ const tie=control(), repeat=control(), tieTarget=control(), repeatTarget=control();
+ for (const button of [tie,repeat]) button.classList={toggle(name,selected){button.selected=selected;}};
+ const elements={
+   '.notation-tool-repeat-sign':repeat, '.q3-repeat-hit-area':repeatTarget,
+   '[data-ah-tie-tool-button]':tie, '[data-ah-tie-target]':tieTarget
+ };
+ const card={dataset:{},closest(){return this;},querySelectorAll(selector){return [elements[selector]];}};
+ const context={document:{},q3RepeatArmed:false};
+ const repeatCode=source.slice(source.indexOf('  function q3SetRepeatToolArmed('),source.indexOf('  function q3AddRepeatTargets('));
+ const tieCode=source.slice(source.indexOf('  function ah2016SetTieTool('),source.indexOf('  function ah2016Controls('));
+ vm.runInNewContext(repeatCode+tieCode,context);
+ context.q3SetRepeatToolArmed(true,card);
+ context.ah2016SetTieTool(card,true);
+ assert.equal(repeat.selected,false);
+ assert.equal(repeatTarget.attrs['aria-disabled'],'true');
+ assert.equal(repeatTarget.attrs.tabindex,'-1');
+ assert.equal(tie.attrs['aria-pressed'],'true');
+ assert.equal(tieTarget.attrs.tabindex,'0');
+ context.q3SetRepeatToolArmed(true,card);
+ assert.equal(card.dataset.ahTieTool,'');
+ assert.equal(tie.selected,false);
+ assert.equal(tieTarget.attrs.tabindex,'-1');
+ assert.equal(repeat.attrs['aria-pressed'],'true');
+ assert.equal(repeatTarget.attrs['aria-disabled'],'false');
+});
+
 
 test('a fresh pointer gesture may remove a new answer on the same control inside 250ms',()=>{
  const events={},target={getAttribute(){return 'notation option';},closest(){return null;},addEventListener(k,fn){events[k]=fn;}};let removed=0;

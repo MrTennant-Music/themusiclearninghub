@@ -58,12 +58,38 @@ function App({onExit}){
  function envelope(next){return {schemaVersion:'1.0-concept-quiz-reviews',bankId:B.bankId,exportedAt:new Date().toISOString(),records:[...next.values()]};}
  async function persist(next){
   if(storageFailed.current)throw new Error('Saved reviews need recovery first. Export the recovery copy, then reload or import a reconciled review.');
-  const raw=localStorage.getItem(storageKey),stored=raw?JSON.parse(raw):null;
-  const merged=stored?await C.applyReviews(B,stored.records):new Map();
-  // Only replace this tab's changed records, preserving edits saved in another tab.
-  for(const [id,item] of next)if(!records.has(id)||C.stable(records.get(id))!==C.stable(item))merged.set(id,item);
-  try{localStorage.setItem(storageKey,JSON.stringify(envelope(merged)));}catch(e){throw new Error('This browser could not save the review. Export your current review before closing; your edit is still on screen.');}
-  recordsRef.current=merged;setRecords(merged);
+  const before=recordsRef.current,canLock=!!navigator.locks?.request;
+  const changes=[...next].filter(([id,item])=>item!==before.get(id)&&C.stable(item)!==C.stable(before.get(id)));
+  async function commit(){
+   // Other tabs can save while applyReviews verifies the question checksums.
+   // Re-read before writing on browsers without cross-tab locking as well.
+   for(let attempt=0;attempt<3;attempt++){
+    const raw=localStorage.getItem(storageKey),stored=raw?JSON.parse(raw):null;
+    if(stored&&(stored.schemaVersion!=='1.0-concept-quiz-reviews'||stored.bankId!==B.bankId))throw new Error('These saved reviews belong to a different question bank or version.');
+    const merged=stored?await C.applyReviews(B,stored.records):new Map();
+    for(const [id,item] of changes){
+     const saved=C.stable(merged.get(id));
+     if(saved===C.stable(item))continue;
+     if(saved!==C.stable(before.get(id))){
+      throw new Error('Another tab changed this review. Copy any unsaved text, then reload to see the latest version.');
+     }
+     merged.set(id,item);
+    }
+    if(localStorage.getItem(storageKey)!==raw)continue;
+    const serialised=JSON.stringify(envelope(merged));
+    try{localStorage.setItem(storageKey,serialised);}catch(e){throw new Error('This browser could not save the review. Free up browser storage and try again. Your edit is still on screen.');}
+    if(!canLock){
+     // A simultaneous write in another process may arrive after setItem.
+     await new Promise(resolve=>setTimeout(resolve,50));
+     if(localStorage.getItem(storageKey)!==serialised)continue;
+    }
+    return merged;
+   }
+   throw new Error('Another tab is still saving reviews. Try again in a moment.');
+  }
+  const merged=await (canLock?navigator.locks.request(storageKey,commit):commit());
+  recordsRef.current=merged;
+  setRecords(merged);
  }
 
  async function save(){
@@ -102,7 +128,7 @@ function App({onExit}){
  }
  async function removeQuestion(){
   if(!form||busy||!ready||!await leave()||!window.confirm('Delete this question? It will be removed from the question bank and quizzes.'))return;
-  try{const next=new Map(records);next.set(form.id,{id:form.id,baseContentSha256:baseById.get(form.id).contentSha256,deleted:true,deletedAt:new Date().toISOString()});await persist(next);setDirty(false);setMessage('');}catch(e){setMessage(e.message);}
+  try{const next=new Map(recordsRef.current);next.set(form.id,{id:form.id,baseContentSha256:baseById.get(form.id).contentSha256,deleted:true,deletedAt:new Date().toISOString()});await persist(next);setDirty(false);setMessage('');}catch(e){setMessage(e.message);}
  }
  function download(value,name){const blob=new Blob([typeof value==='string'?value:JSON.stringify(value,null,2)+'\n'],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
  // Maintenance-only backup route; the ordinary editor has no Export control.

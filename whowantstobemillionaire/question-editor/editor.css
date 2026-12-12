@@ -62,14 +62,14 @@ select:focus, input:focus, textarea:focus { border-color: var(--mlh-focus-color,
 .question-list-item.is-incomplete { background: #fff0f0; box-shadow: inset 4px 0 #b4232f; }
 .question-list-item.is-selected { outline: 2px solid #16835a; outline-offset: -2px; }
 .list-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 850; }
-.list-difficulty { color: #697386; font-size: 12px; font-weight: 700; }
-.list-difficulty-summary { color: #697386; font-size: 12px; font-weight: 600; }
+.list-difficulty { color: #5e687a; font-size: 12px; font-weight: 700; }
+.list-difficulty-summary { color: #5e687a; font-size: 12px; font-weight: 600; }
 .list-copy { display: -webkit-box; margin-top: 4px; overflow: hidden; color: #566174; font-size: 13px; line-height: 1.35; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-.list-id { display: block; margin-top: 6px; color: #8a93a2; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; }
-.list-edited { margin-left: 5px; color: #16835a; font-weight: 900; }
+.list-id { display: block; margin-top: 6px; color: #566275; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; }
+.list-edited { margin-left: 5px; color: #147750; font-weight: 900; }
 
 .question-editor { padding: 25.6px; overflow: auto; }
-.empty-state { display: grid; min-height: 420px; place-content: center; color: #707a8a; text-align: center; }
+.empty-state { display: grid; min-height: 420px; place-content: center; color: #566275; text-align: center; }
 .empty-state h2 { margin: 0 0 5px; color: #344056; }
 #question-form { display: grid; max-width: 1120px; gap: 22px; margin: 0 auto; }
 .form-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding-bottom: 16px; border-bottom: 1px solid #e0e4ea; }
@@ -92,7 +92,7 @@ legend { padding: 0 6px; }
 .answer-fields { display: grid; gap: 10px; }
 .answer-row { display: grid; grid-template-columns: 30px 28px minmax(0, 1fr); align-items: center; gap: 6px; }
 .answer-row input[type="radio"] { width: 18px; height: 18px; margin: 0; accent-color: #16835a; }
-.answer-letter { color: #697386; font-weight: 850; }
+.answer-letter { color: #5e687a; font-weight: 850; }
 .save-message { display: none; border-radius: 9px; padding: 11px 13px; font-weight: 700; }
 .save-message.is-visible { display: block; }
 .save-message.is-success { border: 1px solid #8bcab2; background: #e6f6f0; color: #0d6847; }

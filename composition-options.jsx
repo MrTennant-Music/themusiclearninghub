@@ -1,4 +1,61 @@
 (function(){
+  // File actions unmount their menu before React opens the dialog. Remember
+  // the permanent trigger on the editor, including clicks in portalled menus.
+  function useStudioDialog(modal,onDismiss){
+    const opener=React.useRef(null),dismiss=React.useRef(onDismiss);
+    dismiss.current=onDismiss;
+    React.useEffect(()=>{
+      if(!modal)return;
+      const dialog=document.querySelector('.cg .dialog[role="dialog"]');
+      if(!dialog)return;
+      const previous=opener.current||document.activeElement;
+      if(!dialog.contains(document.activeElement)){
+        dialog.querySelector('button:enabled,input:enabled:not([hidden]),select:enabled')?.focus({preventScroll:true});
+      }
+      const key=event=>{
+        if(event.defaultPrevented||event.isComposing)return;
+        if(event.key==='Escape'){
+          event.preventDefault();
+          dismiss.current();
+        }else if(event.key==='Tab')window.MLH.cycleDialogFocus(event,dialog);
+      };
+      // A score has a sticky toolbar and HTML inputs inside SVG. WebKit can
+      // focus these without scrolling them into the visible part of the score.
+      const toolbar=dialog.querySelector('.studio-score-dialog-toolbar');
+      let scrollFrame;
+      const revealField=event=>{
+        const field=event.target;
+        if(!field.matches('input,textarea,select')||toolbar.contains(field))return;
+        window.cancelAnimationFrame(scrollFrame);
+        scrollFrame=window.requestAnimationFrame(()=>{
+          if(document.activeElement!==field)return;
+          const area=dialog.getBoundingClientRect(),box=field.getBoundingClientRect();
+          const scale=area.height/dialog.offsetHeight;
+          if(!scale)return;
+          const top=toolbar.getBoundingClientRect().bottom+6*scale,bottom=area.bottom-6*scale;
+          if(box.top<top)dialog.scrollTop+=(box.top-top)/scale;
+          else if(box.bottom>bottom)dialog.scrollTop+=(box.bottom-bottom)/scale;
+        });
+      };
+      if(toolbar)dialog.addEventListener('focusin',revealField);
+      window.addEventListener('keydown',key);
+      return ()=>{
+        window.cancelAnimationFrame(scrollFrame);
+        dialog.removeEventListener('focusin',revealField);
+        window.removeEventListener('keydown',key);
+        if(!document.querySelector('.cg .dialog[role="dialog"]')){
+          if(previous?.isConnected)previous.focus({preventScroll:true});
+          opener.current=null;
+        }
+      };
+    },[modal]);
+    return event=>{
+      if(modal)return;
+      opener.current=event.target.closest('.studio-dropdown')
+        ? event.currentTarget.querySelector('.studio-menu-buttons [data-menu-trigger][aria-expanded="true"]')
+        : event.target.closest('button,[role="button"],input,select');
+    };
+  }
   function CompositionOptions({title,actions,children}){
     return <div className="composition-options">
       <div className="toolbar composition-options-header">
@@ -6,6 +63,9 @@
         <div className="row composition-heading-actions">{actions}</div>
       </div>
     </div>;
+  }
+  function studioMidiTitle(value){
+    return value.trim().replace(/\.midi?$/i,'').replace(/[<>:"/\\|?*\x00-\x1f]/g,'-').trim();
   }
   function StudioFileMenuContent({onReset,onOpen,onScore,onDownload,onPlan,onAudio}){return (<div id="studio-file-menu" role="group" aria-label="File"><><div className="file-actions"><button className="hub-toggle-row studio-file-action" onClick={onReset}><img src="ui-icons/restart.svg" alt=""/><span className="hub-toggle-label">Reset</span></button><button className="hub-toggle-row studio-file-action" onClick={onOpen}><img src="ui-icons/download.svg" alt="" style={{transform:'rotate(180deg)'}}/><span className="hub-toggle-label">Import</span></button><button className="hub-toggle-row studio-file-action" onClick={onScore}><svg className="studio-score-menu-icon" width="22" height="22" viewBox="0 0 32 36" aria-hidden="true"><g stroke="currentColor" strokeWidth="1">{[10,14,18,22,26].map(y=><line key={y} x1="1" x2="31" y1={y} y2={y}/>)}</g><text x="8" y="22" transform="translate(0 -1.63636)" fontFamily="Bravura" style={{fontSize:24}} fill="currentColor">{window.BRAVURA_SYMBOLS.gClef}</text></svg><span className="hub-toggle-label">View Score</span></button><button className="hub-toggle-row studio-file-action studio-download-action" onClick={onDownload}><img src="ui-icons/download.svg" alt=""/><span className="hub-toggle-label">Download MIDI</span></button><button className="hub-toggle-row studio-file-action studio-download-action" onClick={onAudio}><img src="ui-icons/audio-svgrepo-com.svg" alt="" style={{transform:'scale(1.2)'}}/><span className="hub-toggle-label">Download Audio</span></button></div><p className="muted file-note">Your session is saved automatically in this browser.</p></></div>);}
   function StudioCustomiseFields({project,names,tempoDraft,onTempoChange,onTempoCommit,onTap,onKeyChange,onMetreChange,onBarsChange,onSwingChange,onTemplateChange,mixed={},children}){const CG=window.MLH.ChordGenerator,pulse=CG.metrePulse(project.timeSignature);return (<div id="studio-customise-menu" role="group" aria-label="Customise"><div className="composition-settings">
@@ -28,6 +88,8 @@
    return ReactDOM.createPortal(<div className="cg studio-all-modal"><div className="sheet" onClick={e=>{if(e.target===e.currentTarget)onClose();}}><div className="dialog studio-section-dialog" role="dialog" aria-modal="true" aria-label="Download Audio"><button className="dialog-close" aria-label="Close" onClick={onClose}>×</button><h2>Download Audio</h2><form className="audio-download-form" onSubmit={save}><label className="file-name-label muted" htmlFor="audio-download-name">File Name</label><input id="audio-download-name" type="text" value={name} maxLength="100" required autoFocus disabled={busy} onChange={e=>setName(e.target.value)} style={{width:'100%',boxSizing:'border-box'}}/>{error&&<p role="alert" className="toast error">{error}</p>}<div className="actions"><button type="button" onClick={onClose}>Cancel</button><button className="primary" type="submit" disabled={busy||!name.trim()}>{busy?'Preparing Audio…':'Download Audio'}</button></div><p role="status" className="muted">{busy?'Preparing your instruments and rendering the audio…':''}</p></form></div></div></div>,document.fullscreenElement||document.body);
   }
   window.MLH=window.MLH||{};
+  window.MLH.useStudioDialog=useStudioDialog;
+  window.MLH.studioMidiTitle=studioMidiTitle;
   window.MLH.CompositionOptions=CompositionOptions;
   window.MLH.DownloadAudioDialog=DownloadAudioDialog;
   window.MLH.StudioFileMenuContent=StudioFileMenuContent;

@@ -18,7 +18,7 @@ test("Ear Training retains every exercise and omits its unused notation renderer
   assert.match(source, /const fallback = \{ ornamentPassage:true, scalesPassage:true, chordPassage:true, expandedPassages:\{\} \}/);
   assert.match(source, /expandedPassages\[questionTopic\] !== false/);
   assert.doesNotMatch(source, /const passageSetting =/);
-  assert.match(source, /options:\{ tempo:"randomised-three-state", metronome:activeTopic === "ornaments" \? false : metronome, passage:true \}/);
+  assert.match(source, /options:\{ tempo:"randomised-three-state", passage:true \}/);
   assert.match(source, /window\.localStorage\.setItem\(FULL_EXCERPT_STORAGE_KEY, JSON\.stringify\(\{ defaultsVersion:FULL_EXCERPT_DEFAULTS_VERSION, ornamentPassage, scalesPassage, chordPassage, expandedPassages \}\)\)/);
   assert.match(source, /\[ornamentPassage, scalesPassage, chordPassage, expandedPassages\]/);
   assert.doesNotMatch(source, /label="Full Passage"/);
@@ -46,9 +46,9 @@ test("Ear Training retains every exercise and omits its unused notation renderer
   assert.match(html, /ear-training-exercises\.js\?v=[a-zA-Z0-9-]+/);
   assert.match(html, /generated-runtimes\/auralrecognition-1\.js\?v=[a-f0-9]{12}/);
   assert.match(source, /const CUSTOMISE_STORAGE_KEY = "mlh:aural-recognition:customise"/);
-  assert.match(source, /function initialCustomisePreferences\(\)[\s\S]*?enabledByLevel[\s\S]*?metronome/);
+  assert.match(source, /function initialCustomisePreferences\(\)[\s\S]*?enabledByLevel[\s\S]*?advancedDefaultsVersion/);
   assert.match(source, /function savedEnabledForLevel\(preferences, level\)[\s\S]*?stored\.filter\(id=>available\.includes\(id\)/);
-  assert.match(source, /function saveCustomisePreferences\(\{ level, enabled, metronome \}\)[\s\S]*?window\.localStorage\.setItem\(CUSTOMISE_STORAGE_KEY,JSON\.stringify\(next\)\)/);
+  assert.match(source, /function saveCustomisePreferences\(\{ level, enabled \}\)[\s\S]*?window\.localStorage\.setItem\(CUSTOMISE_STORAGE_KEY,JSON\.stringify\(next\)\)/);
   assert.match(source, /useProfileState\("enabled", \(\)=>savedEnabledForLevel\(startingCustomisePreferences,startingSelection\.level\)\)/);
   assert.match(source, /saveCustomisePreferences\(\{level:activeLevel,enabled:ids\}\)/);
   assert.match(source, /beatsPerBar: \{ label: "Time Signatures"/);
@@ -135,9 +135,9 @@ test("Ear Training retains every exercise and omits its unused notation renderer
   assert.doesNotMatch(source, />All activities</);
   assert.match(source, /function showActivityList\(\)[\s\S]*?setActivityListOpen\(true\)/);
   assert.doesNotMatch(source, /<window\.MLH\.AppHeader[^>]*onTitleClick/);
-  assert.match(source, /aria-label="Choose another exercise"[\s\S]*?<span>Exercises<\/span>/);
-  assert.match(source, /aria-label="Choose another exercise"[\s\S]*?<img src=\{ASSET\.next\}[^>]*rotate-180/);
-  assert.doesNotMatch(source, /aria-label="Choose another exercise"[\s\S]{0,200}>←<\/span>/);
+  assert.match(source, /aria-label="Exercises. Choose another exercise"[\s\S]*?<span>Exercises<\/span>/);
+  assert.match(source, /aria-label="Exercises. Choose another exercise"[\s\S]*?<img src=\{ASSET\.next\}[^>]*rotate-180/);
+  assert.doesNotMatch(source, /aria-label="Exercises. Choose another exercise"[\s\S]{0,200}>←<\/span>/);
   assert.match(source, /function applyLevel\(requestedLevel\)[\s\S]*?stopAudio\(\);[\s\S]*?setActivityListOpen\(true\);/);
   assert.match(source, /const mergedFamilies = MERGED_TOPIC_FAMILIES\[resolvedTopic\] \|\| null;[\s\S]*?buildTempoChangesQuestion[\s\S]*?buildTonalityQuestion[\s\S]*?EAR_TRAINING\.buildQuestion/);
   assert.match(source, /const selectedFamilyOptions = resolvedOptions\.filter[\s\S]*?const fullFamilyOptions = fullOptions\.filter[\s\S]*?selectedFamilyOptions\.length \? \{ answers:selectedFamilyOptions, choices:fullFamilyOptions \} : null/);
@@ -150,7 +150,7 @@ test("Ear Training retains every exercise and omits its unused notation renderer
   assert.match(source, /selectedFamilyOptions\.length \? \{ answers:selectedFamilyOptions, choices:fullFamilyOptions \} : null/);
   assert.match(source, /const answerId = chooseQuestionAnswer\(group\.answers, CONCEPTS\[group\.answers\[0\]\]\.family\)/);
   assert.match(source, /if \(\(question\.options \|\| \[\]\)\.length < 2\)[\s\S]*?familyChoices\.length >= 2/);
-  assert.match(source, /const showConceptFilters = available\.length > 2 && !\(level === "N3" && topic === "beatsPerBar"\)/);
+  assert.match(source, /showConceptFilters: available\.length > 2 && !\(level === "N3" && topic === "beatsPerBar"\)/);
   assert.match(source, /function forcesFullExcerpt\(level, topic\) \{ return \["cadence", "bassPatterns", "rhythmicChange", "anacrusis"\]\.includes\(topic\) \|\| \(level === "N3" && topic === "repetitionSequence"\); \}/);
   assert.match(source, /ISOLATED_TOPICS\.has\(topic\) && !forcesFullExcerpt\(level, topic\)/);
   assert.match(source, /const fullPassage = forcesFullExcerpt\(question\.level, questionTopic\) \? true/);
@@ -1011,7 +1011,7 @@ test("excerpt keys, tempos and suitable accompaniment styles vary by qualificati
   assert.deepEqual(expanded.variedSignaturesForLevel("N3").map(signature=>signature.id),["2/4","3/4","4/4","6/8"],"National 3 uses the same non-metre signature pool");
   assert.doesNotMatch(source,/label:"Varied"|VARIED_TEMPO|tempo-moderato|Moderato/);
   assert.match(source,/const isolatedScale = questionTopic === "scales" && !scalesPassage/);
-  assert.match(source,/const tempo = isolatedScale \? \(question\.isolatedPlaybackTempo \|\| TEMPOS\[2\]\) : \(question\.playbackTempo \|\| TEMPOS\[1\]\)/);
+  assert.match(source,/const tempo = isolatedScale \? TEMPOS\[2\] : \(question\.playbackTempo \|\| TEMPOS\[1\]\)/);
   assert.match(source,/function buildSixteenBarScalePassage\(answerId,tonicMidi\)/);
   assert.match(source,/barCount:16,totalBeats:16\*signature\.beats/);
   assert.match(source,/question\.bars\?\.length \|\| question\.passage\?\.bars\?\.length/);

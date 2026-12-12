@@ -1,6 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..'),Core=require('../music-dictionary/quiz-core.js');
 const bank=JSON.parse(fs.readFileSync(path.join(root,'music-dictionary/quiz-data/question-bank.json'))),audit=JSON.parse(fs.readFileSync(path.join(root,'music-dictionary/quiz-data/workbook-choice-audit.json')));
+const checkRevision=require('./helpers/quiz-revision.cjs');
 const choice=(concept,format)=>bank.questions.find(q=>q.conceptId===concept&&q.format===format);
 const correct=q=>q.options.filter(o=>q.answer.correctOptionIds.includes(o.id)).map(o=>o.text).join(' ');
 test('typed questions match the preserved baseline with explicitly requested wording and answer-variant updates',()=>{
@@ -8,9 +9,10 @@ test('typed questions match the preserved baseline with explicitly requested wor
  assert.equal(crypto.createHash('sha256').update(Core.stable(typed)).digest('hex'),audit.typedBaselineSha256);
 });
 test('every choice question has an explicit workbook decision and source coverage is honest',()=>{
- const rows=new Map(audit.questions.map(r=>[r.questionId,r]));assert.equal(rows.size,bank.questions.filter(q=>q.options).length);
- for(const q of bank.questions.filter(q=>q.options)){
-  const row=rows.get(q.id);assert(row,q.id);assert.equal(row.questionContentSha256,q.contentSha256,q.id);
+ const choices=bank.questions.filter(q=>['multiple-choice','multi-select','complete-statement'].includes(q.format));
+ const rows=new Map(audit.questions.map(r=>[r.questionId,r]));assert.equal(rows.size,choices.length);
+ for(const q of choices){
+  const row=rows.get(q.id);assert(row,q.id);checkRevision(bank,q,row);
   assert(row.decision);assert(['written-teaching','named-or-listening','related-foundation','partial-coverage','not-covered'].includes(row.coverage));
   if(row.coverage==='not-covered')assert.equal(row.classroomSources.length,0);else assert(row.classroomSources.length>0,q.id);
  }

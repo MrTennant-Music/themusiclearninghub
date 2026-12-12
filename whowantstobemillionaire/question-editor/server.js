@@ -17,6 +17,8 @@ const {
   normaliseText,
 } = require("../../scripts/music-concepts/question-bank-common.js");
 
+const { assertKnowledgeBankReady } = require("../../scripts/music-concepts/generate-question-banks.js");
+
 const HOST = "127.0.0.1";
 const PORT = Number(process.env.MLH_QUESTION_EDITOR_PORT || 4178);
 const EDITOR_DIRECTORY = path.join(REPOSITORY_ROOT, "whowantstobemillionaire", "question-editor");
@@ -46,7 +48,8 @@ function allQuestions() {
   }
   const source = readJson(EDITOR_SLOTS_PATH);
   if (source?.schemaVersion !== "1.0" || !Array.isArray(source.slots)
-    || source.slotCount !== source.slots.length || source.slotCount !== 897) {
+    || source.slotCount !== source.slots.length
+    || source.slotCount !== KNOWLEDGE_BANK.concepts.length * DIFFICULTIES.length) {
     throw new Error("editor-slots.json does not contain a valid Question Editor slot list.");
   }
   const levelOrder = new Map(LEVELS.map((level, index) => [level, index]));
@@ -152,12 +155,29 @@ function runScript(filename) {
   return result.stdout.trim();
 }
 
-function saveQuestion(value) {
+// Check the same source as the generator before touching any manual overrides.
+// A newer source can still be opened for independent, browser-local drafts.
+function draftsOnly() {
+  try {
+    assertKnowledgeBankReady(KNOWLEDGE_BANK);
+    return false;
+  } catch {
+    return true;
+  }
+}
+
+function validateDraft(value) {
   const id = requiredText(value?.id, "Question ID", 80);
   const knownQuestion = allQuestions().find((question) => question.id === id);
   if (!knownQuestion) throw new Error(`Question ${id} could not be found.`);
   const override = normaliseQuestionOverride(value, knownQuestion);
   if (override.status === "ready") validateRestrictedAnswers(knownQuestion, override);
+  return { knownQuestion, override };
+}
+
+function saveQuestion(value) {
+  if (draftsOnly()) throw new Error("The source has changed. Reload the editor and save a local draft.");
+  const { knownQuestion, override } = validateDraft(value);
   writeQuestionOverride(knownQuestion, override);
   const savedQuestion = allQuestions().find((question) => question.id === override.id);
   if (!savedQuestion) throw new Error(`Question ${override.id} was saved but is missing from the Question Editor slots.`);
@@ -264,7 +284,16 @@ const MIME_TYPES = {
   ".wav": "audio/wav",
   ".woff": "font/woff",
   ".woff2": "font/woff2",
+  ".otf": "font/otf",
+  ".ogg": "audio/ogg",
+  ".m4a": "audio/mp4",
+  ".jpg": "image/jpeg",
 };
+
+const EDITOR_SHARED_ASSETS = new Set([
+  "/desktop-layout.js", "/styles/desktop-layout.css", "/styles/hub-touch.css",
+  "/shared/hub-layout-viewport.js", "/shared/hub-menu-fades.js", "/shared/hub-touch.js",
+]);
 
 function sendFile(response, filename) {
   if (!fs.existsSync(filename) || !fs.statSync(filename).isFile()) {
@@ -279,7 +308,11 @@ function sendFile(response, filename) {
 const server = http.createServer(async (request, response) => {
   const url = new URL(request.url, `http://${HOST}:${PORT}`);
   try {
-    if (request.method === "GET" && url.pathname === "/api/questions") return sendJson(response, 200, { questions: allQuestions() });
+    if (request.method === "GET" && url.pathname === "/api/questions") return sendJson(response, 200, { questions: allQuestions(), draftsOnly: draftsOnly() });
+    if (request.method === "POST" && url.pathname === "/api/draft") {
+      const { override } = validateDraft(await readBody(request));
+      return sendJson(response, 200, { question: override });
+    }
     if (request.method === "POST" && url.pathname === "/api/question") {
       const saved = saveQuestion(await readBody(request));
       const message = saved.status === "ready"
@@ -292,6 +325,10 @@ const server = http.createServer(async (request, response) => {
       return setTimeout(() => server.close(() => process.exit(0)), 100);
     }
     if (request.method === "GET" && (url.pathname === "/" || url.pathname === "/index.html")) return sendFile(response, path.join(EDITOR_DIRECTORY, "index.html"));
+    if (request.method === "GET" && url.pathname === "/editor.css") return sendFile(response, path.join(EDITOR_DIRECTORY, "editor.css"));
+    if (request.method === "GET" && EDITOR_SHARED_ASSETS.has(url.pathname)) {
+      return sendFile(response, path.join(REPOSITORY_ROOT, url.pathname));
+    }
     if (request.method === "GET" && url.pathname.startsWith("/editor/")) {
       const relative = url.pathname.slice("/editor/".length);
       const filename = path.resolve(EDITOR_DIRECTORY, relative);
@@ -299,7 +336,7 @@ const server = http.createServer(async (request, response) => {
       return sendFile(response, filename);
     }
     if (request.method === "GET" && url.pathname.startsWith("/game/")) {
-      const relative = url.pathname.slice("/game/".length);
+      const relative = decodeURIComponent(url.pathname.slice("/game/".length));
       const filename = path.resolve(REPOSITORY_ROOT, relative);
       if (!filename.startsWith(`${REPOSITORY_ROOT}${path.sep}`)) throw new Error("Invalid game path.");
       return sendFile(response, filename);
@@ -330,4 +367,4 @@ function startServer() {
 
 if (require.main === module) startServer();
 
-module.exports = { allQuestions, normaliseQuestionOverride, validateRestrictedAnswers, saveQuestion, startServer };
+module.exports = { allQuestions, normaliseQuestionOverride, validateRestrictedAnswers, validateDraft, draftsOnly, saveQuestion, startServer };

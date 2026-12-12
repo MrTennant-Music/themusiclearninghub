@@ -1,0 +1,1586 @@
+{
+  "changes": [
+    {
+      "old": "Pedal – 02.m4a",
+      "new": "Eiffel 65 - Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio].m4a",
+      "sha": "3452c299b49c24c310d91db3ee26e4808459c496130bc108eb9fd3814a3b05ed",
+      "duration": 14.931
+    },
+    {
+      "old": "Pedal – 03.m4a",
+      "new": "Pedal – 02.m4a",
+      "sha": "34739c635b5bad1340c6051288e428bdd5682a111c7353b965e28a0ae39bc77d",
+      "duration": 16.951
+    }
+  ],
+  "credit": "https://music.apple.com/us/album/blue-da-ba-dee-gabry-ponte-ice-pop-radio/358199826?i=358200264&uo=4",
+  "comparison": "Two temporary fingerprints at 45985 Hz instead of 44100 Hz, 7 seconds apart in original. Original recording retained.",
+  "responses": [
+    {
+      "file": "Pedal – 02.m4a",
+      "sha": "3452c299b49c24c310d91db3ee26e4808459c496130bc108eb9fd3814a3b05ed",
+      "start": 7,
+      "length": 7.8,
+      "result": {
+        "matches": [
+          {
+            "id": "542852111",
+            "offset": 39.909226562,
+            "timeskew": -0.04055059,
+            "frequencyskew": -0.040903747
+          },
+          {
+            "id": "481136265",
+            "offset": 40.069320312,
+            "timeskew": -0.040581286,
+            "frequencyskew": -0.04101962
+          },
+          {
+            "id": "260887871",
+            "offset": 40.3025625,
+            "timeskew": -0.040857077,
+            "frequencyskew": -0.040903747
+          },
+          {
+            "id": "284978036",
+            "offset": 40.01878125,
+            "timeskew": -0.04110557,
+            "frequencyskew": -0.040787876
+          },
+          {
+            "id": "224609017",
+            "offset": 38.49734375,
+            "timeskew": -0.040866017,
+            "frequencyskew": -0.04101962
+          },
+          {
+            "id": "322551109",
+            "offset": 39.656128906,
+            "timeskew": -0.039189517,
+            "frequencyskew": -0.040980995
+          },
+          {
+            "id": "497933992",
+            "offset": 38.698867187000005,
+            "timeskew": -0.04134047,
+            "frequencyskew": -0.04094237
+          }
+        ],
+        "location": {
+          "accuracy": 0.01
+        },
+        "timestamp": 1724197494,
+        "timezone": "Europe/Moscow",
+        "track": {
+          "layout": "5",
+          "type": "MUSIC",
+          "key": "432193",
+          "title": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio]",
+          "subtitle": "Eiffel 65",
+          "images": {
+            "background": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/48/87/ab/4887ab51-1f26-e6d4-4913-48d8b38235ff/mzl.jqxiwgjt.jpg/800x800cc.jpg",
+            "coverart": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/400x400cc.jpg",
+            "coverarthq": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/400x400cc.jpg",
+            "joecolor": "b:251c26p:dde4f7s:aeace7t:b8bccdq:938fc0"
+          },
+          "display": {
+            "actions": [
+              {
+                "name": "display:updateshazam",
+                "type": "webview",
+                "uri": "https://www.shazam.com/inapp/updatenow/432193"
+              }
+            ]
+          },
+          "share": {
+            "subject": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio] - Eiffel 65",
+            "text": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio] by Eiffel 65",
+            "href": "https://www.shazam.com/track/432193/blue-da-ba-dee-gabry-ponte-ice-pop-radio",
+            "image": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/400x400cc.jpg",
+            "twitter": "I used @Shazam to discover Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio] by Eiffel 65.",
+            "html": "https://www.shazam.com/snippets/email-share/432193?lang=en-US&country=GB",
+            "avatar": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/48/87/ab/4887ab51-1f26-e6d4-4913-48d8b38235ff/mzl.jqxiwgjt.jpg/800x800cc.jpg",
+            "snapchat": "https://www.shazam.com/partner/sc/track/432193"
+          },
+          "hub": {
+            "type": "APPLEMUSIC",
+            "image": "https://images.shazam.com/static/icons/hub/ios/v5/applemusic_{scalefactor}.png",
+            "actions": [
+              {
+                "name": "apple",
+                "type": "applemusicplay",
+                "id": "358200264"
+              },
+              {
+                "name": "apple",
+                "type": "uri",
+                "uri": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/68/04/8c/68048c06-9e1f-d22e-67f4-b126d4969a8b/mzaf_9059438441486626873.plus.aac.ep.m4a"
+              }
+            ],
+            "providers": [
+              {
+                "caption": "Open in Spotify",
+                "images": {
+                  "overflow": "https://images.shazam.com/static/icons/hub/ios/v5/spotify-overflow_{scalefactor}.png",
+                  "default": "https://images.shazam.com/static/icons/hub/ios/v5/spotify_{scalefactor}.png"
+                },
+                "actions": [
+                  {
+                    "name": "hub:spotify:searchdeeplink",
+                    "type": "uri",
+                    "uri": "spotify:search:Blue%20%28Da%20Ba%20Dee%29%20%5BGabry%20Ponte%20Ice%20Pop%20Radio%5D%20Eiffel%2065"
+                  }
+                ],
+                "type": "SPOTIFY"
+              },
+              {
+                "caption": "Open in Deezer",
+                "images": {
+                  "overflow": "https://images.shazam.com/static/icons/hub/ios/v5/deezer-overflow_{scalefactor}.png",
+                  "default": "https://images.shazam.com/static/icons/hub/ios/v5/deezer_{scalefactor}.png"
+                },
+                "actions": [
+                  {
+                    "name": "hub:deezer:searchdeeplink",
+                    "type": "uri",
+                    "uri": "deezer-query://www.deezer.com/play?query=%7Btrack%3A%27Blue+%28Da+Ba+Dee%29+%5BGabry+Ponte+Ice+Pop+Radio%5D%27%20artist%3A%27Eiffel+65%27%7D"
+                  }
+                ],
+                "type": "DEEZER"
+              }
+            ],
+            "explicit": false,
+            "displayname": "APPLE MUSIC",
+            "options": [
+              {
+                "caption": "OPEN IN",
+                "actions": [
+                  {
+                    "name": "hub:applemusic:deeplink",
+                    "type": "applemusicopen",
+                    "uri": "https://music.apple.com/gb/album/blue-da-ba-dee-gabry-ponte-ice-pop-radio/358199826?i=358200264&mttnagencyid=s2n&mttnsiteid=125115&mttn3pid=Apple-Shazam&mttnsub1=Shazam_ios&mttnsub2=5348615A-616D-3235-3830-44754D6D5973&itscg=30201&app=music&itsct=Shazam_ios"
+                  },
+                  {
+                    "name": "hub:applemusic:deeplink",
+                    "type": "uri",
+                    "uri": "https://music.apple.com/gb/album/blue-da-ba-dee-gabry-ponte-ice-pop-radio/358199826?i=358200264&mttnagencyid=s2n&mttnsiteid=125115&mttn3pid=Apple-Shazam&mttnsub1=Shazam_ios&mttnsub2=5348615A-616D-3235-3830-44754D6D5973&itscg=30201&app=music&itsct=Shazam_ios"
+                  }
+                ],
+                "beacondata": {
+                  "type": "open",
+                  "providername": "applemusic"
+                },
+                "image": "https://images.shazam.com/static/icons/hub/ios/v5/overflow-open-option_{scalefactor}.png",
+                "type": "open",
+                "listcaption": "Open in Apple Music",
+                "overflowimage": "https://images.shazam.com/static/icons/hub/ios/v5/applemusic-overflow_{scalefactor}.png",
+                "colouroverflowimage": false,
+                "providername": "applemusic"
+              },
+              {
+                "caption": "BUY",
+                "actions": [
+                  {
+                    "type": "uri",
+                    "uri": "https://itunes.apple.com/gb/album/blue-da-ba-dee-gabry-ponte-ice-pop-radio/358199826?i=358200264&mttnagencyid=s2n&mttnsiteid=125115&mttn3pid=Apple-Shazam&mttnsub1=Shazam_ios&mttnsub2=5348615A-616D-3235-3830-44754D6D5973&itscg=30201&app=itunes&itsct=Shazam_ios"
+                  }
+                ],
+                "beacondata": {
+                  "type": "buy",
+                  "providername": "itunes"
+                },
+                "image": "https://images.shazam.com/static/icons/hub/ios/v5/itunes-overflow-buy_{scalefactor}.png",
+                "type": "buy",
+                "listcaption": "Buy on iTunes",
+                "overflowimage": "https://images.shazam.com/static/icons/hub/ios/v5/itunes-overflow-buy_{scalefactor}.png",
+                "colouroverflowimage": false,
+                "providername": "itunes"
+              }
+            ]
+          },
+          "sections": [
+            {
+              "type": "SONG",
+              "metapages": [
+                {
+                  "image": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/48/87/ab/4887ab51-1f26-e6d4-4913-48d8b38235ff/mzl.jqxiwgjt.jpg/800x800cc.jpg",
+                  "caption": "Eiffel 65"
+                },
+                {
+                  "image": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/400x400cc.jpg",
+                  "caption": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio]"
+                }
+              ],
+              "tabname": "Song",
+              "metadata": [
+                {
+                  "title": "Album",
+                  "text": "Europop"
+                },
+                {
+                  "title": "Label",
+                  "text": "Hits Only"
+                },
+                {
+                  "title": "Released",
+                  "text": "1999"
+                }
+              ]
+            },
+            {
+              "type": "RELATED",
+              "url": "https://cdn.shazam.com/shazam/v3/en-US/GB/iphone/-/tracks/track-similarities-id-432193?startFrom=0&pageSize=20&connected=",
+              "tabname": "Related"
+            }
+          ],
+          "url": "https://www.shazam.com/track/432193/blue-da-ba-dee-gabry-ponte-ice-pop-radio",
+          "artists": [
+            {
+              "id": "42",
+              "adamid": "1016230"
+            }
+          ],
+          "genres": {
+            "primary": "Dance"
+          },
+          "urlparams": {
+            "{tracktitle}": "Blue+%28Da+Ba+Dee%29+%5BGabry+Ponte+Ice+Pop+Radio%5D",
+            "{trackartist}": "Eiffel+65"
+          },
+          "myshazam": {
+            "apple": {
+              "actions": [
+                {
+                  "name": "myshazam:apple",
+                  "type": "uri",
+                  "uri": "https://music.apple.com/gb/album/blue-da-ba-dee-gabry-ponte-ice-pop-radio/358199826?i=358200264&mttnagencyid=s2n&mttnsiteid=125115&mttn3pid=Apple-Shazam&mttnsub1=Shazam_ios&mttnsub2=5348615A-616D-3235-3830-44754D6D5973&itscg=30201&app=music&itsct=Shazam_ios"
+                }
+              ]
+            }
+          },
+          "highlightsurls": {},
+          "relatedtracksurl": "https://cdn.shazam.com/shazam/v3/en-US/GB/iphone/-/tracks/track-similarities-id-432193?startFrom=0&pageSize=20&connected=",
+          "albumadamid": "358199826",
+          "isrc": "ITT019810102"
+        },
+        "tagid": "1D132277-793E-4C2D-93B5-25C14B0AA716"
+      }
+    },
+    {
+      "file": "Pedal – 02.m4a",
+      "sha": "3452c299b49c24c310d91db3ee26e4808459c496130bc108eb9fd3814a3b05ed",
+      "start": 0,
+      "length": 7.8,
+      "result": {
+        "matches": [
+          {
+            "id": "542852111",
+            "offset": 33.188839843000004,
+            "timeskew": -0.040205896,
+            "frequencyskew": -0.04113549
+          },
+          {
+            "id": "224609017",
+            "offset": 31.78296875,
+            "timeskew": -0.040143788,
+            "frequencyskew": -0.04094237
+          },
+          {
+            "id": "260887871",
+            "offset": 33.593402343,
+            "timeskew": -0.040882885,
+            "frequencyskew": -0.040980995
+          },
+          {
+            "id": "322551109",
+            "offset": 32.934980468,
+            "timeskew": -0.04017377,
+            "frequencyskew": -0.040980995
+          },
+          {
+            "id": "284978036",
+            "offset": 33.301085937,
+            "timeskew": -0.040583253,
+            "frequencyskew": -0.04101962
+          },
+          {
+            "id": "481136265",
+            "offset": 33.355921875,
+            "timeskew": -0.04092449,
+            "frequencyskew": -0.040865123
+          },
+          {
+            "id": "497933992",
+            "offset": 31.978804687,
+            "timeskew": -0.04046893,
+            "frequencyskew": -0.041096866
+          }
+        ],
+        "location": {
+          "accuracy": 0.01
+        },
+        "timestamp": 1724167128,
+        "timezone": "Europe/Moscow",
+        "track": {
+          "layout": "5",
+          "type": "MUSIC",
+          "key": "432193",
+          "title": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio]",
+          "subtitle": "Eiffel 65",
+          "images": {
+            "background": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/48/87/ab/4887ab51-1f26-e6d4-4913-48d8b38235ff/mzl.jqxiwgjt.jpg/800x800cc.jpg",
+            "coverart": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/400x400cc.jpg",
+            "coverarthq": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/400x400cc.jpg",
+            "joecolor": "b:251c26p:dde4f7s:aeace7t:b8bccdq:938fc0"
+          },
+          "display": {
+            "actions": [
+              {
+                "name": "display:updateshazam",
+                "type": "webview",
+                "uri": "https://www.shazam.com/inapp/updatenow/432193"
+              }
+            ]
+          },
+          "share": {
+            "subject": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio] - Eiffel 65",
+            "text": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio] by Eiffel 65",
+            "href": "https://www.shazam.com/track/432193/blue-da-ba-dee-gabry-ponte-ice-pop-radio",
+            "image": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/400x400cc.jpg",
+            "twitter": "I used @Shazam to discover Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio] by Eiffel 65.",
+            "html": "https://www.shazam.com/snippets/email-share/432193?lang=en-US&country=GB",
+            "avatar": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/48/87/ab/4887ab51-1f26-e6d4-4913-48d8b38235ff/mzl.jqxiwgjt.jpg/800x800cc.jpg",
+            "snapchat": "https://www.shazam.com/partner/sc/track/432193"
+          },
+          "hub": {
+            "type": "APPLEMUSIC",
+            "image": "https://images.shazam.com/static/icons/hub/ios/v5/applemusic_{scalefactor}.png",
+            "actions": [
+              {
+                "name": "apple",
+                "type": "applemusicplay",
+                "id": "358200264"
+              },
+              {
+                "name": "apple",
+                "type": "uri",
+                "uri": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/68/04/8c/68048c06-9e1f-d22e-67f4-b126d4969a8b/mzaf_9059438441486626873.plus.aac.ep.m4a"
+              }
+            ],
+            "providers": [
+              {
+                "caption": "Open in Spotify",
+                "images": {
+                  "overflow": "https://images.shazam.com/static/icons/hub/ios/v5/spotify-overflow_{scalefactor}.png",
+                  "default": "https://images.shazam.com/static/icons/hub/ios/v5/spotify_{scalefactor}.png"
+                },
+                "actions": [
+                  {
+                    "name": "hub:spotify:searchdeeplink",
+                    "type": "uri",
+                    "uri": "spotify:search:Blue%20%28Da%20Ba%20Dee%29%20%5BGabry%20Ponte%20Ice%20Pop%20Radio%5D%20Eiffel%2065"
+                  }
+                ],
+                "type": "SPOTIFY"
+              },
+              {
+                "caption": "Open in Deezer",
+                "images": {
+                  "overflow": "https://images.shazam.com/static/icons/hub/ios/v5/deezer-overflow_{scalefactor}.png",
+                  "default": "https://images.shazam.com/static/icons/hub/ios/v5/deezer_{scalefactor}.png"
+                },
+                "actions": [
+                  {
+                    "name": "hub:deezer:searchdeeplink",
+                    "type": "uri",
+                    "uri": "deezer-query://www.deezer.com/play?query=%7Btrack%3A%27Blue+%28Da+Ba+Dee%29+%5BGabry+Ponte+Ice+Pop+Radio%5D%27%20artist%3A%27Eiffel+65%27%7D"
+                  }
+                ],
+                "type": "DEEZER"
+              }
+            ],
+            "explicit": false,
+            "displayname": "APPLE MUSIC",
+            "options": [
+              {
+                "caption": "OPEN IN",
+                "actions": [
+                  {
+                    "name": "hub:applemusic:deeplink",
+                    "type": "applemusicopen",
+                    "uri": "https://music.apple.com/gb/album/blue-da-ba-dee-gabry-ponte-ice-pop-radio/358199826?i=358200264&mttnagencyid=s2n&mttnsiteid=125115&mttn3pid=Apple-Shazam&mttnsub1=Shazam_ios&mttnsub2=5348615A-616D-3235-3830-44754D6D5973&itscg=30201&app=music&itsct=Shazam_ios"
+                  },
+                  {
+                    "name": "hub:applemusic:deeplink",
+                    "type": "uri",
+                    "uri": "https://music.apple.com/gb/album/blue-da-ba-dee-gabry-ponte-ice-pop-radio/358199826?i=358200264&mttnagencyid=s2n&mttnsiteid=125115&mttn3pid=Apple-Shazam&mttnsub1=Shazam_ios&mttnsub2=5348615A-616D-3235-3830-44754D6D5973&itscg=30201&app=music&itsct=Shazam_ios"
+                  }
+                ],
+                "beacondata": {
+                  "type": "open",
+                  "providername": "applemusic"
+                },
+                "image": "https://images.shazam.com/static/icons/hub/ios/v5/overflow-open-option_{scalefactor}.png",
+                "type": "open",
+                "listcaption": "Open in Apple Music",
+                "overflowimage": "https://images.shazam.com/static/icons/hub/ios/v5/applemusic-overflow_{scalefactor}.png",
+                "colouroverflowimage": false,
+                "providername": "applemusic"
+              },
+              {
+                "caption": "BUY",
+                "actions": [
+                  {
+                    "type": "uri",
+                    "uri": "https://itunes.apple.com/gb/album/blue-da-ba-dee-gabry-ponte-ice-pop-radio/358199826?i=358200264&mttnagencyid=s2n&mttnsiteid=125115&mttn3pid=Apple-Shazam&mttnsub1=Shazam_ios&mttnsub2=5348615A-616D-3235-3830-44754D6D5973&itscg=30201&app=itunes&itsct=Shazam_ios"
+                  }
+                ],
+                "beacondata": {
+                  "type": "buy",
+                  "providername": "itunes"
+                },
+                "image": "https://images.shazam.com/static/icons/hub/ios/v5/itunes-overflow-buy_{scalefactor}.png",
+                "type": "buy",
+                "listcaption": "Buy on iTunes",
+                "overflowimage": "https://images.shazam.com/static/icons/hub/ios/v5/itunes-overflow-buy_{scalefactor}.png",
+                "colouroverflowimage": false,
+                "providername": "itunes"
+              }
+            ]
+          },
+          "sections": [
+            {
+              "type": "SONG",
+              "metapages": [
+                {
+                  "image": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/48/87/ab/4887ab51-1f26-e6d4-4913-48d8b38235ff/mzl.jqxiwgjt.jpg/800x800cc.jpg",
+                  "caption": "Eiffel 65"
+                },
+                {
+                  "image": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/400x400cc.jpg",
+                  "caption": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio]"
+                }
+              ],
+              "tabname": "Song",
+              "metadata": [
+                {
+                  "title": "Album",
+                  "text": "Europop"
+                },
+                {
+                  "title": "Label",
+                  "text": "Hits Only"
+                },
+                {
+                  "title": "Released",
+                  "text": "1999"
+                }
+              ]
+            },
+            {
+              "type": "RELATED",
+              "url": "https://cdn.shazam.com/shazam/v3/en-US/GB/iphone/-/tracks/track-similarities-id-432193?startFrom=0&pageSize=20&connected=",
+              "tabname": "Related"
+            }
+          ],
+          "url": "https://www.shazam.com/track/432193/blue-da-ba-dee-gabry-ponte-ice-pop-radio",
+          "artists": [
+            {
+              "id": "42",
+              "adamid": "1016230"
+            }
+          ],
+          "genres": {
+            "primary": "Dance"
+          },
+          "urlparams": {
+            "{tracktitle}": "Blue+%28Da+Ba+Dee%29+%5BGabry+Ponte+Ice+Pop+Radio%5D",
+            "{trackartist}": "Eiffel+65"
+          },
+          "myshazam": {
+            "apple": {
+              "actions": [
+                {
+                  "name": "myshazam:apple",
+                  "type": "uri",
+                  "uri": "https://music.apple.com/gb/album/blue-da-ba-dee-gabry-ponte-ice-pop-radio/358199826?i=358200264&mttnagencyid=s2n&mttnsiteid=125115&mttn3pid=Apple-Shazam&mttnsub1=Shazam_ios&mttnsub2=5348615A-616D-3235-3830-44754D6D5973&itscg=30201&app=music&itsct=Shazam_ios"
+                }
+              ]
+            }
+          },
+          "highlightsurls": {},
+          "relatedtracksurl": "https://cdn.shazam.com/shazam/v3/en-US/GB/iphone/-/tracks/track-similarities-id-432193?startFrom=0&pageSize=20&connected=",
+          "albumadamid": "358199826",
+          "isrc": "ITT019810102"
+        },
+        "tagid": "73911A0B-CCDD-4F64-94F3-DDF7903F945B"
+      }
+    },
+    {
+      "file": "Pedal – 02.m4a",
+      "sha": "3452c299b49c24c310d91db3ee26e4808459c496130bc108eb9fd3814a3b05ed",
+      "start": 0,
+      "length": 7.8,
+      "rate": 45920,
+      "result": {
+        "matches": [
+          {
+            "id": "542852111",
+            "offset": 33.188625,
+            "timeskew": -0.00093209743,
+            "frequencyskew": -0.001408577
+          },
+          {
+            "id": "224609017",
+            "offset": 31.777982421,
+            "timeskew": -0.00082188845,
+            "frequencyskew": -0.001408577
+          },
+          {
+            "id": "260887871",
+            "offset": 33.588257812,
+            "timeskew": -0.0012572408,
+            "frequencyskew": -0.0015292168
+          },
+          {
+            "id": "481136265",
+            "offset": 33.354851562,
+            "timeskew": -0.0011813045,
+            "frequencyskew": -0.0015292168
+          },
+          {
+            "id": "322551109",
+            "offset": 32.937984375,
+            "timeskew": -0.0005584359,
+            "frequencyskew": -0.0016096234
+          },
+          {
+            "id": "284978036",
+            "offset": 33.303773437000004,
+            "timeskew": -0.0010756254,
+            "frequencyskew": -0.001408577
+          },
+          {
+            "id": "497933992",
+            "offset": 31.979238281,
+            "timeskew": -0.0011472106,
+            "frequencyskew": -0.0012879372
+          },
+          {
+            "id": "273381327",
+            "offset": 32.77615625,
+            "timeskew": -0.015335441,
+            "frequencyskew": -0.00092583895
+          },
+          {
+            "id": "572834498",
+            "offset": 40.182625,
+            "timeskew": 0.037839532,
+            "frequencyskew": 0.00028192997
+          }
+        ],
+        "location": {
+          "accuracy": 0.01
+        },
+        "timestamp": 1724205605,
+        "timezone": "Europe/Moscow",
+        "track": {
+          "layout": "5",
+          "type": "MUSIC",
+          "key": "432193",
+          "title": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio]",
+          "subtitle": "Eiffel 65",
+          "images": {
+            "background": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/48/87/ab/4887ab51-1f26-e6d4-4913-48d8b38235ff/mzl.jqxiwgjt.jpg/800x800cc.jpg",
+            "coverart": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/400x400cc.jpg",
+            "coverarthq": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/400x400cc.jpg",
+            "joecolor": "b:251c26p:dde4f7s:aeace7t:b8bccdq:938fc0"
+          },
+          "display": {
+            "actions": [
+              {
+                "name": "display:updateshazam",
+                "type": "webview",
+                "uri": "https://www.shazam.com/inapp/updatenow/432193"
+              }
+            ]
+          },
+          "share": {
+            "subject": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio] - Eiffel 65",
+            "text": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio] by Eiffel 65",
+            "href": "https://www.shazam.com/track/432193/blue-da-ba-dee-gabry-ponte-ice-pop-radio",
+            "image": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/400x400cc.jpg",
+            "twitter": "I used @Shazam to discover Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio] by Eiffel 65.",
+            "html": "https://www.shazam.com/snippets/email-share/432193?lang=en-US&country=GB",
+            "avatar": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/48/87/ab/4887ab51-1f26-e6d4-4913-48d8b38235ff/mzl.jqxiwgjt.jpg/800x800cc.jpg",
+            "snapchat": "https://www.shazam.com/partner/sc/track/432193"
+          },
+          "hub": {
+            "type": "APPLEMUSIC",
+            "image": "https://images.shazam.com/static/icons/hub/ios/v5/applemusic_{scalefactor}.png",
+            "actions": [
+              {
+                "name": "apple",
+                "type": "applemusicplay",
+                "id": "358200264"
+              },
+              {
+                "name": "apple",
+                "type": "uri",
+                "uri": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/68/04/8c/68048c06-9e1f-d22e-67f4-b126d4969a8b/mzaf_9059438441486626873.plus.aac.ep.m4a"
+              }
+            ],
+            "providers": [
+              {
+                "caption": "Open in Spotify",
+                "images": {
+                  "overflow": "https://images.shazam.com/static/icons/hub/ios/v5/spotify-overflow_{scalefactor}.png",
+                  "default": "https://images.shazam.com/static/icons/hub/ios/v5/spotify_{scalefactor}.png"
+                },
+                "actions": [
+                  {
+                    "name": "hub:spotify:searchdeeplink",
+                    "type": "uri",
+                    "uri": "spotify:search:Blue%20%28Da%20Ba%20Dee%29%20%5BGabry%20Ponte%20Ice%20Pop%20Radio%5D%20Eiffel%2065"
+                  }
+                ],
+                "type": "SPOTIFY"
+              },
+              {
+                "caption": "Open in Deezer",
+                "images": {
+                  "overflow": "https://images.shazam.com/static/icons/hub/ios/v5/deezer-overflow_{scalefactor}.png",
+                  "default": "https://images.shazam.com/static/icons/hub/ios/v5/deezer_{scalefactor}.png"
+                },
+                "actions": [
+                  {
+                    "name": "hub:deezer:searchdeeplink",
+                    "type": "uri",
+                    "uri": "deezer-query://www.deezer.com/play?query=%7Btrack%3A%27Blue+%28Da+Ba+Dee%29+%5BGabry+Ponte+Ice+Pop+Radio%5D%27%20artist%3A%27Eiffel+65%27%7D"
+                  }
+                ],
+                "type": "DEEZER"
+              }
+            ],
+            "explicit": false,
+            "displayname": "APPLE MUSIC",
+            "options": [
+              {
+                "caption": "OPEN IN",
+                "actions": [
+                  {
+                    "name": "hub:applemusic:deeplink",
+                    "type": "applemusicopen",
+                    "uri": "https://music.apple.com/gb/album/blue-da-ba-dee-gabry-ponte-ice-pop-radio/358199826?i=358200264&mttnagencyid=s2n&mttnsiteid=125115&mttn3pid=Apple-Shazam&mttnsub1=Shazam_ios&mttnsub2=5348615A-616D-3235-3830-44754D6D5973&itscg=30201&app=music&itsct=Shazam_ios"
+                  },
+                  {
+                    "name": "hub:applemusic:deeplink",
+                    "type": "uri",
+                    "uri": "https://music.apple.com/gb/album/blue-da-ba-dee-gabry-ponte-ice-pop-radio/358199826?i=358200264&mttnagencyid=s2n&mttnsiteid=125115&mttn3pid=Apple-Shazam&mttnsub1=Shazam_ios&mttnsub2=5348615A-616D-3235-3830-44754D6D5973&itscg=30201&app=music&itsct=Shazam_ios"
+                  }
+                ],
+                "beacondata": {
+                  "type": "open",
+                  "providername": "applemusic"
+                },
+                "image": "https://images.shazam.com/static/icons/hub/ios/v5/overflow-open-option_{scalefactor}.png",
+                "type": "open",
+                "listcaption": "Open in Apple Music",
+                "overflowimage": "https://images.shazam.com/static/icons/hub/ios/v5/applemusic-overflow_{scalefactor}.png",
+                "colouroverflowimage": false,
+                "providername": "applemusic"
+              },
+              {
+                "caption": "BUY",
+                "actions": [
+                  {
+                    "type": "uri",
+                    "uri": "https://itunes.apple.com/gb/album/blue-da-ba-dee-gabry-ponte-ice-pop-radio/358199826?i=358200264&mttnagencyid=s2n&mttnsiteid=125115&mttn3pid=Apple-Shazam&mttnsub1=Shazam_ios&mttnsub2=5348615A-616D-3235-3830-44754D6D5973&itscg=30201&app=itunes&itsct=Shazam_ios"
+                  }
+                ],
+                "beacondata": {
+                  "type": "buy",
+                  "providername": "itunes"
+                },
+                "image": "https://images.shazam.com/static/icons/hub/ios/v5/itunes-overflow-buy_{scalefactor}.png",
+                "type": "buy",
+                "listcaption": "Buy on iTunes",
+                "overflowimage": "https://images.shazam.com/static/icons/hub/ios/v5/itunes-overflow-buy_{scalefactor}.png",
+                "colouroverflowimage": false,
+                "providername": "itunes"
+              }
+            ]
+          },
+          "sections": [
+            {
+              "type": "SONG",
+              "metapages": [
+                {
+                  "image": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/48/87/ab/4887ab51-1f26-e6d4-4913-48d8b38235ff/mzl.jqxiwgjt.jpg/800x800cc.jpg",
+                  "caption": "Eiffel 65"
+                },
+                {
+                  "image": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/400x400cc.jpg",
+                  "caption": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio]"
+                }
+              ],
+              "tabname": "Song",
+              "metadata": [
+                {
+                  "title": "Album",
+                  "text": "Europop"
+                },
+                {
+                  "title": "Label",
+                  "text": "Hits Only"
+                },
+                {
+                  "title": "Released",
+                  "text": "1999"
+                }
+              ]
+            },
+            {
+              "type": "RELATED",
+              "url": "https://cdn.shazam.com/shazam/v3/en-US/GB/iphone/-/tracks/track-similarities-id-432193?startFrom=0&pageSize=20&connected=",
+              "tabname": "Related"
+            }
+          ],
+          "url": "https://www.shazam.com/track/432193/blue-da-ba-dee-gabry-ponte-ice-pop-radio",
+          "artists": [
+            {
+              "id": "42",
+              "adamid": "1016230"
+            }
+          ],
+          "genres": {
+            "primary": "Dance"
+          },
+          "urlparams": {
+            "{tracktitle}": "Blue+%28Da+Ba+Dee%29+%5BGabry+Ponte+Ice+Pop+Radio%5D",
+            "{trackartist}": "Eiffel+65"
+          },
+          "myshazam": {
+            "apple": {
+              "actions": [
+                {
+                  "name": "myshazam:apple",
+                  "type": "uri",
+                  "uri": "https://music.apple.com/gb/album/blue-da-ba-dee-gabry-ponte-ice-pop-radio/358199826?i=358200264&mttnagencyid=s2n&mttnsiteid=125115&mttn3pid=Apple-Shazam&mttnsub1=Shazam_ios&mttnsub2=5348615A-616D-3235-3830-44754D6D5973&itscg=30201&app=music&itsct=Shazam_ios"
+                }
+              ]
+            }
+          },
+          "highlightsurls": {},
+          "relatedtracksurl": "https://cdn.shazam.com/shazam/v3/en-US/GB/iphone/-/tracks/track-similarities-id-432193?startFrom=0&pageSize=20&connected=",
+          "albumadamid": "358199826",
+          "isrc": "ITT019810102"
+        },
+        "tagid": "665B2B0D-C28C-44A7-8054-D3B9F54BBA39"
+      }
+    },
+    {
+      "file": "Pedal – 02.m4a",
+      "sha": "3452c299b49c24c310d91db3ee26e4808459c496130bc108eb9fd3814a3b05ed",
+      "start": 0,
+      "length": 7.8,
+      "rate": 45985,
+      "result": {
+        "matches": [
+          {
+            "id": "542852111",
+            "offset": 33.191117187,
+            "timeskew": 2.3722649e-05,
+            "frequencyskew": -8.0525875e-05
+          },
+          {
+            "id": "224609017",
+            "offset": 31.77965625,
+            "timeskew": 0.00023674965,
+            "frequencyskew": -8.0525875e-05
+          },
+          {
+            "id": "260887871",
+            "offset": 33.590511718,
+            "timeskew": -0.00024586916,
+            "frequencyskew": -4.029274e-05
+          },
+          {
+            "id": "481136265",
+            "offset": 33.357011718,
+            "timeskew": -0.00026208162,
+            "frequencyskew": 0.0
+          },
+          {
+            "id": "322551109",
+            "offset": 32.937503905999996,
+            "timeskew": 0.00077342987,
+            "frequencyskew": -8.0525875e-05
+          },
+          {
+            "id": "284978036",
+            "offset": 33.305035155999995,
+            "timeskew": 7.9751015e-05,
+            "frequencyskew": -4.6014786e-05
+          },
+          {
+            "id": "497933992",
+            "offset": 31.976242187,
+            "timeskew": 4.887581e-06,
+            "frequencyskew": -4.029274e-05
+          },
+          {
+            "id": "273381327",
+            "offset": 32.777191406,
+            "timeskew": -0.014696121,
+            "frequencyskew": -8.0525875e-05
+          },
+          {
+            "id": "572834498",
+            "offset": 40.18436718700001,
+            "timeskew": 0.039770484,
+            "frequencyskew": 0.002298236
+          }
+        ],
+        "location": {
+          "accuracy": 0.01
+        },
+        "timestamp": 1724244328,
+        "timezone": "Europe/Moscow",
+        "track": {
+          "layout": "5",
+          "type": "MUSIC",
+          "key": "432193",
+          "title": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio]",
+          "subtitle": "Eiffel 65",
+          "images": {
+            "background": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/48/87/ab/4887ab51-1f26-e6d4-4913-48d8b38235ff/mzl.jqxiwgjt.jpg/800x800cc.jpg",
+            "coverart": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/400x400cc.jpg",
+            "coverarthq": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/400x400cc.jpg",
+            "joecolor": "b:251c26p:dde4f7s:aeace7t:b8bccdq:938fc0"
+          },
+          "display": {
+            "actions": [
+              {
+                "name": "display:updateshazam",
+                "type": "webview",
+                "uri": "https://www.shazam.com/inapp/updatenow/432193"
+              }
+            ]
+          },
+          "share": {
+            "subject": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio] - Eiffel 65",
+            "text": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio] by Eiffel 65",
+            "href": "https://www.shazam.com/track/432193/blue-da-ba-dee-gabry-ponte-ice-pop-radio",
+            "image": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/400x400cc.jpg",
+            "twitter": "I used @Shazam to discover Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio] by Eiffel 65.",
+            "html": "https://www.shazam.com/snippets/email-share/432193?lang=en-US&country=GB",
+            "avatar": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/48/87/ab/4887ab51-1f26-e6d4-4913-48d8b38235ff/mzl.jqxiwgjt.jpg/800x800cc.jpg",
+            "snapchat": "https://www.shazam.com/partner/sc/track/432193"
+          },
+          "hub": {
+            "type": "APPLEMUSIC",
+            "image": "https://images.shazam.com/static/icons/hub/android/v5/applemusic_{scalefactor}.png",
+            "actions": [
+              {
+                "name": "apple",
+                "type": "applemusicplay",
+                "id": "358200264"
+              },
+              {
+                "name": "apple",
+                "type": "uri",
+                "uri": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/68/04/8c/68048c06-9e1f-d22e-67f4-b126d4969a8b/mzaf_9059438441486626873.plus.aac.ep.m4a"
+              }
+            ],
+            "providers": [
+              {
+                "caption": "Open in Spotify",
+                "images": {
+                  "overflow": "https://images.shazam.com/static/icons/hub/android/v5/spotify-overflow_{scalefactor}.png",
+                  "default": "https://images.shazam.com/static/icons/hub/android/v5/spotify_{scalefactor}.png"
+                },
+                "actions": [
+                  {
+                    "name": "hub:spotify:searchdeeplink",
+                    "type": "uri",
+                    "uri": "spotify:search:Blue%20%28Da%20Ba%20Dee%29%20%5BGabry%20Ponte%20Ice%20Pop%20Radio%5D%20Eiffel%2065"
+                  }
+                ],
+                "type": "SPOTIFY"
+              },
+              {
+                "caption": "Open in YouTube Music",
+                "images": {
+                  "overflow": "https://images.shazam.com/static/icons/hub/android/v5/youtubemusic-overflow_{scalefactor}.png",
+                  "default": "https://images.shazam.com/static/icons/hub/android/v5/youtubemusic_{scalefactor}.png"
+                },
+                "actions": [
+                  {
+                    "name": "hub:youtubemusic:androiddeeplink",
+                    "type": "uri",
+                    "uri": "https://music.youtube.com/search?q=Blue+%28Da+Ba+Dee%29+%5BGabry+Ponte+Ice+Pop+Radio%5D+Eiffel+65&feature=shazam"
+                  }
+                ],
+                "type": "YOUTUBEMUSIC"
+              },
+              {
+                "caption": "Open in Deezer",
+                "images": {
+                  "overflow": "https://images.shazam.com/static/icons/hub/android/v5/deezer-overflow_{scalefactor}.png",
+                  "default": "https://images.shazam.com/static/icons/hub/android/v5/deezer_{scalefactor}.png"
+                },
+                "actions": [
+                  {
+                    "name": "hub:deezer:searchdeeplink",
+                    "type": "uri",
+                    "uri": "deezer-query://www.deezer.com/play?query=%7Btrack%3A%27Blue+%28Da+Ba+Dee%29+%5BGabry+Ponte+Ice+Pop+Radio%5D%27%20artist%3A%27Eiffel+65%27%7D"
+                  }
+                ],
+                "type": "DEEZER"
+              }
+            ],
+            "explicit": false,
+            "displayname": "APPLE MUSIC",
+            "options": [
+              {
+                "caption": "OPEN IN",
+                "actions": [
+                  {
+                    "name": "hub:applemusic:deeplink",
+                    "type": "intent",
+                    "uri": "intent://music.apple.com/gb/album/blue-da-ba-dee-gabry-ponte-ice-pop-radio/358199826?i=358200264&mttnagencyid=s2n&mttnsiteid=125115&mttn3pid=Apple-Shazam&mttnsub1=Shazam_android_am&mttnsub2=5348615A-616D-3235-3830-44754D6D5973&itscg=30201&app=music&itsct=Shazam_android_am#Intent;scheme=http;package=com.apple.android.music;action=android.intent.action.VIEW;end"
+                  },
+                  {
+                    "name": "hub:applemusic:connect",
+                    "type": "applemusicconnect",
+                    "id": "358200264",
+                    "uri": "https://unsupported.shazam.com"
+                  },
+                  {
+                    "name": "hub:applemusic:androidstore",
+                    "type": "uri",
+                    "uri": "https://play.google.com/store/apps/details?id=com.apple.android.music&referrer=utm_source=https%3A%2F%2Fmusic.apple.com%2Fsubscribe%3Fmttnagencyid%3Ds2n%26mttnsiteid%3D125115%26mttn3pid%3DApple-Shazam%26mttnsub1%3DShazam_android_am%26mttnsub2%3D5348615A-616D-3235-3830-44754D6D5973%26itscg%3D30201%26app%3Dmusic%26itsct%3DShazam_android_am"
+                  }
+                ],
+                "beacondata": {
+                  "type": "open",
+                  "providername": "applemusic"
+                },
+                "image": "https://images.shazam.com/static/icons/hub/android/v5/overflow-open-option_{scalefactor}.png",
+                "type": "open",
+                "listcaption": "Open in Apple Music",
+                "overflowimage": "https://images.shazam.com/static/icons/hub/android/v5/applemusic-overflow_{scalefactor}.png",
+                "colouroverflowimage": false,
+                "providername": "applemusic"
+              }
+            ]
+          },
+          "sections": [
+            {
+              "type": "SONG",
+              "metapages": [
+                {
+                  "image": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/48/87/ab/4887ab51-1f26-e6d4-4913-48d8b38235ff/mzl.jqxiwgjt.jpg/800x800cc.jpg",
+                  "caption": "Eiffel 65"
+                },
+                {
+                  "image": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/400x400cc.jpg",
+                  "caption": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio]"
+                }
+              ],
+              "tabname": "Song",
+              "metadata": [
+                {
+                  "title": "Album",
+                  "text": "Europop"
+                },
+                {
+                  "title": "Label",
+                  "text": "Hits Only"
+                },
+                {
+                  "title": "Released",
+                  "text": "1999"
+                }
+              ]
+            },
+            {
+              "type": "RELATED",
+              "url": "https://cdn.shazam.com/shazam/v3/en-US/GB/android/-/tracks/track-similarities-id-432193?startFrom=0&pageSize=20&connected=",
+              "tabname": "Related"
+            }
+          ],
+          "url": "https://www.shazam.com/track/432193/blue-da-ba-dee-gabry-ponte-ice-pop-radio",
+          "artists": [
+            {
+              "id": "42",
+              "adamid": "1016230"
+            }
+          ],
+          "genres": {
+            "primary": "Dance"
+          },
+          "urlparams": {
+            "{tracktitle}": "Blue+%28Da+Ba+Dee%29+%5BGabry+Ponte+Ice+Pop+Radio%5D",
+            "{trackartist}": "Eiffel+65"
+          },
+          "highlightsurls": {},
+          "relatedtracksurl": "https://cdn.shazam.com/shazam/v3/en-US/GB/android/-/tracks/track-similarities-id-432193?startFrom=0&pageSize=20&connected=",
+          "albumadamid": "358199826",
+          "isrc": "ITT019810102"
+        },
+        "tagid": "9558A8F2-8430-40DC-88C0-1F8CC39C67AE"
+      }
+    },
+    {
+      "file": "Pedal – 02.m4a",
+      "sha": "3452c299b49c24c310d91db3ee26e4808459c496130bc108eb9fd3814a3b05ed",
+      "start": 7,
+      "length": 7.8,
+      "rate": 45920,
+      "result": {
+        "matches": [
+          {
+            "id": "542852111",
+            "offset": 39.904515625,
+            "timeskew": -0.0010460019,
+            "frequencyskew": -0.0013281703
+          },
+          {
+            "id": "481136265",
+            "offset": 40.068953125,
+            "timeskew": -0.0013168454,
+            "frequencyskew": -0.0012879372
+          },
+          {
+            "id": "260887871",
+            "offset": 40.299699218,
+            "timeskew": -0.0009428859,
+            "frequencyskew": -0.001247704
+          },
+          {
+            "id": "284978036",
+            "offset": 40.016242187,
+            "timeskew": -0.001134336,
+            "frequencyskew": -0.0014890432
+          },
+          {
+            "id": "224609017",
+            "offset": 38.494855468000004,
+            "timeskew": -0.0015476346,
+            "frequencyskew": -0.001408577
+          },
+          {
+            "id": "322551109",
+            "offset": 39.651777343,
+            "timeskew": 0.00034797192,
+            "frequencyskew": -0.0012879372
+          },
+          {
+            "id": "497933992",
+            "offset": 38.69608593700001,
+            "timeskew": -0.0018925667,
+            "frequencyskew": -0.0013281703
+          },
+          {
+            "id": "273381327",
+            "offset": 39.389785155999995,
+            "timeskew": -0.015873969,
+            "frequencyskew": -0.0016498566
+          },
+          {
+            "id": "572834498",
+            "offset": 47.17184375,
+            "timeskew": 0.038181305,
+            "frequencyskew": 0.00012087822
+          }
+        ],
+        "location": {
+          "accuracy": 0.01
+        },
+        "timestamp": 1724235981,
+        "timezone": "Europe/Moscow",
+        "track": {
+          "layout": "5",
+          "type": "MUSIC",
+          "key": "432193",
+          "title": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio]",
+          "subtitle": "Eiffel 65",
+          "images": {
+            "background": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/48/87/ab/4887ab51-1f26-e6d4-4913-48d8b38235ff/mzl.jqxiwgjt.jpg/800x800cc.jpg",
+            "coverart": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/400x400cc.jpg",
+            "coverarthq": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/400x400cc.jpg",
+            "joecolor": "b:251c26p:dde4f7s:aeace7t:b8bccdq:938fc0"
+          },
+          "display": {
+            "actions": [
+              {
+                "name": "display:updateshazam",
+                "type": "webview",
+                "uri": "https://www.shazam.com/inapp/updatenow/432193"
+              }
+            ]
+          },
+          "share": {
+            "subject": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio] - Eiffel 65",
+            "text": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio] by Eiffel 65",
+            "href": "https://www.shazam.com/track/432193/blue-da-ba-dee-gabry-ponte-ice-pop-radio",
+            "image": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/400x400cc.jpg",
+            "twitter": "I used @Shazam to discover Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio] by Eiffel 65.",
+            "html": "https://www.shazam.com/snippets/email-share/432193?lang=en-US&country=GB",
+            "avatar": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/48/87/ab/4887ab51-1f26-e6d4-4913-48d8b38235ff/mzl.jqxiwgjt.jpg/800x800cc.jpg",
+            "snapchat": "https://www.shazam.com/partner/sc/track/432193"
+          },
+          "hub": {
+            "type": "APPLEMUSIC",
+            "image": "https://images.shazam.com/static/icons/hub/ios/v5/applemusic_{scalefactor}.png",
+            "actions": [
+              {
+                "name": "apple",
+                "type": "applemusicplay",
+                "id": "358200264"
+              },
+              {
+                "name": "apple",
+                "type": "uri",
+                "uri": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/68/04/8c/68048c06-9e1f-d22e-67f4-b126d4969a8b/mzaf_9059438441486626873.plus.aac.ep.m4a"
+              }
+            ],
+            "providers": [
+              {
+                "caption": "Open in Spotify",
+                "images": {
+                  "overflow": "https://images.shazam.com/static/icons/hub/ios/v5/spotify-overflow_{scalefactor}.png",
+                  "default": "https://images.shazam.com/static/icons/hub/ios/v5/spotify_{scalefactor}.png"
+                },
+                "actions": [
+                  {
+                    "name": "hub:spotify:searchdeeplink",
+                    "type": "uri",
+                    "uri": "spotify:search:Blue%20%28Da%20Ba%20Dee%29%20%5BGabry%20Ponte%20Ice%20Pop%20Radio%5D%20Eiffel%2065"
+                  }
+                ],
+                "type": "SPOTIFY"
+              },
+              {
+                "caption": "Open in Deezer",
+                "images": {
+                  "overflow": "https://images.shazam.com/static/icons/hub/ios/v5/deezer-overflow_{scalefactor}.png",
+                  "default": "https://images.shazam.com/static/icons/hub/ios/v5/deezer_{scalefactor}.png"
+                },
+                "actions": [
+                  {
+                    "name": "hub:deezer:searchdeeplink",
+                    "type": "uri",
+                    "uri": "deezer-query://www.deezer.com/play?query=%7Btrack%3A%27Blue+%28Da+Ba+Dee%29+%5BGabry+Ponte+Ice+Pop+Radio%5D%27%20artist%3A%27Eiffel+65%27%7D"
+                  }
+                ],
+                "type": "DEEZER"
+              }
+            ],
+            "explicit": false,
+            "displayname": "APPLE MUSIC",
+            "options": [
+              {
+                "caption": "OPEN IN",
+                "actions": [
+                  {
+                    "name": "hub:applemusic:deeplink",
+                    "type": "applemusicopen",
+                    "uri": "https://music.apple.com/gb/album/blue-da-ba-dee-gabry-ponte-ice-pop-radio/358199826?i=358200264&mttnagencyid=s2n&mttnsiteid=125115&mttn3pid=Apple-Shazam&mttnsub1=Shazam_ios&mttnsub2=5348615A-616D-3235-3830-44754D6D5973&itscg=30201&app=music&itsct=Shazam_ios"
+                  },
+                  {
+                    "name": "hub:applemusic:deeplink",
+                    "type": "uri",
+                    "uri": "https://music.apple.com/gb/album/blue-da-ba-dee-gabry-ponte-ice-pop-radio/358199826?i=358200264&mttnagencyid=s2n&mttnsiteid=125115&mttn3pid=Apple-Shazam&mttnsub1=Shazam_ios&mttnsub2=5348615A-616D-3235-3830-44754D6D5973&itscg=30201&app=music&itsct=Shazam_ios"
+                  }
+                ],
+                "beacondata": {
+                  "type": "open",
+                  "providername": "applemusic"
+                },
+                "image": "https://images.shazam.com/static/icons/hub/ios/v5/overflow-open-option_{scalefactor}.png",
+                "type": "open",
+                "listcaption": "Open in Apple Music",
+                "overflowimage": "https://images.shazam.com/static/icons/hub/ios/v5/applemusic-overflow_{scalefactor}.png",
+                "colouroverflowimage": false,
+                "providername": "applemusic"
+              },
+              {
+                "caption": "BUY",
+                "actions": [
+                  {
+                    "type": "uri",
+                    "uri": "https://itunes.apple.com/gb/album/blue-da-ba-dee-gabry-ponte-ice-pop-radio/358199826?i=358200264&mttnagencyid=s2n&mttnsiteid=125115&mttn3pid=Apple-Shazam&mttnsub1=Shazam_ios&mttnsub2=5348615A-616D-3235-3830-44754D6D5973&itscg=30201&app=itunes&itsct=Shazam_ios"
+                  }
+                ],
+                "beacondata": {
+                  "type": "buy",
+                  "providername": "itunes"
+                },
+                "image": "https://images.shazam.com/static/icons/hub/ios/v5/itunes-overflow-buy_{scalefactor}.png",
+                "type": "buy",
+                "listcaption": "Buy on iTunes",
+                "overflowimage": "https://images.shazam.com/static/icons/hub/ios/v5/itunes-overflow-buy_{scalefactor}.png",
+                "colouroverflowimage": false,
+                "providername": "itunes"
+              }
+            ]
+          },
+          "sections": [
+            {
+              "type": "SONG",
+              "metapages": [
+                {
+                  "image": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/48/87/ab/4887ab51-1f26-e6d4-4913-48d8b38235ff/mzl.jqxiwgjt.jpg/800x800cc.jpg",
+                  "caption": "Eiffel 65"
+                },
+                {
+                  "image": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/400x400cc.jpg",
+                  "caption": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio]"
+                }
+              ],
+              "tabname": "Song",
+              "metadata": [
+                {
+                  "title": "Album",
+                  "text": "Europop"
+                },
+                {
+                  "title": "Label",
+                  "text": "Hits Only"
+                },
+                {
+                  "title": "Released",
+                  "text": "1999"
+                }
+              ]
+            },
+            {
+              "type": "RELATED",
+              "url": "https://cdn.shazam.com/shazam/v3/en-US/GB/iphone/-/tracks/track-similarities-id-432193?startFrom=0&pageSize=20&connected=",
+              "tabname": "Related"
+            }
+          ],
+          "url": "https://www.shazam.com/track/432193/blue-da-ba-dee-gabry-ponte-ice-pop-radio",
+          "artists": [
+            {
+              "id": "42",
+              "adamid": "1016230"
+            }
+          ],
+          "genres": {
+            "primary": "Dance"
+          },
+          "urlparams": {
+            "{tracktitle}": "Blue+%28Da+Ba+Dee%29+%5BGabry+Ponte+Ice+Pop+Radio%5D",
+            "{trackartist}": "Eiffel+65"
+          },
+          "myshazam": {
+            "apple": {
+              "actions": [
+                {
+                  "name": "myshazam:apple",
+                  "type": "uri",
+                  "uri": "https://music.apple.com/gb/album/blue-da-ba-dee-gabry-ponte-ice-pop-radio/358199826?i=358200264&mttnagencyid=s2n&mttnsiteid=125115&mttn3pid=Apple-Shazam&mttnsub1=Shazam_ios&mttnsub2=5348615A-616D-3235-3830-44754D6D5973&itscg=30201&app=music&itsct=Shazam_ios"
+                }
+              ]
+            }
+          },
+          "highlightsurls": {},
+          "relatedtracksurl": "https://cdn.shazam.com/shazam/v3/en-US/GB/iphone/-/tracks/track-similarities-id-432193?startFrom=0&pageSize=20&connected=",
+          "albumadamid": "358199826",
+          "isrc": "ITT019810102"
+        },
+        "tagid": "F56BC10A-5B9B-4816-AB8C-48EF76D3EE0B"
+      }
+    },
+    {
+      "resultCount": 1,
+      "results": [
+        {
+          "wrapperType": "track",
+          "kind": "song",
+          "artistId": 1016230,
+          "collectionId": 358199826,
+          "trackId": 358200264,
+          "artistName": "Eiffel 65",
+          "collectionName": "Europop",
+          "trackName": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio]",
+          "collectionCensoredName": "Europop",
+          "trackCensoredName": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio]",
+          "artistViewUrl": "https://music.apple.com/us/artist/eiffel-65/1016230?uo=4",
+          "collectionViewUrl": "https://music.apple.com/us/album/blue-da-ba-dee-gabry-ponte-ice-pop-radio/358199826?i=358200264&uo=4",
+          "trackViewUrl": "https://music.apple.com/us/album/blue-da-ba-dee-gabry-ponte-ice-pop-radio/358199826?i=358200264&uo=4",
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/68/04/8c/68048c06-9e1f-d22e-67f4-b126d4969a8b/mzaf_1879981740413981409.plus.aac.p.m4a",
+          "artworkUrl30": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/30x30bb.jpg",
+          "artworkUrl60": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/60x60bb.jpg",
+          "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/100x100bb.jpg",
+          "collectionPrice": 9.99,
+          "trackPrice": 0.99,
+          "releaseDate": "1998-01-20T12:00:00Z",
+          "collectionExplicitness": "notExplicit",
+          "trackExplicitness": "notExplicit",
+          "discCount": 1,
+          "discNumber": 1,
+          "trackCount": 19,
+          "trackNumber": 4,
+          "trackTimeMillis": 283748,
+          "country": "USA",
+          "currency": "USD",
+          "primaryGenreName": "Dance",
+          "isStreamable": true
+        }
+      ]
+    },
+    {
+      "file": "Pedal – 02.m4a",
+      "sha": "3452c299b49c24c310d91db3ee26e4808459c496130bc108eb9fd3814a3b05ed",
+      "start": 7,
+      "length": 7.8,
+      "rate": 45985,
+      "result": {
+        "matches": [
+          {
+            "id": "542852111",
+            "offset": 39.904226562000005,
+            "timeskew": 0.0002424717,
+            "frequencyskew": 0.0
+          },
+          {
+            "id": "481136265",
+            "offset": 40.068695312,
+            "timeskew": 0.00012779236,
+            "frequencyskew": 0.0
+          },
+          {
+            "id": "284978036",
+            "offset": 40.018382812000006,
+            "timeskew": 9.262562e-05,
+            "frequencyskew": -4.029274e-05
+          },
+          {
+            "id": "260887871",
+            "offset": 40.298105468,
+            "timeskew": 0.0006161928,
+            "frequencyskew": 0.0
+          },
+          {
+            "id": "224609017",
+            "offset": 38.495703125,
+            "timeskew": 0.00013244152,
+            "frequencyskew": 0.0
+          },
+          {
+            "id": "322551109",
+            "offset": 39.651320312,
+            "timeskew": 0.0017348528,
+            "frequencyskew": -4.029274e-05
+          },
+          {
+            "id": "497933992",
+            "offset": 38.694929687000005,
+            "timeskew": -0.0011079311,
+            "frequencyskew": -0.00024163723
+          },
+          {
+            "id": "273381327",
+            "offset": 39.390144531,
+            "timeskew": -0.014425337,
+            "frequencyskew": -0.000120818615
+          }
+        ],
+        "location": {
+          "accuracy": 0.01
+        },
+        "timestamp": 1724274738,
+        "timezone": "Europe/Moscow",
+        "track": {
+          "layout": "5",
+          "type": "MUSIC",
+          "key": "432193",
+          "title": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio]",
+          "subtitle": "Eiffel 65",
+          "images": {
+            "background": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/48/87/ab/4887ab51-1f26-e6d4-4913-48d8b38235ff/mzl.jqxiwgjt.jpg/800x800cc.jpg",
+            "coverart": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/400x400cc.jpg",
+            "coverarthq": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/400x400cc.jpg",
+            "joecolor": "b:251c26p:dde4f7s:aeace7t:b8bccdq:938fc0"
+          },
+          "display": {
+            "actions": [
+              {
+                "name": "display:updateshazam",
+                "type": "webview",
+                "uri": "https://www.shazam.com/inapp/updatenow/432193"
+              }
+            ]
+          },
+          "share": {
+            "subject": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio] - Eiffel 65",
+            "text": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio] by Eiffel 65",
+            "href": "https://www.shazam.com/track/432193/blue-da-ba-dee-gabry-ponte-ice-pop-radio",
+            "image": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/400x400cc.jpg",
+            "twitter": "I used @Shazam to discover Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio] by Eiffel 65.",
+            "html": "https://www.shazam.com/snippets/email-share/432193?lang=en-US&country=GB",
+            "avatar": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/48/87/ab/4887ab51-1f26-e6d4-4913-48d8b38235ff/mzl.jqxiwgjt.jpg/800x800cc.jpg",
+            "snapchat": "https://www.shazam.com/partner/sc/track/432193"
+          },
+          "hub": {
+            "type": "APPLEMUSIC",
+            "image": "https://images.shazam.com/static/icons/hub/android/v5/applemusic_{scalefactor}.png",
+            "actions": [
+              {
+                "name": "apple",
+                "type": "applemusicplay",
+                "id": "358200264"
+              },
+              {
+                "name": "apple",
+                "type": "uri",
+                "uri": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/68/04/8c/68048c06-9e1f-d22e-67f4-b126d4969a8b/mzaf_9059438441486626873.plus.aac.ep.m4a"
+              }
+            ],
+            "providers": [
+              {
+                "caption": "Open in Spotify",
+                "images": {
+                  "overflow": "https://images.shazam.com/static/icons/hub/android/v5/spotify-overflow_{scalefactor}.png",
+                  "default": "https://images.shazam.com/static/icons/hub/android/v5/spotify_{scalefactor}.png"
+                },
+                "actions": [
+                  {
+                    "name": "hub:spotify:searchdeeplink",
+                    "type": "uri",
+                    "uri": "spotify:search:Blue%20%28Da%20Ba%20Dee%29%20%5BGabry%20Ponte%20Ice%20Pop%20Radio%5D%20Eiffel%2065"
+                  }
+                ],
+                "type": "SPOTIFY"
+              },
+              {
+                "caption": "Open in YouTube Music",
+                "images": {
+                  "overflow": "https://images.shazam.com/static/icons/hub/android/v5/youtubemusic-overflow_{scalefactor}.png",
+                  "default": "https://images.shazam.com/static/icons/hub/android/v5/youtubemusic_{scalefactor}.png"
+                },
+                "actions": [
+                  {
+                    "name": "hub:youtubemusic:androiddeeplink",
+                    "type": "uri",
+                    "uri": "https://music.youtube.com/search?q=Blue+%28Da+Ba+Dee%29+%5BGabry+Ponte+Ice+Pop+Radio%5D+Eiffel+65&feature=shazam"
+                  }
+                ],
+                "type": "YOUTUBEMUSIC"
+              },
+              {
+                "caption": "Open in Deezer",
+                "images": {
+                  "overflow": "https://images.shazam.com/static/icons/hub/android/v5/deezer-overflow_{scalefactor}.png",
+                  "default": "https://images.shazam.com/static/icons/hub/android/v5/deezer_{scalefactor}.png"
+                },
+                "actions": [
+                  {
+                    "name": "hub:deezer:searchdeeplink",
+                    "type": "uri",
+                    "uri": "deezer-query://www.deezer.com/play?query=%7Btrack%3A%27Blue+%28Da+Ba+Dee%29+%5BGabry+Ponte+Ice+Pop+Radio%5D%27%20artist%3A%27Eiffel+65%27%7D"
+                  }
+                ],
+                "type": "DEEZER"
+              }
+            ],
+            "explicit": false,
+            "displayname": "APPLE MUSIC",
+            "options": [
+              {
+                "caption": "OPEN IN",
+                "actions": [
+                  {
+                    "name": "hub:applemusic:deeplink",
+                    "type": "intent",
+                    "uri": "intent://music.apple.com/gb/album/blue-da-ba-dee-gabry-ponte-ice-pop-radio/358199826?i=358200264&mttnagencyid=s2n&mttnsiteid=125115&mttn3pid=Apple-Shazam&mttnsub1=Shazam_android_am&mttnsub2=5348615A-616D-3235-3830-44754D6D5973&itscg=30201&app=music&itsct=Shazam_android_am#Intent;scheme=http;package=com.apple.android.music;action=android.intent.action.VIEW;end"
+                  },
+                  {
+                    "name": "hub:applemusic:connect",
+                    "type": "applemusicconnect",
+                    "id": "358200264",
+                    "uri": "https://unsupported.shazam.com"
+                  },
+                  {
+                    "name": "hub:applemusic:androidstore",
+                    "type": "uri",
+                    "uri": "https://play.google.com/store/apps/details?id=com.apple.android.music&referrer=utm_source=https%3A%2F%2Fmusic.apple.com%2Fsubscribe%3Fmttnagencyid%3Ds2n%26mttnsiteid%3D125115%26mttn3pid%3DApple-Shazam%26mttnsub1%3DShazam_android_am%26mttnsub2%3D5348615A-616D-3235-3830-44754D6D5973%26itscg%3D30201%26app%3Dmusic%26itsct%3DShazam_android_am"
+                  }
+                ],
+                "beacondata": {
+                  "type": "open",
+                  "providername": "applemusic"
+                },
+                "image": "https://images.shazam.com/static/icons/hub/android/v5/overflow-open-option_{scalefactor}.png",
+                "type": "open",
+                "listcaption": "Open in Apple Music",
+                "overflowimage": "https://images.shazam.com/static/icons/hub/android/v5/applemusic-overflow_{scalefactor}.png",
+                "colouroverflowimage": false,
+                "providername": "applemusic"
+              }
+            ]
+          },
+          "sections": [
+            {
+              "type": "SONG",
+              "metapages": [
+                {
+                  "image": "https://is1-ssl.mzstatic.com/image/thumb/Features115/v4/48/87/ab/4887ab51-1f26-e6d4-4913-48d8b38235ff/mzl.jqxiwgjt.jpg/800x800cc.jpg",
+                  "caption": "Eiffel 65"
+                },
+                {
+                  "image": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/30/b6/d2/30b6d240-8d50-4089-39ac-ce01998639dd/mzi.muhdnqdk.jpg/400x400cc.jpg",
+                  "caption": "Blue (Da Ba Dee) [Gabry Ponte Ice Pop Radio]"
+                }
+              ],
+              "tabname": "Song",
+              "metadata": [
+                {
+                  "title": "Album",
+                  "text": "Europop"
+                },
+                {
+                  "title": "Label",
+                  "text": "Hits Only"
+                },
+                {
+                  "title": "Released",
+                  "text": "1999"
+                }
+              ]
+            },
+            {
+              "type": "RELATED",
+              "url": "https://cdn.shazam.com/shazam/v3/en-US/GB/android/-/tracks/track-similarities-id-432193?startFrom=0&pageSize=20&connected=",
+              "tabname": "Related"
+            }
+          ],
+          "url": "https://www.shazam.com/track/432193/blue-da-ba-dee-gabry-ponte-ice-pop-radio",
+          "artists": [
+            {
+              "id": "42",
+              "adamid": "1016230"
+            }
+          ],
+          "genres": {
+            "primary": "Dance"
+          },
+          "urlparams": {
+            "{tracktitle}": "Blue+%28Da+Ba+Dee%29+%5BGabry+Ponte+Ice+Pop+Radio%5D",
+            "{trackartist}": "Eiffel+65"
+          },
+          "highlightsurls": {},
+          "relatedtracksurl": "https://cdn.shazam.com/shazam/v3/en-US/GB/android/-/tracks/track-similarities-id-432193?startFrom=0&pageSize=20&connected=",
+          "albumadamid": "358199826",
+          "isrc": "ITT019810102"
+        },
+        "tagid": "4A67D253-6FF3-41AD-8F8F-80AB60B51CE3"
+      }
+    }
+  ]
+}

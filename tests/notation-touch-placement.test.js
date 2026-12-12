@@ -49,6 +49,7 @@ for (const pointerType of ["touch", "pen", "mouse"]) {
         const context = {
           selectedSymbol: "sharp", selectedSymbolId: "p", selectedToolId: "quaver",
           feedback: null, isPlacement: true, isMobileScore: false, pendingSpanStart: null,
+          answerLock: { current: false }, questionVisible: true,
           // A stale preview must never move the answer away from the tap.
           hoverPlacement: { barIndex: 7 }, hoverTarget: { barIndex: 7 },
           question: {}, W: 900, H: 300, VIEWBOX_WIDTH: 900, VIEWBOX_HEIGHT: 300,
@@ -61,7 +62,7 @@ for (const pointerType of ["touch", "pen", "mouse"]) {
         };
         const names = file === "accidentals.html" ? ["pointerInSvg", "handleLock"]
           : file === "rhythmicdictation.html" ? ["pointerToSvg", "handleLockPlacement"]
-            : ["pointerToSvg", "placementFromPointer", "handleLockPlacement"];
+            : ["pointerToSvg", "placementFromPointer", "extendDynamicsPlacement", "commitDynamicsPlacement", "handleLockPlacement"];
         functionsFromPage(file, names, context);
         context[names.at(-1)](event);
         assert.equal(placed.barIndex, 2);
@@ -89,7 +90,7 @@ test("Dynamics: two separate taps start and finish a wedge without hover", () =>
   let snappedBar = 1;
   const context = {
     selectedSymbolId: "crescendo", feedback: null, isPlacement: true, isMobileScore: false,
-    pendingSpanStart: null, question: { type: "apply-score" }, W: 900, H: 300,
+    BARS_PER_SYSTEM: 4, pendingSpanStart: null, question: { type: "apply-score" }, W: 900, H: 300,
     snap: () => ({ barIndex: snappedBar, symbolId: "crescendo" }),
     clamp: (value, min, max) => Math.min(max, Math.max(min, value)),
     barGeoForViewport: barIndex => ({ systemIndex: Math.floor(barIndex / 4) }),
@@ -97,7 +98,7 @@ test("Dynamics: two separate taps start and finish a wedge without hover", () =>
     setPlacements: value => { placed = value[0]; },
     setSelectedSymbolId() {}, setHoverPlacement() {}, setPromptMessage() {},
   };
-  functionsFromPage("dynamics.html", ["pointerToSvg", "placementFromPointer", "handleLockPlacement"], context);
+  functionsFromPage("dynamics.html", ["pointerToSvg", "placementFromPointer", "extendDynamicsPlacement", "commitDynamicsPlacement", "handleLockPlacement"], context);
   context.handleLockPlacement(pointer("touch"));
   assert.equal(placed, undefined);
   assert.equal(context.pendingSpanStart.barIndex, 1);
@@ -218,9 +219,9 @@ test('Enharmonic note dragging is restricted to the answer column so the rest of
 
 test('scrolling cancels an Intervals touch preview without committing an answer, while a tap commits',()=>{
  let preview=null,selected=null;
- const context={feedback:null,mode:'create',touchPreview:null,getPointerIndex:()=>({pointer:{x:50,y:50},step:3,index:4}),
+ const context={feedback:null,answerLock:{current:false},questionVisible:true,touchPreviewRef:{current:null},mode:'create',touchPreview:null,getPointerIndex:()=>({pointer:{x:50,y:50},step:3,index:4}),
   setHoverIndex(){},setPrompt(){},setSelectedIndex:n=>selected=n,setTouchPreview:value=>{preview=value;context.touchPreview=value;}};
- functionsFromPage('intervals.html',['handlePointerDown','handlePointerUp','handlePointerCancel'],context);
+ functionsFromPage('intervals.html',['updateTouchPreview','handlePointerDown','handlePointerUp','handlePointerCancel'],context);
  const event={pointerType:'touch',pointerId:1,preventDefault(){},currentTarget:{setPointerCapture(){},releasePointerCapture(){}}};
  context.handlePointerDown(event);assert.ok(preview?.active);assert.equal(selected,null);
  context.handlePointerCancel();assert.equal(preview,null);assert.equal(selected,null);
@@ -247,8 +248,8 @@ test('notation canvases allow scrolling while dedicated Playnote pins and piano 
 
 for(const pointerType of ['touch','mouse'])test(`Intervals: a placed note can be picked up, dragged and cancelled using ${pointerType}`,()=>{
  let nextIndex=4;
- const context={feedback:null,mode:'create',selectedIndex:4,touchPreview:null,getPointerIndex:()=>({pointer:{x:536,y:100},step:nextIndex,index:nextIndex,yOffset:0}),setHoverIndex(){},setPrompt(){},setSelectedIndex:n=>context.selectedIndex=n,setTouchPreview:value=>context.touchPreview=typeof value==='function'?value(context.touchPreview):value};
- functionsFromPage('intervals.html',['handlePointerDown','handlePointerMove','handlePointerUp','handlePointerCancel'],context);
+ const context={feedback:null,answerLock:{current:false},questionVisible:true,touchPreviewRef:{current:null},mode:'create',selectedIndex:4,touchPreview:null,getPointerIndex:()=>({pointer:{x:536,y:100},step:nextIndex,index:nextIndex,yOffset:0}),setHoverIndex(){},setPrompt(){},setSelectedIndex:n=>context.selectedIndex=n,setTouchPreview:value=>context.touchPreview=typeof value==='function'?value(context.touchPreview):value};
+ functionsFromPage('intervals.html',['updateTouchPreview','handlePointerDown','handlePointerMove','handlePointerUp','handlePointerCancel'],context);
  const event={pointerType,pointerId:1,preventDefault(){},currentTarget:{setPointerCapture(){},releasePointerCapture(){}}};
  context.handlePointerDown(event);nextIndex=8;context.handlePointerMove(event);
  assert.equal(context.touchPreview.index,8);assert.equal(context.selectedIndex,4,'dragging remains a preview until release');
@@ -272,11 +273,11 @@ test('Intervals displays the current drag preview instead of freezing on the pre
 });
 
 test('Intervals keeps the grab offset when lifting an existing note rather than jumping above the finger',()=>{
- const context={selectedIndex:4,touchPreview:null,STAFF:{trebleTop:100},activeLevel:'N4',noteByIndex:index=>({step:index}),yForStep:(top,step)=>top+40-step*5,pointerToSvg:event=>event.point,stepFromSvgYForLevel:(y,top)=>Math.round((top+40-y)/5),indexFromStep:step=>step};
+ const context={selectedIndex:4,touchPreviewRef:{current:null},STAFF:{trebleTop:100},activeLevel:'N4',noteByIndex:index=>({step:index}),yForStep:(top,step)=>top+40-step*5,pointerToSvg:event=>event.point,stepFromSvgYForLevel:(y,top)=>Math.round((top+40-y)/5),indexFromStep:step=>step};
  functionsFromPage('intervals.html',['getPointerIndex'],context);
  const start=context.getPointerIndex({pointerType:'touch',point:{x:536,y:123}},true);
  assert.equal(start.index,4);assert.equal(start.yOffset,3);
- context.touchPreview={active:true,yOffset:start.yOffset};
+ context.touchPreviewRef.current={active:true,yOffset:start.yOffset};
  const moved=context.getPointerIndex({pointerType:'touch',point:{x:536,y:143}});
  assert.equal(moved.index,0);assert.equal(moved.yOffset,3);
 });

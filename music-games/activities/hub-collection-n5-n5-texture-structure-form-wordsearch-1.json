@@ -1,0 +1,94 @@
+{
+  "id": "hub-collection-n5-n5-texture-structure-form-wordsearch-1",
+  "level": "N5",
+  "title": "National 5 – Texture/structure/form 1",
+  "instructions": "",
+  "description": "National 5 – Texture/structure/form: current Music Dictionary definitions — set 1 of 2.",
+  "folder": "Music Dictionary",
+  "tags": [
+    "National 5 – Texture/structure/form",
+    "National 5"
+  ],
+  "template": "wordsearch",
+  "items": [
+    {
+      "id": "hub-collection-n5-n5-texture-structure-form-wordsearch-1-MC-0190",
+      "prompt": "Each verse uses the same music but different words.",
+      "answer": "Strophic",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0190"
+    },
+    {
+      "id": "hub-collection-n5-n5-texture-structure-form-wordsearch-1-MC-0189",
+      "prompt": "A form in which the main A section returns between contrasting sections called episodes, such as A–B–A–C–A.",
+      "answer": "Rondo",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0189"
+    },
+    {
+      "id": "hub-collection-n5-n5-texture-structure-form-wordsearch-1-MC-0191",
+      "prompt": "A low part that keeps moving steadily from note to note, like footsteps.",
+      "answer": "Walking bass",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0191"
+    },
+    {
+      "id": "hub-collection-n5-n5-texture-structure-form-wordsearch-1-MC-0187",
+      "prompt": "One main tune with other parts supporting it.",
+      "answer": "Homophonic",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0187"
+    },
+    {
+      "id": "hub-collection-n5-n5-texture-structure-form-wordsearch-1-MC-0184",
+      "prompt": "Two or more different tunes weave together at the same time.",
+      "answer": "Contrapuntal",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0184"
+    }
+  ],
+  "diagram": null,
+  "options": {
+    "shuffle": true,
+    "timer": 0,
+    "difficulty": "normal",
+    "theme": "blue",
+    "sound": true
+  },
+  "revision": 1,
+  "updatedAt": "2026-11-14T00:00:00.000Z",
+  "collectionId": "n5-texture-structure-form",
+  "sourceConceptIds": [
+    "MC-0190",
+    "MC-0189",
+    "MC-0191",
+    "MC-0187",
+    "MC-0184"
+  ],
+  "editorMode": "with-clues"
+}

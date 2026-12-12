@@ -1,5 +1,5 @@
 /* Paper geometry and answer controls reuse Digital Question Papers styles, scoped to Dictionary quizzes. */
-.cq-paper{--paper-text:#111;--paper-muted:#555;--paper-border:#222;--paper-fill:#fff;--paper-line-height:1.5;--green:#15803d;--green-soft:#f0fdf4;--red:#b91c1c;background:#fff;color:var(--paper-text);font-family:inherit;box-sizing:border-box;scroll-margin-top:110px}
+.cq-paper{--paper-text:#111;--paper-muted:#555;--paper-border:#222;--paper-fill:#fff;--paper-line-height:1.5;--green:#15803d;--green-soft:#f0fdf4;--red:#b91c1c;background:#fff;color:var(--paper-text);font-family:inherit;box-sizing:border-box;scroll-margin-top:10px}
 .cq-paper .cq-run-toolbar{margin:0 0 28px}.cq-paper .cq-run-subtitle{font-size:14px;margin:4px 0 0;text-align:center}
 .cq-paper-question{padding:0;margin:0 0 28px;break-inside:avoid}.cq-paper .subquestion{margin-left:50px;padding:10px 0 24px}.cq-paper .subquestion-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:14px;color:var(--paper-text)}.cq-paper .subquestion-heading-question{min-width:0;max-width:46rem;font-size:1rem;font-weight:400;line-height:1.5;margin:0 0 12px}.cq-paper .subquestion-heading-marks{font-size:1rem;font-weight:700;text-align:right;white-space:nowrap}.cq-paper .answer-fieldset{min-width:0;margin:0;border:0;padding:0}
 
@@ -35,7 +35,7 @@
 
 .cq-paper .answer-option.is-user-correct input{color:var(--green)}
 .cq-paper .text-answer{display:block;min-height:42px;font:inherit;font-weight:700;line-height:1.25;opacity:1}.cq-paper .answer-option input:disabled{opacity:1;cursor:default}.cq-paper .short-answer-line:focus-visible{outline:2px solid var(--mlh-focus-color, #2563eb);outline-offset:3px}.cq-paper .inline-answer-feedback{margin-left:0}.cq-paper .inline-feedback-heading strong{font-weight:700}.cq-paper .is-correct .inline-feedback-heading{color:var(--green)}.cq-paper .is-incorrect .inline-feedback-heading,.cq-paper .is-unanswered .inline-feedback-heading{color:var(--red)}
-.cq-paper .cq-paper-actions{display:flex;justify-content:center;align-items:center;gap:16px;padding:16px 0}.cq-paper .cq-paper-actions>.cq-button{min-width:65px;width:65px;height:44px;padding:8px}.cq-paper-results{display:flex;align-items:center;justify-content:center;gap:12px;width:fit-content;max-width:100%;height:44px;box-sizing:border-box;margin:4px auto 0;padding:0 16px;color:#fff;border:1px solid transparent;border-radius:10px;text-align:center;scroll-margin-top:110px}.cq-paper-results.is-fail{background:var(--red);border-color:var(--red)}.cq-paper-results.is-pass{background:var(--green);border-color:var(--green)}.cq-paper-results h3{margin:0;font-size:18px;font-weight:700}.cq-paper-results p{margin:0}
+.cq-paper .cq-paper-actions{display:flex;justify-content:center;align-items:center;gap:16px;padding:16px 0}.cq-paper .cq-paper-actions>.cq-button{min-width:65px;width:65px;height:44px;padding:8px}.cq-paper-results{display:flex;align-items:center;justify-content:center;gap:12px;width:fit-content;max-width:100%;height:44px;box-sizing:border-box;margin:4px auto 0;padding:0 16px;color:#fff;border:1px solid transparent;border-radius:10px;text-align:center;scroll-margin-top:10px}.cq-paper-results.is-fail{background:var(--red);border-color:var(--red)}.cq-paper-results.is-pass{background:var(--green);border-color:var(--green)}.cq-paper-results h3{margin:0;font-size:18px;font-weight:700}.cq-paper-results p{margin:0}
 .cq-submit-overlay{position:fixed;inset:0;z-index:1000;background:rgb(0 0 0 / .4);display:flex;align-items:center;justify-content:center;padding:24px}.cq-submit-dialog{width:480px;max-width:100%;border:1px solid #e7e5e4;border-radius:16px;background:#fff;padding:24px;box-shadow:0 20px 50px rgb(0 0 0 / .2)}.cq-submit-dialog h2{font-size:22px;font-weight:800;margin:0 0 12px}.cq-submit-dialog p{font-size:15px;line-height:1.5;margin:0 0 24px}.cq-submit-dialog .cq-actions{justify-content:flex-end}
 
 .cq-paper:not(.marked-question-card) .has-user-answer{animation:cq-paper-answer-glimmer 8s ease-in-out infinite}.cq-paper:not(.marked-question-card) .answer-option input:checked::after{animation:cq-paper-answer-glimmer 8s ease-in-out infinite}@keyframes cq-paper-answer-glimmer{0%,56%,82%,100%{color:#111;text-shadow:none}63%,75%{color:#555;text-shadow:0 0 7px #fff}69%{color:#aaa;text-shadow:0 0 5px #fff}}
@@ -55,7 +55,7 @@
 
 
 .cq-paper>.cq-paper-results h3{margin:0}
-.cq-paper-question{scroll-margin-top:110px}
+.cq-paper-question{scroll-margin-top:10px}
 
 .cq-paper .subquestion-heading-marks.cq-mark-zero{color:var(--red)}
 .cq-paper .subquestion-heading-marks.cq-mark-partial{color:#b45309}

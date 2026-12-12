@@ -29,7 +29,10 @@
       for(let offset=0;offset<names.length;offset+=4){
         await Promise.all(names.slice(offset,offset+4).map(async name=>{
           if(!downloads.has(name))downloads.set(name,downloadSample(name).catch(error=>{downloads.delete(name);throw error;}));
-          if(!decoded.has(name))decoded.set(name,downloads.get(name).then(bytes=>ctx.decodeAudioData(bytes.slice(0))).catch(error=>{decoded.delete(name);throw error;}));
+          if(!decoded.has(name))decoded.set(name,downloads.get(name).then(bytes=>{
+            const copy=bytes.slice(0);
+            return root.MLH.decodeAudioSample?.(ctx,copy) ?? ctx.decodeAudioData(copy);
+          }).catch(error=>{decoded.delete(name);throw error;}));
           state.buffers.set(name,await decoded.get(name));
         }));
       }

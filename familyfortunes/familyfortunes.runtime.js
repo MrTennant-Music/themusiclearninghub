@@ -1364,21 +1364,21 @@ function FamilyFortunesGame() {
     };
   }, [roundEndCueMode]);
   window.MLH.useClickOutside([levelRef, customiseRef], [() => setLevelOpen(false), () => setCustomiseOpen(false)]);
-  const showOverlay = nextOverlay => {
+  const showOverlay = (nextOverlay, opener = document.activeElement) => {
     if (!overlay) {
-      previouslyFocusedRef.current = customiseOpen ? customiseRef.current?.querySelector("[data-menu-trigger]") : document.activeElement;
+      previouslyFocusedRef.current = customiseOpen ? customiseRef.current?.querySelector("[data-menu-trigger]") : opener;
     }
     setLevelOpen(false);
     setCustomiseOpen(false);
     setOverlay(nextOverlay);
   };
-  const openBuzzers = () => {
+  const openBuzzers = event => {
     const [left, right] = shuffledIndexes(BUZZER_SOUNDS.length);
     const pair = [BUZZER_SOUNDS[left], BUZZER_SOUNDS[right]];
     stopBuzzers();
     buzzerPlayerRef.current = createBuzzerPlayer(pair);
     setBuzzerPair(pair);
-    showOverlay("buzzers");
+    showOverlay("buzzers", event.currentTarget);
     const isIPad = /iPad/.test(navigator.userAgent) || /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
     if (!isIPad && !document.fullscreenElement && document.fullscreenEnabled) {
       buzzerFullscreenRef.current = document.documentElement.requestFullscreen().catch(() => {});
@@ -1446,6 +1446,10 @@ function FamilyFortunesGame() {
       (firstFocusable || dialog).focus({
         preventScroll: true
       });
+      dialog.scrollIntoView({
+        block: "nearest",
+        inline: "nearest"
+      });
     });
     const handleDialogKeys = event => {
       if (event.key === "Escape" && overlay !== "steal-announcement" && overlay !== "round-win") {
@@ -1467,15 +1471,7 @@ function FamilyFortunesGame() {
         dialog.focus();
         return;
       }
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
+      window.MLH.cycleDialogFocus(event, focusable);
     };
     document.addEventListener("keydown", handleDialogKeys);
     return () => {
@@ -1494,7 +1490,7 @@ function FamilyFortunesGame() {
       });
     };
   }, [overlay, allowOverlayLevelChange]);
-  const openRosterSetup = () => {
+  const openRosterSetup = event => {
     if (selectedQuestionIds.length < 3) {
       setLevelOpen(false);
       setCustomiseOpen(true);
@@ -1504,12 +1500,24 @@ function FamilyFortunesGame() {
     setTeamNames(savedRoster.teamNames);
     setTeamMembers(savedRoster.teamMembers);
     setRosterError("");
-    showOverlay("roster");
+    showOverlay("roster", event.currentTarget);
   };
   const changeTeamName = (team, value) => setTeamNames(names => names.map((name, index) => index === team ? capitalizeFirstLetter(value) : name));
   const updateTeamMember = (team, member, value) => setTeamMembers(rosters => rosters.map((roster, index) => index === team ? roster.map((name, item) => item === member ? capitalizeFirstLetter(value) : name) : roster));
-  const addTeamMember = team => setTeamMembers(rosters => rosters.map((roster, index) => index === team ? [...roster, ""] : roster));
-  const removeTeamMember = (team, member) => setTeamMembers(rosters => rosters.map((roster, index) => index === team && roster.length > 1 ? roster.filter((_, item) => item !== member) : roster));
+  const changeRosterSize = (event, team, removeIndex = null) => {
+    const section = event.currentTarget.closest(".ff-roster-team");
+    setTeamMembers(rosters => rosters.map((roster, index) => {
+      if (index !== team) return roster;
+      if (removeIndex === null) return [...roster, ""];
+      return roster.length > 1 ? roster.filter((_, item) => item !== removeIndex) : roster;
+    }));
+    window.requestAnimationFrame(() => {
+      const inputs = section?.querySelectorAll(".ff-roster-member input");
+      if (!inputs?.length || !section.isConnected) return;
+      const last = inputs.length - 1;
+      inputs[Math.min(removeIndex ?? last, last)].focus();
+    });
+  };
   const prepareGame = event => {
     event.preventDefault();
     const availableRounds = selectedQuestionIds.map(id => allQuestions.find(question => question.id === id)).filter(Boolean);
@@ -2526,16 +2534,16 @@ function FamilyFortunesGame() {
       return React.createElement("li", {
         className: "ff-round-menu-row",
         key: question.id
-      }, React.createElement("label", {
-        className: "ig-crossword-menu-row ff-round-menu-selection",
-        title: name
-      }, React.createElement("input", {
-        type: "checkbox",
+      }, React.createElement(window.MLH.MenuToggleRow, {
+        showGlyph: false,
+        profileKey: "",
+        labelWidthClass: "ff-round-menu-selection",
+        label: React.createElement("span", {
+          title: name
+        }, name),
         checked: selectedQuestionIds.includes(question.id),
         onChange: () => toggleQuestion(question.id)
-      }), React.createElement("span", {
-        className: "ig-crossword-menu-copy"
-      }, React.createElement("strong", null, name))), React.createElement("button", {
+      }), React.createElement("button", {
         className: "ff-round-menu-action",
         type: "button",
         "aria-label": `Edit ${name}`,
@@ -2625,7 +2633,7 @@ function FamilyFortunesGame() {
   }, React.createElement("button", {
     className: "ff-opening-button ff-opening-secondary",
     type: "button",
-    onClick: () => showOverlay("how-to")
+    onClick: event => showOverlay("how-to", event.currentTarget)
   }, React.createElement("span", null, "How to Play")), React.createElement("button", {
     className: "ff-opening-button ff-opening-primary",
     type: "button",
@@ -2979,7 +2987,7 @@ function FamilyFortunesGame() {
     type: "button",
     "aria-label": `Remove member ${index + 1} from Team ${team + 1}`,
     title: `Remove member ${index + 1}`,
-    onClick: () => removeTeamMember(team, index)
+    onClick: event => changeRosterSize(event, team, index)
   }, React.createElement("img", {
     src: "ui-icons/bin.svg",
     alt: "",
@@ -2989,7 +2997,7 @@ function FamilyFortunesGame() {
     type: "button",
     "aria-label": `Add member to Team ${team + 1}`,
     title: "Add team member",
-    onClick: () => addTeamMember(team)
+    onClick: event => changeRosterSize(event, team)
   }, React.createElement("svg", {
     viewBox: "0 0 24 24",
     "aria-hidden": "true"
@@ -3007,7 +3015,9 @@ function FamilyFortunesGame() {
     className: "ff-opening-button ff-opening-primary",
     type: "submit"
   }, React.createElement("span", null, "Continue"))))))), roundEditorOverlay))), React.createElement("div", {
-    className: "ff-legal-attribution"
+    className: "ff-legal-attribution",
+    role: "region",
+    "aria-label": "Attribution"
   }, "Unofficial educational classroom resource. Not affiliated with or endorsed by the owners of ", React.createElement("em", null, "Family Fortunes"), "."));
 }
 function FamilyFortunesTeacher() {
@@ -3151,7 +3161,8 @@ function FamilyFortunesTeacher() {
     alt: "Family Fortunes"
   })), React.createElement("h2", {
     className: view?.screen === "final" ? "ff-display" : "ff-turn-title",
-    role: "status"
+    "aria-live": "polite",
+    "aria-atomic": "true"
   }, status), roundActions.length > 0 && React.createElement("div", {
     className: "ff-opening-actions"
   }, roundActions.map(actionButton))))));

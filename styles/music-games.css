@@ -213,7 +213,7 @@ body[data-game-app] .ig-quiz-builder{background:#fff;border-color:#e7e5e4;border
 .ig-quiz-builder .ig-builder-groups>[role=group]>button[aria-pressed=true]{background:#f5f5f4;border-color:#111;font-weight:700;color:#111}
 .ig-quiz-builder .mc-table a.mc-levelled-link{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .ig-quiz-builder .mc-concept-name{flex:1 1 100px;min-width:min-content;overflow-wrap:normal}
-.ig-quiz-builder .mc-level-badge{flex-shrink:0;border:1px solid #e7e5e4;border-radius:6px;padding:1px 5px;background:#f5f5f4;color:#78716c;font-size:11px;font-weight:700;line-height:1.5;white-space:nowrap}
+.ig-quiz-builder .mc-level-badge{flex-shrink:0;border:1px solid #e7e5e4;border-radius:6px;padding:1px 5px;background:#f5f5f4;color:#716b66;font-size:11px;font-weight:700;line-height:1.5;white-space:nowrap}
 
 .ig-sort-builder .ig-builder-toolbar > .ig-builder-name {
   display: flex;
@@ -347,8 +347,7 @@ body:is([data-game-app="connections"],[data-game-app="conceptsort"]) #root .ig-t
 
 /* Connections uses the shared Score/Streak cards and medal dropdown. */
 body[data-game-app="connections"] .ig-header-game-stats:has(.ig-connection-stats){display:block}
-.ig-connection-stats>div{grid-template-columns:max-content 108px;width:auto}
-.ig-connection-stats>div>section:first-child{box-sizing:border-box;min-width:80px;padding-inline:16px}
+.ig-connection-stats>div{grid-template-columns:repeat(2,108px);width:auto}
 .ig-connection-stats .score-reset-button{width:calc(100% + 2px);min-width:0;box-sizing:border-box}
 
 .ig-connection-stats .ig-clock{display:block;position:static;width:auto;min-width:0;height:auto;margin:0;padding:0;border:0;background:none;font:inherit;font-variant-numeric:tabular-nums}
@@ -362,7 +361,7 @@ body[data-game-app="connections"] .ig-game-launch.is-changing-question{animation
 @keyframes ig-connections-question-out{from{opacity:1}to{opacity:0}}
 @media(prefers-reduced-motion:reduce){body[data-game-app="connections"] .ig-game-launch,body[data-game-app="connections"] .ig-game-launch.is-changing-question{animation:none}}
 
-body[data-game-app="connections"] .ig-header-game-stats:empty{width:196px;height:64px}
+body[data-game-app="connections"] .ig-header-game-stats:empty{width:224px;height:64px}
 .ig-connection-loading{box-sizing:border-box}
 .ig-connection-loading-board{display:flex;align-items:center;justify-content:center;min-height:580px;border:1px solid #dbe3ef;border-radius:16px;color:#78716c}
 

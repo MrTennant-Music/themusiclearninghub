@@ -36,6 +36,36 @@ test('closing search clears its query instead of hiding an active search filter'
   assert.equal(filtered,1);
   assert.equal(panel.hidden,true);
 });
+test('typing, replacing and clearing a shared search update the current history entry', () => {
+  const input = {value: '  C# & D♭  '};
+  const location = new URL('https://example.test/?section=tools&q=old#top');
+  const updates = [];
+  const history = {state: {saved: true}, replaceState(state, title, url) {
+    assert.equal(state, history.state);
+    updates.push(url.href);
+    location.href = url.href;
+  }};
+  const document = {
+    getElementById: id => id === 'activitySearch' ? input : {classList: {toggle() {}}},
+    querySelectorAll: () => [],
+    querySelector: () => null,
+  };
+  const code = html.slice(html.indexOf('function applyCardFilters()'), html.indexOf('let overlayReturnFocus'));
+  const filter = vm.runInNewContext(code + ';applyCardFilters', {URL, window: {location}, history, document});
+  filter();
+  assert.equal(location.searchParams.get('q'), 'C# & D♭');
+  filter();
+  assert.equal(updates.length, 1);
+  input.value = 'Metronome';
+  filter();
+  assert.equal(location.searchParams.get('q'), 'Metronome');
+  input.value = '';
+  filter();
+  assert.equal(location.searchParams.has('q'), false);
+  assert.equal(location.searchParams.get('section'), 'tools');
+  assert.equal(location.hash, '#top');
+  assert.equal(updates.length, 3);
+});
 test('the homepage always shows medals and ignores retired visibility settings', () => {
   assert.doesNotMatch(html, /showMedalsToggle|mlh-home-show-medals|\.get\("medals"\)/);
 });

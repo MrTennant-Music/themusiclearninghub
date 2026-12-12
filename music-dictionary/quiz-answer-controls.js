@@ -42,13 +42,36 @@ window.MusicDictionaryQuizAnswer=function({question:q,response='',locked=false,s
    h('p',{id:hintId,className:'cq-features-hint'},'Enter one feature per line.'),
    h('textarea',{className:'text-answer cq-features-answer','aria-label':'Musical features','aria-describedby':areasId+' '+hintId,rows:q.answer.count,value:response,readOnly:locked,onChange:event=>onAnswer(event.target.value)}));
  }
- const remove=(clear,control='text')=>({onDoubleClick:e=>{if(!locked){e.preventDefault();clear();}},onContextMenu:e=>{if(!locked){e.preventDefault();clear();}},onTouchEnd:e=>{if(locked)return;const key=q.id+':'+control,last=touches.current[key]||0,now=Date.now();touches.current[key]=now;if(now-last<=350){e.preventDefault();touches.current[key]=0;clear();}},onKeyDown:e=>{if(!locked&&e.shiftKey&&['Delete','Backspace'].includes(e.key)){e.preventDefault();clear();}}});
+ const remove=(clear,control='text')=>({
+  onPointerDown:e=>{touches.current.pointer=e.pointerType;},
+  onDoubleClick:e=>{
+   // Touch browsers can emit a second, proximity-based dblclick even
+   // when the two taps landed on different answers.
+   if(locked||touches.current.pointer==='touch')return;
+   e.preventDefault();clear();
+  },
+  onContextMenu:e=>{if(!locked){e.preventDefault();clear();}},
+  onTouchEnd:e=>{
+   if(locked)return;
+   const key=q.id+':'+control,last=touches.current.last,now=Date.now();
+   touches.current.pointer='touch';
+   if(last?.key===key&&now-last.time<=350){
+    touches.current.last=null;e.preventDefault();clear();
+   }else touches.current.last={key,time:now};
+  },
+  onKeyDown:e=>{if(!locked&&e.shiftKey&&['Delete','Backspace'].includes(e.key)){e.preventDefault();clear();}}
+ });
  if(q.options)return h('fieldset',{className:'answer-fieldset'},h('legend',{className:'sr-only'},q.prompt),h('div',{className:'answer-options'+optionLayout(q)},q.options.map(o=>{
-  const selected=Array.isArray(response)?response.includes(o.id):response===o.id,clear=()=>onAnswer(Array.isArray(response)?response.filter(id=>id!==o.id):'');
+  const selected=Array.isArray(response)?response.includes(o.id):response===o.id;
+  const clear=()=>{if(selected)onAnswer(Array.isArray(response)?response.filter(id=>id!==o.id):'');};
+  const gestures=remove(clear,o.id);
   const correct=q.answer.correctOptionIds.includes(o.id);
   const feedbackClass=correct&&(revealCorrect||showFeedback&&selected)?' is-user-correct':
    showFeedback&&selected?' is-user-incorrect':'';
-  return h('label',{key:o.id,className:'answer-option'+(selected?' is-selected':'')+feedbackClass},h('input',{type:C.isMultiSelect(q.format)?'checkbox':'radio',name:'quiz-answer-'+q.id,value:o.id,checked:selected,disabled:locked||(C.isMultiSelect(q.format)&&!selected&&Array.isArray(response)&&response.length>=q.answer.correctOptionIds.length),'aria-keyshortcuts':locked?undefined:'Shift+Delete Shift+Backspace',...remove(clear,o.id),onClick:()=>{if(!locked&&selected&&!C.isMultiSelect(q.format))onAnswer('');},onChange:e=>{if(!locked)onAnswer(C.isMultiSelect(q.format)?(e.target.checked?[...(Array.isArray(response)?response:[]),o.id]:(Array.isArray(response)?response:[]).filter(id=>id!==o.id)):o.id);}}),h('span',{className:'answer-option-copy'},o.text,revealCorrect&&correct&&h('span',{className:'sr-only'},', correct answer')));
+  return h('label',{
+   key:o.id,className:'answer-option'+(selected?' is-selected':'')+feedbackClass,
+   onContextMenu:e=>{if(!e.defaultPrevented)gestures.onContextMenu(e);}
+  },h('input',{type:C.isMultiSelect(q.format)?'checkbox':'radio',name:'quiz-answer-'+q.id,value:o.id,checked:selected,disabled:locked||(C.isMultiSelect(q.format)&&!selected&&Array.isArray(response)&&response.length>=q.answer.correctOptionIds.length),'aria-keyshortcuts':locked?undefined:'Shift+Delete Shift+Backspace',...gestures,onClick:()=>{if(!locked&&selected&&!C.isMultiSelect(q.format))onAnswer('');},onChange:e=>{if(!locked)onAnswer(C.isMultiSelect(q.format)?(e.target.checked?[...(Array.isArray(response)?response:[]),o.id]:(Array.isArray(response)?response:[]).filter(id=>id!==o.id)):o.id);}}),h('span',{className:'answer-option-copy'},o.text,revealCorrect&&correct&&h('span',{className:'sr-only'},', correct answer')));
  })));
  const correct=C.isCorrect(q,response);
  return h('input',{type:'text',className:'text-answer short-answer-line'+(answered(response)?' has-user-answer':'')+(showFeedback?' is-user-'+(correct?'correct':'incorrect'):''),'aria-label':'Your answer',value:response,disabled:locked,'aria-keyshortcuts':locked?undefined:'Shift+Delete Shift+Backspace',...remove(()=>onAnswer('')),onChange:e=>{if(locked)return;let value=e.target.value;if(q.format!=='complete-statement')value=value.replace(/^(\s*)(\p{Ll})/u,(_,space,letter)=>space+letter.toUpperCase());onAnswer(value);},onKeyDown:e=>{if(!locked&&e.key==='Enter')e.currentTarget.closest('.cq-practice')?.querySelector('.cq-practice-submit:not(:disabled)')?.click();else if(!locked&&e.shiftKey&&['Delete','Backspace'].includes(e.key)){e.preventDefault();onAnswer('');}}});

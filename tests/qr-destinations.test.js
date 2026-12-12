@@ -45,7 +45,8 @@ test("navigation and sharing stay on the current Hub origin", () => {
   }
   assert.ok(footer.includes('<a href="${footerHomeUrl}" aria-label="Return to Music Learning Hub home page">'));
   assert.ok(source("index.html").includes("navigator.clipboard.writeText(homeShareUrl)"));
-  assert.ok(source("index.html").includes('encodeURIComponent(homeShareUrl)'));
+  assert.ok(source("index.html").includes('module.showQr(image, link)'));
+  assert.ok(source("shared/hub-qr.js").includes('vendor/qrcode-generator/qrcode.js'));
 });
 
 test("published website source contains no outgoing links to the old GitHub Pages version", () => {
@@ -63,4 +64,24 @@ test("every literal Netlify asset referenced by website source exists locally", 
     });
   });
   assert.deepEqual([...missingAssets].sort(), []);
+});
+
+test("Footer dialogs keep activity shortcuts local to the dialog", () => {
+  const vm = require("node:vm");
+  const overlays = ["aboutOverlay", "versionOverlay"].map(id => ({
+    id, classList: { contains: name => name === "is-open" },
+    addEventListener(type, callback) { this[type] = callback; }
+  }));
+  const document = {
+    currentScript: { src: "https://example.test/footer.js" },
+    querySelectorAll: selector => selector.startsWith("#") ? overlays : [],
+    getElementById() {}, createElement: () => ({}), scripts: [],
+    body: { insertAdjacentHTML() {} }, head: { appendChild() {} }, addEventListener() {}
+  };
+  vm.runInNewContext(source("footer.js"), { document, URL, window: {} });
+  for (const overlay of overlays) {
+    let stopped = false;
+    overlay.keydown({ key: "a", stopPropagation() { stopped = true; } });
+    assert.equal(stopped, true, overlay.id);
+  }
 });

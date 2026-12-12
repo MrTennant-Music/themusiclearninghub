@@ -113,6 +113,7 @@ main {
 
 .work-area {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
   min-width: 0;
 }
@@ -187,6 +188,13 @@ main {
   grid-template-rows: auto 1fr auto;
   gap: 8px;
   padding: 10px 12px;
+}
+
+/* Panel headings share the page canvas and must fit their own grid track. */
+.symbol-panel-header,
+.card-header,
+.generated-section-header {
+  min-width: 0;
 }
 
 .symbol-panel-header {
@@ -433,6 +441,7 @@ label.inline input {
 }
 
 .checkbox-list label {
+  min-height: 24px;
   display: flex;
   align-items: center;
   gap: 7px;
@@ -574,4 +583,14 @@ polygon.beam {
 .symbol-name {
   fill: var(--muted);
   font-size: 10px;
+}
+
+.tool-page-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

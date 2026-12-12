@@ -1,0 +1,158 @@
+{
+  "id": "hub-collection-n4-n4-timbre-crossword-2",
+  "level": "N4",
+  "title": "National 4 – Timbre 2",
+  "instructions": "",
+  "description": "National 4 – Timbre: current Music Dictionary definitions — set 2 of 3.",
+  "folder": "Music Dictionary",
+  "tags": [
+    "National 4 – Timbre",
+    "National 4"
+  ],
+  "template": "crossword",
+  "items": [
+    {
+      "id": "hub-collection-n4-n4-timbre-crossword-2-MC-0142",
+      "prompt": "A group of woodwind, brass and percussion instruments playing together.",
+      "answer": "Wind band",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0142"
+    },
+    {
+      "id": "hub-collection-n4-n4-timbre-crossword-2-MC-0123",
+      "prompt": "The biggest and lowest instrument in the orchestral string family.",
+      "answer": "Double bass",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0123"
+    },
+    {
+      "id": "hub-collection-n4-n4-timbre-crossword-2-MC-0120",
+      "prompt": "A woodwind instrument with a single reed and a smooth, rounded sound.",
+      "answer": "Clarinet",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0120"
+    },
+    {
+      "id": "hub-collection-n4-n4-timbre-crossword-2-MC-0131",
+      "prompt": "A wind instrument blown at one end, with finger holes to change the notes.",
+      "answer": "Recorder",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0131"
+    },
+    {
+      "id": "hub-collection-n4-n4-timbre-crossword-2-MC-0137",
+      "prompt": "Large bowl-shaped drums that can be tuned to different notes.",
+      "answer": "Timpani",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0137"
+    },
+    {
+      "id": "hub-collection-n4-n4-timbre-crossword-2-MC-0121",
+      "prompt": "Metal discs that make a crash or a ringing sound when hit.",
+      "answer": "Cymbals",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0121"
+    },
+    {
+      "id": "hub-collection-n4-n4-timbre-crossword-2-MC-0126",
+      "prompt": "A percussion instrument with ridges that you scrape with a stick.",
+      "answer": "Guiro",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0126"
+    },
+    {
+      "id": "hub-collection-n4-n4-timbre-crossword-2-MC-0128",
+      "prompt": "A keyboard instrument that plucks its strings, giving a light, twangy sound.",
+      "answer": "Harpsichord",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0128"
+    },
+    {
+      "id": "hub-collection-n4-n4-timbre-crossword-2-MC-0129",
+      "prompt": "Using something on an instrument to soften or change its sound.",
+      "answer": "Muted",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0129"
+    },
+    {
+      "id": "hub-collection-n4-n4-timbre-crossword-2-MC-0136",
+      "prompt": "A high male singing voice.",
+      "answer": "Tenor",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0136"
+    }
+  ],
+  "diagram": null,
+  "options": {
+    "shuffle": true,
+    "timer": 0,
+    "difficulty": "normal",
+    "theme": "blue",
+    "sound": true
+  },
+  "revision": 1,
+  "updatedAt": "2026-11-14T00:00:00.000Z",
+  "collectionId": "n4-timbre",
+  "sourceConceptIds": [
+    "MC-0142",
+    "MC-0123",
+    "MC-0120",
+    "MC-0131",
+    "MC-0137",
+    "MC-0121",
+    "MC-0126",
+    "MC-0128",
+    "MC-0129",
+    "MC-0136"
+  ]
+}

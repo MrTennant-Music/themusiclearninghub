@@ -1,6 +1,8 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),React=require('react'),{renderToStaticMarkup}=require('react-dom/server'),Babel=require('@babel/standalone');
 const core=require('../chord-generator-core');
-function render(saved,tab='Chords',arrangement=null){const window={MLH:{ChordGenerator:core,DrumMachine:require('../drum-machine-core'),shell:{pageShellClass:'page',pageContentClass:'content',mainShellClass:'main'},AppHeader:({children})=>React.createElement('header',null,'Composition Studio',children)}};const context={window,React,ReactDOM:{createRoot:()=>({render:()=>{}})},document:{getElementById:()=>null},URLSearchParams,localStorage:{setItem(){},getItem:key=>key==='mlh-chord-generator-v1-sections'?(arrangement?JSON.stringify(arrangement):null):key==='mlh-chord-generator-v1-tab'?tab:saved?JSON.stringify(saved):null},location:{hash:''}};vm.createContext(context);vm.runInContext(fs.readFileSync(require.resolve('../chord-generator-audio.js'),'utf8'),context);vm.runInContext(Babel.transform(fs.readFileSync(require.resolve('../composition-options.jsx'),'utf8'),{presets:['react']}).code,context);const source=fs.readFileSync(require.resolve('../chord-generator.jsx'),'utf8')+'\nwindow.renderedApp=App;';vm.runInContext(fs.readFileSync(require.resolve('../composition-arrangement.js'),'utf8'),context);vm.runInContext(Babel.transform(source.replace('window.renderedApp=App;',''),{presets:['react']}).code,context);vm.runInContext(Babel.transform(fs.readFileSync(require.resolve('../composition-imported-midi.jsx'),'utf8'),{presets:['react']}).code,context);vm.runInContext(Babel.transform(fs.readFileSync(require.resolve('../composition-sections.jsx'),'utf8')+'\nwindow.renderedApp=App;',{presets:['react']}).code,context);return renderToStaticMarkup(React.createElement(window.renderedApp));}
+const profileInitial=(_,value)=>value;
+const profile={profileInitial, useProfileState:(_,value)=>React.useState(value), useCompositionWindowMode:()=>({fullscreen:false,windowExpanded:false})};
+function render(saved,tab='Chords',arrangement=null){const window={MLH:{...profile,ChordGenerator:core,DrumMachine:require('../drum-machine-core'),shell:{pageShellClass:'page',pageContentClass:'content',mainShellClass:'main'},AppHeader:({children})=>React.createElement('header',null,'Composition Studio',children)}};const context={window,navigator:{},URL,btoa,unescape,React,ReactDOM:{createRoot:()=>({render:()=>{}})},document:{getElementById:()=>null},URLSearchParams,localStorage:{setItem(){},getItem:key=>key==='mlh-chord-generator-v1-sections'?(arrangement?JSON.stringify(arrangement):null):key==='mlh-chord-generator-v1-tab'?tab:saved?JSON.stringify(saved):null},location:{hash:'',href:'http://localhost/chordgenerator.html'}};vm.createContext(context);vm.runInContext(fs.readFileSync(require.resolve('../bravura-symbols.js'),'utf8'),context);vm.runInContext(fs.readFileSync(require.resolve('../chord-generator-audio.js'),'utf8'),context);vm.runInContext(Babel.transform(fs.readFileSync(require.resolve('../composition-options.jsx'),'utf8'),{presets:['react']}).code,context);const source=fs.readFileSync(require.resolve('../chord-generator.jsx'),'utf8')+'\nwindow.renderedApp=App;';vm.runInContext(fs.readFileSync(require.resolve('../composition-arrangement.js'),'utf8'),context);vm.runInContext(Babel.transform(source.replace('window.renderedApp=App;',''),{presets:['react']}).code,context);vm.runInContext(Babel.transform(fs.readFileSync(require.resolve('../composition-imported-midi.jsx'),'utf8'),{presets:['react']}).code,context);vm.runInContext(Babel.transform(fs.readFileSync(require.resolve('../composition-sections.jsx'),'utf8')+'\nwindow.renderedApp=App;',{presets:['react']}).code,context);return renderToStaticMarkup(React.createElement(window.renderedApp));}
 test('fresh editor renders empty chord bars, Default accompaniment and the three composition tabs',()=>{const html=render();for(const text of ['Composition Studio','Melody','Drums','Bar 1: -, 4 beats'])assert.ok(html.includes(text),text);});
 test('corrupt saved project recovers to a valid new composition',()=>{const html=render({sections:[]});assert.ok(html.includes('Bar 1: -, 4 beats'));assert.ok(html.includes('Bar 4: -, 4 beats'));});
 
@@ -25,10 +27,10 @@ test('saved Studio tab restores Chords, Melody or Drums and safely rejects unava
  const source=fs.readFileSync(require.resolve('../chord-generator.jsx'),'utf8');
  const helper=source.match(/function savedStudioTab\(\)\{[\s\S]*?\n\}/)[0];
  for(const saved of ['Chords','Melody','Drums','Bass','bad',null]){
-  const read=vm.runInNewContext(`(${helper})`,{STORE:'mlh-chord-generator-v1',localStorage:{getItem:key=>{assert.equal(key,'mlh-chord-generator-v1-tab');return saved;}}});
-  assert.equal(read(),['Chords','Melody','Drums'].includes(saved)?saved:'Chords');
+  const read=vm.runInNewContext(`(${helper})`,{window:{MLH:profile},STORE:'mlh-chord-generator-v1',localStorage:{getItem:key=>{assert.equal(key,'mlh-chord-generator-v1-tab');return saved;}}});
+  assert.equal(read(),['Chords','Melody','Drums','Bass'].includes(saved)?saved:'Chords');
  }
- const blocked=vm.runInNewContext(`(${helper})`,{STORE:'mlh-chord-generator-v1',localStorage:{getItem(){throw Error('Storage unavailable');}}});
+ const blocked=vm.runInNewContext(`(${helper})`,{window:{MLH:profile},STORE:'mlh-chord-generator-v1',localStorage:{getItem(){throw Error('Storage unavailable');}}});
  assert.equal(blocked(),'Chords');
 });
 
@@ -40,7 +42,8 @@ test('Range expands both the chromatic roll and the playable keyboard without ch
   assert.equal((html.match(/class="piano-key white/g)||[]).length,octaves*7+1);
   assert.equal((html.match(/class="piano-key black/g)||[]).length,octaves*5);
   assert.ok(html.includes('data-note-beat="0"'),'C6 remains visible even with a one-octave display');
-  assert.equal(html.includes('two-octave-keyboard'),octaves===2);
+  assert.ok(html.includes(`data-octaves="${octaves}"`));
+  assert.equal(html.includes('two-octave-display'),octaves===2);
   const p=core.asStudio(saved);assert.equal(p.melodyDisplayOctaves,octaves);assert.equal(p.melody[0].midi,84);
  }
 });
@@ -59,11 +62,11 @@ test('used pitches outside the range and scale remain visible as piano-roll note
 
 test('new-session data is a silent blank slate with Default accompaniment',()=>{
  const D=require('../drum-machine-core'),source=fs.readFileSync(require.resolve('../chord-generator.jsx'),'utf8');
- const expression=source.slice(source.indexOf('const fresh = ')+14,source.indexOf('\nfunction load()')).trim().replace(/;$/,'');
+ const expression=source.slice(source.indexOf('const fresh = ')+14,source.indexOf('\nfunction compositionShareUrl(')).trim().replace(/;$/,'');
  const fresh=vm.runInNewContext('('+expression+')',{window:{MLH:{DrumMachine:D}}});
  const p=core.asStudio(fresh());assert.equal(p.style,'block');assert.equal(p.title,'');assert.equal(p.composer,'');
  assert.equal(p.melody.length,0);assert.ok(p.sections[0].chords.every(c=>c.symbol==='-'));assert.ok(p.drums.patterns[0].tracks.every(t=>t.steps.every(hit=>hit===0)));
- const window={MLH:{ChordGenerator:core,DrumMachine:D}};vm.runInNewContext(fs.readFileSync(require.resolve('../chord-generator-audio'),'utf8'),{window});
+ const window={MLH:{...profile,ChordGenerator:core,DrumMachine:D}};vm.runInNewContext(fs.readFileSync(require.resolve('../chord-generator-audio'),'utf8'),{window});
  assert.equal(window.MLH.ChordAudio.events(p).length,0);
 });
 
@@ -78,7 +81,7 @@ test('section menu uses real icons and compact reorder arrows without changing t
  const R=require('../composition-arrangement'),T=require('../composition-templates'),D=require('../drum-machine-core');let saved=R.create(core.asStudio(T.create('ode-to-joy',()=>.5)));saved=R.duplicate(saved,saved.active);saved=R.duplicate(saved,saved.active);saved.active='section-2';
  const hooks=[],timers=[];let cursor=0;
  const fakeReact={...React,useState(initial){const index=cursor++;if(!(index in hooks))hooks[index]=typeof initial==='function'?initial():initial;return [hooks[index],value=>{hooks[index]=typeof value==='function'?value(hooks[index]):value;}];},useRef(initial){const index=cursor++;if(!(index in hooks))hooks[index]={current:initial};return hooks[index];},useEffect(){},useMemo:fn=>fn()};
- const browser={MLH:{ChordGenerator:core,DrumMachine:D,CompositionArrangement:R,MenuPanel:()=>null}},context={window:browser,React:fakeReact,ReactDOM:{createRoot:()=>({render(){}})},document:{getElementById:()=>null},localStorage:{getItem:key=>key==='mlh-chord-generator-v1-sections'?JSON.stringify(saved):null,setItem(){}},location:{hash:''},URLSearchParams,structuredClone,setTimeout:fn=>timers.push(fn)};vm.createContext(context);
+ const browser={MLH:{...profile,ChordGenerator:core,DrumMachine:D,CompositionArrangement:R,MenuPanel:()=>null}},context={window:browser,URL,btoa,unescape,navigator:{},React:fakeReact,ReactDOM:{createRoot:()=>({render(){}})},document:{getElementById:()=>null},localStorage:{getItem:key=>key==='mlh-chord-generator-v1-sections'?JSON.stringify(saved):null,setItem(){}},location:{hash:'',href:'http://localhost/chordgenerator.html'},URLSearchParams,structuredClone,setTimeout:fn=>timers.push(fn)};vm.createContext(context);
  vm.runInContext(fs.readFileSync(require.resolve('../chord-generator-audio'),'utf8'),context);
  for(const file of ['chord-generator.jsx','composition-sections.jsx'])vm.runInContext(Babel.transform(fs.readFileSync(require.resolve('../'+file),'utf8'),{presets:['react']}).code,context);
  vm.runInContext('window.testApp=App;',context);
@@ -93,8 +96,10 @@ test('section menu uses real icons and compact reorder arrows without changing t
 });
 
 test('All and individual Studio use the same File and Customise fields with matching glyphs',()=>{
- const window={MLH:{ChordGenerator:core},BRAVURA_SYMBOLS:{gClef:'clef'}};
+ const window={MLH:{...profile,ChordGenerator:core},BRAVURA_SYMBOLS:{gClef:'clef'}};
  vm.runInNewContext(Babel.transform(fs.readFileSync(require.resolve('../composition-options.jsx'),'utf8'),{presets:['react']}).code,{window,React});
+ for(const input of ['', '   ', '.mid', '  .MiDi '])assert.equal(window.MLH.studioMidiTitle(input),'');
+ assert.equal(window.MLH.studioMidiTitle('  2 / 4  .MIDI '),'2 - 4');
  const file=renderToStaticMarkup(React.createElement(window.MLH.StudioFileMenuContent));
  for(const label of ['Reset','Import','View Score','Download MIDI','Your session is saved automatically'])assert.ok(file.includes(label),label);
  for(const icon of ['restart.svg','download.svg','studio-score-menu-icon'])assert.ok(file.includes(icon),icon);
@@ -111,7 +116,7 @@ test('All view disables editing and rejects music changes while retaining viewin
  const R=require('../composition-arrangement'),D=require('../drum-machine-core');let data=R.create(core.asStudio(require('../composition-templates').create('ode-to-joy',()=>.5)));data=R.duplicate(data,data.active);data.active='all';
  const hooks=[];let cursor=0,changes=0;
  const fakeReact={...React,useState(initial){const i=cursor++;if(!(i in hooks))hooks[i]=typeof initial==='function'?initial():initial;return [hooks[i],v=>{hooks[i]=typeof v==='function'?v(hooks[i]):v;}];},useRef(initial){const i=cursor++;if(!(i in hooks))hooks[i]={current:initial};return hooks[i];},useEffect(){},useMemo:fn=>fn()};
- const window={MLH:{ChordGenerator:core,DrumMachine:D,CompositionArrangement:R,shell:{},AppHeader:()=>null,MenuPanel:()=>null}},context={window,React:fakeReact,ReactDOM:{createRoot:()=>({render(){}}),createPortal:node=>node},document:{getElementById:()=>null,body:{}},localStorage:{getItem:()=>null},URLSearchParams,structuredClone,location:{hash:''}};vm.createContext(context);
+ const window={MLH:{...profile,ChordGenerator:core,DrumMachine:D,CompositionArrangement:R,shell:{},AppHeader:()=>null,MenuPanel:()=>null}},context={window,URL,btoa,unescape,navigator:{},React:fakeReact,ReactDOM:{createRoot:()=>({render(){}}),createPortal:node=>node},document:{getElementById:()=>null,body:{}},localStorage:{getItem:()=>null},URLSearchParams,structuredClone,location:{hash:'',href:'http://localhost/chordgenerator.html'}};vm.createContext(context);
  vm.runInContext(fs.readFileSync(require.resolve('../chord-generator-audio'),'utf8'),context);
  for(const file of ['composition-options.jsx','chord-generator.jsx','composition-sections.jsx'])vm.runInContext(Babel.transform(fs.readFileSync(require.resolve('../'+file),'utf8'),{presets:['react']}).code,context);
  vm.runInContext('window.testAll=AllSections;',context);
@@ -134,7 +139,7 @@ test('All view disables editing and rejects music changes while retaining viewin
  const slider=()=>nodes(draw()).find(n=>n.type==='input'&&n.props['aria-label']==='Song position');
  slider().props.onChange({target:{value:'4'}});slider().props.onKeyUp();
  assert.ok(Math.abs(slider().props.value-4)<1e-8);assert.equal(starts.length,0);
- nodes(draw()).find(n=>n.props.className==='primary play').props.onClick();await Promise.resolve();
+ nodes(draw()).find(n=>n.type==='button'&&n.props.className==='primary play').props.onClick();await Promise.resolve();
  assert.equal(starts[0],core.beatAtSeconds(R.compile(data,window.MLH.ChordAudio).project,4));
  slider().props.onKeyDown({key:'ArrowRight'});slider().props.onChange({target:{value:'6'}});slider().props.onKeyUp();await Promise.resolve();
  assert.equal(starts.length,2);assert.ok(Math.abs(slider().props.value-6)<1e-8);
@@ -163,6 +168,7 @@ test('melody timeline following uses the same scroll position on fitted and full
  const scrollAt=scale=>{
   const effects=[],cell={dataset:{cellBeat:'8',cellDuration:'.5'},getBoundingClientRect:()=>({left:1100*scale,width:48*scale})};
   const pane={scrollLeft:0,clientWidth:500,offsetWidth:500,scrollWidth:3000,getBoundingClientRect:()=>({left:100*scale,width:500*scale}),querySelector:()=>cell,querySelectorAll:()=>[cell]};
+  cell.parentElement=pane;
   const context={React,useRef:()=>({current:pane}),useState:()=>[{},()=>{}],useEffect:fn=>effects.push(fn),window:{}};vm.createContext(context);
   vm.runInContext(Babel.transform(component+'\nwindow.Timeline=HorizontalTimeline;',{presets:['react']}).code,context);
   context.window.Timeline({playing:true,playheadBeat:8.25});effects[1]();return pane.scrollLeft;

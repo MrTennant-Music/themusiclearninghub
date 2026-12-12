@@ -14,7 +14,7 @@ body[data-concept-quiz] .hub-menu-panel-customise > .hub-menu-scroll { max-heigh
 
 .cq-create-collection{display:block;width:100%;min-height:54px;margin-top:0;text-align:center}
 
-.mc-toolbar.has-quiz-title{min-height:56px;scroll-margin-top:110px}
+.mc-toolbar.has-quiz-title{min-height:56px;scroll-margin-top:10px}
 .cq-toolbar-title{position:absolute;left:50%;transform:translateX(-50%);width:calc(100% - 640px);margin:0;text-align:center;font-size:22px;font-weight:700;line-height:1.3;letter-spacing:normal;color:#0c0a09;pointer-events:none}
 .mc-quiz-selection-footer.is-collection-preview>.mc-quiz-selection-actions{display:flex;align-items:center;justify-content:center;gap:12px;grid-column:2;grid-row:1;justify-self:center}
 .mc-quiz-selection-footer.is-collection-preview>.mc-quiz-selection-actions>button:first-child{grid-column:1;grid-row:1;justify-self:start}

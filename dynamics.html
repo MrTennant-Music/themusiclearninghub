@@ -5,22 +5,22 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=1280" />
   <script src="./shared/hub-layout-viewport.js?v=4cfa2706b637"></script>
-  <link rel="stylesheet" href="./styles/desktop-layout.css?v=269437dbd21d" />
+  <link rel="stylesheet" href="./styles/desktop-layout.css?v=7a09370b38b6" />
   <title>Dynamics</title>
   <link rel="icon" type="image/svg+xml" href="./app-icons/dynamics-icon.svg" />
   <link rel="apple-touch-icon" href="./app-icons/dynamics-icon.svg" />
-  <link rel="stylesheet" href="./vendor/tailwind/site.css?v=ffa55bf40757" />
+  <link rel="stylesheet" href="./vendor/tailwind/site.css?v=23c777924c44" />
   <script src="./desktop-layout.js?v=0dc0d18c3cdb"></script>
-  <link rel="stylesheet" href="./styles/hub-ui.css?v=80984190b487" />
+  <link rel="stylesheet" href="./styles/hub-ui.css?v=e0874f805a44" />
   <script src="./vendor/react/react.production.min.js"></script>
   <script src="./vendor/react/react-dom.production.min.js"></script>
-  <script src="./shared/hub-input.js?v=beee9f4fa7f2"></script>
-  <script src="./shared/hub-audio.js?v=d40eb5d1fa2d"></script>
+  <script src="./shared/hub-input.js?v=298e38675ec9"></script>
+  <script src="./shared/hub-audio.js?v=322f97d6d9ba"></script>
   <script src="./shared/hub-progress.js?v=08221067d46a"></script>
   <script src="./shared/hub-achievements.js?v=9838eea220e9"></script>
-  <script src="./shared/hub-shell.js?v=1521edc86b5d"></script>
-<script src="./shared/classroom-activities.js?v=c03cb2f6def6"></script>
-  <script src="./shared/hub-menu.js?v=a59a33bee51c"></script>
+  <script src="./shared/hub-shell.js?v=f15e5f7349bd"></script>
+<script src="./shared/classroom-activities.js?v=a28c9d193f9e"></script>
+  <script src="./shared/hub-menu.js?v=5ac48f2890ec"></script>
   <script src="./bravura-symbols.js?v=20261024-learning-hub"></script>
   <script src="./shared/shared-notation-config.js"></script>
   <style>
@@ -56,7 +56,7 @@
   </style>
   <script defer src="./shared/hub-menu-fades.js?v=9f732bc82542"></script>
 <link rel="stylesheet" href="./styles/hub-touch.css?v=45815c4bffba" />
-<script src="./shared/hub-touch.js?v=43d579e0d082"></script>
+<script src="./shared/hub-touch.js?v=11d7dac21c9f"></script>
   <link rel="stylesheet" href="./styles/escape-literacy-activity.css?v=3d4a547d1869" />
   <script src="./shared/escape-literacy-activity.js?v=1a8b8c9ea278"></script>
 </head>
@@ -1251,7 +1251,7 @@ function App() {
     playFeedbackSound(ok);
     if (medalEligible && ok && medalAfter && (!medalBefore || medalBefore.sound !== medalAfter.sound)) {
       setConfettiKey((value) => value + 1);
-      setTimeout(() => playFeedbackSound(true, true, medalAfter.sound), 420);
+      feedbackTimersRef.current.push(setTimeout(() => playFeedbackSound(true, true, medalAfter.sound), 420));
     }
     setAttempted(v => v + 1);
     setCorrect(v => v + (ok ? 1 : 0));
@@ -1317,7 +1317,7 @@ function App() {
     setHoverPlacement(pendingSpanStart ? extendDynamicsPlacement(pendingSpanStart, targetBar) : placement);
   }
   function confirmAnswer() {
-    if (feedback) return;
+    if (feedback || !questionVisible) return;
     stopAudio(true);
     if (isText) {
       if (!typedAnswer.trim()) { setPromptMessage("Type an answer before pressing Confirm."); return; }
@@ -1333,8 +1333,9 @@ function App() {
     setWrong(wrongs);
     score(placementsMatch(question, placements) && wrongs.length === 0 && miss.length === 0);
   }
-  function chooseChoice(id) { if (feedback) return; score(id === question.answerId); }
+  function chooseChoice(id) { if (feedback || !questionVisible) return; score(id === question.answerId); }
   async function playExcerpt() {
+    if (!questionVisible) return;
     if (playing || audioRef.current) return stopAudio(true);
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) { setPromptMessage("Audio playback is not supported in this browser."); return; }
@@ -1428,13 +1429,13 @@ function App() {
       {orderMode?<div className={`relative z-10 mt-4 transition-opacity duration-300 ${questionVisible?'opacity-100':'opacity-0'}`}>
         <DynamicsOrderBoard question={question} rows={orderRows} setRows={setOrderRows} feedback={feedback} disabled={Boolean(feedback)||!questionVisible}/>
         <div className="dynamic-order-controls"><window.MLH.ConfirmButton disabled={Boolean(feedback)||!questionVisible} onClick={confirmOrder}>Confirm</window.MLH.ConfirmButton></div>
-      </div>:<>      <div className={`relative top-[22px] mb-[44px] transition-opacity duration-300 md:-top-[18px] md:mb-0 ${questionVisible ? "opacity-100" : "opacity-0"}`}><Score question={question} selectedSymbolId={selectedSymbolId} placements={placements} hoverPlacement={hoverPlacement} feedback={feedback} wrong={wrong} missing={missing} activeNoteId={followPlayback ? activeNoteId : null} onPointerMove={handlePointerMove} onPointerLeave={() => setHoverPlacement(null)} onLockPlacement={handleLockPlacement} onKeyDown={handleScoreKeyDown} isMobile={isMobileScore}/></div>
-            <div className={`relative z-10 mt-8 overflow-visible rounded-xl border border-stone-200 bg-stone-50 px-4 pt-2 shadow-md md:-mt-[170px] md:mx-3 ${isText ? "pb-5" : isPlacement && question.type === "audio" ? "min-h-[210px] pb-[78px] md:pb-2" : isPlacement ? "min-h-[126px] pb-[78px] md:pb-2" : "min-h-[126px] pb-4 md:pb-2"}`}>
+      </div>:<>      <div inert={questionVisible ? undefined : ""} className={`relative top-[22px] mb-[44px] transition-opacity duration-300 md:-top-[18px] md:mb-0 ${questionVisible ? "opacity-100" : "opacity-0"}`}><Score question={question} selectedSymbolId={selectedSymbolId} placements={placements} hoverPlacement={hoverPlacement} feedback={feedback} wrong={wrong} missing={missing} activeNoteId={followPlayback ? activeNoteId : null} onPointerMove={handlePointerMove} onPointerLeave={() => setHoverPlacement(null)} onLockPlacement={handleLockPlacement} onKeyDown={handleScoreKeyDown} isMobile={isMobileScore}/></div>
+            <div inert={questionVisible ? undefined : ""} className={`relative z-10 mt-8 overflow-visible rounded-xl border border-stone-200 bg-stone-50 px-4 pt-2 shadow-md md:-mt-[170px] md:mx-3 ${isText ? "pb-5" : isPlacement && question.type === "audio" ? "min-h-[210px] pb-[78px] md:pb-2" : isPlacement ? "min-h-[126px] pb-[78px] md:pb-2" : "min-h-[126px] pb-4 md:pb-2"}`}>
         <div className="pr-0 text-stone-900 md:pr-[140px]"><p className="text-base font-semibold leading-tight" dangerouslySetInnerHTML={{ __html: question.prompt }} />{promptMessage && <p className={`mt-2 text-sm ${isStretchPrompt ? "font-normal italic text-stone-950" : "font-bold text-red-600"}`}>{promptMessage}</p>}</div>
         {isChoice && <ChoiceAnswers choices={question.choices} selectedChoice={selectedChoice} setSelectedChoice={setSelectedChoice} feedback={feedback} answerId={question.answerId} onChoose={chooseChoice}/>}
-        {isText && <div className="mt-4 flex flex-col gap-3 md:flex-row md:items-end md:justify-between"><div className="flex w-full flex-col gap-2 md:flex-row md:items-center"><input aria-label="Meaning of dynamic marking" value={typedAnswer} readOnly={Boolean(feedback)} onChange={e => { setTypedAnswer(e.target.value); setPromptMessage(""); }} onKeyDown={e => { if (e.key === "Enter") confirmAnswer(); }} placeholder="Type your answer" className={window.MLH.typedAnswerClass(feedback, "min-h-[48px] min-w-[240px] md:max-w-[520px]")} />{feedback && !feedback.correct && <span className="text-sm font-bold text-green-700 md:whitespace-nowrap">{dyn(question.answerId).description}</span>}</div><window.MLH.ConfirmButton disabled={Boolean(feedback)} onClick={confirmAnswer} className="md:ml-auto">Confirm</window.MLH.ConfirmButton></div>}
+        {isText && <div className="mt-4 flex flex-col gap-3 md:flex-row md:items-end md:justify-between"><div className="flex w-full flex-col gap-2 md:flex-row md:items-center"><input aria-label="Meaning of dynamic marking" value={typedAnswer} readOnly={Boolean(feedback)} onChange={e => { setTypedAnswer(e.target.value); setPromptMessage(""); }} onKeyDown={e => { if (e.key === "Enter") confirmAnswer(); }} placeholder="Type your answer" className={window.MLH.typedAnswerClass(feedback, "min-h-[48px] min-w-[240px] md:max-w-[520px]")} />{feedback && !feedback.correct && <span className="text-sm font-bold text-green-700 md:whitespace-nowrap">{dyn(question.answerId).description}</span>}</div><window.MLH.ConfirmButton disabled={!questionVisible || Boolean(feedback)} onClick={confirmAnswer} className="md:ml-auto">Confirm</window.MLH.ConfirmButton></div>}
         {isPlacement && <><div className="mt-4 overflow-visible pb-[2px] pr-0"><DynamicAnswers filteredDynamics={filteredDynamics} selectedSymbolId={selectedSymbolId} setSelectedSymbolId={(id) => { setSelectedSymbolId(id); setPendingSpanStart(null); setHoverPlacement(null); setPromptMessage(""); }} feedback={feedback} answerId={question.answerId} compact={question.type === "apply-score"}/></div></>}
-        <div className={question.type === "audio" ? "absolute bottom-4 left-4 right-4 flex flex-col items-stretch gap-2 md:flex-row md:items-center md:justify-between" : "absolute bottom-4 left-4 right-4 flex items-center gap-2 md:left-auto"}>{isPlacement && question.type === "audio" && <button onClick={playExcerpt} disabled={feedback?.correct === true} className={`${window.MLH.PlayButtonClass} disabled:!border-stone-300 disabled:!bg-stone-100 disabled:!text-stone-500 disabled:!opacity-100`}><span className={`hub-playback-glyph ${playing ? "is-stop" : "is-play"}`} aria-hidden="true"></span><span>{playing ? "Stop" : "Play"}</span></button>}{isPlacement && question.type === "audio" ? <div className={window.MLH.ActionButtonGroupClass}><button disabled={Boolean(feedback) || (!placements.length && !pendingSpanStart && !selectedSymbolId)} onClick={clearPlacements} className={window.MLH.ClearButtonClass}>Clear</button><window.MLH.ConfirmButton disabled={Boolean(feedback) || placements.length === 0} onClick={confirmAnswer} className={window.MLH.AudioConfirmButtonClass}>Confirm</window.MLH.ConfirmButton></div> : <>{isPlacement && <button disabled={Boolean(feedback) || (!placements.length && !pendingSpanStart && !selectedSymbolId)} onClick={clearPlacements} className={window.MLH.ClearButtonClass}>Clear</button>}{isPlacement && <window.MLH.ConfirmButton disabled={Boolean(feedback) || placements.length === 0} onClick={confirmAnswer}>Confirm</window.MLH.ConfirmButton>}</>}</div>
+        <div className={question.type === "audio" ? "absolute bottom-4 left-4 right-4 flex flex-col items-stretch gap-2 md:flex-row md:items-center md:justify-between" : "absolute bottom-4 left-4 right-4 flex items-center gap-2 md:left-auto"}>{isPlacement && question.type === "audio" && <button onClick={playExcerpt} disabled={feedback?.correct === true} className={`${window.MLH.PlayButtonClass} disabled:!border-stone-300 disabled:!bg-stone-100 disabled:!text-stone-500 disabled:!opacity-100`}><span className={`hub-playback-glyph ${playing ? "is-stop" : "is-play"}`} aria-hidden="true"></span><span>{playing ? "Stop" : "Play"}</span></button>}{isPlacement && question.type === "audio" ? <div className={window.MLH.ActionButtonGroupClass}><button disabled={Boolean(feedback) || (!placements.length && !pendingSpanStart && !selectedSymbolId)} onClick={clearPlacements} className={window.MLH.ClearButtonClass}>Clear</button><window.MLH.ConfirmButton disabled={!questionVisible || Boolean(feedback) || placements.length === 0} onClick={confirmAnswer} className={window.MLH.AudioConfirmButtonClass}>Confirm</window.MLH.ConfirmButton></div> : <>{isPlacement && <button disabled={Boolean(feedback) || (!placements.length && !pendingSpanStart && !selectedSymbolId)} onClick={clearPlacements} className={window.MLH.ClearButtonClass}>Clear</button>}{isPlacement && <window.MLH.ConfirmButton disabled={!questionVisible || Boolean(feedback) || placements.length === 0} onClick={confirmAnswer}>Confirm</window.MLH.ConfirmButton>}</>}</div>
       </div></>}
 
     </main>
@@ -1492,7 +1493,7 @@ const escapeActivity = window.MLH.EscapeLiteracyActivity?.request("dynamics");
 const root = document.getElementById("root");
 if (ReactDOM.createRoot) ReactDOM.createRoot(root).render(escapeActivity ? <EscapeClue activity={escapeActivity} /> : <App />);
 else ReactDOM.render(escapeActivity ? <EscapeClue activity={escapeActivity} /> : <App />, root);
-</script><script src="./generated-runtimes/dynamics-1.js?v=2174415ddadf"></script>
-<script src="./footer.js?v=198354610b84"></script>
+</script><script src="./generated-runtimes/dynamics-1.js?v=3fe76eedbf71"></script>
+<script src="./footer.js?v=13a03579d935"></script>
 </body>
 </html>

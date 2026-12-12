@@ -2,6 +2,9 @@
 
 const state = {
   questions: [],
+  draftsOnly: false,
+  saving: false,
+  originals: new Map(),
   selectedId: null,
   preferredDifficulty: "Easy",
   savedSnapshot: "",
@@ -38,11 +41,29 @@ const elements = {
   saveNote: document.querySelector("#save-note"),
   save: document.querySelector("#save-button"),
   clear: document.querySelector("#clear-button"),
+  discard: document.querySelector("#discard-draft"),
+  notice: document.querySelector("#draft-notice"),
   openGame: document.querySelector("#open-game"),
   stop: document.querySelector("#stop-editor"),
 };
 
 function currentQuestion() { return state.questions.find((question) => question.id === state.selectedId); }
+
+const draftKey = (id) => `mlh.millionaire.editor.draft.v1.${id}`;
+const hasEdit = (question) => state.draftsOnly ? question.localDraft : question.overridden;
+
+function withLocalDraft(original) {
+  try {
+    const raw = localStorage.getItem(draftKey(original.id));
+    if (!raw) return original;
+    const draft = JSON.parse(raw);
+    if (draft.id !== original.id || draft.difficulty !== original.difficulty
+      || !Array.isArray(draft.answers) || draft.answers.length !== 4) return original;
+    return { ...original, ...draft, localDraft: true };
+  } catch {
+    return original;
+  }
+}
 
 function conceptCompletionState(questions) {
   if (questions.some((question) => question.completionState === "incomplete")) return "incomplete";
@@ -61,12 +82,15 @@ function filteredConcepts() {
         conceptId: question.conceptId,
         concept: question.concept,
         questions: [],
+  draftsOnly: false,
+  saving: false,
+  originals: new Map(),
       });
     }
     grouped.get(question.conceptId).questions.push(question);
   });
   return [...grouped.values()].filter((group) => {
-    const edited = group.questions.some((question) => question.overridden);
+    const edited = group.questions.some(hasEdit);
     if (elements.editStatus.value === "edited" && !edited) return false;
     if (elements.editStatus.value === "unedited" && edited) return false;
     const allActive = group.questions.every((question) => question.status === "ready");
@@ -120,7 +144,7 @@ function renderList() {
   elements.count.textContent = `${concepts.length} concept${concepts.length === 1 ? "" : "s"}`;
   elements.list.replaceChildren(...concepts.map((group) => {
     const selected = group.conceptId === selectedConceptId;
-    const edited = group.questions.some((question) => question.overridden);
+    const edited = group.questions.some(hasEdit);
     const button = document.createElement("button");
     button.type = "button";
     const completionState = conceptCompletionState(group.questions);
@@ -134,7 +158,7 @@ function renderList() {
     if (edited) {
       const editedLabel = document.createElement("span");
       editedLabel.className = "list-edited";
-      editedLabel.textContent = "• Edited";
+      editedLabel.textContent = state.draftsOnly ? "• Draft" : "• Edited";
       concept.append(editedLabel);
     }
     const difficultySummary = document.createElement("span");
@@ -220,8 +244,10 @@ function updateDirtyState() {
   updatePreview();
   resizeTextareas();
   state.dirty = snapshot() !== state.savedSnapshot;
-  elements.save.disabled = !state.dirty;
-  elements.save.textContent = state.dirty ? "Save" : "Saved";
+  elements.save.disabled = !state.dirty || state.saving;
+  elements.discard.disabled = state.saving;
+  const action = state.draftsOnly ? "Save draft" : "Save";
+  elements.save.textContent = state.saving ? "Saving…" : state.dirty ? action : "Saved";
 }
 
 function showMessage(text, kind) {
@@ -245,8 +271,9 @@ function selectQuestion(id, force = false) {
   elements.heading.textContent = question.concept;
   elements.meta.textContent = question.level;
   elements.id.textContent = `${question.id} • ${question.factId}`;
-  elements.badge.hidden = !question.overridden;
-  elements.badge.textContent = "Manually edited";
+  elements.badge.hidden = !hasEdit(question);
+  elements.badge.textContent = state.draftsOnly ? "Local draft" : "Edited";
+  elements.discard.hidden = !question.localDraft;
   elements.questionDifficulty.value = question.difficulty;
   elements.description.value = question.conceptDescription;
   elements.prompt.value = question.prompt;
@@ -292,14 +319,27 @@ async function loadQuestions(selectedId = state.selectedId) {
   const response = await fetch("/api/questions", { cache: "no-store" });
   if (!response.ok) throw new Error("The question bank could not be loaded.");
   const data = await response.json();
-  state.questions = data.questions;
+  state.draftsOnly = data.draftsOnly === true;
+  elements.notice.hidden = !state.draftsOnly;
+  if (state.draftsOnly) {
+    elements.editStatus.options[1].textContent = "With local drafts";
+    elements.editStatus.options[2].textContent = "Without local drafts";
+    elements.poolStatus.options[1].textContent = "All ready";
+    elements.poolStatus.options[2].textContent = "Has incomplete questions";
+  }
+  state.originals = new Map(data.questions.map((question) => [question.id, question]));
+  state.questions = state.draftsOnly ? data.questions.map(withLocalDraft) : data.questions;
   populateConceptFilter(elements.concept.value);
   state.filterSnapshot = filterValues();
   renderList();
   if (selectedId && state.questions.some((question) => question.id === selectedId)) selectQuestion(selectedId, true);
 }
 
-elements.form.addEventListener("input", updateDirtyState);
+elements.form.addEventListener("input", (event) => {
+  if (event.target === elements.questionDifficulty) return;
+  clearMessage();
+  updateDirtyState();
+});
 elements.form.addEventListener("change", (event) => {
   if (event.target !== elements.questionDifficulty) updateDirtyState();
 });
@@ -321,24 +361,61 @@ elements.questionDifficulty.addEventListener("change", () => {
 });
 elements.form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (!state.dirty || state.saving) return;
+  const pending = snapshot();
+  const id = state.selectedId;
   clearMessage();
-  elements.save.disabled = true;
-  elements.save.textContent = "Saving…";
+  state.saving = true;
+  updateDirtyState();
   try {
-    const response = await fetch("/api/question", {
+    const response = await fetch(state.draftsOnly ? "/api/draft" : "/api/question", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(formValue()),
+      body: pending,
     });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || "The question could not be saved.");
-    await loadQuestions(state.selectedId);
-    elements.openGame.href = `/game/whowantstobemillionaire/whowantstobeamillionaire.html?level=${encodeURIComponent(currentQuestion().levelCode)}&editor=${Date.now()}`;
+    const original = state.originals.get(id);
+    if (state.draftsOnly) {
+      try {
+        localStorage.setItem(draftKey(id), JSON.stringify(result.question));
+      } catch {
+        throw new Error("Could not save this draft. Check that browser storage is available.");
+      }
+    }
+    const saved = state.draftsOnly ? withLocalDraft(original) : result.question;
+    state.questions[state.questions.findIndex((question) => question.id === id)] = saved;
+    renderList();
+    if (state.selectedId !== id) return;
+    if (snapshot() === pending) {
+      selectQuestion(id, true);
+      showMessage(state.draftsOnly ? "Draft saved in this browser." : result.message, "success");
+    } else {
+      // The teacher kept typing during validation. Only the submitted snapshot was saved.
+      state.savedSnapshot = pending;
+      elements.discard.hidden = !saved.localDraft;
+      elements.badge.hidden = !hasEdit(saved);
+    }
   } catch (error) {
-    showMessage(error.message, "error");
-    elements.save.disabled = false;
-    elements.save.textContent = "Save";
+    if (state.selectedId === id) showMessage(error.message, "error");
+  } finally {
+    state.saving = false;
+    updateDirtyState();
   }
+});
+
+elements.discard.addEventListener("click", () => {
+  const question = currentQuestion();
+  if (!question?.localDraft || state.saving) return;
+  if (!window.confirm("Discard this draft and any unsaved changes?")) return;
+  try {
+    localStorage.removeItem(draftKey(question.id));
+  } catch {
+    showMessage("Could not discard this draft. Check your browser storage.", "error");
+    return;
+  }
+  state.questions[state.questions.indexOf(question)] = state.originals.get(question.id);
+  selectQuestion(question.id, true);
 });
 
 [elements.level, elements.editStatus, elements.poolStatus, elements.concept].forEach((element) => element.addEventListener("change", () => {
@@ -358,7 +435,7 @@ elements.search.addEventListener("input", renderList);
 elements.clear.addEventListener("click", () => {
   const question = currentQuestion();
   if (!question) return;
-  if (!window.confirm(`Clear all content from this ${question.concept} question? Nothing will change in Millionaire until you save.`)) return;
+  if (!window.confirm(`Clear all content from this ${question.concept} question?`)) return;
   clearMessage();
   elements.description.value = "";
   elements.prompt.value = "";
@@ -381,5 +458,6 @@ window.addEventListener("beforeunload", (event) => { if (state.dirty) { event.pr
 window.addEventListener("resize", resizeTextareas);
 
 loadQuestions().catch((error) => {
-  elements.empty.innerHTML = `<h2>Question bank unavailable</h2><p>${error.message}</p>`;
+  elements.empty.querySelector("h2").textContent = "Question bank unavailable";
+  elements.empty.querySelector("p").textContent = error.message;
 });

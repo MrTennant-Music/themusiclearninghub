@@ -202,6 +202,22 @@ for(const template of ['crossword','wordsearch'])test(template+' results omit re
  assert.ok(h.findBy(n=>n.props?.className==='ig-review-action'));h.dispose();
 });
 
+test('Results supports Escape to review and Enter on the Results button to return', () => {
+  const activity=C.makeActivity({template:'crossword',items:[{prompt:'Keyboard',answer:'Piano'}]});
+  const h=launchHarness(true,{active:true,activity});
+  h.complete();
+  const results=()=>h.findBy(node=>node.props?.['aria-labelledby']==='ig-results-title');
+  let prevented=false;
+  results().props.onKeyDown({key:'Escape',preventDefault(){prevented=true;}});
+  assert.ok(prevented);
+  assert.equal(results(),undefined);
+  const back=h.findBy(node=>node.props?.className?.includes?.('ig-return-results'));
+  assert.equal(back.type,'button');
+  back.props.onClick();
+  assert.ok(results());
+  h.dispose();
+});
+
 for(const template of ['crossword','wordsearch'])test(template+' review keeps the board accessible and scrollable while play is stopped',()=>{
  const activity=C.makeActivity({template,items:[{prompt:'Keyboard',answer:'Piano'}]}),h=launchHarness(true,{active:true,activity});h.complete();h.findBy(n=>n.props?.className==='ig-review-action').props.onClick();
  const wrapper=h.findBy(n=>n.props?.hidden===false&&Object.prototype.hasOwnProperty.call(n.props,'inert'));assert.equal(wrapper.props.inert,undefined);

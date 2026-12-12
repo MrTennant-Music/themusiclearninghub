@@ -1453,7 +1453,7 @@ function notesHaveDifferentLetters(first, second) {
 }
 
 function nearbyDifferentLetterNote(note, direction = 1) {
-  const noteIndex = previewNoteIndex(note);
+  const noteIndex = previewNotePoolIndex(note);
   const candidates = direction >= 0
     ? PREVIEW_NOTE_POOL.slice(noteIndex + 1)
     : PREVIEW_NOTE_POOL.slice(0, Math.max(0, noteIndex)).reverse();

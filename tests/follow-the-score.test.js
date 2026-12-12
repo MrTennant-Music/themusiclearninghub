@@ -27,7 +27,7 @@ test("Follow the Score keeps the requested level, repeat and answer rules", () =
   );
   assert.match(source, /exerciseRandom\(\) >= 0\.3/);
   assert.match(source, /exactNote: \["N5", "H", "AH"\]\.includes\(level\)/);
-  assert.match(source, /identify the <strong className="font-black">\{exactInstruction \? "exact note" : "bar"\}<\/strong> where the music stops/);
+  assert.match(source, /identify the <strong className="font-black" style=\{exactInstruction \? \{ color: COLOUR\.blue \} : undefined\}>\{exactInstruction \? "exact note" : "bar"\}<\/strong> where the music stops/);
   assert.match(source, /nextTimer\.current = window\.setTimeout\(\(\) => newQuestion\(\), 2050\)/);
   assert.match(source, /function advanceAfterFollowScoreFeedback\(\)/);
   assert.match(source, /if \(!followFeedback \|\| followFeedback\.correct \|\| feedbackFading\) return/);

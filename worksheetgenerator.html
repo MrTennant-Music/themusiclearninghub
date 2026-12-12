@@ -5,22 +5,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1280" />
   <script src="./shared/hub-layout-viewport.js?v=4cfa2706b637"></script>
-  <link rel="stylesheet" href="./styles/desktop-layout.css?v=269437dbd21d" />
+  <link rel="stylesheet" href="./styles/desktop-layout.css?v=7a09370b38b6" />
   <title>Worksheet Generator</title>
   <link rel="icon" type="image/svg+xml" href="./app-icons/intervals-icon.svg" />
-  <link rel="stylesheet" href="./vendor/tailwind/site.css?v=ffa55bf40757" />
+  <link rel="stylesheet" href="./vendor/tailwind/site.css?v=23c777924c44" />
   <script src="./desktop-layout.js?v=0dc0d18c3cdb"></script>
-  <link rel="stylesheet" href="./styles/hub-ui.css?v=80984190b487" />
-  <script src="./shared/hub-input.js?v=beee9f4fa7f2"></script>
+  <link rel="stylesheet" href="./styles/hub-ui.css?v=e0874f805a44" />
+  <script src="./shared/hub-input.js?v=298e38675ec9"></script>
+  <script src="./shared/pdf-preview.js?v=beaa65352a3a"></script>
   <script src="./vendor/react/react.production.min.js"></script>
   <script src="./vendor/react/react-dom.production.min.js"></script>
-  <script src="./shared/hub-shell.js?v=1521edc86b5d"></script>
-  <script src="./shared/classroom-activities.js?v=c03cb2f6def6"></script>
-  <script src="./shared/hub-menu.js?v=a59a33bee51c"></script>
+  <script src="./shared/hub-shell.js?v=f15e5f7349bd"></script>
+  <script src="./shared/classroom-activities.js?v=a28c9d193f9e"></script>
+  <script src="./shared/hub-menu.js?v=5ac48f2890ec"></script>
   <script src="./shared/rhythm-sums-generator.js?v=5af57042439b"></script>
   <script src="./shared/melodic-dictation-selection.js?v=12e08f730178"></script>
   <script src="./shared/note-identification-core.js?v=688df1d056ef"></script>
-  <script src="./shared/transposing-core.js?v=8d5e352ffbd2"></script>
+  <script src="./shared/transposing-core.js?v=3b1a66fc02da"></script>
   <script src="./shared/barlines-core.js?v=30834617a6d4"></script>
   <script src="./shared/rests-question-core.js?v=ae183df55ae9"></script>
   <script src="./shared/key-signatures-selection.js?v=df6df2106c3e"></script>
@@ -29,8 +30,8 @@
   <script src="./bravura-symbols.js?v=20261024-learning-hub"></script>
   <script src="./bravura-worksheet-outlines.js?v=20260805-pdf-glyphs"></script>
   <script src="./shared/shared-notation-config.js"></script>
-  <script src="./intervals-worksheet-core.js?v=ca6b145dc807"></script>
-  <script src="./keyboard-notes.js?v=9fbb2942b6a1"></script>
+  <script src="./intervals-worksheet-core.js?v=94414a3eeffc"></script>
+  <script src="./keyboard-notes.js?v=00ef78b50556"></script>
   <script src="./vendor/pdf-lib/pdf-lib-1.17.1.min.js"></script>
   <script src="./digital-question-papers/vendor/html2canvas-1.4.1.min.js"></script>
   <script src="./digital-question-papers/vendor/jspdf-2.5.2.umd.min.js"></script>
@@ -55,7 +56,10 @@
     .word-puzzle-worksheet-page .worksheet-header-instructions,
     .word-puzzle-worksheet-page .worksheet-pupil-details { font-size: 21px; line-height: 1.4; }
     .word-puzzle-worksheet-page .pupil-detail-line { transform: none !important; }
-    .word-puzzle-worksheet-page footer { min-width: 0; width: 100%; }
+    .worksheet-page footer { min-width: 0; width: 100%; }
+    .worksheet-heading { overflow-wrap: anywhere; white-space: pre-line; --heading-space: 62px; }
+    .practice-paper-page .worksheet-heading { --heading-space: 44px; }
+    .word-puzzle-worksheet-page .worksheet-heading { --heading-space: 100px; }
     .word-puzzle-worksheet-page .worksheet-header-card,
     .word-puzzle-worksheet-page footer { flex-shrink: 0; }
     .word-puzzle-grid-slot { position: relative; width: 100%; min-height: 0; margin: 14px auto; }
@@ -131,7 +135,7 @@
     @media print {
       @page { size: A4 portrait; margin: 0; }
       body { background: white !important; }
-      .no-print, header, footer { display: none !important; }
+      .no-print, header, footer:not(.worksheet-page footer) { display: none !important; }
       .print-area { display: block !important; }
       .worksheet-page-content { max-width: none !important; margin: 0 !important; padding: 0 !important; }
       .worksheet-builder { display: block; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; }
@@ -142,7 +146,7 @@
   </style>
   <script defer src="./shared/hub-menu-fades.js?v=9f732bc82542"></script>
 <link rel="stylesheet" href="./styles/hub-touch.css?v=45815c4bffba" />
-<script src="./shared/hub-touch.js?v=43d579e0d082"></script>
+<script src="./shared/hub-touch.js?v=11d7dac21c9f"></script>
 </head>
 <body>
   <div id="root"></div>
@@ -164,13 +168,15 @@ if (sourceActivityId !== "music-dictionary") window.MLH.worksheetHeaderMode = {
   icon: ASSET.appIcon,
   assets: ASSET,
   onExit: () => {
-    const savedReturnUrl = window.sessionStorage.getItem("worksheetReturnUrl");
+    let savedReturnUrl;
+    try { savedReturnUrl = sessionStorage.getItem("worksheetReturnUrl"); } catch { /* Use the activity link. */ }
     window.location.href = savedReturnUrl || "intervals.html";
   },
 };
 
 function safePdfTitle(title, fallback = "Worksheet") {
   return String(title || fallback)
+    .replace(/♯/g, " sharp").replace(/♭/g, " flat").replace(/♮/g, " natural")
     .replace(/\s*[·•]\s*/g, " - ")
     .replace(/\s+-\s+/g, " - ")
     .replace(/[^a-z0-9 _-]/gi, "")
@@ -180,22 +186,15 @@ function safePdfTitle(title, fallback = "Worksheet") {
 window.MLH.safePdfTitle = safePdfTitle;
 
 function createPdfPrintWindow() {
-  const printWindow = window.open("", "_blank");
-  if (!printWindow) throw new Error("Allow pop-ups for The Music Learning Hub, then try Print again.");
-  printWindow.document.title = "Preparing worksheet…";
-  printWindow.document.body.innerHTML = '<p style="font: 16px system-ui; padding: 24px;">Preparing worksheet for printing…</p>';
-  return printWindow;
+  return window.MLH.createPdfPreview({
+    title: "Preparing worksheet…",
+    message: "Preparing worksheet for printing…",
+    print: true,
+  });
 }
 
 function openPdfBlobForPrint(blob, printWindow) {
-  const url = URL.createObjectURL(blob);
-  printWindow.addEventListener("load", () => {
-    window.setTimeout(() => {
-      try { printWindow.focus(); printWindow.print(); } catch {}
-    }, 500);
-  }, { once: true });
-  printWindow.location.replace(url);
-  window.setTimeout(() => URL.revokeObjectURL(url), 300000);
+  return printWindow.show(blob);
 }
 window.MLH.createPdfPrintWindow = createPdfPrintWindow;
 window.MLH.openPdfBlobForPrint = openPdfBlobForPrint;
@@ -224,6 +223,35 @@ function readWorksheetEditorState(activityId) {
   } catch { return null; }
 }
 window.MLH.readWorksheetEditorState = readWorksheetEditorState;
+
+// Only a convenience copy is saved. Editing, printing and downloading must
+// continue if the browser runs out of storage while the editor is open.
+function useWorksheetSettings(settings) {
+  const [unsaved, setUnsaved] = useState(false);
+  const value = JSON.stringify(settings);
+  useEffect(() => {
+    try {
+      sessionStorage.setItem("worksheetEditorState", value);
+      setUnsaved(false);
+    } catch {
+      setUnsaved(true);
+    }
+  }, [value]);
+  return unsaved ? <p role="status" className="mb-4 text-sm font-semibold text-red-700">This browser couldn’t save your worksheet settings. Print or download your worksheet before leaving this page.</p> : null;
+}
+window.MLH.useWorksheetSettings = useWorksheetSettings;
+
+function WorksheetStart() {
+  return <div className={SHELL.pageShellClass}>
+    <window.MLH.AppHeader icon={ASSET.appIcon} title="Create a worksheet" subtitle="Worksheets begin from a supported activity." />
+    <div className={SHELL.pageContentClass}>
+      <main className={`${SHELL.mainShellClass} flex items-center justify-center`}>
+        <p className="max-w-lg py-12 text-center text-stone-700">Open an activity such as <a className="font-semibold underline" href="intervals.html">Intervals</a> and choose <strong>Create worksheet</strong> to use its current settings.</p>
+      </main>
+    </div>
+  </div>;
+}
+window.MLH.WorksheetStart = WorksheetStart;
 
 function importedConfig() {
   try {
@@ -287,31 +315,49 @@ function QuestionCard({ question, number, showNumbers, showMarks, marks, showIde
   return <section className={`worksheet-question ${workedExample ? "worksheet-example-answer text-stone-500" : ""} ${dividerClass}`}><div className="min-h-5 shrink-0">{workedExample ? <><p className="font-semibold">Example Answer</p>{questionPrompt && <p className="mt-0.5 text-sm font-normal leading-snug">{questionPrompt}</p>}</> : <div className="flex items-baseline gap-1"><p className="shrink-0 font-semibold">{showNumbers ? `${number}.` : ""}</p>{questionPrompt && <p className="text-sm font-normal leading-snug">{questionPrompt}</p>}</div>}</div><PrintableScore question={question} answer={completed} muted={workedExample} /><div className="relative flex min-h-7 shrink-0 items-end justify-center">{usesTextAnswer && (completed ? <p className={`w-4/5 border-b pb-1 text-center font-semibold ${workedExample ? "border-stone-400" : "border-black"}`}>{question.answerText}</p> : <div className="w-4/5 border-b border-black" />)}{showMarks && !workedExample && <strong className="absolute bottom-1 right-0 w-4 text-right text-sm">{marks}</strong>}</div></section>;
 }
 
-function FittedInstructions({ text }) {
+// Keep custom text inside the printed heading without squeezing the music below it.
+function WorksheetHeading({ children }) {
   const ref = useRef(null);
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return undefined;
+  React.useLayoutEffect(() => {
+    const box = ref.current;
+    let lastWidth = 0;
     const fit = () => {
-      let size = 16;
-      element.style.fontSize = `${size}px`;
-      while (size > 8) {
-        const lineHeight = Number.parseFloat(window.getComputedStyle(element).lineHeight);
-        if (element.scrollHeight <= lineHeight * 2 + 1 && element.scrollWidth <= element.clientWidth + 1) break;
-        size -= 0.25;
-        element.style.fontSize = `${size}px`;
+      if (!box.clientWidth || lastWidth === box.clientWidth) return;
+      lastWidth = box.clientWidth;
+      const available = parseFloat(getComputedStyle(box).getPropertyValue("--heading-space"));
+      const lines = Array.from(box.children, element => {
+        element.style.fontSize = element.style.lineHeight = "";
+        const style = getComputedStyle(element);
+        return { element, size: parseFloat(style.fontSize), height: parseFloat(style.lineHeight) };
+      });
+      if (box.offsetHeight <= available) return;
+      const scale = (percent) => {
+        for (const { element, size, height } of lines) {
+          element.style.fontSize = `${size * percent / 100}px`;
+          element.style.lineHeight = `${height * percent / 100}px`;
+        }
+      };
+      let low = 30, high = 100;
+      while (high - low > 1) {
+        const mid = Math.floor((low + high) / 2);
+        scale(mid);
+        if (box.offsetHeight <= available) low = mid;
+        else high = mid;
       }
-      const fittedLineHeight = Number.parseFloat(window.getComputedStyle(element).lineHeight);
-      element.style.maxHeight = `${fittedLineHeight * 2 + 1}px`;
+      scale(low);
     };
     fit();
     const observer = typeof ResizeObserver === "function" ? new ResizeObserver(fit) : null;
-    observer?.observe(element);
-    window.addEventListener("resize", fit);
-    return () => { observer?.disconnect(); window.removeEventListener("resize", fit); };
-  }, [text]);
-  return <p ref={ref} className="mt-0.5 max-w-full overflow-hidden break-words leading-[1.05] text-stone-700">{text}</p>;
+    observer?.observe(box);
+    let active = true;
+    if (document.fonts?.status === "loading") document.fonts.ready.then(() => {
+      if (active) { lastWidth = 0; fit(); }
+    });
+    return () => { active = false; observer?.disconnect(); };
+  }, [children]);
+  return <div className="worksheet-heading min-w-0 flex-1" ref={ref}>{children}</div>;
 }
+window.MLH.WorksheetHeading = WorksheetHeading;
 
 function WorksheetPages({ worksheet, answerSheet = false, pageOffset = 0, totalPages }) {
   const perPage = 6;
@@ -326,7 +372,7 @@ function WorksheetPages({ worksheet, answerSheet = false, pageOffset = 0, totalP
       {worksheet.includeHeader && <div className="worksheet-header-card mb-4 rounded-xl border border-black p-4">
         <div className="flex items-center gap-3">
           <img src="app-icons/intervals-icon.svg" alt="" aria-hidden="true" className="h-[52px] w-[52px] shrink-0 object-contain" />
-          <div className="min-w-0 flex-1"><h2 className="text-2xl font-bold leading-none">{answerSheet ? `${worksheet.title} — Answers` : worksheet.title}</h2>{!answerSheet && worksheet.subtitle && <FittedInstructions text={worksheet.subtitle} />}</div>
+          <WorksheetHeading><h2 className="text-2xl font-bold leading-none">{answerSheet ? `${worksheet.title} — Answers` : worksheet.title}</h2>{!answerSheet && worksheet.subtitle && <p className="mt-0.5 leading-[1.05] text-stone-700">{worksheet.subtitle}</p>}</WorksheetHeading>
         </div>
         {!answerSheet && pageIndex === 0 && (worksheet.includeName || worksheet.includeClass || worksheet.includeDate) && (
           <div className="mt-4 flex items-end gap-5 text-sm">
@@ -381,7 +427,56 @@ function fitPdfInstructions(text, font, maxWidth) {
     const widthsFit = lines.every((line) => font.widthOfTextAtSize(line, size) <= maxWidth);
     if (lines.length <= 2 && widthsFit) return { size, lines };
   }
-  return { size: 6, lines: wrapPdfText(text, font, 6, maxWidth).slice(0, 2) };
+  return null;
+}
+
+// Use vector text whenever it fits Helvetica's repertoire. For longer headings
+// and musical symbols, lay out the full text in the browser font once per
+// section. Only the header needs this fallback. The score stays vector.
+async function prepareIntervalHeader(pdfDoc, worksheet, answers, bold, regular) {
+  if (!worksheet.includeHeader) return {};
+  const heading = answers ? `${worksheet.title} - Answers` : worksheet.title;
+  const subtitle = answers ? "" : worksheet.subtitle || "";
+  const supports = (font, text) => {
+    const glyphs = new Set(font.getCharacterSet());
+    return Array.from(text).every(char => glyphs.has(char.codePointAt(0)));
+  };
+  if (supports(bold, heading) && supports(regular, subtitle) && bold.widthOfTextAtSize(heading, 18) <= 439) {
+    const instructions = fitPdfInstructions(subtitle, regular, 439);
+    if (instructions) return { heading, instructions };
+  }
+  await document.fonts?.ready;
+  const width = 439, height = 50, scale = 4;
+  const canvas = document.createElement("canvas");
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  const context = canvas.getContext("2d");
+  context.scale(scale, scale);
+  const family = getComputedStyle(document.body).fontFamily;
+  const layout = (text, size, weight) => {
+    const font = `${weight} ${size}px ${family}`;
+    context.font = font;
+    const measure = { widthOfTextAtSize: value => context.measureText(value).width };
+    const lines = text ? text.split(/\r?\n/).flatMap(line => line.trim() ? wrapPdfText(line, measure, size, width) : [""]) : [];
+    return { lines, size, font, height: lines.length * size * 1.2 };
+  };
+  let title, instructions;
+  for (let size = 18; size >= 1; size -= 0.25) {
+    title = layout(heading, size, "bold");
+    instructions = layout(subtitle, size * 2 / 3, "normal");
+    if (title.height + instructions.height <= height) break;
+  }
+  let y = (height - title.height - instructions.height) / 2;
+  for (const block of [title, instructions]) {
+    context.font = block.font;
+    context.fillStyle = block === title ? "#000" : "#57534e";
+    for (const line of block.lines) {
+      context.fillText(line, 0, y + block.size * 0.93, width);
+      y += block.size * 1.2;
+    }
+  }
+  const image = await pdfDoc.embedPng(canvas.toDataURL("image/png"));
+  return { image, width, height };
 }
 
 function layoutPdfStyledText(runs, size, maxWidth, spaceFont) {
@@ -509,10 +604,7 @@ function App() {
   const worksheetPageCount = Math.ceil((previewWorksheet.questions.length + (previewWorksheet.includeExampleAnswer ? 1 : 0)) / 6);
   const answerPageCount = previewWorksheet.includeAnswers ? Math.ceil(previewWorksheet.questions.length / 6) : 0;
   const totalPreviewPages = worksheetPageCount + answerPageCount;
-  useEffect(() => { try { window.sessionStorage.setItem("worksheetGeneratedData", JSON.stringify(previewWorksheet)); } catch {} }, [previewWorksheet]);
-  useEffect(() => {
-    sessionStorage.setItem("worksheetEditorState", JSON.stringify({ activityId: "intervals", fingerprint: configFingerprint, title, subtitle, subtitleCustomized, header: includeHeader, name: includeName, classField: includeClass, date: includeDate, count: Number(countChoice), numbers: includeNumbers, marks: includeMarks, answers: includeAnswers, example: includeExampleAnswer, gridlines: showGridlines }));
-  }, [configFingerprint, title, subtitle, subtitleCustomized, includeHeader, includeName, includeClass, includeDate, countChoice, includeNumbers, includeMarks, includeAnswers, includeExampleAnswer, showGridlines]);
+  const storageWarning = useWorksheetSettings({ activityId: "intervals", fingerprint: configFingerprint, title, subtitle, subtitleCustomized, header: includeHeader, name: includeName, classField: includeClass, date: includeDate, count: Number(countChoice), numbers: includeNumbers, marks: includeMarks, answers: includeAnswers, example: includeExampleAnswer, gridlines: showGridlines });
   function resizeQuestions(count, nextLevel = level, nextModes = currentModes) {
     if (!Number.isInteger(count) || count < 1 || count > 50) return;
     setWorksheet((current) => {
@@ -552,6 +644,7 @@ function App() {
       const regularFont = await pdfDoc.embedFont(StandardFonts.Helvetica);
       const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
       const worksheetIcon = await pdfDoc.embedPng(await worksheetIconPngBytes());
+      if (printWindow && !printWindow.pending()) return;
       const perPage = 6;
       const assessedItems = previewWorksheet.questions.map((question) => ({ question, workedExample: false }));
       const questionItems = previewWorksheet.includeExampleAnswer ? [{ question: previewWorksheet.workedExample, workedExample: true }, ...assessedItems] : assessedItems;
@@ -559,25 +652,31 @@ function App() {
       const { mixed: mixedQuestionTypes } = worksheetQuestionTypes(previewWorksheet.questions);
       const questionGroups = chunk(questionItems, perPage), answerGroups = chunk(answerItems, perPage);
       const totalPdfPages = questionGroups.length + (previewWorksheet.includeAnswers ? answerGroups.length : 0);
+      pdfDoc.setTitle(previewWorksheet.title);
+      const questionHeader = await prepareIntervalHeader(pdfDoc, previewWorksheet, false, boldFont, regularFont);
+      const answerHeader = previewWorksheet.includeAnswers && await prepareIntervalHeader(pdfDoc, previewWorksheet, true, boldFont, regularFont);
       const drawPage = (pageItems, answerSheet, pageIndex) => {
         const page = pdfDoc.addPage([595.28, 841.89]);
         const black = rgb(0, 0, 0), grey = rgb(0.36, 0.34, 0.32), exampleGrey = rgb(0.47, 0.44, 0.42), headerFill = rgb(0.98, 0.98, 0.975), exampleFill = headerFill;
         const hasHeader = previewWorksheet.includeHeader;
-        const heading = answerSheet ? `${previewWorksheet.title} - Answers` : previewWorksheet.title;
+        const { heading, image, width, height, instructions: fittedInstructions } = answerSheet ? answerHeader : questionHeader;
         const hasSubtitle = hasHeader && !answerSheet && Boolean(previewWorksheet.subtitle);
         const showPupilFields = hasHeader && !answerSheet && pageIndex === 0 && (previewWorksheet.includeName || previewWorksheet.includeClass || previewWorksheet.includeDate);
         const continuationHeaderOffset = answerSheet || pageIndex > 0 ? -11.5 : 0;
-        const headerBottom = hasHeader ? (hasSubtitle && showPupilFields ? 720 : 742) : 800, headerTop = 821;
+        const headerBottom = hasHeader ? ((hasSubtitle || image) && showPupilFields ? 720 : 742) : 800, headerTop = 821;
         if (hasHeader) {
           const headerPath = roundedRectangleSvgPath(511, headerTop - headerBottom, 8);
           page.drawSvgPath(headerPath, { x: 44, y: headerTop - 2, color: black, opacity: 0.1 });
           page.drawSvgPath(headerPath, { x: 43, y: headerTop - 1, color: black, opacity: 0.06 });
           page.drawSvgPath(headerPath, { x: 42, y: headerTop, color: headerFill, borderColor: black, borderWidth: 0.6 });
           page.drawImage(worksheetIcon, { x: 54, y: 773 + continuationHeaderOffset, width: 40, height: 40 });
-          page.drawText(heading, { x: 102, y: 795 + continuationHeaderOffset, size: 18, font: boldFont, color: black });
+          if (image) {
+            page.drawImage(image, { x: 102, y: 793 + continuationHeaderOffset - height / 2, width, height });
+          } else {
+            page.drawText(heading, { x: 102, y: 795 + continuationHeaderOffset, size: 18, font: boldFont, color: black });
+          }
         }
-        if (hasSubtitle) {
-          const fittedInstructions = fitPdfInstructions(previewWorksheet.subtitle, regularFont, 439);
+        if (hasSubtitle && fittedInstructions) {
           fittedInstructions.lines.forEach((line, index) => page.drawText(line, { x: 102, y: 776 + continuationHeaderOffset - index * fittedInstructions.size * 1.2, size: fittedInstructions.size, font: regularFont, color: grey }));
         }
         if (showPupilFields) {
@@ -674,19 +773,21 @@ function App() {
         window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       }
     } catch {
-      try { printWindow?.close(); } catch {}
+      if (printWindow && !printWindow.pending()) return;
+      printWindow?.close();
       setError("The PDF could not be created. Please try again.");
     } finally {
       setPreparingMode(null);
     }
   }
-  if (!imported) return <div className={SHELL.pageShellClass}><window.MLH.AppHeader icon={ASSET.appIcon} title="Create a worksheet" subtitle="Worksheets begin from a supported activity." /><div className={SHELL.pageContentClass}><main className={`${SHELL.mainShellClass} flex items-center justify-center`}><p className="max-w-lg py-12 text-center text-stone-700">Open Intervals and choose <strong>Create worksheet</strong> to bring its current settings here.</p></main></div></div>;
+  if (!imported) return <WorksheetStart />;
   return (
     <div className={SHELL.pageShellClass}>
       <window.MLH.AppHeader icon={ASSET.appIcon} title="Create a worksheet" subtitle={imported.subtitle ?? "Identify and create intervals."} />
       <div className={`${SHELL.pageContentClass} worksheet-page-content`}>
         <main className={`${SHELL.mainShellClass} worksheet-builder h-auto min-h-0 p-4 md:p-6`}>
           <div className="no-print">
+            {storageWarning}
             <div className="mb-6 rounded-xl border border-stone-200 bg-stone-50 px-4 py-3">
               <h2 className="flex items-center gap-2 text-xl font-bold"><img src="app-icons/intervals-icon.svg" alt="" aria-hidden="true" className="h-7 w-7 object-contain" />Intervals · {LEVELS[level]}</h2>
               <p className="mt-1 text-sm leading-relaxed text-stone-600">Generate a printable worksheet using the current activity and settings.</p>
@@ -717,21 +818,21 @@ function App() {
   );
 }
 if (!sourceActivityId || sourceActivityId === "intervals") ReactDOM.createRoot(document.getElementById("root")).render(<App />);
-  </script><script src="./generated-runtimes/worksheetgenerator-1.js?v=eb775381d044"></script>
+  </script><script src="./generated-runtimes/worksheetgenerator-1.js?v=db12bb03caee"></script>
   <script src="./shared/word-puzzle-worksheet.js?v=ba7a8c60793e"></script>
-  <script type="text/x-mlh-jsx-source" data-src="./worksheet-generic.jsx?v=20261024-learning-hub" data-runtime="worksheetgenerator-2.js"></script><script src="./generated-runtimes/worksheetgenerator-2.js?v=3f536989c9a6"></script>
+  <script type="text/x-mlh-jsx-source" data-src="./worksheet-generic.jsx?v=bfab12d2aefc" data-runtime="worksheetgenerator-2.js"></script><script src="./generated-runtimes/worksheetgenerator-2.js?v=a796a2e1881b"></script>
   <link rel="stylesheet" href="./music-dictionary/music-concepts-booklet.css?v=7efbbcda1286" />
   <script src="./music-dictionary/music-concepts-data.js?v=5b69b860d1ad"></script>
   <script src="./music-dictionary/music-concepts-simple.js?v=a976893c22e4"></script>
-  <script src="./music-dictionary/music-literacy-dictionary.js?v=78791bf1da4d"></script>
-  <script src="./music-dictionary/literacy-notation.js?v=a27fe6544958"></script>
+  <script src="./music-dictionary/music-literacy-dictionary.js?v=15a219a0040b"></script>
+  <script src="./music-dictionary/literacy-notation.js?v=fca4ae7053f3"></script>
   <script src="./music-dictionary/music-literacy-exam-trends.js?v=e07782b0ca64"></script>
   <script src="./music-dictionary/music-concepts-photos.js?v=efae20eb5e55"></script>
   <script src="./music-dictionary/music-concepts-frequency.js?v=9c602b8bf64d"></script>
-  <script src="./music-dictionary/music-concepts-videos.js?v=515fc626c3b2"></script>
-  <script src="./music-dictionary/music-concepts-audio.js?v=db2762f7ae4b"></script>
+  <script src="./music-dictionary/music-concepts-videos.js?v=435a71db3795"></script>
+  <script src="./music-dictionary/music-concepts-audio.js?v=0babcd031b9a"></script>
   <script src="./music-dictionary/music-concepts-related.js?v=e33f9e602793"></script>
-  <script src="./music-dictionary/music-concepts-booklet.js?v=8c6197aa719a"></script>
-  <script src="./footer.js?v=198354610b84"></script>
+  <script src="./music-dictionary/music-concepts-booklet.js?v=8f22d6f4339a"></script>
+  <script src="./footer.js?v=13a03579d935"></script>
 </body>
 </html>

@@ -136,6 +136,7 @@
 
     start(mode, timerEnabled = false) {
       this.stopTimer();
+      this.waitingForAudio = false;
       this.attempt = createAttempt(this.paper, mode, timerEnabled);
       this.persist();
       this.startTimer();
@@ -143,9 +144,11 @@
       return this.attempt;
     }
 
-    beginExamSession() {
+    beginExamSession({ continuousAudio = false } = {}) {
       if (!this.attempt || this.attempt.mode !== "exam" || this.attempt.status !== "active") return;
       this.stopTimer();
+      // Some complete recordings extend beyond the printed exam time.
+      this.waitingForAudio = continuousAudio;
       this.attempt.examStarted = true;
       this.attempt.questionsLocked = true;
       this.attempt.audioLimitEnabled = true;
@@ -158,6 +161,12 @@
       this.notify("exam-begin");
     }
 
+    finishExamAudio() {
+      if (!this.waitingForAudio) return;
+      this.waitingForAudio = false;
+      if (this.attempt.timer.remainingSeconds === 0) this.submit();
+    }
+
     unlockExamQuestion(index) {
       if (!this.attempt || this.attempt.mode !== "exam") return;
       this.attempt.examUnlockedQuestionIndex = Math.max(this.attempt.examUnlockedQuestionIndex ?? 0, index);
@@ -168,6 +177,7 @@
     convertExamToPractice() {
       if (!this.attempt || this.attempt.mode !== "exam") return;
       this.stopTimer();
+      this.waitingForAudio = false;
       this.attempt.mode = "practice";
       this.attempt.examStarted = false;
       this.attempt.questionsLocked = false;
@@ -303,6 +313,7 @@
     submit() {
       if (!this.attempt || this.attempt.status !== "active") return null;
       this.stopTimer();
+      this.waitingForAudio = false;
       const result = root.ExamMarking.markPaper(this.paper, this.attempt.answers);
       const completedAt = new Date().toISOString();
       const durationSeconds = Math.max(0, Math.round((Date.now() - new Date(this.attempt.startedAt).getTime()) / 1000));
@@ -346,7 +357,7 @@
     }
 
     startTimer() {
-      if (!this.attempt?.timer?.enabled || this.attempt.status !== "active") return;
+      if (!this.attempt?.timer?.enabled || this.attempt.status !== "active" || this.timerId !== null || this.attempt.timer.remainingSeconds === 0) return;
       let lastTick = Date.now();
       this.timerId = root.setInterval(() => {
         const now = Date.now();
@@ -359,7 +370,10 @@
         this.attempt.timer.lastUpdatedAt = new Date(lastTick).toISOString();
         this.persist();
         this.notify("timer");
-        if (this.attempt.timer.remainingSeconds === 0) this.submit();
+        if (this.attempt.timer.remainingSeconds === 0) {
+          if (this.waitingForAudio) this.stopTimer();
+          else this.submit();
+        }
       }, 1000);
     }
 

@@ -1,0 +1,146 @@
+{
+  "id": "hub-collection-n5-n5-melody-harmony-wordsearch-2",
+  "level": "N5",
+  "title": "National 5 – Melody/harmony 2",
+  "instructions": "",
+  "description": "National 5 – Melody/harmony: current Music Dictionary definitions — set 2 of 2.",
+  "folder": "Music Dictionary",
+  "tags": [
+    "National 5 – Melody/harmony",
+    "National 5"
+  ],
+  "template": "wordsearch",
+  "items": [
+    {
+      "id": "hub-collection-n5-n5-melody-harmony-wordsearch-2-MC-0159",
+      "prompt": "A bunch of notes very close together, played at the same time.",
+      "answer": "Cluster",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0159"
+    },
+    {
+      "id": "hub-collection-n5-n5-melody-harmony-wordsearch-2-MC-0169",
+      "prompt": "A strong chord ending that sounds finished, like a musical full stop.",
+      "answer": "Perfect cadence",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0169"
+    },
+    {
+      "id": "hub-collection-n5-n5-melody-harmony-wordsearch-2-MC-0158",
+      "prompt": "Notes move in the smallest steps, like playing every neighbouring piano key.",
+      "answer": "Chromatic",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0158"
+    },
+    {
+      "id": "hub-collection-n5-n5-melody-harmony-wordsearch-2-MC-0164",
+      "prompt": "A little extra note that decorates a main note.",
+      "answer": "Grace note",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0164"
+    },
+    {
+      "id": "hub-collection-n5-n5-melody-harmony-wordsearch-2-MC-0168",
+      "prompt": "The music changes to a new key, giving it a new home note.",
+      "answer": "Modulation",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0168"
+    },
+    {
+      "id": "hub-collection-n5-n5-melody-harmony-wordsearch-2-MC-0174",
+      "prompt": "Quickly going back and forth between a note and the next note above it.",
+      "answer": "Trill",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0174"
+    },
+    {
+      "id": "hub-collection-n5-n5-melody-harmony-wordsearch-2-MC-0167",
+      "prompt": "Singing several notes on one syllable of a word.",
+      "answer": "Melismatic",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0167"
+    },
+    {
+      "id": "hub-collection-n5-n5-melody-harmony-wordsearch-2-MC-0162",
+      "prompt": "A higher tune sung above the main tune.",
+      "answer": "Descant",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0162"
+    },
+    {
+      "id": "hub-collection-n5-n5-melody-harmony-wordsearch-2-MC-0173",
+      "prompt": "A distance of two small steps between notes, like C to D.",
+      "answer": "Tone",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0173"
+    }
+  ],
+  "diagram": null,
+  "options": {
+    "shuffle": true,
+    "timer": 0,
+    "difficulty": "normal",
+    "theme": "blue",
+    "sound": true
+  },
+  "revision": 1,
+  "updatedAt": "2026-11-14T00:00:00.000Z",
+  "collectionId": "n5-melody-harmony",
+  "sourceConceptIds": [
+    "MC-0159",
+    "MC-0169",
+    "MC-0158",
+    "MC-0164",
+    "MC-0168",
+    "MC-0174",
+    "MC-0167",
+    "MC-0162",
+    "MC-0173"
+  ],
+  "editorMode": "with-clues"
+}

@@ -7,10 +7,10 @@
   const params = new URLSearchParams(location.search);
   const title = 'Bingo';
   const subtitle = 'Match definitions or recordings to musical concepts on your bingo card.';
-  const appIcon = './app-icons/concept-bingo-icon.png';
+  const appIcon = './app-icons/concept-bingo-icon.svg';
   const poolsKey = 'mlh:bingo-pools:v1';
   const winnerMessage = 'We have a winner!';
-  const victoryTrack = './audio/Bingo%20Victory.m4a';
+  const victoryTrack = './audio/bingo-victory.m4a';
   const victoryFadeSeconds = 4;
   const icon = (name, className) => h('img', { src: './ui-icons/' + name + '.svg', alt: '', className });
   const clueModes = {

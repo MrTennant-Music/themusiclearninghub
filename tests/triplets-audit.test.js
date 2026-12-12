@@ -72,3 +72,28 @@ test('feedback does not advance when a toolbar control or menu is pressed',()=>{
  fn({target:{closest:()=>({tagName:'BUTTON'})}});assert.equal(advances,0);
  fn({target:{closest:()=>null}});assert.equal(advances,1);
 });
+test('Triplet hit areas include their own note centre without overlapping adjacent notes', () => {
+ const a = load();
+ for (let sample = 0; sample < 40; sample++) {
+  const question = a.createQuestion();
+  const html = server.renderToStaticMarkup(React.createElement(a.ScoreArea, {
+   question, selectedNoteIds: [], feedback: null, onToggleNote() {}
+  }));
+  const hits = [...html.matchAll(/<rect\b[^>]*aria-label="Select note [^"]+"[^>]*>/g)]
+   .map(([rect]) => {
+    const attr = name => Number(rect.match(new RegExp(' ' + name + '="([^"]+)"'))[1]);
+    return { left: attr('x'), right: attr('x') + attr('width') };
+   });
+  let i = 0;
+  for (const { positions, startX, endX } of a.buildLayouts(question)) {
+   let edge = startX;
+   for (const x of positions) {
+    const { left, right } = hits[i++];
+    assert.ok(left < x && x < right);
+    assert.ok(left >= edge - 1e-6 && right <= endX + 1e-6);
+    edge = right;
+   }
+  }
+  assert.equal(i, hits.length);
+ }
+});

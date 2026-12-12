@@ -11,7 +11,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = ROOT / 'music-dictionary/library-portraits'
 manifest = json.loads((DIRECTORY / 'manifest.json').read_text())
-fields = ('src', 'kind', 'subject', 'alt', 'position', 'sourceUrl', 'credit', 'license')
+fields = ('src', 'kind', 'subject', 'alt', 'position', 'fit', 'sourceUrl', 'credit', 'license')
 artists = {}
 for name, entry in manifest['artists'].items():
     if entry['kind'] == 'placeholder':

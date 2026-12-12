@@ -19,7 +19,7 @@ const exerciseRandom=window.MLH?.classroomActivities?.exerciseRandom(window.loca
       .footer-grid { display: grid; grid-template-columns: 235px 1fr 1fr 1fr; gap: 42px; align-items: start; }
       .footer-brand { display: flex; align-items: flex-start; }
       .footer-wordmark { width: 220px; height: auto; display: block; }
-      .footer h4 { margin: 0 0 10px; color: #0f172a; font-size: .92rem; font-weight: 800; }
+      .footer h2 { margin: 0 0 10px; color: #0f172a; font-size: .92rem; font-weight: 800; }
       .footer p { margin: 0; line-height: 1.35; }
       .footer a { color: #475569; text-decoration: none; overflow-wrap: anywhere; }
       .footer .text-link { color: #2563eb !important; font-weight: 700; }

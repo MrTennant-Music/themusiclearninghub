@@ -7,16 +7,18 @@
   const hz=value=>`${value.toFixed(1)} Hz`;
   function Dial({value,interactive,onChange,comparisonValue}) {
     const drag=useRef(null);
+    const endDrag=event=>{if(drag.current?.pointerId===event.pointerId)drag.current=null;};
     const {x,y}=C.dialPoint(value),comparing=Number.isFinite(comparisonValue),targetPoint=comparing?C.dialPoint(comparisonValue,99):null;
     const gapStart=comparing?C.dialPoint(Math.min(value,comparisonValue),106):null,gapEnd=comparing?C.dialPoint(Math.max(value,comparisonValue),106):null;
     const pickMarker=C.dialPoint(value,106),targetMarker=comparing?C.dialPoint(comparisonValue,106):null;
     return <div className={`hd-dial ${interactive?'hd-dial-active':''}`} role={comparing?'img':undefined} aria-label={comparing?`Your pitch ${hz(C.frequency(value))}. Target ${hz(C.frequency(comparisonValue))}.`:undefined} onPointerDown={event=>{
-      if(!interactive||event.target.closest('input,button'))return;
-      drag.current={y:event.clientY,value};event.currentTarget.setPointerCapture(event.pointerId);
+      if(!interactive||drag.current||event.button!==0||event.isPrimary===false||event.target.closest('input,button'))return;
+      event.currentTarget.setPointerCapture(event.pointerId);
+      drag.current={pointerId:event.pointerId,y:event.clientY,value};
     }} onPointerMove={event=>{
-      if(!interactive||!drag.current)return;
+      if(!interactive||!drag.current||drag.current.pointerId!==event.pointerId)return;
       onChange(Math.max(0,Math.min(1,drag.current.value+(drag.current.y-event.clientY)/260)));
-    }} onPointerUp={()=>{drag.current=null;}} onPointerCancel={()=>{drag.current=null;}} onLostPointerCapture={()=>{drag.current=null;}}>
+    }} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
       <svg viewBox="0 0 320 284" aria-hidden="true" className="hd-dial-svg">
         <circle cx="160" cy="148" r="106" fill="none" stroke="#e7e5e4" strokeWidth="8" strokeDasharray="499.5 166.5" transform="rotate(135 160 148)" strokeLinecap="round"/>
         {Array.from({length:13},(_,i)=>{const a=(-135+i*22.5)*Math.PI/180;return <line key={i} x1={160+Math.sin(a)*121} y1={148-Math.cos(a)*121} x2={160+Math.sin(a)*129} y2={148-Math.cos(a)*129} stroke="#a8a29e" strokeWidth="2"/>;})}

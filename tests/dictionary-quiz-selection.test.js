@@ -9,10 +9,26 @@ test('rapid taps on different answers do not clear a selection as a double-tap',
  const q=B.questions.find(q=>q.format==='multiple-choice'),p=player(q);
  const event={preventDefault(){throw new Error('Different controls must not count as a double-tap');}};
  p.render()[0].props.onTouchEnd(event);p.render()[1].props.onTouchEnd(event);
- p.render()[1].props.onChange({target:{checked:true}});assert.equal(p.render()[1].props.checked,true);
+ p.render()[1].props.onChange({target:{checked:true}});
+ p.render()[1].props.onDoubleClick(event);
+ assert.equal(p.render()[1].props.checked,true);
+ // A tap elsewhere breaks a double-tap sequence, even within 350 ms.
+ p.render()[0].props.onTouchEnd(event);
+ p.render()[0].props.onPointerDown({pointerType:'mouse'});
+ p.render()[1].props.onDoubleClick({preventDefault(){}});
+ assert.equal(p.render()[1].props.checked,false);
 });
 test('double-tapping the same answer still clears it',()=>{
  const q=B.questions.find(q=>q.format==='multiple-choice'),p=player(q);let prevented=false;
  p.render()[0].props.onTouchEnd({preventDefault(){}});p.render()[0].props.onTouchEnd({preventDefault(){prevented=true;}});
  assert.equal(prevented,true);assert.equal(p.render()[0].props.checked,false);
+});
+test('removing an unticked answer keeps the selected radio, including from the answer wording',()=>{
+ const q=B.questions.find(q=>q.format==='multiple-choice'),p=player(q);
+ p.render()[1].props.onContextMenu({preventDefault(){}});
+ assert.equal(p.render()[0].props.checked,true);
+ p.render()[1].props.onKeyDown({shiftKey:true,key:'Delete',preventDefault(){}});
+ assert.equal(p.render()[0].props.checked,true);
+ p.render()[0].props.onContextMenu({preventDefault(){}});
+ assert.equal(p.render().some(option=>option.props.checked),false);
 });

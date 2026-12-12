@@ -9,9 +9,13 @@
   if(parts.slice(1).some(n=>n>=60))throw Error('Minutes and seconds after a colon must be below 60.');
   return parts.reduce((total,n)=>total*60+n,0);
  }
- function normalize(start=0,end=null){
+ function normalize(start=0,end=null,duration){
   if(typeof start!=='number'||!Number.isFinite(start)||start<0)throw Error('Start time must be zero or greater.');
   if(end!==null&&(typeof end!=='number'||!Number.isFinite(end)||end<=start))throw Error('End time must be later than the start time.');
+  if(duration!==undefined){
+   if(!Number.isFinite(duration))throw Error('Wait for the recording to load before saving the section.');
+   if(start>=duration||end!==null&&end>duration)throw Error('The selected section goes beyond the end of this track.');
+  }
   return {startSeconds:start,endSeconds:end};
  }
  function format(seconds){

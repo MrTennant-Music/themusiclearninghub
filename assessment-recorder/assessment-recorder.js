@@ -908,7 +908,7 @@
           icon:"./app-icons/performing-assessment-icon.svg", onExit:closeAssessmentWorksheet
         };
         window.MLH.renderAssessmentHeader(true);
-        app.innerHTML = `<div class="assessment-worksheet-builder worksheet-builder">
+        app.innerHTML = `<main class="assessment-worksheet-builder worksheet-builder">
           <div class="assessment-worksheet-settings">
             <div class="assessment-worksheet-intro"><h2><img src="./app-icons/performing-assessment-icon.svg" alt="">Digital Performance Assessment</h2><p>Generate blank performing assessment templates.</p></div>
             <section class="assessment-worksheet-customise"><h2><img src="./ui-icons/customise.svg" alt="">Customise</h2><p>Adjust the worksheet content.</p>
@@ -929,8 +929,8 @@
               <p class="assessment-worksheet-error" role="alert" hidden></p>
             </section>
           </div>
-          <section class="worksheet-preview-panel" aria-label="Worksheet preview"><h2><img src="./ui-icons/worksheet.svg?v=20261103-worksheet-svg-2" alt="">Preview</h2><p>Updates automatically as you change the options.</p><div class="assessment-template-preview"><div class="senior-pages">${blankAssessmentTemplateHtml()}</div></div></section>
-        </div>`;
+          <section class="worksheet-preview-panel" tabindex="0" aria-label="Worksheet preview"><h2><img src="./ui-icons/worksheet.svg?v=20261103-worksheet-svg-2" alt="">Preview</h2><p>Updates automatically as you change the options.</p><div class="assessment-template-preview"><div class="senior-pages">${blankAssessmentTemplateHtml()}</div></div></section>
+        </main>`;
         const extraPiecesOption = app.querySelector('[data-worksheet-option="extraPieces"]');
         extraPiecesOption.defaultChecked = false;
         extraPiecesOption.checked = false;
@@ -998,9 +998,9 @@
         let printWindow;
         try {
           if (mode === "print") {
-            printWindow = window.open("", "_blank");
-            if (!printWindow) throw new Error("Allow pop-ups for the Hub, then try Print again.");
-            printWindow.document.body.textContent = "Preparing worksheet for printing…";
+            printWindow = window.MLH.createPdfPreview({
+              title: "Preparing worksheet…", message: "Preparing worksheet for printing…", print: true,
+            });
           }
           assessmentWorksheetPreparing = true;
           buttons.forEach(button => { button.disabled = true; });
@@ -1010,14 +1010,13 @@
           const record = {};
           ensureSeniorRecord(record).instruments.forEach(instrument => { instrument.extraPieces = Boolean(options.extraPieces); });
           const {pdf,graphic} = await newAssessmentPdf();
+          if (printWindow && !printWindow.pending()) return;
           drawAssessmentPdfPages(pdf,graphic,record,"",options.title,{blank:true,options});
           if (printWindow) {
-            const url = URL.createObjectURL(pdf.output("blob"));
-            printWindow.addEventListener("load", () => setTimeout(() => { try { printWindow.focus(); printWindow.print(); } catch {} }, 500), {once:true});
-            printWindow.location.replace(url);
-            setTimeout(() => URL.revokeObjectURL(url), 300000);
+            printWindow.show(pdf.output("blob"));
           } else pdf.save("Blank Performing Assessment.pdf");
         } catch (failure) {
+          if (printWindow && !printWindow.pending()) return;
           printWindow?.close();
           error.textContent = failure.message || "The worksheet PDF could not be created. Please try again.";
           error.hidden = false;
@@ -1157,9 +1156,9 @@
         buttons.forEach(button => button.disabled = true);
         try {
           if (mode === "print") {
-            printWindow = window.open("", "_blank");
-            if (!printWindow) throw new Error("Allow pop-ups for the Hub, then try Print again.");
-            printWindow.document.body.textContent = "Preparing assessment sheets…";
+            printWindow = window.MLH.createPdfPreview({
+              title: "Preparing assessments…", message: "Preparing assessment sheets…", print: true,
+            });
           }
           const needsZip = mode === "download" && fileCount > 1;
           if (needsZip && !window.JSZip) throw new Error("The export tools could not be loaded. Refresh the page and try again.");
@@ -1172,6 +1171,10 @@
             for (const [pupilIndex,pupil] of (includePdf ? pupils : []).entries()) {
               // Each download starts a fresh document; printing retains a combined document.
               if (!printWindow || !prepared) prepared = await newAssessmentPdf();
+              if (printWindow && !printWindow.pending()) {
+                status.textContent = "Print cancelled.";
+                return;
+              }
               status.textContent = `Preparing ${++processedPupils} of ${pupilCount}…`;
               const record = ensureRecord(assessment,pupil);
               drawAssessmentPdfPages(prepared.pdf,prepared.graphic,record,pupil.name,assessment.title,{options});
@@ -1186,10 +1189,10 @@
             }
           }
           if (printWindow) {
-            const url = URL.createObjectURL(prepared.pdf.output("blob"));
-            printWindow.addEventListener("load", () => setTimeout(() => { try { printWindow.focus(); printWindow.print(); } catch {} }, 500), {once:true});
-            printWindow.location.replace(url);
-            setTimeout(() => URL.revokeObjectURL(url), 300000);
+            if (!printWindow.show(prepared.pdf.output("blob"))) {
+              status.textContent = "Print cancelled.";
+              return;
+            }
           } else if (needsZip) {
             const zip = new window.JSZip();
             files.forEach(file => zip.file(file.name, file.data));
@@ -1202,6 +1205,10 @@
           }
           status.textContent = mode === "print" ? "Assessment sheets ready." : "Selected files downloaded.";
         } catch (error) {
+          if (printWindow && !printWindow.pending()) {
+            status.textContent = "Print cancelled.";
+            return;
+          }
           printWindow?.close();
           status.textContent = error.message || "The assessments could not be exported. Please try again.";
         } finally {
@@ -1373,7 +1380,13 @@
         app.innerHTML = `<div class="app-shell ${sheetMode ? "sheet-mode" : ""} ${sidebarClass}">${content}</div>`;
         const setupDialog = document.getElementById("recorderSetupDialog");
         if (setupDialog) {
-          setupDialog.addEventListener("close", () => app.querySelector("[data-open-setup]")?.focus({preventScroll:true}));
+          setupDialog.addEventListener("close", () => {
+            // The native close event can arrive after the user has opened another dialog.
+            if (!setupDialog.isConnected || setupDialog.open) return;
+            if (document.activeElement === document.body || setupDialog.contains(document.activeElement)) {
+              app.querySelector("[data-open-setup]")?.focus({ preventScroll: true });
+            }
+          });
           setupDialog.showModal();
         }
         const sheetPreview = app.querySelector(".recorder-sheet-preview");

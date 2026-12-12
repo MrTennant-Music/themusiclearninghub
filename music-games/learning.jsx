@@ -536,7 +536,7 @@
     const clock = useGameTimeouts(options.active !== false);
     const items = useMemo(() => mix(activity.items, options.classroomSeed == null ? undefined : window.MLH.classroomActivities.random(options.classroomSeed)), [activity, options.classroomSeed]), groups = activity.sortRecipe?.groups || [...new Set(activity.items.map(i => i.group || i.answer))];
     const styleSort = activity.sortRecipe?.type === 'styles';
-    const excerptPlayer = useRef(null);
+    const excerptPlayer = useRef(null), excerptRequest = useRef(null);
     const [playingExcerpt, setPlayingExcerpt] = useState(null), [excerptError, setExcerptError] = useState('');
     const [selected, setSelected] = useState(null);
     const [placed, setPlaced] = useClassroomState('sort-placements:' + activity.id, {});
@@ -549,13 +549,23 @@
     }, [activity,placed]);
     const session = useSession(onComplete, onProgress, activity.items.length), revealTimer = useRef(null), nestingTimer = useRef(null), cardNodes = useRef({}), poolCardNodes = useRef({}), pendingPoolRects = useRef(null), pendingSwapRects = useRef(null), groupContainer = useRef(null), poolContainer = useRef(null), dragGeometry = useRef(null), draggedIndex = useRef(null), pointerDrag = useRef(null), suppressClickUntil = useRef(0);
     const revealCancelled=useRef(false);
+    const returnFocusIndex = useRef(null);
     const marks = useMemo(() => window.IGCore.gradeSort(items, placed), [items, placed]);
+    function stopExcerpt() {
+      excerptRequest.current = null;
+      setPlayingExcerpt(null);
+      setExcerptError('');
+      if (excerptPlayer.current) void window.MLH.fadeOutAudio(excerptPlayer.current);
+    }
     useEffect(() => {
       const player = excerptPlayer.current;
-      return () => player?.pause();
+      return () => {
+        excerptRequest.current = null;
+        if (player) void window.MLH.fadeOutAudio(player);
+      };
     }, []);
     useEffect(() => {
-      if (options.active === false && !options.reviewing) excerptPlayer.current?.pause();
+      if (options.active === false && !options.reviewing && excerptPlayer.current) stopExcerpt();
     }, [options.active, options.reviewing]);
     useEffect(() => () => {
       revealCancelled.current=true;
@@ -568,6 +578,12 @@
       animateCardPositions(pendingPoolRects.current, poolCardNodes.current, 300);
       animateCardPositions(pendingSwapRects.current, cardNodes.current, 380);
       pendingPoolRects.current = pendingSwapRects.current = null;
+      // Delete removes the focused card from its group. Follow it back to the
+      // bank after React has mounted the replacement button.
+      if (returnFocusIndex.current !== null) {
+        poolCardNodes.current[returnFocusIndex.current]?.focus();
+        returnFocusIndex.current = null;
+      }
     }, [placed, placementSlots]);
     function restorePointerCard(drag) {
       if (!drag?.node) return;
@@ -779,22 +795,35 @@
       else if(selected===itemIndex)setSelected(null);
       else commitDrop(selected,`group:${group}`,{swapIndex:itemIndex});
     }
-    function toggleExcerpt(index) {
+    async function toggleExcerpt(index) {
       if (Date.now() < suppressClickUntil.current || submitted && !options.reviewing) return;
       if (!submitted) setSelected(index);
+      if (excerptRequest.current?.index === index) return stopExcerpt();
       const player = excerptPlayer.current, source = items[index].media.src;
-      if (player.getAttribute('src') === source && !player.paused) {
-        player.pause();
-        return;
-      }
-      if (player.getAttribute('src') !== source || player.error) player.src = source;
+      // Only the latest selection can take over the player after a fade or slow load.
+      const request = { index, switching: true };
+      excerptRequest.current = request;
       setExcerptError('');
       setPlayingExcerpt(index);
-      player.play().catch(error => {
-        if (error.name === 'AbortError' || player.getAttribute('src') !== source) return;
+      if (!player.paused) await window.MLH.fadeOutAudio(player);
+      if (excerptRequest.current !== request) return;
+      request.switching = false;
+      if (player.getAttribute('src') !== source || player.error || excerptError) player.src = source;
+      try {
+        await player.play();
+      } catch (error) {
+        if (excerptRequest.current !== request) return;
+        // WebKit can leave paused false after a failed request. A retry must play immediately.
+        excerptRequest.current = null;
+        player.pause();
         setPlayingExcerpt(null);
-        setExcerptError('This excerpt could not be played. Select it to try again.');
-      });
+        if (error.name !== 'AbortError') setExcerptError('This excerpt could not be played. Select it to try again.');
+      }
+    }
+    function excerptStopped(event) {
+      if (!event.currentTarget.paused || excerptRequest.current?.switching) return;
+      excerptRequest.current = null;
+      setPlayingExcerpt(null);
     }
     const excerptLabel = index => `${playingExcerpt === index ? 'Pause' : 'Play'} excerpt ${index + 1}`;
     const excerptGlyph = index => {
@@ -802,12 +831,19 @@
       return <span className="ig-style-sort-play" aria-hidden="true"><span className={`hub-playback-glyph ${playing ? 'is-pause' : 'is-play'}`}/>{playing ? 'Pause' : 'Play'}</span>;
     };
     function sortRowKey(event,group,slot,itemIndex){
-      if((event.key==='Delete'||event.key==='Backspace')&&!submitted){event.preventDefault();commitDrop(itemIndex,'pool');setSelected(null);return;}
+      if ((event.key === 'Delete' || event.key === 'Backspace') && !submitted) {
+        event.preventDefault();
+        returnFocusIndex.current = itemIndex;
+        commitDrop(itemIndex, 'pool');
+        return;
+      }
       if(event.key==='Enter'||event.key===' '){event.preventDefault();if(styleSort)toggleExcerpt(itemIndex);else clickSortRow(group,slot,itemIndex);}
       if(event.key==='Escape')setSelected(null);
     }
     function commitDrop(index, target, insertion = {}) {
+      if (submitted || !Number.isInteger(index) || index < 0 || index >= items.length) return;
       if (target === 'pool') {
+        setSelected(null);
         capturePoolPositions();
         setPlaced(previous => { const next = { ...previous }; delete next[index]; return next; });
         setPlacementSlots(previous => { const next = { ...previous }; delete next[index]; return next; });
@@ -854,7 +890,7 @@
     }
     function submit() {
       if (submitted || Object.keys(placed).length !== items.length) return;
-      excerptPlayer.current?.pause();
+      if (styleSort) stopExcerpt();
       onSubmitAnswers?.({correct:marks.filter(mark=>mark.correct).length,total:items.length});
       setSubmitted(true); setSelected(null);
       function revealNext(index) {
@@ -884,7 +920,7 @@
     const density = activity.items.length >= 36 ? ' ig-group-sort-extra-large' : activity.items.length >= 18 || groups.length >= 5 ? ' ig-group-sort-large' : '';
     return <><div className={`ig-learning ig-group-sort-layout${styleSort?' ig-style-sort-layout':''}${activity.sortRecipe?.type==='facts'?' ig-facts-sort-layout':''}${density}`} data-item-count={activity.items.length} data-remaining-count={remaining} style={space} onDragOver={handleGroupsDragOver} onDrop={handleGroupsDrop} onDragLeave={event => { if (!event.currentTarget.contains?.(event.relatedTarget)) setDropTarget(null); }}>
       <div ref={poolContainer} aria-hidden={remaining === 0 ? true : undefined} inert={remaining === 0 ? '' : undefined} role="group" aria-label={styleSort ? "Unassigned excerpts" : "Unassigned concepts"} className={`ig-sort-pool${dropTarget === 'pool' ? ' is-drop-target' : ''}`} onDragOver={event => allowDrop(event, 'pool')} onDragLeave={event => leaveDropTarget(event, 'pool')} onDrop={event => dropOn(event, 'pool')}>
-        {items.map((item, index) => placed[index] === undefined && (mode !== 'speed-sorting' || index === items.findIndex((_, i) => placed[i] === undefined)) && <button type="button" key={index} className={item.media?.type==='image'?(item.prompt?'ig-sort-photo-card':'ig-sort-image-card'):undefined} ref={node => { if (node) poolCardNodes.current[index] = node; else delete poolCardNodes.current[index]; }} style={{ '--ig-answer-colour': cardColours[index % cardColours.length] }} aria-label={styleSort ? excerptLabel(index) : undefined} aria-pressed={selected === index} draggable={false} onPointerDown={event => beginPointerDrag(event, index)} onMouseDown={event => beginPointerDrag(event, index)} onTouchStart={event => beginPointerDrag(event, index)} onDragStart={event => event.preventDefault()} onClick={() => { if (Date.now() < suppressClickUntil.current) return; if(styleSort)toggleExcerpt(index);else setSelected(current=>current===index?null:index); }}>{styleSort ? excerptGlyph(index) : <><Media media={item.media} /><SortLabel compact={!!density}>{item.prompt}</SortLabel></>}</button>)}
+        {items.map((item, index) => placed[index] === undefined && (mode !== 'speed-sorting' || index === items.findIndex((_, i) => placed[i] === undefined)) && <button type="button" key={index} className={item.media?.type==='image'?(item.prompt?'ig-sort-photo-card':'ig-sort-image-card'):undefined} ref={node => { if (node) poolCardNodes.current[index] = node; else delete poolCardNodes.current[index]; }} style={{ '--ig-answer-colour': cardColours[index % cardColours.length] }} aria-label={styleSort ? excerptLabel(index) : undefined} aria-pressed={selected === index} onKeyDown={event => { if (event.key === 'Escape') setSelected(null); }} draggable={false} onPointerDown={event => beginPointerDrag(event, index)} onMouseDown={event => beginPointerDrag(event, index)} onTouchStart={event => beginPointerDrag(event, index)} onDragStart={event => event.preventDefault()} onClick={() => { if (Date.now() < suppressClickUntil.current) return; if(styleSort)toggleExcerpt(index);else setSelected(current=>current===index?null:index); }}>{styleSort ? excerptGlyph(index) : <><Media media={item.media} /><SortLabel compact={!!density}>{item.prompt}</SortLabel></>}</button>)}
       </div>
       <div className="ig-sort-groups" ref={groupContainer}>{groups.map((group, groupIndex) => {
         const assigned = Object.keys(placed).map(Number).filter(index => placed[index] === group).sort((a, b) => placementSlots[a] - placementSlots[b]);
@@ -907,7 +943,7 @@
         ? ReactDOM.createPortal(<button type="button" className={window.MLH.ConfirmButtonClass}
             disabled={options.active === false || submitted || remaining !== 0} onClick={submit}>Submit</button>, raceSubmitSlot)
         : <button type="button" className="ig-learning-primary ig-check-action" disabled={submitted || remaining !== 0} onClick={submit}>Submit</button>}
-    </div>{styleSort && <audio ref={excerptPlayer} hidden preload="none" onPause={event=>{if(event.currentTarget.paused)setPlayingExcerpt(null);}} onEnded={()=>setPlayingExcerpt(null)} />}{excerptError && <p role="status" className="ig-error">{excerptError}</p>}</>;
+    </div>{styleSort && <audio ref={excerptPlayer} hidden preload="none" onPause={excerptStopped} onEnded={excerptStopped} />}{excerptError && <p role="status" className="ig-error">{excerptError}</p>}</>;
   }
   function Rank({ activity, options = {}, onComplete, onProgress, onFeedbackReveal, onSubmitAnswers }) {
     const clock = useGameTimeouts(options.active !== false);
@@ -1232,7 +1268,7 @@
         return cell ? <label key={key} style={highlights.cells[key] ? { '--ig-crossword-found-background': highlights.cells[key] } : undefined} className={`${puzzle.placed[active]?.positions.some(cell => keyFor(cell) === key) ? 'ig-crossword-active' : ''}${solvedCells.has(key) ? ' ig-correct' : ''}`}>
           {start && <small>{start.number}</small>}<input ref={el => { inputs.current[key] = el; }} aria-label={`Row ${r - puzzle.minR + 1}, column ${c - puzzle.minC + 1}${start ? `, clue ${start.number}` : ''}`} maxLength={2} inputMode="none" autoComplete="off" autoCapitalize="off" spellCheck={false} value={values[key] || ''} tabIndex={-1} readOnly={options.active === false || key !== activeCell || solvedCells.has(key)} onChange={event => change(key, event.target.value)} onKeyDown={event => { if (event.key === 'Backspace') { event.preventDefault(); erase(); } }} />
         </label> : <div className="ig-crossword-blank" key={key} />;
-      })}{selectionStyle && <div className="ig-crossword-word-outline" style={selectionStyle} aria-hidden="true"/>}</div><div className="ig-crossword-clues" data-scroll-fade-panel="">{['across', 'down'].map(dir => <section key={dir}><h3>{dir === 'across' ? 'Across' : 'Down'}</h3>{puzzle.placed.map((word, index) => ({ word, index })).filter(({ word }) => word.dir === dir).sort((a, b) => a.word.number - b.word.number).map(({ word, index }) => <button type="button" key={index} aria-pressed={active === index} style={highlights.words[word.word] ? { '--ig-crossword-found-colour': highlights.words[word.word] } : undefined} className={`ig-crossword-clue${solved.includes(index) ? ' ig-correct' : ''}`} onClick={() => selectWord(index)}><span className="ig-word-clue-number">{word.number}</span><span className="ig-word-clue-text">{word.item.prompt} ({word.word.length})</span></button>)}</section>)}</div></div>
+      })}{selectionStyle && <div className="ig-crossword-word-outline" style={selectionStyle} aria-hidden="true"/>}</div><div className="ig-crossword-clues" data-scroll-fade-panel=""><h2 className="sr-only">Crossword clues</h2>{['across', 'down'].map(dir => <section key={dir}><h3>{dir === 'across' ? 'Across' : 'Down'}</h3>{puzzle.placed.map((word, index) => ({ word, index })).filter(({ word }) => word.dir === dir).sort((a, b) => a.word.number - b.word.number).map(({ word, index }) => <button type="button" key={index} aria-pressed={active === index} style={highlights.words[word.word] ? { '--ig-crossword-found-colour': highlights.words[word.word] } : undefined} className={`ig-crossword-clue${solved.includes(index) ? ' ig-correct' : ''}`} onClick={() => selectWord(index)}><span className="ig-word-clue-number">{word.number}</span><span className="ig-word-clue-text">{word.item.prompt} ({word.word.length})</span></button>)}</section>)}</div></div>
       <div className="ig-crossword-keyboard" role="group" aria-label="Alphabetical keyboard">{[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(letter => <button type="button" key={letter} disabled={options.active === false || complete || activeCell === null} onMouseDown={event => event.preventDefault()} onClick={() => change(activeCell, letter)}>{letter}</button>)}<button type="button" aria-label="Backspace" disabled={options.active === false || complete || activeCell === null} onMouseDown={event => event.preventDefault()} onClick={erase}>⌫</button></div>
     </div>;
   }

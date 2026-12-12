@@ -409,7 +409,7 @@ test("interface includes the required screens, controls and protections", () => 
   assert.ok(script.includes('setHintVisible(true);') && script.includes('setAnnouncement(`Hint: ${question.tip}`);'), "Using Hint should reveal and announce the in-page clue.");
   assert.ok(script.includes('{hintVisible && <div className="millionaire-inline-hint" role="note"><strong>Hint</strong><span><HintText question={question} /></span></div>}'), "The hint should appear at the top of the question panel.");
   assert.ok(script.includes("question.tipEmphasis") && script.includes("<b>{emphasised}</b>"), "Hints should safely support a bold emphasis segment without interpreting arbitrary HTML.");
-  assert.ok(script.includes('setAnnouncement("Time is up. The correct answer is being revealed.");')
+  assert.ok(script.includes('setAnnouncement(millionaireRace ? "Time is up. Try again." : "Time is up. The correct answer is being revealed.");')
     && script.includes('pupilAnswer: "Not answered"'), "Timer expiry should be announced and recorded as an unanswered question.");
   assert.match(script, /async function handleTimerExpired\(\)[\s\S]*?await handleIncorrectAnswer\(record, operation\);\s*if \(operation === gameOperation.current\) audioDirector\.current\.stopMusic\(\);/, "Timer expiry should finish the incorrect-answer sound before stopping the music for that attempt.");
   assert.ok(!script.includes('dialog?.type === "hint"'), "Hint should not use a popover dialog.");
@@ -638,7 +638,7 @@ test("interface includes the required screens, controls and protections", () => 
   assert.ok(!script.includes("millionaire-category-chip"), "The category and concept label should not appear above questions.");
   assert.ok(script.includes('<span className="millionaire-final-answer-label">Final Answer</span>'), "The answer action should use the title-case Final Answer label.");
   assert.ok(script.includes('onClick={resetGame}><span className="millionaire-final-answer-label">Exit</span>'), "The solo Review screen should return to the opening screen through Exit.");
-  assert.ok(script.includes('onClick={millionaireRace ? restartRace : () => finishGame("incorrect", finalPrize)}') && script.includes('{millionaireRace ? "Restart" : "Review"}'), "A wrong answer should offer Restart in a Race and Review in solo play.");
+  assert.ok(script.includes('onClick={revealed === "retry" ? retryRaceQuestion : () => finishGame("incorrect", finalPrize)}') && script.includes('{revealed === "retry" ? "Try Again" : "Review"}'), "A wrong answer should offer Try Again in a Race and Review in solo play.");
   assert.ok(!script.includes("Concepts answered incorrectly:") && !script.includes("millionaire-concept-misses"), "The Review screen should not show a separate incorrectly answered concepts panel.");
   assert.ok(!script.includes('<ResultStat label="Outcome">') && !script.includes('<ResultStat label="Correct answers">') && !script.includes('<ResultStat label="Attempted">'), "The Review summary should omit Outcome, Correct Answers and Attempted cards.");
   assert.ok(!script.includes('<ResultStat label="Audio questions">') && !script.includes('<ResultStat label="Music literacy questions">') && !script.includes('<ResultStat label="Music concept questions">'), "The Review screen should not show question-type count cards.");

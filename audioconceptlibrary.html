@@ -8,24 +8,24 @@
   <link rel="icon" type="image/svg+xml" href="app-icons/audio-concept-library-icon.svg?v=20261102-music-play" />
   <link rel="apple-touch-icon" href="app-icons/audio-concept-library-icon.svg?v=20261102-music-play" />
   <script src="shared/hub-layout-viewport.js?v=4cfa2706b637"></script>
-  <link rel="stylesheet" href="styles/desktop-layout.css?v=269437dbd21d" />
-  <link rel="stylesheet" href="./vendor/tailwind/site.css?v=ffa55bf40757" />
+  <link rel="stylesheet" href="styles/desktop-layout.css?v=7a09370b38b6" />
+  <link rel="stylesheet" href="./vendor/tailwind/site.css?v=23c777924c44" />
   <script src="desktop-layout.js?v=0dc0d18c3cdb"></script>
-  <link rel="stylesheet" href="styles/hub-ui.css?v=80984190b487" />
+  <link rel="stylesheet" href="styles/hub-ui.css?v=e0874f805a44" />
   <script src="./vendor/react/react.production.min.js"></script>
   <script src="./vendor/react/react-dom.production.min.js"></script>
-  <script src="shared/hub-input.js?v=beee9f4fa7f2"></script>
-  <script src="shared/hub-shell.js?v=1521edc86b5d"></script>
-  <script src="shared/hub-menu.js?v=a59a33bee51c"></script>
-  <link rel="stylesheet" href="music-dictionary/music-concepts.css?v=e39d09253aa4" />
-  <link rel="stylesheet" href="styles/audio-concept-library.css?v=03e3ceb22a88" />
+  <script src="shared/hub-input.js?v=298e38675ec9"></script>
+  <script src="shared/hub-shell.js?v=f15e5f7349bd"></script>
+  <script src="shared/hub-menu.js?v=5ac48f2890ec"></script>
+  <link rel="stylesheet" href="music-dictionary/music-concepts.css?v=b1b5c51acfdc" />
+  <link rel="stylesheet" href="styles/audio-concept-library.css?v=d3829d1b0d3e" />
   <script src="music-dictionary/music-concepts-data.js?v=5b69b860d1ad"></script>
   <script defer src="audio-concept-library-instruments.js?v=86f70ea24681"></script>
-  <script src="audio-concept-library-artwork.js?v=a6d43482058f"></script>
-  <script src="music-dictionary/music-concepts-audio-timing.js?v=a3c79fd40887"></script>
-  <script defer src="audio-concept-library.js?v=bff30c0322ee"></script>
+  <script src="audio-concept-library-artwork.js?v=eb391f1dfc66"></script>
+  <script src="music-dictionary/music-concepts-audio-timing.js?v=76009945a191"></script>
+  <script defer src="audio-concept-library.js?v=d4d36f40c9ad"></script>
 <link rel="stylesheet" href="./styles/hub-touch.css?v=45815c4bffba" />
-<script src="./shared/hub-touch.js?v=43d579e0d082"></script>
+<script src="./shared/hub-touch.js?v=11d7dac21c9f"></script>
 </head>
 <body>
   <div id="library-header"></div>
@@ -58,8 +58,15 @@
           </select>
         </div>
       </form>
-      <p class="library-access-note">For first-time access, <a href="https://glowscotland-my.sharepoint.com/:f:/g/personal/gw19tennantrobert1_glow_sch_uk/IgCG6hCZvHqETJOD-jnxx9VOAehupapMwgs5pUhX8HFB1BE" target="_blank" rel="noopener noreferrer">open the audio folder in Glow OneDrive</a> and sign in with your Glow account.</p>
       <audio id="library-preview-audio" preload="none" hidden></audio>
+      <div id="library-player-controls" hidden>
+        <span id="library-playing-waves" class="mc-audio-waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span id="library-scrubber" class="library-scrubber">
+          <span id="library-elapsed" aria-hidden="true">0:00</span>
+          <input id="library-seek" type="range" min="0" max="0" step="any" value="0" aria-label="Seek in excerpt" disabled />
+          <span id="library-total" aria-hidden="true"></span>
+        </span>
+      </div>
       <p id="library-playback-status" class="library-playback-status" role="status" hidden></p>
       <p id="library-review-status" class="library-playback-status" role="status" hidden></p>
       <div id="library-results"></div>
@@ -91,9 +98,9 @@
         </div>
       </form>
     </dialog>
-    <p class="library-note">Every effort has been made to check the audio examples, but some excerpts may contain errors or may not clearly demonstrate the intended concept. If you notice an issue, please use the feedback link below and include the concept and recording title.</p>
+    <p class="library-note">These audio excerpts are provided solely for non-commercial teaching and learning. All credit goes to the original artists, composers and performers. Copyright remains with the respective rights holders. Every effort has been made to check the audio examples, but some excerpts may contain errors or may not clearly demonstrate the intended concept. If you notice an issue, please use the feedback link below and include the concept and recording title.</p>
     <noscript><p>Enable JavaScript to search the catalogue.</p></noscript>
   </main>
-  <script src="footer.js?v=0333e3521292"></script>
+  <script src="footer.js?v=13a03579d935"></script>
 </body>
 </html>

@@ -50,7 +50,7 @@ const collectionsPagePath = path.join(root, "mycollections.html");
 let html = fs.readFileSync(pagePath, "utf8");
 let collectionsHtml = fs.readFileSync(collectionsPagePath, "utf8");
 const bankScripts = ["millionaire-core.js", "millionaire-question-bank.js", "millionaire-concept-questions.js"];
-for (const file of [...bankScripts, "millionaire.compiled.js", "millionaire.css", "millionaire-tailwind.css"]) {
+for (const file of [...bankScripts, "millionaire-creator.compiled.js", "millionaire-media-library.compiled.js", "millionaire.compiled.js", "millionaire.css", "millionaire-tailwind.css"]) {
   const hash = require("node:crypto").createHash("sha256").update(fs.readFileSync(path.join(root, "whowantstobemillionaire", file))).digest("hex").slice(0, 12);
   const pattern = new RegExp(file.replace(/\./g, "\\.") + "(?:\\?v=[^\" ]+)?", "g");
   html = html.replace(pattern, file + "?v=" + hash);

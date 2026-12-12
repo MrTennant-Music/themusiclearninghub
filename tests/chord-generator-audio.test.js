@@ -275,3 +275,36 @@ test('failed keyboard preparation can retry on the same engine',async()=>{
  await assert.rejects(h.audio.previewHeld([60]).ready,/network/);
  await h.audio.previewHeld([60]).ready;assert.equal(calls,2);assert.equal(h.engines.length,1);assert.equal(h.played.length,1);
 });
+
+test('an empty countermelody is ready for live notes and instrument changes stay with each part',async()=>{
+ const ready=new Set(),pending=new Map(),sounds=[],ticks=[];
+ class Context {
+  constructor(){this.currentTime=0;this.destination={};}
+  async resume(){} async close(){}
+  createGain(){return {gain:{value:0},connect(){}};}
+ }
+ const sampler={
+  async prepare(ctx,name){
+   if(name!=='pad')await new Promise(resolve=>pending.set(name,resolve));
+   ready.add(name);
+  },
+  play(ctx,dest,event,start,seconds,name){assert.ok(ready.has(name));sounds.push([event.layerId,name]);}
+ };
+ const w={MLH:{ChordGenerator:C,MelodySampler:sampler}};
+ vm.runInNewContext(fs.readFileSync(require.resolve('../chord-generator-audio.js'),'utf8'),{
+  window:w,AudioContext:Context,setInterval(fn){ticks.push(fn);return 1;},clearInterval(){},requestAnimationFrame(){return 1;},cancelAnimationFrame(){}
+ });
+ const player=new w.MLH.ChordAudio.Player();
+ await player.play(project({style:'block',loop:true,melody:[],counterMelodies:[{id:'counter-1',instrument:'pad'}],
+  sections:[{name:'A',repeats:1,chords:[{symbol:'-',beats:4}]}]}));
+ assert.ok(ready.has('pad'));
+ player.refreshNotes('melody',[{layerId:'counter-1',beat:1,duration:.5,midi:72,velocity:120}]);
+ player.context.currentTime=player.startedAt+60/player.project.tempo-.05;
+ ticks[0]();
+ assert.deepEqual(sounds,[['counter-1','pad']]);
+ const main=player.setMelodyInstrument('flute'),other=player.setMelodyInstrument('strings','counter-1');
+ pending.get('strings')();await other;pending.get('flute')();await main;
+ assert.equal(player.project.melodyInstrument,'flute');
+ assert.equal(player.project.counterMelodies[0].instrument,'strings');
+ player.stop();
+});

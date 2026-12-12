@@ -22,3 +22,30 @@ test('Tap, keyboard and drag perform the same legal swap; stationary taps never 
 test('The timer measures wall-clock duration from the first interaction and uses ordered preset medal thresholds',()=>{const a=harness();assert.equal(a.elapsedSince(null,10000),0);assert.equal(a.elapsedSince(1000,4999),3);assert.equal(a.elapsedSince(1000,62000),61);assert.equal(a.secondsToTime(61),'1:01');assert.match(fn('startPointerDrag'),/beginIfNeeded\(\)/);assert.match(source,/elapsedSince\(startTimeRef.current, performance.now\(\)\)/);for(const level of Object.keys(a.LEVELS)){const l=a.medalLimits(a.LEVELS[level].rhythmIds.length,a.defaultCardTypesForLevel(level).length,level);assert.ok(l.diamond<=l.gold&&l.gold<=l.silver&&l.silver<=l.bronze);assert.equal(a.medalForTime(l.diamond,4,3,level).label,'Diamond');assert.equal(a.medalForTime(l.bronze+1,4,3,level),null);}});
 test('Restart clears pending swap effects and the shipped runtime matches the source',()=>{assert.match(fn('rebuild'),/window.clearTimeout\(swapTimerRef.current\)/);assert.match(fn('rebuild'),/startTimeRef.current = rhythmTimeTrial \? performance.now\(\) : null/);assert.equal(fs.readFileSync('generated-runtimes/rhythmidentification-1.js','utf8'),Babel.transform(source,{presets:['react'],sourceMaps:false,comments:false,compact:true}).code+'\n');assert.doesNotMatch(html,/worksheetConfig/);});
 test('Drag previews remain centred under the pointer when the desktop canvas is fitted',()=>{const a=harness();for(const scale of [1,.5,.75]){const position=a.dragPreviewPosition({x:300,y:200},scale);assert.equal((position.left+58)*scale,300);assert.equal((position.top+35)*scale,200);}});
+test('An earned medal clears the Restart button without closing a manually opened menu', () => {
+ const code = fn('HeaderTimePanel');
+ const effect = code.match(/useEffect\(\(\) => \{\s*if \(medalDisabled[\s\S]*?\}, \[confettiKey, medalDisabled\]\);/);
+ assert.ok(effect);
+ let current, timeout, cleanup, cancelled;
+ const run = confettiKey => vm.runInNewContext(effect[0], {
+  medalDisabled: false, confettiKey,
+  setPopover(value) { current = typeof value === 'function' ? value(current) : value; },
+  useEffect(callback) { cleanup = callback(); },
+  window: {
+   setTimeout(fn, delay) { assert.equal(delay, 2600); timeout = fn; return 42; },
+   clearTimeout(timer) { cancelled = timer; }
+  }
+ });
+ run(1);
+ assert.equal(current, 'automatic');
+ timeout();
+ assert.equal(current, null);
+ run(2);
+ current = 'best';
+ timeout();
+ assert.equal(current, 'best');
+ cleanup();
+ assert.equal(cancelled, 42);
+ run(0);
+ assert.equal(current, null);
+});

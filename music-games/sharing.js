@@ -33,7 +33,9 @@
   const diagramSeed=key&&C.SEEDS.find(seed=>seed.diagram?.src===activity.diagram?.src||seed.diagramKey===key);
   if(diagramSeed&&!payload.seedActivity){payload.seedDiagram=diagramSeed.id;payload.activities[0].diagram=null;}
   const json=JSON.stringify(payload);
-  const compressed=new Uint8Array(await new Response(new Blob([json]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer());
+  // WebKit can lose a Blob stream during navigation. Keep QR data in memory.
+  const stream=new Response(json).body.pipeThrough(new CompressionStream('deflate'));
+  const compressed=new Uint8Array(await new Response(stream).arrayBuffer());
   let binary='';for(const byte of compressed)binary+=String.fromCharCode(byte);
   url.hash='playnote='+btoa(binary).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
   if(url.toString().length>2800)throw Error('This activity is too large for a QR link. Download the activity and import it on the other device.');
@@ -45,10 +47,19 @@
   if(!/^[A-Za-z0-9_-]+$/.test(encoded)||encoded.length>2800)throw Error('This activity link is invalid or too large.');
   const binary=atob(encoded.replaceAll('-','+').replaceAll('_','/'));
   const bytes=Uint8Array.from(binary,char=>char.charCodeAt(0));
-  const reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate')).getReader();
-  const chunks=[];let length=0;
-  try{while(true){const {done,value}=await reader.read();if(done)break;length+=value.length;if(length>C.LIMITS.importBytes)throw Error('This activity link is too large.');chunks.push(value);}}finally{await reader.cancel().catch(()=>{});}
-  const payload=JSON.parse(await new Blob(chunks).text());
+  const reader=new Response(bytes).body.pipeThrough(new DecompressionStream('deflate')).getReader();
+  const decoder=new TextDecoder();
+  let length=0,json='';
+  try{
+   while(true){
+    const {done,value}=await reader.read();
+    if(done)break;
+    length+=value.length;
+    if(length>C.LIMITS.importBytes)throw Error('This activity link is too large.');
+    json+=decoder.decode(value,{stream:true});
+   }
+  }finally{await reader.cancel().catch(()=>{});}
+  const payload=JSON.parse(json+decoder.decode());
   if(payload.sortRecipe){if(!Array.isArray(payload.activities)||payload.activities.length!==1)throw Error('Invalid sort link.');payload.activities[0].items=sortEngine().fromRecipe(payload.sortRecipe).items;}
   if(payload.seedActivity){
    const entry=C.SEEDS.find(seed=>seed.id===payload.seedActivity);

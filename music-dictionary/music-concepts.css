@@ -23,7 +23,7 @@
 
 .mc-table :is(a.mc-levelled-link,.mc-levelled-text){display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .mc-concept-name{min-width:0}
-.mc-level-badge{flex-shrink:0;border:1px solid #e7e5e4;border-radius:6px;padding:1px 5px;background:#f5f5f4;color:#78716c;font-size:11px;font-weight:700;line-height:1.5;white-space:nowrap}
+.mc-level-badge{flex-shrink:0;border:1px solid #e7e5e4;border-radius:6px;padding:1px 5px;background:#f5f5f4;color:#716b66;font-size:11px;font-weight:700;line-height:1.5;white-space:nowrap}
 .mc-definition-layout{display:grid;grid-template-columns:minmax(0,1fr) 240px;align-items:start;gap:24px}
 .mc-definition-layout + .mc-features{margin-top:20px}
 .mc-concept-photo{margin:0;border:1px solid #e7e5e4;border-radius:14px;overflow:hidden;background:#fafaf9}
@@ -317,7 +317,7 @@
 .cq-quiz-inline{animation:mc-quiz-reveal 220ms ease both}
 @keyframes mc-quiz-reveal{from{opacity:0}to{opacity:1}}
 
-.mc-revision-selection{scroll-margin-top:110px}
+.mc-revision-selection{scroll-margin-top:10px}
 
 .cq-quiz-inline.is-leaving{animation:mc-quiz-hide 180ms ease forwards;pointer-events:none}
 .mc-quiz-preview-body.is-returning{animation:mc-quiz-reveal 220ms ease both}

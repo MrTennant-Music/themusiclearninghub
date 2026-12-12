@@ -8,6 +8,6 @@ test('March questions teach the Scottish dance context and the workbook four-bea
 });
 test('March audio uses Scottish recordings instead of generic orchestral marches',()=>{
  const questions=audio.questions.filter(q=>q.conceptId==='MC-0027');assert.equal(questions.length,3);
- assert.match(questions[0].media.recording,/Steve Kendall/);assert.match(questions[1].media.recording,/Scotland The Brave/);assert.match(questions[2].media.recording,/4-4 Marches/);
+ assert.match(questions[0].media.recording,/Steve Kendall/);assert.match(questions[1].media.recording,/Scotland The Brave/);assert.match(questions[2].media.recording,/4\/4 Marches/);
  assert.equal(new Set(questions.map(q=>q.media.sha256)).size,3);
 });

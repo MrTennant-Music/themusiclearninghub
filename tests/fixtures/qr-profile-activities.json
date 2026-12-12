@@ -13,7 +13,6 @@
     "states": [
       "enabledMarkings",
       "enabledTypes",
-      "metronomeEnabled",
       "followPlayback"
     ],
     "level": "activeLevel"
@@ -23,7 +22,6 @@
     "states": [
       "activeTopic",
       "enabled",
-      "metronome",
       "ornamentPassage",
       "scalesPassage",
       "chordPassage",
@@ -46,7 +44,6 @@
     "file": "cadences.html",
     "states": [
       "enabled",
-      "metronome",
       "follow"
     ],
     "level": "activeLevel"
@@ -54,7 +51,6 @@
   {
     "file": "chords.html",
     "states": [
-      "metronomeOn",
       "showNoteNames",
       "showScaleDegrees",
       "n5Customise",
@@ -67,7 +63,6 @@
     "file": "rhythmicdictation.html",
     "states": [
       "followPlayback",
-      "metronomeOn",
       "syncopationOn",
       "enabledQuestionTypes"
     ],
@@ -78,7 +73,6 @@
     "states": [
       "enabledTypes",
       "enabledDynamics",
-      "metronomeEnabled",
       "followPlayback"
     ],
     "level": "activeLevel"
@@ -118,7 +112,6 @@
   {
     "file": "melodicdictation.html",
     "states": [
-      "metronomeOn",
       "followPlayback"
     ],
     "level": "activeLevel"
@@ -145,7 +138,6 @@
     "file": "repeatsigns.html",
     "states": [
       "enabledQuestionTypes",
-      "metronomeEnabled",
       "followPlayback"
     ],
     "level": "activeLevel"
@@ -178,7 +170,6 @@
     "file": "tempo.html",
     "states": [
       "enabled",
-      "metronome",
       "follow"
     ],
     "level": "activeLevel"
@@ -214,7 +205,6 @@
     "file": "practicequestions.html",
     "states": [
       "tempo",
-      "metronomeOn",
       "followPlayback",
       "enabledQuestionTypes",
       "limitPlays",
@@ -226,7 +216,6 @@
     "file": "followthescore.html",
     "states": [
       "tempo",
-      "metronomeOn",
       "followPlayback",
       "enabledQuestionTypes",
       "showFollowNoteNames",
@@ -328,13 +317,6 @@
     "file": "pitched.jsx",
     "states": [
       "gameMode"
-    ],
-    "level": null
-  },
-  {
-    "file": "music-games/app.jsx",
-    "states": [
-      "includeBelow"
     ],
     "level": null
   }

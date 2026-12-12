@@ -372,6 +372,89 @@
     return Array.from({ length: beats }, (_, index) => index);
   }
 
+  // A few listening questions use part of a library recording. Keep the
+  // bounds on the question so other activities can use the whole file.
+  const excerptStarts = new WeakMap();
+  MLH.playAudioExcerpt = function (audio) {
+    const startExcerpt = excerptStarts.get(audio);
+    return startExcerpt ? startExcerpt() : audio.play();
+  };
+
+  MLH.bindAudioExcerpt = function (audio, clip, onEnd) {
+    const start = clip?.startSeconds ?? 0;
+    const end = clip?.endSeconds;
+    if (!(Number.isFinite(start) && Number.isFinite(end) && end > start && start >= 0)) return;
+    const fadeIn = clip.fadeIn || 0, fadeOut = clip.fadeOut || 0;
+    let timer, originalVolume, request, objectUrl, controller;
+    function clear() {
+      clearTimeout(timer);
+      if (originalVolume != null) {
+        audio.volume = originalVolume;
+        originalVolume = null;
+      }
+    }
+    function position() {
+      if (audio.currentTime < start || audio.currentTime >= end || audio.ended) audio.currentTime = start;
+    }
+    async function playFromStart() {
+      // Without byte ranges Chrome silently seeks to zero. Buffer only the
+      // offset clips that need it, and reuse the same source on replay.
+      if (!objectUrl && !(audio.seekable.length && audio.seekable.end(0) >= start)) {
+        if (!request) {
+          controller = new AbortController();
+          request = fetch(audio.currentSrc || audio.src, { signal: controller.signal })
+            .then(response => {
+              if (!response.ok) throw new Error("The excerpt could not be loaded.");
+              return response.blob();
+            })
+            .then(blob => {
+              if (controller.signal.aborted) return;
+              objectUrl = URL.createObjectURL(blob);
+              audio.src = objectUrl;
+            })
+            .finally(() => { request = null; });
+        }
+        await request;
+        if (controller.signal.aborted) return;
+      }
+      position();
+      await audio.play();
+    }
+    function update() {
+      clearTimeout(timer);
+      if (audio.paused || audio.seeking || audio.ended) return;
+      const time = audio.currentTime;
+      const left = end - time;
+      if (left <= 0) {
+        audio.pause();
+        clear();
+        audio.currentTime = start;
+        onEnd?.();
+        return;
+      }
+      const gain = Math.max(0, Math.min(1, fadeIn ? (time - start) / fadeIn : 1, fadeOut ? left / fadeOut : 1));
+      if (gain < 1) {
+        originalVolume ??= audio.volume;
+        audio.volume = originalVolume * gain;
+      } else if (originalVolume != null) clear();
+      // Sleep until the cut or release. Recalculate after seeks and buffering.
+      const delay = left <= fadeOut || gain < 1 ? 8 : (left - fadeOut) * 1000 / (audio.playbackRate || 1);
+      timer = setTimeout(update, Math.max(4, delay));
+    }
+    const listeners = {loadedmetadata: position, play: position, playing: update, timeupdate: update,
+      seeked: update, ratechange: update, waiting: clear, pause: clear, ended: clear, error: clear};
+    for (const [event, fn] of Object.entries(listeners)) audio.addEventListener(event, fn);
+    if (start > 0) excerptStarts.set(audio, playFromStart);
+    if (audio.readyState) position();
+    return () => {
+      clear();
+      excerptStarts.delete(audio);
+      controller?.abort();
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+      for (const [event, fn] of Object.entries(listeners)) audio.removeEventListener(event, fn);
+    };
+  };
+
   MLH.audio = {
     ...(MLH.audio || {}),
     playFeedbackSound,

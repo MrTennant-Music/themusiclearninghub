@@ -17,6 +17,12 @@ test('the offline shell includes current Escape Room startup assets',()=>{
  for(const file of shell)assert(fs.existsSync(file),file);
  assert(shell.includes('music-escape/object-effects.js'));
  assert(shell.includes('music-escape/school-exterior.png'));
+ const page=fs.readFileSync('musicescape.html','utf8');
+ for(const [,url] of page.matchAll(/(?:src|href)="(?:\.\/)?([^"?]+)(?:\?[^"]*)?"/g)){
+  if(url.endsWith('/site.css'))continue;
+  assert(shell.includes(url),url+' must be available before the first offline reload');
+ }
+ assert.equal(new Set(shell).size,shell.length,'cache.addAll rejects duplicate URLs');
 });
 
 test('cached recordings support open, suffix and unsatisfiable byte ranges', async () => {
@@ -47,4 +53,60 @@ test('cached recordings support open, suffix and unsatisfiable byte ranges', asy
   assert.equal(response.status,416);
   assert.equal(response.headers.get('Content-Range'),'bytes */4');
  }
+});
+
+test('Escape Room installation requests just the stylesheet used by this copy of the site', async () => {
+ const vm=require('node:vm');
+ for (const stylesheet of ['vendor/tailwind/site.css?v=abcd','./assets/site.css']){
+  let installation,installed=false,added=[];
+  const page=new Response(`<link rel="stylesheet" href="${stylesheet}">`);
+  const cache={async addAll(){}, async match(file){assert.equal(file,'musicescape.html');return page;},async add(file){added.push(file);}};
+  vm.runInNewContext(fs.readFileSync('music-escape-sw.js','utf8'), {
+   self:{addEventListener(name,handler){if(name==='install')handler({waitUntil(promise){installation=promise;}});},
+     skipWaiting(){installed=true;}},
+   caches:{open:async()=>cache},
+  });
+  await installation;
+  assert(installed);
+  assert.deepEqual(added,[stylesheet.replace(/^\.\//,'').split('?')[0]]);
+ }
+});
+
+test('a full browser cache does not discard a valid online Escape Room response', async () => {
+ const handlers={};let fetches=0;
+ require('node:vm').runInNewContext(fs.readFileSync('music-escape-sw.js','utf8'),{
+  self:{location:{origin:'https://hub.test'},addEventListener(name,handler){handlers[name]=handler;}},
+  caches:{async open(){return {async put(){throw Error('full');},async match(){return new Response('stale');}};}},
+  async fetch(){fetches++;return new Response('latest');},URL,Response,
+ });
+ let result;
+ handlers.fetch({request:new Request('https://hub.test/musicescape.html'),respondWith(response){result=response;}});
+ assert.equal(await (await result).text(),'latest');
+ assert.equal(fetches,1);
+});
+
+test('offline collection images fall back to the shell icon without replacing the real artwork', async () => {
+ const handlers={}, writes=[];
+ const cache={
+  async put(request){writes.push(request.url);},
+  async match(request){if(request==='ui-icons/concept-collections.svg')return new Response('collection icon');}
+ };
+ let online=false;
+ require('node:vm').runInNewContext(fs.readFileSync('music-escape-sw.js','utf8'),{
+  self:{location:{origin:'https://hub.test'},addEventListener(name,handler){handlers[name]=handler;}},
+  caches:{async open(){return cache;}},
+  async fetch(){if(!online)throw Error('Offline');return new Response('real image');},URL,Response,
+ });
+ const url='https://hub.test/music-dictionary/quiz-icons/chord.svg';
+ const retrieve=async destination=>{
+  let result;
+  handlers.fetch({request:{url,method:'GET',destination},respondWith(response){result=response;}});
+  return (await result).text();
+ };
+ assert.equal(await retrieve('image'),'collection icon');
+ assert.deepEqual(writes,[]);
+ await assert.rejects(retrieve('script'),/Offline/);
+ online=true;
+ assert.equal(await retrieve('image'),'real image');
+ assert.deepEqual(writes,[url]);
 });

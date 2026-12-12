@@ -8,32 +8,32 @@
 <link rel="icon" type="image/svg+xml" href="./app-icons/music-concepts-icon.svg?v=20261105-dictionary-icon" />
 <link rel="apple-touch-icon" href="./app-icons/music-concepts-icon.svg?v=20261105-dictionary-icon" />
 <script src="./shared/hub-layout-viewport.js?v=4cfa2706b637"></script>
-<link rel="stylesheet" href="./styles/desktop-layout.css?v=269437dbd21d" />
-<link rel="stylesheet" href="./vendor/tailwind/site.css?v=ffa55bf40757" />
+<link rel="stylesheet" href="./styles/desktop-layout.css?v=7a09370b38b6" />
+<link rel="stylesheet" href="./vendor/tailwind/site.css?v=23c777924c44" />
 <script src="./desktop-layout.js?v=0dc0d18c3cdb"></script>
-<link rel="stylesheet" href="./styles/hub-ui.css?v=80984190b487" />
+<link rel="stylesheet" href="./styles/hub-ui.css?v=e0874f805a44" />
 <link rel="stylesheet" href="./styles/hub-media-library.css" />
-<link rel="stylesheet" href="./music-dictionary/music-concepts.css?v=e39d09253aa4" />
+<link rel="stylesheet" href="./music-dictionary/music-concepts.css?v=b1b5c51acfdc" />
 <link rel="stylesheet" href="./music-dictionary/quiz.css?v=4482220b8309" />
-<link rel="stylesheet" href="./music-dictionary/quiz-paper.css?v=8a202f3e0390" />
+<link rel="stylesheet" href="./music-dictionary/quiz-paper.css?v=d909242c3642" />
 <link rel="stylesheet" href="./music-dictionary/quiz-print.css?v=f274bca7e07e" />
 <script src="./vendor/react/react.production.min.js"></script>
 <script src="./vendor/react/react-dom.production.min.js"></script>
-<script src="./shared/hub-input.js?v=beee9f4fa7f2"></script>
-<script src="./shared/hub-audio.js?v=d40eb5d1fa2d"></script>
-<script src="./shared/hub-shell.js?v=1521edc86b5d"></script>
-<script src="./shared/hub-menu.js?v=a59a33bee51c"></script>
+<script src="./shared/hub-input.js?v=298e38675ec9"></script>
+<script src="./shared/hub-audio.js?v=322f97d6d9ba"></script>
+<script src="./shared/hub-shell.js?v=f15e5f7349bd"></script>
+<script src="./shared/hub-menu.js?v=5ac48f2890ec"></script>
 <script src="./music-dictionary/music-concepts-data.js?v=5b69b860d1ad"></script>
-<script src="./shared/music-literacy-curriculum.js?v=5057913fe9ce"></script>
+<script src="./shared/music-literacy-curriculum.js?v=9f6c6c1052c7"></script>
 <script src="./concept-recall-data.js?v=20261022-dictionary-groups"></script>
-<script src="./concept-recall-core.js?v=56a0648c50d2"></script>
+<script src="./concept-recall-core.js?v=c9b6d720e557"></script>
 <script src="./music-dictionary/music-concepts-revision-groups.js?v=0ddb26cbd12b"></script>
 <script src="./music-dictionary/music-concepts-simple.js?v=a976893c22e4"></script>
 <script src="./music-dictionary/music-concepts-related.js?v=e33f9e602793"></script>
 <script src="./music-dictionary/music-concepts-photos.js?v=efae20eb5e55"></script>
   <script defer src="./shared/hub-menu-fades.js?v=9f732bc82542"></script>
 <link rel="stylesheet" href="./styles/hub-touch.css?v=45815c4bffba" />
-<script src="./shared/hub-touch.js?v=43d579e0d082"></script>
+<script src="./shared/hub-touch.js?v=11d7dac21c9f"></script>
 </head><body><div id="root"></div>
 <noscript>Enable JavaScript to explore Concept Dictionary.</noscript>
 <script src="./music-games/runtime/image-bank.js?v=20261018-remove-photo"></script>
@@ -45,19 +45,20 @@
 <script src="./music-dictionary/quiz-audio-order.js?v=cfd7ef8c3451"></script>
 <script src="./shared/concept-level-priority.js?v=eb4641d340ee"></script>
 <script src="./music-dictionary/quiz-practice-core.js?v=ec3e1666d5a2"></script>
-<script src="./music-dictionary/quiz-core.js?v=015ee361dd5d"></script>
-<script src="./music-dictionary/quiz-bank.js?v=deb3c46f4e73"></script>
+<script src="./music-dictionary/quiz-core.js?v=b9389971ed1f"></script>
 <script src="./music-dictionary/quiz-collections.js?v=594ffa371c10"></script>
-<script src="./digital-question-papers/exam-audio.js?v=db5d60287fa9"></script>
+<script src="./digital-question-papers/exam-audio.js?v=9d9cc949de20"></script>
 <script src="./music-dictionary/quiz-order-audio-player.js?v=b7a82ee9fc88"></script>
-<script src="./music-dictionary/quiz-answer-controls.js?v=c9747194d161"></script>
-<script src="./music-dictionary/quiz-player.js?v=b669eb96e545"></script>
-<script src="./music-dictionary/quiz-review.js?v=2c8a30d1f13b"></script>
+<script src="./music-dictionary/quiz-answer-controls.js?v=56be30c1f70e"></script>
+<template id="inline-quiz-scripts">
+  <script data-provides="MUSIC_DICTIONARY_QUIZ_BANK" src="./music-dictionary/quiz-bank.js?v=b6cfc681f908"></script>
+  <script data-provides="MusicDictionaryQuizPlayer" src="./music-dictionary/quiz-player.js?v=1f3cd8bb7f11"></script>
+</template>
 <script src="music-dictionary/music-concepts-quizzes.js?v=f5068f3b2cf4"></script>
-<script src="./music-dictionary/label-games-data.js?v=6cdd9b61fad4"></script>
-<script src="./music-dictionary/label-games.js?v=259de63c5ec3"></script>
-<script src="./music-dictionary/music-literacy-dictionary.js?v=78791bf1da4d"></script>
+<script src="./music-dictionary/label-games-data.js?v=3cc9dd8c5e41"></script>
+<script src="./music-dictionary/label-games.js?v=2eba46db7a7b"></script>
+<script src="./music-dictionary/music-literacy-dictionary.js?v=15a219a0040b"></script>
 <script src="./music-dictionary/music-literacy-exam-trends.js?v=e07782b0ca64"></script>
-<script src="music-dictionary/music-concepts.js?v=2f5c692ec7f4"></script>
-<script src="./footer.js?v=198354610b84"></script>
+<script src="music-dictionary/music-concepts.js?v=3bfe2dd6b33b"></script>
+<script src="./footer.js?v=13a03579d935"></script>
 </body></html>

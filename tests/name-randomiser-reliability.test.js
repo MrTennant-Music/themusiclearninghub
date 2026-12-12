@@ -8,6 +8,7 @@ test('page uses local prebuilt dependencies and its runtime matches the JSX sour
  assert.equal(fs.readFileSync('name-randomiser-runtime.js','utf8').trim(),compiled.trim());
 });
 test('page keeps modal, menu, grammar and idle-update safeguards',()=>{
+ assert.match(html,/<svg className="names-wheel"[^>]*role="group"/, "An image role hides the individual remove-name buttons from assistive technology");
  assert.match(html,/aria-label=\{count \? `Vinyl containing \$\{count\} \$\{count === 1 \? "name" : "names"\}`/);
  assert.match(html,/aria-label=\{count \? `Cassette containing \$\{count\} \$\{count === 1 \? "name" : "names"\}`/);
  assert.match(html,/aria-controls="name-randomiser-method-menu"/);assert.match(html,/aria-controls="name-randomiser-saved-menu"/);

@@ -1,1 +1,1 @@
-Room objects from Microsoft Fluent Emoji, copyright Microsoft Corporation, MIT licence (LICENSE.txt). Original transparent 3D PNG assets; sources and hashes in sources.json. https://github.com/microsoft/fluentui-emoji
+Room objects from Microsoft Fluent Emoji, copyright Microsoft Corporation, MIT licence (LICENSE.txt). The original URLs and hashes for the retired room graphics are preserved in sources.json. https://github.com/microsoft/fluentui-emoji

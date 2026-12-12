@@ -249,8 +249,8 @@
           "conceptId": "MC-0134",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Soprano/04.%20Reinhold%20Gli%C3%A8re%20-%20Concerto%20For%20Coloratura%20Soprano%20-%20Soprano.m4a",
-            "libraryPath": "02. National 4/05. Timbre/Soprano/04. Reinhold Glière - Concerto For Coloratura Soprano - Soprano.m4a",
+            "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Soprano/Reinhold%20Gli%C3%A8re%20-%20Concerto%20for%20Coloratura%20Soprano%20and%20Orchestra%20in%20F%20Minor%2C%20Op.%2082.m4a",
+            "libraryPath": "02. National 4/05. Timbre/Soprano/Reinhold Glière - Concerto for Coloratura Soprano and Orchestra in F Minor, Op. 82.m4a",
             "recording": "Concerto for Coloratura Soprano and Orchestra in F Minor, Op. 82",
             "duration": 20.33,
             "sha256": "06123e331333efda50a0260828b5e2a0ca78d88859f9a4a332493632d1264702"
@@ -263,11 +263,11 @@
           "conceptId": "MC-0113",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Alto/03.%20Alto%20Demonstration%20-%20Deep%20River%20-%20Alto.m4a",
-            "libraryPath": "02. National 4/05. Timbre/Alto/03. Alto Demonstration - Deep River - Alto.m4a",
-            "recording": "Alto Demonstration - Deep River - Alto",
-            "duration": 45.001,
-            "sha256": "607540e4b8eb05d81fa955ea369194189da13eff8c75f0873adfe902ef5f9dd6"
+            "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Alto/Marian%20Anderson%20-%20Deep%20River.m4a",
+            "libraryPath": "02. National 4/05. Timbre/Alto/Marian Anderson - Deep River.m4a",
+            "recording": "Marian Anderson - Deep River",
+            "duration": 35.207,
+            "sha256": "93ff05d32633a8dc76aa14e4fbf205fc4614ad81551f29b69b4edfb605d5af56"
           }
         },
         {
@@ -277,8 +277,8 @@
           "conceptId": "MC-0136",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Tenor/04.%20Gaetano%20Donizetti%20-%20Una%20Furtiva%20Lagrima%20-%20Tenor.m4a",
-            "libraryPath": "02. National 4/05. Timbre/Tenor/04. Gaetano Donizetti - Una Furtiva Lagrima - Tenor.m4a",
+            "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Tenor/Gaetano%20Donizetti%20-%20L%E2%80%99elisir%20d%E2%80%99amore%2C%20Act%20II%20%E2%80%93%20Una%20furtiva%20lagrima.m4a",
+            "libraryPath": "02. National 4/05. Timbre/Tenor/Gaetano Donizetti - L’elisir d’amore, Act II – Una furtiva lagrima.m4a",
             "recording": "Gaetano Donizetti - Una Furtiva Lagrima - Tenor",
             "duration": 45.001,
             "sha256": "8019367b44fc092d4d91a1226ff71175f350053067c28f07ad178c3111afc878"
@@ -291,8 +291,8 @@
           "conceptId": "MC-0115",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Bass/04.%20Leonard%20Cohen%20-%20Hallelujah%20-%20Bass.m4a",
-            "libraryPath": "02. National 4/05. Timbre/Bass/04. Leonard Cohen - Hallelujah - Bass.m4a",
+            "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Bass/Leonard%20Cohen%20-%20Hallelujah.m4a",
+            "libraryPath": "02. National 4/05. Timbre/Bass/Leonard Cohen - Hallelujah.m4a",
             "recording": "Leonard Cohen - Hallelujah - Bass",
             "duration": 47.693,
             "sha256": "869aeb8e0e1f6d63b0a5e9262fd666caadb6edf827be02fdca44c08b2d4a75b1"
@@ -351,7 +351,7 @@
       "review": {
         "editorialNotes": "Teacher-requested audio ordering. Recorded clips are unused in the existing listening bank; generated examples use fresh structured piano events. Full library performances have not been independently re-certified."
       },
-      "contentSha256": "a3c2f684a7ebfdcd42ea20f75bb8441c9d5dcfb5f300d286455503c2183e6111"
+      "contentSha256": "729785f5859a3e791bb3c6f575b87f1e1f483e0e6a8ed377c69bcf702ebe930c"
     },
     {
       "id": "AO-N5-MC0178-ORDER01",
@@ -374,8 +374,8 @@
           "conceptId": "MC-0023",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/01.%20National%203/03.%20Rhythm%20and%20Tempo/Allegro/04.%20Glenn%20Miller%20-%20In%20The%20Mood%20-%20Allegro.m4a",
-            "libraryPath": "01. National 3/03. Rhythm and Tempo/Allegro/04. Glenn Miller - In The Mood - Allegro.m4a",
+            "src": "./audio/concept-library/excerpts/01.%20National%203/03.%20Rhythm%20and%20Tempo/Allegro/Glenn%20Miller%20-%20In%20the%20Mood.m4a",
+            "libraryPath": "01. National 3/03. Rhythm and Tempo/Allegro/Glenn Miller - In the Mood.m4a",
             "recording": "Glenn Miller - In The Mood - Allegro",
             "duration": 45.024,
             "sha256": "8e9a78f44454592305765de7e41d1bd2bc4c18e22ddd54236fe4abeceb5dbf75"
@@ -388,8 +388,8 @@
           "conceptId": "MC-0178",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/03.%20National%205/03.%20Rhythm%20and%20Tempo/Moderato/05.%20Michael%20Jackson%20-%20Billie%20Jean%20-%20Moderato.m4a",
-            "libraryPath": "03. National 5/03. Rhythm and Tempo/Moderato/05. Michael Jackson - Billie Jean - Moderato.m4a",
+            "src": "./audio/concept-library/excerpts/01.%20National%203/01.%20Styles/Pop/Michael%20Jackson%20-%20Billie%20Jean.m4a",
+            "libraryPath": "01. National 3/01. Styles/Pop/Michael Jackson - Billie Jean.m4a",
             "recording": "Michael Jackson - Billie Jean - Moderato",
             "duration": 45.018,
             "sha256": "f190456ef74a2a9b6552f05155ebd7e8dd3cbea2b247ef336613ecc059e8dd9b"
@@ -402,8 +402,8 @@
           "conceptId": "MC-0097",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/02.%20National%204/03.%20Rhythm%20and%20Tempo/Andante/04.%20Bob%20Marley%20And%20The%20Wailers%20-%20I%20Shot%20The%20Sheriff%20-%20Andante.m4a",
-            "libraryPath": "02. National 4/03. Rhythm and Tempo/Andante/04. Bob Marley And The Wailers - I Shot The Sheriff - Andante.m4a",
+            "src": "./audio/concept-library/excerpts/02.%20National%204/03.%20Rhythm%20and%20Tempo/Andante/Bob%20Marley%20%26%20The%20Wailers%20-%20I%20Shot%20the%20Sheriff.m4a",
+            "libraryPath": "02. National 4/03. Rhythm and Tempo/Andante/Bob Marley & The Wailers - I Shot the Sheriff.m4a",
             "recording": "Bob Marley And The Wailers - I Shot The Sheriff - Andante",
             "duration": 45.024,
             "sha256": "d7ec70344ffc8c82dab3a4d5a214a7b152248738883015e69f6d51a2b3c6c805"
@@ -416,8 +416,8 @@
           "conceptId": "MC-0022",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/01.%20National%203/03.%20Rhythm%20and%20Tempo/Adagio/04.%20Camille%20Saint-Sa%C3%ABns%20-%20Carnival%20Of%20The%20Animals%20-%20mvt.%20IV%20Tortoises%20-%20Adagio.m4a",
-            "libraryPath": "01. National 3/03. Rhythm and Tempo/Adagio/04. Camille Saint-Saëns - Carnival Of The Animals - mvt. IV Tortoises - Adagio.m4a",
+            "src": "./audio/concept-library/excerpts/01.%20National%203/03.%20Rhythm%20and%20Tempo/Adagio/Camille%20Saint-Sa%C3%ABns%20-%20The%20Carnival%20of%20the%20Animals%2C%20R.%20125%20-%20IV.%20Tortoises.m4a",
+            "libraryPath": "01. National 3/03. Rhythm and Tempo/Adagio/Camille Saint-Saëns - The Carnival of the Animals, R. 125 - IV. Tortoises.m4a",
             "recording": "Camille Saint-Saëns - Carnival Of The Animals - mvt. IV Tortoises - Adagio",
             "duration": 30.593,
             "sha256": "c9ffbd270b6ae8e816dff5eb242a8d2763e0e23d8b38d614f2668c9e49ccf3d9"
@@ -476,7 +476,7 @@
       "review": {
         "editorialNotes": "Teacher-requested audio ordering. Recorded clips are unused in the existing listening bank; generated examples use fresh structured piano events. Full library performances have not been independently re-certified."
       },
-      "contentSha256": "c8497b1155a33d6250078f14fbf706a5e84ec0df79574b694f3c9a1c30798f3c"
+      "contentSha256": "800d7aa444bd3db11c0bd1fcc022e6c46118cc07af23756aa81a8f32432fbbe8"
     },
     {
       "id": "AO-N5-MC0204-ORDER01",
@@ -499,8 +499,8 @@
           "conceptId": "MC-0134",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Soprano/05.%20Johann%20Sebastian%20Bach%20-%20Herz%20Und%20Mund%20Und%20Tat%20Und%20Leben%2C%20Cantata%20-%20mvt.%20V%20Aria%20-%20Bereite%20Dir%2C%20Jesu%20-%20Soprano.m4a",
-            "libraryPath": "02. National 4/05. Timbre/Soprano/05. Johann Sebastian Bach - Herz Und Mund Und Tat Und Leben, Cantata - mvt. V Aria - Bereite Dir, Jesu - Soprano.m4a",
+            "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Soprano/Johann%20Sebastian%20Bach%20-%20Herz%20und%20Mund%20und%20Tat%20und%20Leben%2C%20BWV%20147%20-%20V.%20Bereite%20dir%2C%20Jesu%2C%20noch%20itzo%20die%20Bahn.m4a",
+            "libraryPath": "02. National 4/05. Timbre/Soprano/Johann Sebastian Bach - Herz und Mund und Tat und Leben, BWV 147 - V. Bereite dir, Jesu, noch itzo die Bahn.m4a",
             "recording": "Johann Sebastian Bach - Herz Und Mund Und Tat Und Leben, Cantata - mvt. V Aria - Bereite Dir, Jesu - Soprano",
             "duration": 48.356,
             "sha256": "abd1115fd9c0946a03725684c61c228a37c8386d14025105eb64eef492cbdefd"
@@ -513,8 +513,8 @@
           "conceptId": "MC-0204",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/03.%20National%205/05.%20Timbre/Mezzo-Soprano/02.%20Georges%20Bizet%20-%20Chanson%20Boh%C3%A8me%20-%20Mezzo-Soprano.m4a",
-            "libraryPath": "03. National 5/05. Timbre/Mezzo-Soprano/02. Georges Bizet - Chanson Bohème - Mezzo-Soprano.m4a",
+            "src": "./audio/concept-library/excerpts/03.%20National%205/05.%20Timbre/Mezzo-Soprano/Georges%20Bizet%20-%20Carmen%2C%20Act%20II%20%E2%80%93%20Les%20tringles%20des%20sistres%20tintaient%20(Chanson%20boh%C3%A8me).m4a",
+            "libraryPath": "03. National 5/05. Timbre/Mezzo-Soprano/Georges Bizet - Carmen, Act II – Les tringles des sistres tintaient (Chanson bohème).m4a",
             "recording": "Georges Bizet - Chanson Bohème - Mezzo-Soprano",
             "duration": 51.735,
             "sha256": "b14dac9308223ff137c9a8f69a2748ac2dce20918fb45f3da67705a94d307e7a"
@@ -527,8 +527,8 @@
           "conceptId": "MC-0113",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Alto/05.%20Johann%20Sebastian%20Bach%20-%20Erbarme%20Dich%20-%20Alto.m4a",
-            "libraryPath": "02. National 4/05. Timbre/Alto/05. Johann Sebastian Bach - Erbarme Dich - Alto.m4a",
+            "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Alto/Johann%20Sebastian%20Bach%20-%20St%20Matthew%20Passion%2C%20BWV%20244%2C%20Part%20II%20-%20No.%2039.%20Erbarme%20dich%2C%20mein%20Gott.m4a",
+            "libraryPath": "02. National 4/05. Timbre/Alto/Johann Sebastian Bach - St Matthew Passion, BWV 244, Part II - No. 39. Erbarme dich, mein Gott.m4a",
             "recording": "Johann Sebastian Bach - Erbarme Dich - Alto",
             "duration": 45.001,
             "sha256": "c2c787b9a7f5a49a7ebb5d29e89dc3c685013764c95b2f1c326f8582382fc44d"
@@ -541,8 +541,8 @@
           "conceptId": "MC-0136",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Tenor/05.%20George%20Frideric%20Handel%20-%20Messiah%2C%20Pt.%201%20-%20No.%202.%20Air%20-%20Ev'Ry%20Valley%20Shall%20Be%20Exalted%20-%20Tenor.m4a",
-            "libraryPath": "02. National 4/05. Timbre/Tenor/05. George Frideric Handel - Messiah, Pt. 1 - No. 2. Air - Ev'Ry Valley Shall Be Exalted - Tenor.m4a",
+            "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Tenor/George%20Frideric%20Handel%20-%20Messiah%2C%20HWV%2056%2C%20Part%20I%20-%20Ev%E2%80%99ry%20valley%20shall%20be%20exalted.m4a",
+            "libraryPath": "02. National 4/05. Timbre/Tenor/George Frideric Handel - Messiah, HWV 56, Part I - Ev’ry valley shall be exalted.m4a",
             "recording": "George Frideric Handel - Messiah, Pt. 1 - No. 2. Air - Ev'Ry Valley Shall Be Exalted - Tenor",
             "duration": 52.999,
             "sha256": "97e17112a2cb0aa111570a62ee55fdc0a1696309a7c2ee77930332a5523390b5"
@@ -555,8 +555,8 @@
           "conceptId": "MC-0194",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/03.%20National%205/05.%20Timbre/Baritone/04.%20Wolfgang%20Amadeus%20Mozart%20-%20Der%20Vogelfanger%20Bin%20Ich%20Ja%20-%20Baritone.m4a",
-            "libraryPath": "03. National 5/05. Timbre/Baritone/04. Wolfgang Amadeus Mozart - Der Vogelfanger Bin Ich Ja - Baritone.m4a",
+            "src": "./audio/concept-library/excerpts/03.%20National%205/05.%20Timbre/Baritone/Wolfgang%20Amadeus%20Mozart%20-%20The%20Magic%20Flute%2C%20K.%20620%2C%20Act%20I%20-%20Der%20Vogelf%C3%A4nger%20bin%20ich%20ja.m4a",
+            "libraryPath": "03. National 5/05. Timbre/Baritone/Wolfgang Amadeus Mozart - The Magic Flute, K. 620, Act I - Der Vogelfänger bin ich ja.m4a",
             "recording": "Wolfgang Amadeus Mozart - Der Vogelfanger Bin Ich Ja - Baritone",
             "duration": 45.001,
             "sha256": "ce0cb1d1ac464ac75bab76563094651ba4d78d4da6f487b58994967f35e25323"
@@ -569,8 +569,8 @@
           "conceptId": "MC-0115",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Bass/05.%20Wolfgang%20Amadeus%20Mozart%20-%20In%20Diesen%20Heilgen%20Hallen%20-%20Bass.m4a",
-            "libraryPath": "02. National 4/05. Timbre/Bass/05. Wolfgang Amadeus Mozart - In Diesen Heilgen Hallen - Bass.m4a",
+            "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Bass/Wolfgang%20Amadeus%20Mozart%20-%20The%20Magic%20Flute%2C%20K.%20620%2C%20Act%20II%20-%20No.%2015.%20In%20diesen%20heil%E2%80%99gen%20Hallen.m4a",
+            "libraryPath": "02. National 4/05. Timbre/Bass/Wolfgang Amadeus Mozart - The Magic Flute, K. 620, Act II - No. 15. In diesen heil’gen Hallen.m4a",
             "recording": "Wolfgang Amadeus Mozart - In Diesen Heilgen Hallen - Bass",
             "duration": 45.001,
             "sha256": "5e6add38a25d4cb2b80f6364112e36b7444fa371c24aa02fb7605a1c95db12e1"
@@ -649,7 +649,7 @@
       "review": {
         "editorialNotes": "Teacher-requested audio ordering. Recorded clips are unused in the existing listening bank; generated examples use fresh structured piano events. Full library performances have not been independently re-certified."
       },
-      "contentSha256": "c1aaf5239a56038a870d17d3fda539785b8cb1e9f014ea98a6a2229e2ebbe7a8"
+      "contentSha256": "0ed9dc425531692720f7e5648ae35c97cbe20c0514b0393b80a0be24353f4f62"
     },
     {
       "id": "AO-N5-MC0213-ORDER01",
@@ -672,8 +672,8 @@
           "conceptId": "MC-0141",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Violin/08.%20Violin%20Demonstration%20-%20Partita%20No3%20-%20Preludio%20-%20Violin.m4a",
-            "libraryPath": "02. National 4/05. Timbre/Violin/08. Violin Demonstration - Partita No3 - Preludio - Violin.m4a",
+            "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Violin/Johann%20Sebastian%20Bach%20-%20Partita%20for%20Solo%20Violin%20No.%203%20in%20E%20Major%2C%20BWV%201006%20%E2%80%93%20I.%20Preludio.m4a",
+            "libraryPath": "02. National 4/05. Timbre/Violin/Johann Sebastian Bach - Partita for Solo Violin No. 3 in E Major, BWV 1006 – I. Preludio.m4a",
             "recording": "Violin Demonstration - Partita No3 - Preludio - Violin",
             "duration": 45.001,
             "sha256": "09c0f283910bf6c4e463e657634edba853c8a101bd4d11f23ad8066422da415f"
@@ -686,8 +686,8 @@
           "conceptId": "MC-0213",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/03.%20National%205/05.%20Timbre/Viola/10.%20Viola%20Demonstration%20-%20Perfect%20-%20Viola.m4a",
-            "libraryPath": "03. National 5/05. Timbre/Viola/10. Viola Demonstration - Perfect - Viola.m4a",
+            "src": "./audio/concept-library/excerpts/03.%20National%205/05.%20Timbre/Viola/Ed%20Sheeran%20-%20Perfect.m4a",
+            "libraryPath": "03. National 5/05. Timbre/Viola/Ed Sheeran - Perfect.m4a",
             "recording": "Viola Demonstration - Perfect - Viola",
             "duration": 40.682,
             "sha256": "7076b0fb5f413616eaebdbad0036620d314e0ecb28abdab4348e612d7d0c87aa"
@@ -700,8 +700,8 @@
           "conceptId": "MC-0119",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Cello/04.%20Johann%20Sebastian%20Bach%20-%20Suite%20No.%203%20-%20Bourrees%20-%20Cello.m4a",
-            "libraryPath": "02. National 4/05. Timbre/Cello/04. Johann Sebastian Bach - Suite No. 3 - Bourrees - Cello.m4a",
+            "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Cello/Johann%20Sebastian%20Bach%20-%20Cello%20Suite%20No.%203%20in%20C%20Major%2C%20BWV%201009%20-%20V.%20Bourr%C3%A9es%20I%20and%20II.m4a",
+            "libraryPath": "02. National 4/05. Timbre/Cello/Johann Sebastian Bach - Cello Suite No. 3 in C Major, BWV 1009 - V. Bourrées I and II.m4a",
             "recording": "Johann Sebastian Bach - Suite No. 3 - Bourrees - Cello",
             "duration": 45.001,
             "sha256": "56791d919f18f1ac22e54d92f9d37ebec646d3fde14938416f9abcbbac22f83e"
@@ -714,8 +714,8 @@
           "conceptId": "MC-0123",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Double%20Bass/03.%20Domenico%20Dragonetti%20-%20Waltz%20No.%203%20-%20Double%20Bass.m4a",
-            "libraryPath": "02. National 4/05. Timbre/Double Bass/03. Domenico Dragonetti - Waltz No. 3 - Double Bass.m4a",
+            "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Double%20Bass/Domenico%20Dragonetti%20-%20Twelve%20Waltzes%20for%20Solo%20Double%20Bass%20-%20No.%203%20in%20G%20Major%20(Vivace).m4a",
+            "libraryPath": "02. National 4/05. Timbre/Double Bass/Domenico Dragonetti - Twelve Waltzes for Solo Double Bass - No. 3 in G Major (Vivace).m4a",
             "recording": "Domenico Dragonetti - Waltz No. 3 - Double Bass",
             "duration": 45.001,
             "sha256": "5498b85c823198e6b8f8de080ff5b910c9fb7781e804a01f111d5816035ddca0"
@@ -774,7 +774,7 @@
       "review": {
         "editorialNotes": "Teacher-requested audio ordering. Recorded clips are unused in the existing listening bank; generated examples use fresh structured piano events. Full library performances have not been independently re-certified."
       },
-      "contentSha256": "bed967d5aafc88496bf78044b217b4f9ec2e1b0a43983b23f072b6c01163742c"
+      "contentSha256": "749917963af2a08d91adc6b5be4859846af2d8629edd41cac9b5962b35d25d7c"
     },
     {
       "id": "AO-N5-MC0206-ORDER01",
@@ -797,8 +797,8 @@
           "conceptId": "MC-0206",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/03.%20National%205/05.%20Timbre/Piccolo/07.%20Piccolo%20Demonstration%20-%20Fireflies%20-%20Piccolo.m4a",
-            "libraryPath": "03. National 5/05. Timbre/Piccolo/07. Piccolo Demonstration - Fireflies - Piccolo.m4a",
+            "src": "./audio/concept-library/excerpts/03.%20National%205/05.%20Timbre/Piccolo/Herman%20Beeftink%20-%20Fireflies%20for%20Piccolo%20and%20Piano.m4a",
+            "libraryPath": "03. National 5/05. Timbre/Piccolo/Herman Beeftink - Fireflies for Piccolo and Piano.m4a",
             "recording": "Piccolo Demonstration - Fireflies - Piccolo",
             "duration": 36.75,
             "sha256": "0606562ec69512bea1344969d96e11b3251fb8aea60b387a7ba15840cbd60f98"
@@ -811,8 +811,8 @@
           "conceptId": "MC-0124",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Flute/03.%20Flute%20Demonstration%20-%20Piece%20Pour%20Flute%20Seule%20-%20Flute.m4a",
-            "libraryPath": "02. National 4/05. Timbre/Flute/03. Flute Demonstration - Piece Pour Flute Seule - Flute.m4a",
+            "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Flute/Jacques%20Ibert%20-%20Pi%C3%A8ce%20pour%20fl%C3%BBte%20seule.m4a",
+            "libraryPath": "02. National 4/05. Timbre/Flute/Jacques Ibert - Pièce pour flûte seule.m4a",
             "recording": "Flute Demonstration - Piece Pour Flute Seule - Flute",
             "duration": 45.001,
             "sha256": "01892dce1cd48100d08b62d1a015bc3e9d0681bef0e9e4a27445b9a469b98321"
@@ -825,8 +825,8 @@
           "conceptId": "MC-0205",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/03.%20National%205/05.%20Timbre/Oboe/03.%20Benjamin%20Britten%20-%20Pan%20-%20Oboe.m4a",
-            "libraryPath": "03. National 5/05. Timbre/Oboe/03. Benjamin Britten - Pan - Oboe.m4a",
+            "src": "./audio/concept-library/excerpts/03.%20National%205/05.%20Timbre/Oboe/Benjamin%20Britten%20-%20Six%20Metamorphoses%20after%20Ovid%2C%20Op.%2049%20%E2%80%93%20I.%20Pan.m4a",
+            "libraryPath": "03. National 5/05. Timbre/Oboe/Benjamin Britten - Six Metamorphoses after Ovid, Op. 49 – I. Pan.m4a",
             "recording": "Benjamin Britten - Pan - Oboe",
             "duration": 45.001,
             "sha256": "90088674f192f350e4cac8ece0c8052a312fdec642aa772998a73cdb52f979d0"
@@ -839,8 +839,8 @@
           "conceptId": "MC-0120",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Clarinet/04.%20Clarinet%20Demonstration%20-%20Three%20Pieces%20For%20Solo%20Clarinet%20-%20Clarinet.m4a",
-            "libraryPath": "02. National 4/05. Timbre/Clarinet/04. Clarinet Demonstration - Three Pieces For Solo Clarinet - Clarinet.m4a",
+            "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Clarinet/Igor%20Stravinsky%20-%20Three%20Pieces%20for%20Solo%20Clarinet.m4a",
+            "libraryPath": "02. National 4/05. Timbre/Clarinet/Igor Stravinsky - Three Pieces for Solo Clarinet.m4a",
             "recording": "Clarinet Demonstration - Three Pieces For Solo Clarinet - Clarinet",
             "duration": 45.001,
             "sha256": "e22f60cec791bb467f6cf04b7218f71a13d0997cfa5cf9aed1b46554fdc4bf59"
@@ -853,8 +853,8 @@
           "conceptId": "MC-0195",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/03.%20National%205/05.%20Timbre/Bassoon/02.%20Johann%20Sebastian%20Bach%20-%20Cello%20Suite%20No.%202%20-%20Sarabande%20-%20Bassoon.m4a",
-            "libraryPath": "03. National 5/05. Timbre/Bassoon/02. Johann Sebastian Bach - Cello Suite No. 2 - Sarabande - Bassoon.m4a",
+            "src": "./audio/concept-library/excerpts/03.%20National%205/05.%20Timbre/Bassoon/Johann%20Sebastian%20Bach%20-%20Cello%20Suite%20No.%202%20in%20D%20Minor%2C%20BWV%201008%20-%20IV.%20Sarabande.m4a",
+            "libraryPath": "03. National 5/05. Timbre/Bassoon/Johann Sebastian Bach - Cello Suite No. 2 in D Minor, BWV 1008 - IV. Sarabande.m4a",
             "recording": "Johann Sebastian Bach - Cello Suite No. 2 - Sarabande - Bassoon",
             "duration": 45.001,
             "sha256": "f9a13dd5cc98064ea64c47f5c7cf5d0d9776024f5f9b5b3fe83ed24a7ea66d0e"
@@ -923,7 +923,7 @@
       "review": {
         "editorialNotes": "Teacher-requested audio ordering. Recorded clips are unused in the existing listening bank; generated examples use fresh structured piano events. Full library performances have not been independently re-certified."
       },
-      "contentSha256": "e302d1b5ccaa267994ac08517f308c99d262fd8d20f926578f27b319ba980114"
+      "contentSha256": "f7b4ebea4f73952479fa96895ba5d011043cf77230e4d6b97039ab99045b65cb"
     },
     {
       "id": "AO-N5-MC0202-ORDER01",
@@ -946,8 +946,8 @@
           "conceptId": "MC-0140",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Trumpet/13.%20Trumpet%20Demonstration%20-%20Cascades%20-%20Trumpet.m4a",
-            "libraryPath": "02. National 4/05. Timbre/Trumpet/13. Trumpet Demonstration - Cascades - Trumpet.m4a",
+            "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Trumpet/Allen%20Vizzutti%20-%20Cascades%20for%20Solo%20Trumpet.m4a",
+            "libraryPath": "02. National 4/05. Timbre/Trumpet/Allen Vizzutti - Cascades for Solo Trumpet.m4a",
             "recording": "Trumpet Demonstration - Cascades - Trumpet",
             "duration": 45.001,
             "sha256": "a2af1a2f47b0fae447bf865f1b104dc655ed9ff9679b124c71b9d8f93a071334"
@@ -960,11 +960,11 @@
           "conceptId": "MC-0202",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/03.%20National%205/05.%20Timbre/French%20Horn/04.%20French%20Horn%20Demonstration%20-%20Appel%20Interstellaire%20-%20French%20Horn.m4a",
-            "libraryPath": "03. National 5/05. Timbre/French Horn/04. French Horn Demonstration - Appel Interstellaire - French Horn.m4a",
+            "src": "./audio/concept-library/excerpts/03.%20National%205/05.%20Timbre/French%20Horn/Olivier%20Messiaen%20-%20Des%20canyons%20aux%20%C3%A9toiles%E2%80%A6%20%E2%80%93%20VI.%20Appel%20interstellaire.m4a",
+            "libraryPath": "03. National 5/05. Timbre/French Horn/Olivier Messiaen - Des canyons aux étoiles… – VI. Appel interstellaire.m4a",
             "recording": "French Horn Demonstration - Appel Interstellaire - French Horn",
-            "duration": 45.001,
-            "sha256": "1593e3411ec64038724fb7c38664c9942000f25b6ec00fc057a81f9228a577aa"
+            "duration": 41.947,
+            "sha256": "7905611c1147108def247063a83b382b90ffcd969b1591dffa49b6a624de1ac4"
           }
         },
         {
@@ -974,11 +974,11 @@
           "conceptId": "MC-0139",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Trombone/04.%20Marco%20Bordogni%20-%20Rochut%20Etude%20No.%202%20-%20Trombone.m4a",
-            "libraryPath": "02. National 4/05. Timbre/Trombone/04. Marco Bordogni - Rochut Etude No. 2 - Trombone.m4a",
+            "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Trombone/Marco%20Bordogni%20-%20Melodious%20%C3%89tudes%20for%20Trombone%2C%20Book%201%20-%20No.%202%20(Rochut).m4a",
+            "libraryPath": "02. National 4/05. Timbre/Trombone/Marco Bordogni - Melodious Études for Trombone, Book 1 - No. 2 (Rochut).m4a",
             "recording": "Marco Bordogni - Rochut Etude No. 2 - Trombone",
             "duration": 45.001,
-            "sha256": "079de1581049ad78b36ce4f136e7b42a61a931338d33ccbb9d293273d7d4d80e"
+            "sha256": "9d0b50724cdc91644a621c6bd7c2abe24e8dae044953e973d9c323dfd4a9cb0b"
           }
         },
         {
@@ -988,11 +988,11 @@
           "conceptId": "MC-0212",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/03.%20National%205/05.%20Timbre/Tuba/04.%20Marco%20Bordogni%20-%20Bel%20Canto%20Study%20No.%202%20-%20Tuba.m4a",
-            "libraryPath": "03. National 5/05. Timbre/Tuba/04. Marco Bordogni - Bel Canto Study No. 2 - Tuba.m4a",
+            "src": "./audio/concept-library/excerpts/03.%20National%205/05.%20Timbre/Tuba/Marco%20Bordogni%20-%2043%20Bel%20Canto%20Studies%20for%20Tuba%20%E2%80%93%20No.%202.m4a",
+            "libraryPath": "03. National 5/05. Timbre/Tuba/Marco Bordogni - 43 Bel Canto Studies for Tuba – No. 2.m4a",
             "recording": "Marco Bordogni - Bel Canto Study No. 2 - Tuba",
             "duration": 45.001,
-            "sha256": "eeb13b5977497ae9e7c5d3638b92dc70354aa6dfffccb646fc2737dd6c14ce0f"
+            "sha256": "ace870b34c8d12b9ebb7763f2da512aee6ed297561d2a233068a1e026e900483"
           }
         }
       ],
@@ -1048,7 +1048,7 @@
       "review": {
         "editorialNotes": "Teacher-requested audio ordering. Recorded clips are unused in the existing listening bank; generated examples use fresh structured piano events. Full library performances have not been independently re-certified."
       },
-      "contentSha256": "6698b0cb3e028ceb0794ef4497e91b7d05e534f35f9acbbf93e86db984a85ae4"
+      "contentSha256": "70913f531e9916f8b7d9f2d2bcd1d0b253c7bed0837b0532f1fedd330c8fa0e5"
     },
     {
       "id": "AO-H-MC0243-ORDER01",
@@ -1441,8 +1441,8 @@
           "conceptId": "MC-0298",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/05.%20Advanced%20Higher/05.%20Timbre/Countertenor/05.%20George%20Frideric%20Handel%20-%20Agitato%20Da%20Fiere%20Tempeste%20-%20Countertenor.m4a",
-            "libraryPath": "05. Advanced Higher/05. Timbre/Countertenor/05. George Frideric Handel - Agitato Da Fiere Tempeste - Countertenor.m4a",
+            "src": "./audio/concept-library/excerpts/05.%20Advanced%20Higher/05.%20Timbre/Countertenor/George%20Frideric%20Handel%20-%20Riccardo%20primo%2C%20re%20d%E2%80%99Inghilterra%2C%20HWV%2023%2C%20Act%20I%20-%20Agitato%20da%20fiere%20tempeste.m4a",
+            "libraryPath": "05. Advanced Higher/05. Timbre/Countertenor/George Frideric Handel - Riccardo primo, re d’Inghilterra, HWV 23, Act I - Agitato da fiere tempeste.m4a",
             "recording": "George Frideric Handel - Agitato Da Fiere Tempeste - Countertenor",
             "duration": 45.001,
             "sha256": "592ad491d4aa50b11076a5c6fbaca2b92d3fd1d6f9410c168c3424c047901611"
@@ -1455,8 +1455,8 @@
           "conceptId": "MC-0136",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Tenor/07.%20Giuseppe%20Verdi%20-%20Rigoletto%20-%20Questa%20O%20Quella%20-%20Tenor.m4a",
-            "libraryPath": "02. National 4/05. Timbre/Tenor/07. Giuseppe Verdi - Rigoletto - Questa O Quella - Tenor.m4a",
+            "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Tenor/Giuseppe%20Verdi%20-%20Rigoletto%2C%20Act%20I%20-%20Questa%20o%20quella.m4a",
+            "libraryPath": "02. National 4/05. Timbre/Tenor/Giuseppe Verdi - Rigoletto, Act I - Questa o quella.m4a",
             "recording": "Giuseppe Verdi - Rigoletto - Questa O Quella - Tenor",
             "duration": 25.73,
             "sha256": "2c649b9c73a84d1c1d514283fca469cc7aeeefeb2dd63e36c5448a627a716557"
@@ -1469,8 +1469,8 @@
           "conceptId": "MC-0194",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/03.%20National%205/05.%20Timbre/Baritone/05.%20Wolfgang%20Amadeus%20Mozart%20-%20Non%20Piu%20Andrai%20-%20Baritone.m4a",
-            "libraryPath": "03. National 5/05. Timbre/Baritone/05. Wolfgang Amadeus Mozart - Non Piu Andrai - Baritone.m4a",
+            "src": "./audio/concept-library/excerpts/03.%20National%205/05.%20Timbre/Baritone/Wolfgang%20Amadeus%20Mozart%20-%20The%20Marriage%20of%20Figaro%2C%20K.%20492%2C%20Act%20I%20-%20Non%20pi%C3%B9%20andrai%2C%20farfallone%20amoroso.m4a",
+            "libraryPath": "03. National 5/05. Timbre/Baritone/Wolfgang Amadeus Mozart - The Marriage of Figaro, K. 492, Act I - Non più andrai, farfallone amoroso.m4a",
             "recording": "Wolfgang Amadeus Mozart - Non Piu Andrai - Baritone",
             "duration": 45.001,
             "sha256": "dabedee5fb91c4742aa1f608da6ae9a0f14c64300e49899622d70454a1f607d7"
@@ -1483,11 +1483,11 @@
           "conceptId": "MC-0115",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Bass/06.%20Wolfgang%20Amadeus%20Mozart%20-%20O%20Isis%20Und%20Osiris%20-%20Bass.m4a",
-            "libraryPath": "02. National 4/05. Timbre/Bass/06. Wolfgang Amadeus Mozart - O Isis Und Osiris - Bass.m4a",
-            "recording": "Wolfgang Amadeus Mozart - O Isis Und Osiris - Bass",
-            "duration": 45.001,
-            "sha256": "69410ccc79acf944f852e295080a7eaded710f3dc01e44d62722c32de993e576"
+            "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Bass/Wolfgang%20Amadeus%20Mozart%20-%20The%20Magic%20Flute%2C%20K.%20620%2C%20Act%20II%20-%20No.%2010.%20O%20Isis%20und%20Osiris.m4a",
+            "libraryPath": "02. National 4/05. Timbre/Bass/Wolfgang Amadeus Mozart - The Magic Flute, K. 620, Act II - No. 10. O Isis und Osiris.m4a",
+            "recording": "Wolfgang Amadeus Mozart - The Magic Flute, K. 620, Act II - No. 10. O Isis und Osiris",
+            "duration": 30.016,
+            "sha256": "bb9e819341e339d4ab79d31fda56a71c19b0e366b85df6efad123a9123363b09"
           }
         }
       ],
@@ -1543,7 +1543,7 @@
       "review": {
         "editorialNotes": "Teacher-requested audio ordering. Recorded clips are unused in the existing listening bank; generated examples use fresh structured piano events. Full library performances have not been independently re-certified."
       },
-      "contentSha256": "2ec20f54efda9b44caa53abb96a6b8f4f1b315abfed9bc474fa1829ef797e4aa"
+      "contentSha256": "4d8565c6641ecbc606aa88798beae2716df258d5b0219c3c2db642e2530e7459"
     },
     {
       "id": "AO-H-MC0215-ORDER01",
@@ -1566,8 +1566,8 @@
           "conceptId": "MC-0070",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/02.%20National%204/01.%20Styles/Baroque/02.%20Antonio%20Vivaldi%20-%20Gloria%20-%20mvt.%20I%20Gloria%20-%20Baroque.m4a",
-            "libraryPath": "02. National 4/01. Styles/Baroque/02. Antonio Vivaldi - Gloria - mvt. I Gloria - Baroque.m4a",
+            "src": "./audio/concept-library/excerpts/02.%20National%204/01.%20Styles/Baroque/Antonio%20Vivaldi%20-%20Gloria%20in%20D%20Major%2C%20RV%20589%20-%20I.%20Gloria%20in%20excelsis%20Deo.m4a",
+            "libraryPath": "02. National 4/01. Styles/Baroque/Antonio Vivaldi - Gloria in D Major, RV 589 - I. Gloria in excelsis Deo.m4a",
             "recording": "Antonio Vivaldi - Gloria - mvt. I Gloria - Baroque",
             "duration": 20.75,
             "sha256": "1c5293f5d3ea8cf09f6fa0cdabca97516f7357ef7d95ffa7a429baeb3ce5f537"
@@ -1580,8 +1580,8 @@
           "conceptId": "MC-0148",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/03.%20National%205/01.%20Styles/Classical/03.%20Franz%20Joseph%20Haydn%20-%20Piano%20Concerto%20No.%2011%20In%20D%20Major%20-%20Mikhail%20Pletnev%20-%20Classical.m4a",
-            "libraryPath": "03. National 5/01. Styles/Classical/03. Franz Joseph Haydn - Piano Concerto No. 11 In D Major - Mikhail Pletnev - Classical.m4a",
+            "src": "./audio/concept-library/excerpts/03.%20National%205/01.%20Styles/Classical/Franz%20Joseph%20Haydn%20-%20Keyboard%20Concerto%20in%20D%20Major%2C%20Hob.%20XVIII%20%E2%80%9311%20%E2%80%93%20I.%20Vivace.m4a",
+            "libraryPath": "03. National 5/01. Styles/Classical/Franz Joseph Haydn - Keyboard Concerto in D Major, Hob. XVIII –11 – I. Vivace.m4a",
             "recording": "Franz Joseph Haydn - Piano Concerto No. 11 In D Major - Mikhail Pletnev - Classical",
             "duration": 46.904,
             "sha256": "e17034cf65e4ce7b3889a7ea3bd4f8b31aa7e4a707323f155b28ffc58db53866"
@@ -1594,11 +1594,11 @@
           "conceptId": "MC-0077",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/02.%20National%204/01.%20Styles/Romantic/03.%20Fr%C3%A9d%C3%A9ric%20Chopin%20-%20Piano.Nocturne%20-%20Romantic.m4a",
-            "libraryPath": "02. National 4/01. Styles/Romantic/03. Frédéric Chopin - Piano.Nocturne - Romantic.m4a",
-            "recording": "Frédéric Chopin - Piano.Nocturne - Romantic",
-            "duration": 18.333,
-            "sha256": "5094fbe26f9ea014d367fc2c1f96d42c7ccddec3372cb2095fa4158c71900318"
+            "src": "./audio/concept-library/excerpts/02.%20National%204/01.%20Styles/Romantic/Franz%20Liszt%20-%20Liebestr%C3%A4ume%2C%20S.%20541%20-%20No.%203%20in%20A-flat%20Major%20(O%20lieb%2C%20so%20lang%20du%20lieben%20kannst).m4a",
+            "libraryPath": "02. National 4/01. Styles/Romantic/Franz Liszt - Liebesträume, S. 541 - No. 3 in A-flat Major (O lieb, so lang du lieben kannst).m4a",
+            "recording": "Franz Liszt - Liebesträume, S. 541 - No. 3 in A-flat Major (O lieb, so lang du lieben kannst)",
+            "duration": 44.284,
+            "sha256": "42c378e8d3653772bf8020c4c4f22fdf11237ce9b5fbf2690fac90fb042819fb"
           }
         },
         {
@@ -1608,8 +1608,8 @@
           "conceptId": "MC-0215",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/04.%20Higher/01.%20Styles/Impressionist/02.%20Claude%20Debussy%20-%20Images%20-%20Book%202%20-%20mvt.%20I%20Cloches%20%C3%80%20Travers%20Les%20Feuilles%20-%20Impressionist.m4a",
-            "libraryPath": "04. Higher/01. Styles/Impressionist/02. Claude Debussy - Images - Book 2 - mvt. I Cloches À Travers Les Feuilles - Impressionist.m4a",
+            "src": "./audio/concept-library/excerpts/04.%20Higher/01.%20Styles/Impressionist/Claude%20Debussy%20-%20Images%2C%20Book%20II%2C%20L.%20111%20-%20I.%20Cloches%20%C3%A0%20travers%20les%20feuilles.m4a",
+            "libraryPath": "04. Higher/01. Styles/Impressionist/Claude Debussy - Images, Book II, L. 111 - I. Cloches à travers les feuilles.m4a",
             "recording": "Claude Debussy - Images - Book 2 - mvt. I Cloches À Travers Les Feuilles - Impressionist",
             "duration": 50.783,
             "sha256": "5794e2fa32ea2b9ed596d5335ef92862b94df4eada75e0f6ed14340ceab41668"
@@ -1668,7 +1668,7 @@
       "review": {
         "editorialNotes": "Teacher-requested audio ordering. Recorded clips are unused in the existing listening bank; generated examples use fresh structured piano events. Full library performances have not been independently re-certified."
       },
-      "contentSha256": "c4b796973abb039b846998fdb03187c1a901d1eef3c32582d67e413e0d14f00e"
+      "contentSha256": "22884bdbd4781b93a512336f3348c08ef3408cc84c116764c4754a01cf8605ed"
     },
     {
       "id": "AO-AH-MC0274-ORDER01",
@@ -1691,8 +1691,8 @@
           "conceptId": "MC-0274",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/05.%20Advanced%20Higher/01.%20Styles/Renaissance/04.%20Orlando%20Gibbons%20-%20The%20Silver%20Swan%20-%20Renaissance.m4a",
-            "libraryPath": "05. Advanced Higher/01. Styles/Renaissance/04. Orlando Gibbons - The Silver Swan - Renaissance.m4a",
+            "src": "./audio/concept-library/excerpts/05.%20Advanced%20Higher/01.%20Styles/Renaissance/Orlando%20Gibbons%20-%20The%20First%20Set%20of%20Madrigals%20and%20Motets%20for%20Five%20Parts%20%E2%80%93%20The%20Silver%20Swan.m4a",
+            "libraryPath": "05. Advanced Higher/01. Styles/Renaissance/Orlando Gibbons - The First Set of Madrigals and Motets for Five Parts – The Silver Swan.m4a",
             "recording": "Orlando Gibbons - The Silver Swan - Renaissance",
             "duration": 45.001,
             "sha256": "c647febfb58b10fec2677a0b35b37cde72501a7082a0599b4ef570fcc3660301"
@@ -1705,8 +1705,8 @@
           "conceptId": "MC-0070",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/02.%20National%204/01.%20Styles/Baroque/04.%20Johann%20Sebastian%20Bach%20-%20Brandenburg%20Concerto%20No.%203%20-%20Allegro%20-%20Baroque.m4a",
-            "libraryPath": "02. National 4/01. Styles/Baroque/04. Johann Sebastian Bach - Brandenburg Concerto No. 3 - Allegro - Baroque.m4a",
+            "src": "./audio/concept-library/excerpts/02.%20National%204/01.%20Styles/Baroque/Johann%20Sebastian%20Bach%20-%20Brandenburg%20Concerto%20No.%203%20in%20G%20Major%2C%20BWV%201048%20-%20I.%20Allegro.m4a",
+            "libraryPath": "02. National 4/01. Styles/Baroque/Johann Sebastian Bach - Brandenburg Concerto No. 3 in G Major, BWV 1048 - I. Allegro.m4a",
             "recording": "Johann Sebastian Bach - Brandenburg Concerto No. 3 - Allegro - Baroque",
             "duration": 45.012,
             "sha256": "052de2f6db3600ec8aca9e4494c8379b0fa5904d9447646db49f616023b3b81f"
@@ -1719,11 +1719,11 @@
           "conceptId": "MC-0148",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/03.%20National%205/01.%20Styles/Classical/04.%20Franz%20Joseph%20Haydn%20-%20Symphony%2094%20Surprise%20-%20Andante%20-%20Classical.m4a",
-            "libraryPath": "03. National 5/01. Styles/Classical/04. Franz Joseph Haydn - Symphony 94 Surprise - Andante - Classical.m4a",
+            "src": "./audio/concept-library/excerpts/03.%20National%205/01.%20Styles/Symphony/Franz%20Joseph%20Haydn%20-%20Symphony%20No.%2094%20in%20G%20Major%2C%20Hob.%20I%20-%2094%20(%E2%80%9CSurprise%E2%80%9D)%20-%20II.%20Andante.m4a",
+            "libraryPath": "03. National 5/01. Styles/Symphony/Franz Joseph Haydn - Symphony No. 94 in G Major, Hob. I - 94 (“Surprise”) - II. Andante.m4a",
             "recording": "Franz Joseph Haydn - Symphony 94 Surprise - Andante - Classical",
-            "duration": 45.011,
-            "sha256": "ffffc4695196ca60c1a6702f59543cc96d9c45ad76b365b55a9d7db07a430e7d"
+            "duration": 43.421,
+            "sha256": "31f2620ab68d23032b552eb15669d27a5ad596d05d27fd767c800ccda231a6ff"
           }
         },
         {
@@ -1733,11 +1733,11 @@
           "conceptId": "MC-0077",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/02.%20National%204/01.%20Styles/Romantic/04.%20Fr%C3%A9d%C3%A9ric%20Chopin%20-%20Waltz%20-%20Romantic.m4a",
-            "libraryPath": "02. National 4/01. Styles/Romantic/04. Frédéric Chopin - Waltz - Romantic.m4a",
-            "recording": "Frédéric Chopin - Waltz - Romantic",
-            "duration": 58.759,
-            "sha256": "854f532ba06dba754d7882fe75a28fea8fb88b1d5ef8a785c61488cd8b8d1ec0"
+            "src": "./audio/concept-library/excerpts/02.%20National%204/01.%20Styles/Romantic/Pyotr%20Ilyich%20Tchaikovsky%20-%20Piano%20Concerto%20No.%201%20in%20B-flat%20Minor%2C%20Op.%2023%20-%20I.%20Allegro%20non%20troppo%20e%20molto%20maestoso%20%E2%80%93%20Allegro%20con%20spirito.m4a",
+            "libraryPath": "02. National 4/01. Styles/Romantic/Pyotr Ilyich Tchaikovsky - Piano Concerto No. 1 in B-flat Minor, Op. 23 - I. Allegro non troppo e molto maestoso – Allegro con spirito.m4a",
+            "recording": "Pyotr Ilyich Tchaikovsky - Piano Concerto No. 1 in B-flat Minor, Op. 23 - I. Allegro non troppo e molto maestoso – Allegro con spirito",
+            "duration": 58.248,
+            "sha256": "c30bfdf4cf9906aba62caab23fed76a4753c47612a4d6aa96adbc58a528baac1"
           }
         },
         {
@@ -1747,8 +1747,8 @@
           "conceptId": "MC-0215",
           "media": {
             "kind": "audio",
-            "src": "./audio/concept-library/04.%20Higher/01.%20Styles/Impressionist/04.%20Claude%20Debussy%20-%20La%20Mer%20-%20mvt.%20II%20Jeux%20De%20Vagues%20-%20Impressionist.m4a",
-            "libraryPath": "04. Higher/01. Styles/Impressionist/04. Claude Debussy - La Mer - mvt. II Jeux De Vagues - Impressionist.m4a",
+            "src": "./audio/concept-library/excerpts/04.%20Higher/01.%20Styles/Impressionist/Claude%20Debussy%20-%20La%20mer%2C%20L.%20109%20-%20II.%20Jeux%20de%20vagues.m4a",
+            "libraryPath": "04. Higher/01. Styles/Impressionist/Claude Debussy - La mer, L. 109 - II. Jeux de vagues.m4a",
             "recording": "Claude Debussy - La Mer - mvt. II Jeux De Vagues - Impressionist",
             "duration": 56.402,
             "sha256": "5672bb1fd31ee29aeef612f32eca53979f562ecb614c6d8fdb4f06898d3d3d0d"
@@ -1817,7 +1817,7 @@
       "review": {
         "editorialNotes": "Teacher-requested audio ordering. Recorded clips are unused in the existing listening bank; generated examples use fresh structured piano events. Full library performances have not been independently re-certified."
       },
-      "contentSha256": "e36362bc349456e81f615d317c94bc6b178996ab4acf52890c0e2b7b8c5ca8c1"
+      "contentSha256": "61bdf4638d3db75be7e1627ad010cd4dacd32160cf39a1ed126d8b98fde82c26"
     },
     {
       "id": "AO-AH-MC0293-ORDER01",
@@ -1967,8 +1967,8 @@
     {
       "concept": "Soprano",
       "kind": "audio",
-      "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Soprano/04.%20Reinhold%20Gli%C3%A8re%20-%20Concerto%20For%20Coloratura%20Soprano%20-%20Soprano.m4a",
-      "libraryPath": "02. National 4/05. Timbre/Soprano/04. Reinhold Glière - Concerto For Coloratura Soprano - Soprano.m4a",
+      "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Soprano/Reinhold%20Gli%C3%A8re%20-%20Concerto%20for%20Coloratura%20Soprano%20and%20Orchestra%20in%20F%20Minor%2C%20Op.%2082.m4a",
+      "libraryPath": "02. National 4/05. Timbre/Soprano/Reinhold Glière - Concerto for Coloratura Soprano and Orchestra in F Minor, Op. 82.m4a",
       "recording": "Concerto for Coloratura Soprano and Orchestra in F Minor, Op. 82",
       "duration": 20.33,
       "sha256": "06123e331333efda50a0260828b5e2a0ca78d88859f9a4a332493632d1264702"
@@ -1976,17 +1976,17 @@
     {
       "concept": "Alto",
       "kind": "audio",
-      "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Alto/03.%20Alto%20Demonstration%20-%20Deep%20River%20-%20Alto.m4a",
-      "libraryPath": "02. National 4/05. Timbre/Alto/03. Alto Demonstration - Deep River - Alto.m4a",
-      "recording": "Alto Demonstration - Deep River - Alto",
-      "duration": 45.001,
-      "sha256": "607540e4b8eb05d81fa955ea369194189da13eff8c75f0873adfe902ef5f9dd6"
+      "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Alto/Marian%20Anderson%20-%20Deep%20River.m4a",
+      "libraryPath": "02. National 4/05. Timbre/Alto/Marian Anderson - Deep River.m4a",
+      "recording": "Marian Anderson - Deep River",
+      "duration": 35.207,
+      "sha256": "93ff05d32633a8dc76aa14e4fbf205fc4614ad81551f29b69b4edfb605d5af56"
     },
     {
       "concept": "Tenor",
       "kind": "audio",
-      "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Tenor/04.%20Gaetano%20Donizetti%20-%20Una%20Furtiva%20Lagrima%20-%20Tenor.m4a",
-      "libraryPath": "02. National 4/05. Timbre/Tenor/04. Gaetano Donizetti - Una Furtiva Lagrima - Tenor.m4a",
+      "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Tenor/Gaetano%20Donizetti%20-%20L%E2%80%99elisir%20d%E2%80%99amore%2C%20Act%20II%20%E2%80%93%20Una%20furtiva%20lagrima.m4a",
+      "libraryPath": "02. National 4/05. Timbre/Tenor/Gaetano Donizetti - L’elisir d’amore, Act II – Una furtiva lagrima.m4a",
       "recording": "Gaetano Donizetti - Una Furtiva Lagrima - Tenor",
       "duration": 45.001,
       "sha256": "8019367b44fc092d4d91a1226ff71175f350053067c28f07ad178c3111afc878"
@@ -1994,8 +1994,8 @@
     {
       "concept": "Bass",
       "kind": "audio",
-      "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Bass/04.%20Leonard%20Cohen%20-%20Hallelujah%20-%20Bass.m4a",
-      "libraryPath": "02. National 4/05. Timbre/Bass/04. Leonard Cohen - Hallelujah - Bass.m4a",
+      "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Bass/Leonard%20Cohen%20-%20Hallelujah.m4a",
+      "libraryPath": "02. National 4/05. Timbre/Bass/Leonard Cohen - Hallelujah.m4a",
       "recording": "Leonard Cohen - Hallelujah - Bass",
       "duration": 47.693,
       "sha256": "869aeb8e0e1f6d63b0a5e9262fd666caadb6edf827be02fdca44c08b2d4a75b1"
@@ -2003,8 +2003,8 @@
     {
       "concept": "Allegro",
       "kind": "audio",
-      "src": "./audio/concept-library/01.%20National%203/03.%20Rhythm%20and%20Tempo/Allegro/04.%20Glenn%20Miller%20-%20In%20The%20Mood%20-%20Allegro.m4a",
-      "libraryPath": "01. National 3/03. Rhythm and Tempo/Allegro/04. Glenn Miller - In The Mood - Allegro.m4a",
+      "src": "./audio/concept-library/excerpts/01.%20National%203/03.%20Rhythm%20and%20Tempo/Allegro/Glenn%20Miller%20-%20In%20the%20Mood.m4a",
+      "libraryPath": "01. National 3/03. Rhythm and Tempo/Allegro/Glenn Miller - In the Mood.m4a",
       "recording": "Glenn Miller - In The Mood - Allegro",
       "duration": 45.024,
       "sha256": "8e9a78f44454592305765de7e41d1bd2bc4c18e22ddd54236fe4abeceb5dbf75"
@@ -2012,8 +2012,8 @@
     {
       "concept": "Moderato",
       "kind": "audio",
-      "src": "./audio/concept-library/03.%20National%205/03.%20Rhythm%20and%20Tempo/Moderato/05.%20Michael%20Jackson%20-%20Billie%20Jean%20-%20Moderato.m4a",
-      "libraryPath": "03. National 5/03. Rhythm and Tempo/Moderato/05. Michael Jackson - Billie Jean - Moderato.m4a",
+      "src": "./audio/concept-library/excerpts/01.%20National%203/01.%20Styles/Pop/Michael%20Jackson%20-%20Billie%20Jean.m4a",
+      "libraryPath": "01. National 3/01. Styles/Pop/Michael Jackson - Billie Jean.m4a",
       "recording": "Michael Jackson - Billie Jean - Moderato",
       "duration": 45.018,
       "sha256": "f190456ef74a2a9b6552f05155ebd7e8dd3cbea2b247ef336613ecc059e8dd9b"
@@ -2021,8 +2021,8 @@
     {
       "concept": "Andante",
       "kind": "audio",
-      "src": "./audio/concept-library/02.%20National%204/03.%20Rhythm%20and%20Tempo/Andante/04.%20Bob%20Marley%20And%20The%20Wailers%20-%20I%20Shot%20The%20Sheriff%20-%20Andante.m4a",
-      "libraryPath": "02. National 4/03. Rhythm and Tempo/Andante/04. Bob Marley And The Wailers - I Shot The Sheriff - Andante.m4a",
+      "src": "./audio/concept-library/excerpts/02.%20National%204/03.%20Rhythm%20and%20Tempo/Andante/Bob%20Marley%20%26%20The%20Wailers%20-%20I%20Shot%20the%20Sheriff.m4a",
+      "libraryPath": "02. National 4/03. Rhythm and Tempo/Andante/Bob Marley & The Wailers - I Shot the Sheriff.m4a",
       "recording": "Bob Marley And The Wailers - I Shot The Sheriff - Andante",
       "duration": 45.024,
       "sha256": "d7ec70344ffc8c82dab3a4d5a214a7b152248738883015e69f6d51a2b3c6c805"
@@ -2030,8 +2030,8 @@
     {
       "concept": "Adagio",
       "kind": "audio",
-      "src": "./audio/concept-library/01.%20National%203/03.%20Rhythm%20and%20Tempo/Adagio/04.%20Camille%20Saint-Sa%C3%ABns%20-%20Carnival%20Of%20The%20Animals%20-%20mvt.%20IV%20Tortoises%20-%20Adagio.m4a",
-      "libraryPath": "01. National 3/03. Rhythm and Tempo/Adagio/04. Camille Saint-Saëns - Carnival Of The Animals - mvt. IV Tortoises - Adagio.m4a",
+      "src": "./audio/concept-library/excerpts/01.%20National%203/03.%20Rhythm%20and%20Tempo/Adagio/Camille%20Saint-Sa%C3%ABns%20-%20The%20Carnival%20of%20the%20Animals%2C%20R.%20125%20-%20IV.%20Tortoises.m4a",
+      "libraryPath": "01. National 3/03. Rhythm and Tempo/Adagio/Camille Saint-Saëns - The Carnival of the Animals, R. 125 - IV. Tortoises.m4a",
       "recording": "Camille Saint-Saëns - Carnival Of The Animals - mvt. IV Tortoises - Adagio",
       "duration": 30.593,
       "sha256": "c9ffbd270b6ae8e816dff5eb242a8d2763e0e23d8b38d614f2668c9e49ccf3d9"
@@ -2039,8 +2039,8 @@
     {
       "concept": "Soprano",
       "kind": "audio",
-      "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Soprano/05.%20Johann%20Sebastian%20Bach%20-%20Herz%20Und%20Mund%20Und%20Tat%20Und%20Leben%2C%20Cantata%20-%20mvt.%20V%20Aria%20-%20Bereite%20Dir%2C%20Jesu%20-%20Soprano.m4a",
-      "libraryPath": "02. National 4/05. Timbre/Soprano/05. Johann Sebastian Bach - Herz Und Mund Und Tat Und Leben, Cantata - mvt. V Aria - Bereite Dir, Jesu - Soprano.m4a",
+      "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Soprano/Johann%20Sebastian%20Bach%20-%20Herz%20und%20Mund%20und%20Tat%20und%20Leben%2C%20BWV%20147%20-%20V.%20Bereite%20dir%2C%20Jesu%2C%20noch%20itzo%20die%20Bahn.m4a",
+      "libraryPath": "02. National 4/05. Timbre/Soprano/Johann Sebastian Bach - Herz und Mund und Tat und Leben, BWV 147 - V. Bereite dir, Jesu, noch itzo die Bahn.m4a",
       "recording": "Johann Sebastian Bach - Herz Und Mund Und Tat Und Leben, Cantata - mvt. V Aria - Bereite Dir, Jesu - Soprano",
       "duration": 48.356,
       "sha256": "abd1115fd9c0946a03725684c61c228a37c8386d14025105eb64eef492cbdefd"
@@ -2048,8 +2048,8 @@
     {
       "concept": "Mezzo-soprano",
       "kind": "audio",
-      "src": "./audio/concept-library/03.%20National%205/05.%20Timbre/Mezzo-Soprano/02.%20Georges%20Bizet%20-%20Chanson%20Boh%C3%A8me%20-%20Mezzo-Soprano.m4a",
-      "libraryPath": "03. National 5/05. Timbre/Mezzo-Soprano/02. Georges Bizet - Chanson Bohème - Mezzo-Soprano.m4a",
+      "src": "./audio/concept-library/excerpts/03.%20National%205/05.%20Timbre/Mezzo-Soprano/Georges%20Bizet%20-%20Carmen%2C%20Act%20II%20%E2%80%93%20Les%20tringles%20des%20sistres%20tintaient%20(Chanson%20boh%C3%A8me).m4a",
+      "libraryPath": "03. National 5/05. Timbre/Mezzo-Soprano/Georges Bizet - Carmen, Act II – Les tringles des sistres tintaient (Chanson bohème).m4a",
       "recording": "Georges Bizet - Chanson Bohème - Mezzo-Soprano",
       "duration": 51.735,
       "sha256": "b14dac9308223ff137c9a8f69a2748ac2dce20918fb45f3da67705a94d307e7a"
@@ -2057,8 +2057,8 @@
     {
       "concept": "Alto",
       "kind": "audio",
-      "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Alto/05.%20Johann%20Sebastian%20Bach%20-%20Erbarme%20Dich%20-%20Alto.m4a",
-      "libraryPath": "02. National 4/05. Timbre/Alto/05. Johann Sebastian Bach - Erbarme Dich - Alto.m4a",
+      "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Alto/Johann%20Sebastian%20Bach%20-%20St%20Matthew%20Passion%2C%20BWV%20244%2C%20Part%20II%20-%20No.%2039.%20Erbarme%20dich%2C%20mein%20Gott.m4a",
+      "libraryPath": "02. National 4/05. Timbre/Alto/Johann Sebastian Bach - St Matthew Passion, BWV 244, Part II - No. 39. Erbarme dich, mein Gott.m4a",
       "recording": "Johann Sebastian Bach - Erbarme Dich - Alto",
       "duration": 45.001,
       "sha256": "c2c787b9a7f5a49a7ebb5d29e89dc3c685013764c95b2f1c326f8582382fc44d"
@@ -2066,8 +2066,8 @@
     {
       "concept": "Tenor",
       "kind": "audio",
-      "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Tenor/05.%20George%20Frideric%20Handel%20-%20Messiah%2C%20Pt.%201%20-%20No.%202.%20Air%20-%20Ev'Ry%20Valley%20Shall%20Be%20Exalted%20-%20Tenor.m4a",
-      "libraryPath": "02. National 4/05. Timbre/Tenor/05. George Frideric Handel - Messiah, Pt. 1 - No. 2. Air - Ev'Ry Valley Shall Be Exalted - Tenor.m4a",
+      "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Tenor/George%20Frideric%20Handel%20-%20Messiah%2C%20HWV%2056%2C%20Part%20I%20-%20Ev%E2%80%99ry%20valley%20shall%20be%20exalted.m4a",
+      "libraryPath": "02. National 4/05. Timbre/Tenor/George Frideric Handel - Messiah, HWV 56, Part I - Ev’ry valley shall be exalted.m4a",
       "recording": "George Frideric Handel - Messiah, Pt. 1 - No. 2. Air - Ev'Ry Valley Shall Be Exalted - Tenor",
       "duration": 52.999,
       "sha256": "97e17112a2cb0aa111570a62ee55fdc0a1696309a7c2ee77930332a5523390b5"
@@ -2075,8 +2075,8 @@
     {
       "concept": "Baritone",
       "kind": "audio",
-      "src": "./audio/concept-library/03.%20National%205/05.%20Timbre/Baritone/04.%20Wolfgang%20Amadeus%20Mozart%20-%20Der%20Vogelfanger%20Bin%20Ich%20Ja%20-%20Baritone.m4a",
-      "libraryPath": "03. National 5/05. Timbre/Baritone/04. Wolfgang Amadeus Mozart - Der Vogelfanger Bin Ich Ja - Baritone.m4a",
+      "src": "./audio/concept-library/excerpts/03.%20National%205/05.%20Timbre/Baritone/Wolfgang%20Amadeus%20Mozart%20-%20The%20Magic%20Flute%2C%20K.%20620%2C%20Act%20I%20-%20Der%20Vogelf%C3%A4nger%20bin%20ich%20ja.m4a",
+      "libraryPath": "03. National 5/05. Timbre/Baritone/Wolfgang Amadeus Mozart - The Magic Flute, K. 620, Act I - Der Vogelfänger bin ich ja.m4a",
       "recording": "Wolfgang Amadeus Mozart - Der Vogelfanger Bin Ich Ja - Baritone",
       "duration": 45.001,
       "sha256": "ce0cb1d1ac464ac75bab76563094651ba4d78d4da6f487b58994967f35e25323"
@@ -2084,8 +2084,8 @@
     {
       "concept": "Bass",
       "kind": "audio",
-      "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Bass/05.%20Wolfgang%20Amadeus%20Mozart%20-%20In%20Diesen%20Heilgen%20Hallen%20-%20Bass.m4a",
-      "libraryPath": "02. National 4/05. Timbre/Bass/05. Wolfgang Amadeus Mozart - In Diesen Heilgen Hallen - Bass.m4a",
+      "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Bass/Wolfgang%20Amadeus%20Mozart%20-%20The%20Magic%20Flute%2C%20K.%20620%2C%20Act%20II%20-%20No.%2015.%20In%20diesen%20heil%E2%80%99gen%20Hallen.m4a",
+      "libraryPath": "02. National 4/05. Timbre/Bass/Wolfgang Amadeus Mozart - The Magic Flute, K. 620, Act II - No. 15. In diesen heil’gen Hallen.m4a",
       "recording": "Wolfgang Amadeus Mozart - In Diesen Heilgen Hallen - Bass",
       "duration": 45.001,
       "sha256": "5e6add38a25d4cb2b80f6364112e36b7444fa371c24aa02fb7605a1c95db12e1"
@@ -2093,8 +2093,8 @@
     {
       "concept": "Violin",
       "kind": "audio",
-      "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Violin/08.%20Violin%20Demonstration%20-%20Partita%20No3%20-%20Preludio%20-%20Violin.m4a",
-      "libraryPath": "02. National 4/05. Timbre/Violin/08. Violin Demonstration - Partita No3 - Preludio - Violin.m4a",
+      "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Violin/Johann%20Sebastian%20Bach%20-%20Partita%20for%20Solo%20Violin%20No.%203%20in%20E%20Major%2C%20BWV%201006%20%E2%80%93%20I.%20Preludio.m4a",
+      "libraryPath": "02. National 4/05. Timbre/Violin/Johann Sebastian Bach - Partita for Solo Violin No. 3 in E Major, BWV 1006 – I. Preludio.m4a",
       "recording": "Violin Demonstration - Partita No3 - Preludio - Violin",
       "duration": 45.001,
       "sha256": "09c0f283910bf6c4e463e657634edba853c8a101bd4d11f23ad8066422da415f"
@@ -2102,8 +2102,8 @@
     {
       "concept": "Viola",
       "kind": "audio",
-      "src": "./audio/concept-library/03.%20National%205/05.%20Timbre/Viola/10.%20Viola%20Demonstration%20-%20Perfect%20-%20Viola.m4a",
-      "libraryPath": "03. National 5/05. Timbre/Viola/10. Viola Demonstration - Perfect - Viola.m4a",
+      "src": "./audio/concept-library/excerpts/03.%20National%205/05.%20Timbre/Viola/Ed%20Sheeran%20-%20Perfect.m4a",
+      "libraryPath": "03. National 5/05. Timbre/Viola/Ed Sheeran - Perfect.m4a",
       "recording": "Viola Demonstration - Perfect - Viola",
       "duration": 40.682,
       "sha256": "7076b0fb5f413616eaebdbad0036620d314e0ecb28abdab4348e612d7d0c87aa"
@@ -2111,8 +2111,8 @@
     {
       "concept": "Cello",
       "kind": "audio",
-      "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Cello/04.%20Johann%20Sebastian%20Bach%20-%20Suite%20No.%203%20-%20Bourrees%20-%20Cello.m4a",
-      "libraryPath": "02. National 4/05. Timbre/Cello/04. Johann Sebastian Bach - Suite No. 3 - Bourrees - Cello.m4a",
+      "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Cello/Johann%20Sebastian%20Bach%20-%20Cello%20Suite%20No.%203%20in%20C%20Major%2C%20BWV%201009%20-%20V.%20Bourr%C3%A9es%20I%20and%20II.m4a",
+      "libraryPath": "02. National 4/05. Timbre/Cello/Johann Sebastian Bach - Cello Suite No. 3 in C Major, BWV 1009 - V. Bourrées I and II.m4a",
       "recording": "Johann Sebastian Bach - Suite No. 3 - Bourrees - Cello",
       "duration": 45.001,
       "sha256": "56791d919f18f1ac22e54d92f9d37ebec646d3fde14938416f9abcbbac22f83e"
@@ -2120,8 +2120,8 @@
     {
       "concept": "Double bass",
       "kind": "audio",
-      "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Double%20Bass/03.%20Domenico%20Dragonetti%20-%20Waltz%20No.%203%20-%20Double%20Bass.m4a",
-      "libraryPath": "02. National 4/05. Timbre/Double Bass/03. Domenico Dragonetti - Waltz No. 3 - Double Bass.m4a",
+      "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Double%20Bass/Domenico%20Dragonetti%20-%20Twelve%20Waltzes%20for%20Solo%20Double%20Bass%20-%20No.%203%20in%20G%20Major%20(Vivace).m4a",
+      "libraryPath": "02. National 4/05. Timbre/Double Bass/Domenico Dragonetti - Twelve Waltzes for Solo Double Bass - No. 3 in G Major (Vivace).m4a",
       "recording": "Domenico Dragonetti - Waltz No. 3 - Double Bass",
       "duration": 45.001,
       "sha256": "5498b85c823198e6b8f8de080ff5b910c9fb7781e804a01f111d5816035ddca0"
@@ -2129,8 +2129,8 @@
     {
       "concept": "Piccolo",
       "kind": "audio",
-      "src": "./audio/concept-library/03.%20National%205/05.%20Timbre/Piccolo/07.%20Piccolo%20Demonstration%20-%20Fireflies%20-%20Piccolo.m4a",
-      "libraryPath": "03. National 5/05. Timbre/Piccolo/07. Piccolo Demonstration - Fireflies - Piccolo.m4a",
+      "src": "./audio/concept-library/excerpts/03.%20National%205/05.%20Timbre/Piccolo/Herman%20Beeftink%20-%20Fireflies%20for%20Piccolo%20and%20Piano.m4a",
+      "libraryPath": "03. National 5/05. Timbre/Piccolo/Herman Beeftink - Fireflies for Piccolo and Piano.m4a",
       "recording": "Piccolo Demonstration - Fireflies - Piccolo",
       "duration": 36.75,
       "sha256": "0606562ec69512bea1344969d96e11b3251fb8aea60b387a7ba15840cbd60f98"
@@ -2138,8 +2138,8 @@
     {
       "concept": "Flute",
       "kind": "audio",
-      "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Flute/03.%20Flute%20Demonstration%20-%20Piece%20Pour%20Flute%20Seule%20-%20Flute.m4a",
-      "libraryPath": "02. National 4/05. Timbre/Flute/03. Flute Demonstration - Piece Pour Flute Seule - Flute.m4a",
+      "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Flute/Jacques%20Ibert%20-%20Pi%C3%A8ce%20pour%20fl%C3%BBte%20seule.m4a",
+      "libraryPath": "02. National 4/05. Timbre/Flute/Jacques Ibert - Pièce pour flûte seule.m4a",
       "recording": "Flute Demonstration - Piece Pour Flute Seule - Flute",
       "duration": 45.001,
       "sha256": "01892dce1cd48100d08b62d1a015bc3e9d0681bef0e9e4a27445b9a469b98321"
@@ -2147,8 +2147,8 @@
     {
       "concept": "Oboe",
       "kind": "audio",
-      "src": "./audio/concept-library/03.%20National%205/05.%20Timbre/Oboe/03.%20Benjamin%20Britten%20-%20Pan%20-%20Oboe.m4a",
-      "libraryPath": "03. National 5/05. Timbre/Oboe/03. Benjamin Britten - Pan - Oboe.m4a",
+      "src": "./audio/concept-library/excerpts/03.%20National%205/05.%20Timbre/Oboe/Benjamin%20Britten%20-%20Six%20Metamorphoses%20after%20Ovid%2C%20Op.%2049%20%E2%80%93%20I.%20Pan.m4a",
+      "libraryPath": "03. National 5/05. Timbre/Oboe/Benjamin Britten - Six Metamorphoses after Ovid, Op. 49 – I. Pan.m4a",
       "recording": "Benjamin Britten - Pan - Oboe",
       "duration": 45.001,
       "sha256": "90088674f192f350e4cac8ece0c8052a312fdec642aa772998a73cdb52f979d0"
@@ -2156,8 +2156,8 @@
     {
       "concept": "Clarinet",
       "kind": "audio",
-      "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Clarinet/04.%20Clarinet%20Demonstration%20-%20Three%20Pieces%20For%20Solo%20Clarinet%20-%20Clarinet.m4a",
-      "libraryPath": "02. National 4/05. Timbre/Clarinet/04. Clarinet Demonstration - Three Pieces For Solo Clarinet - Clarinet.m4a",
+      "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Clarinet/Igor%20Stravinsky%20-%20Three%20Pieces%20for%20Solo%20Clarinet.m4a",
+      "libraryPath": "02. National 4/05. Timbre/Clarinet/Igor Stravinsky - Three Pieces for Solo Clarinet.m4a",
       "recording": "Clarinet Demonstration - Three Pieces For Solo Clarinet - Clarinet",
       "duration": 45.001,
       "sha256": "e22f60cec791bb467f6cf04b7218f71a13d0997cfa5cf9aed1b46554fdc4bf59"
@@ -2165,8 +2165,8 @@
     {
       "concept": "Bassoon",
       "kind": "audio",
-      "src": "./audio/concept-library/03.%20National%205/05.%20Timbre/Bassoon/02.%20Johann%20Sebastian%20Bach%20-%20Cello%20Suite%20No.%202%20-%20Sarabande%20-%20Bassoon.m4a",
-      "libraryPath": "03. National 5/05. Timbre/Bassoon/02. Johann Sebastian Bach - Cello Suite No. 2 - Sarabande - Bassoon.m4a",
+      "src": "./audio/concept-library/excerpts/03.%20National%205/05.%20Timbre/Bassoon/Johann%20Sebastian%20Bach%20-%20Cello%20Suite%20No.%202%20in%20D%20Minor%2C%20BWV%201008%20-%20IV.%20Sarabande.m4a",
+      "libraryPath": "03. National 5/05. Timbre/Bassoon/Johann Sebastian Bach - Cello Suite No. 2 in D Minor, BWV 1008 - IV. Sarabande.m4a",
       "recording": "Johann Sebastian Bach - Cello Suite No. 2 - Sarabande - Bassoon",
       "duration": 45.001,
       "sha256": "f9a13dd5cc98064ea64c47f5c7cf5d0d9776024f5f9b5b3fe83ed24a7ea66d0e"
@@ -2174,8 +2174,8 @@
     {
       "concept": "Trumpet",
       "kind": "audio",
-      "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Trumpet/13.%20Trumpet%20Demonstration%20-%20Cascades%20-%20Trumpet.m4a",
-      "libraryPath": "02. National 4/05. Timbre/Trumpet/13. Trumpet Demonstration - Cascades - Trumpet.m4a",
+      "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Trumpet/Allen%20Vizzutti%20-%20Cascades%20for%20Solo%20Trumpet.m4a",
+      "libraryPath": "02. National 4/05. Timbre/Trumpet/Allen Vizzutti - Cascades for Solo Trumpet.m4a",
       "recording": "Trumpet Demonstration - Cascades - Trumpet",
       "duration": 45.001,
       "sha256": "a2af1a2f47b0fae447bf865f1b104dc655ed9ff9679b124c71b9d8f93a071334"
@@ -2183,35 +2183,35 @@
     {
       "concept": "French horn",
       "kind": "audio",
-      "src": "./audio/concept-library/03.%20National%205/05.%20Timbre/French%20Horn/04.%20French%20Horn%20Demonstration%20-%20Appel%20Interstellaire%20-%20French%20Horn.m4a",
-      "libraryPath": "03. National 5/05. Timbre/French Horn/04. French Horn Demonstration - Appel Interstellaire - French Horn.m4a",
+      "src": "./audio/concept-library/excerpts/03.%20National%205/05.%20Timbre/French%20Horn/Olivier%20Messiaen%20-%20Des%20canyons%20aux%20%C3%A9toiles%E2%80%A6%20%E2%80%93%20VI.%20Appel%20interstellaire.m4a",
+      "libraryPath": "03. National 5/05. Timbre/French Horn/Olivier Messiaen - Des canyons aux étoiles… – VI. Appel interstellaire.m4a",
       "recording": "French Horn Demonstration - Appel Interstellaire - French Horn",
-      "duration": 45.001,
-      "sha256": "1593e3411ec64038724fb7c38664c9942000f25b6ec00fc057a81f9228a577aa"
+      "duration": 41.947,
+      "sha256": "7905611c1147108def247063a83b382b90ffcd969b1591dffa49b6a624de1ac4"
     },
     {
       "concept": "Trombone",
       "kind": "audio",
-      "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Trombone/04.%20Marco%20Bordogni%20-%20Rochut%20Etude%20No.%202%20-%20Trombone.m4a",
-      "libraryPath": "02. National 4/05. Timbre/Trombone/04. Marco Bordogni - Rochut Etude No. 2 - Trombone.m4a",
+      "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Trombone/Marco%20Bordogni%20-%20Melodious%20%C3%89tudes%20for%20Trombone%2C%20Book%201%20-%20No.%202%20(Rochut).m4a",
+      "libraryPath": "02. National 4/05. Timbre/Trombone/Marco Bordogni - Melodious Études for Trombone, Book 1 - No. 2 (Rochut).m4a",
       "recording": "Marco Bordogni - Rochut Etude No. 2 - Trombone",
       "duration": 45.001,
-      "sha256": "079de1581049ad78b36ce4f136e7b42a61a931338d33ccbb9d293273d7d4d80e"
+      "sha256": "9d0b50724cdc91644a621c6bd7c2abe24e8dae044953e973d9c323dfd4a9cb0b"
     },
     {
       "concept": "Tuba",
       "kind": "audio",
-      "src": "./audio/concept-library/03.%20National%205/05.%20Timbre/Tuba/04.%20Marco%20Bordogni%20-%20Bel%20Canto%20Study%20No.%202%20-%20Tuba.m4a",
-      "libraryPath": "03. National 5/05. Timbre/Tuba/04. Marco Bordogni - Bel Canto Study No. 2 - Tuba.m4a",
+      "src": "./audio/concept-library/excerpts/03.%20National%205/05.%20Timbre/Tuba/Marco%20Bordogni%20-%2043%20Bel%20Canto%20Studies%20for%20Tuba%20%E2%80%93%20No.%202.m4a",
+      "libraryPath": "03. National 5/05. Timbre/Tuba/Marco Bordogni - 43 Bel Canto Studies for Tuba – No. 2.m4a",
       "recording": "Marco Bordogni - Bel Canto Study No. 2 - Tuba",
       "duration": 45.001,
-      "sha256": "eeb13b5977497ae9e7c5d3638b92dc70354aa6dfffccb646fc2737dd6c14ce0f"
+      "sha256": "ace870b34c8d12b9ebb7763f2da512aee6ed297561d2a233068a1e026e900483"
     },
     {
       "concept": "Countertenor",
       "kind": "audio",
-      "src": "./audio/concept-library/05.%20Advanced%20Higher/05.%20Timbre/Countertenor/05.%20George%20Frideric%20Handel%20-%20Agitato%20Da%20Fiere%20Tempeste%20-%20Countertenor.m4a",
-      "libraryPath": "05. Advanced Higher/05. Timbre/Countertenor/05. George Frideric Handel - Agitato Da Fiere Tempeste - Countertenor.m4a",
+      "src": "./audio/concept-library/excerpts/05.%20Advanced%20Higher/05.%20Timbre/Countertenor/George%20Frideric%20Handel%20-%20Riccardo%20primo%2C%20re%20d%E2%80%99Inghilterra%2C%20HWV%2023%2C%20Act%20I%20-%20Agitato%20da%20fiere%20tempeste.m4a",
+      "libraryPath": "05. Advanced Higher/05. Timbre/Countertenor/George Frideric Handel - Riccardo primo, re d’Inghilterra, HWV 23, Act I - Agitato da fiere tempeste.m4a",
       "recording": "George Frideric Handel - Agitato Da Fiere Tempeste - Countertenor",
       "duration": 45.001,
       "sha256": "592ad491d4aa50b11076a5c6fbaca2b92d3fd1d6f9410c168c3424c047901611"
@@ -2219,8 +2219,8 @@
     {
       "concept": "Tenor",
       "kind": "audio",
-      "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Tenor/07.%20Giuseppe%20Verdi%20-%20Rigoletto%20-%20Questa%20O%20Quella%20-%20Tenor.m4a",
-      "libraryPath": "02. National 4/05. Timbre/Tenor/07. Giuseppe Verdi - Rigoletto - Questa O Quella - Tenor.m4a",
+      "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Tenor/Giuseppe%20Verdi%20-%20Rigoletto%2C%20Act%20I%20-%20Questa%20o%20quella.m4a",
+      "libraryPath": "02. National 4/05. Timbre/Tenor/Giuseppe Verdi - Rigoletto, Act I - Questa o quella.m4a",
       "recording": "Giuseppe Verdi - Rigoletto - Questa O Quella - Tenor",
       "duration": 25.73,
       "sha256": "2c649b9c73a84d1c1d514283fca469cc7aeeefeb2dd63e36c5448a627a716557"
@@ -2228,8 +2228,8 @@
     {
       "concept": "Baritone",
       "kind": "audio",
-      "src": "./audio/concept-library/03.%20National%205/05.%20Timbre/Baritone/05.%20Wolfgang%20Amadeus%20Mozart%20-%20Non%20Piu%20Andrai%20-%20Baritone.m4a",
-      "libraryPath": "03. National 5/05. Timbre/Baritone/05. Wolfgang Amadeus Mozart - Non Piu Andrai - Baritone.m4a",
+      "src": "./audio/concept-library/excerpts/03.%20National%205/05.%20Timbre/Baritone/Wolfgang%20Amadeus%20Mozart%20-%20The%20Marriage%20of%20Figaro%2C%20K.%20492%2C%20Act%20I%20-%20Non%20pi%C3%B9%20andrai%2C%20farfallone%20amoroso.m4a",
+      "libraryPath": "03. National 5/05. Timbre/Baritone/Wolfgang Amadeus Mozart - The Marriage of Figaro, K. 492, Act I - Non più andrai, farfallone amoroso.m4a",
       "recording": "Wolfgang Amadeus Mozart - Non Piu Andrai - Baritone",
       "duration": 45.001,
       "sha256": "dabedee5fb91c4742aa1f608da6ae9a0f14c64300e49899622d70454a1f607d7"
@@ -2237,17 +2237,17 @@
     {
       "concept": "Bass",
       "kind": "audio",
-      "src": "./audio/concept-library/02.%20National%204/05.%20Timbre/Bass/06.%20Wolfgang%20Amadeus%20Mozart%20-%20O%20Isis%20Und%20Osiris%20-%20Bass.m4a",
-      "libraryPath": "02. National 4/05. Timbre/Bass/06. Wolfgang Amadeus Mozart - O Isis Und Osiris - Bass.m4a",
-      "recording": "Wolfgang Amadeus Mozart - O Isis Und Osiris - Bass",
-      "duration": 45.001,
-      "sha256": "69410ccc79acf944f852e295080a7eaded710f3dc01e44d62722c32de993e576"
+      "src": "./audio/concept-library/excerpts/02.%20National%204/05.%20Timbre/Bass/Wolfgang%20Amadeus%20Mozart%20-%20The%20Magic%20Flute%2C%20K.%20620%2C%20Act%20II%20-%20No.%2010.%20O%20Isis%20und%20Osiris.m4a",
+      "libraryPath": "02. National 4/05. Timbre/Bass/Wolfgang Amadeus Mozart - The Magic Flute, K. 620, Act II - No. 10. O Isis und Osiris.m4a",
+      "recording": "Wolfgang Amadeus Mozart - The Magic Flute, K. 620, Act II - No. 10. O Isis und Osiris",
+      "duration": 30.016,
+      "sha256": "bb9e819341e339d4ab79d31fda56a71c19b0e366b85df6efad123a9123363b09"
     },
     {
       "concept": "Baroque",
       "kind": "audio",
-      "src": "./audio/concept-library/02.%20National%204/01.%20Styles/Baroque/02.%20Antonio%20Vivaldi%20-%20Gloria%20-%20mvt.%20I%20Gloria%20-%20Baroque.m4a",
-      "libraryPath": "02. National 4/01. Styles/Baroque/02. Antonio Vivaldi - Gloria - mvt. I Gloria - Baroque.m4a",
+      "src": "./audio/concept-library/excerpts/02.%20National%204/01.%20Styles/Baroque/Antonio%20Vivaldi%20-%20Gloria%20in%20D%20Major%2C%20RV%20589%20-%20I.%20Gloria%20in%20excelsis%20Deo.m4a",
+      "libraryPath": "02. National 4/01. Styles/Baroque/Antonio Vivaldi - Gloria in D Major, RV 589 - I. Gloria in excelsis Deo.m4a",
       "recording": "Antonio Vivaldi - Gloria - mvt. I Gloria - Baroque",
       "duration": 20.75,
       "sha256": "1c5293f5d3ea8cf09f6fa0cdabca97516f7357ef7d95ffa7a429baeb3ce5f537"
@@ -2255,8 +2255,8 @@
     {
       "concept": "Classical",
       "kind": "audio",
-      "src": "./audio/concept-library/03.%20National%205/01.%20Styles/Classical/03.%20Franz%20Joseph%20Haydn%20-%20Piano%20Concerto%20No.%2011%20In%20D%20Major%20-%20Mikhail%20Pletnev%20-%20Classical.m4a",
-      "libraryPath": "03. National 5/01. Styles/Classical/03. Franz Joseph Haydn - Piano Concerto No. 11 In D Major - Mikhail Pletnev - Classical.m4a",
+      "src": "./audio/concept-library/excerpts/03.%20National%205/01.%20Styles/Classical/Franz%20Joseph%20Haydn%20-%20Keyboard%20Concerto%20in%20D%20Major%2C%20Hob.%20XVIII%20%E2%80%9311%20%E2%80%93%20I.%20Vivace.m4a",
+      "libraryPath": "03. National 5/01. Styles/Classical/Franz Joseph Haydn - Keyboard Concerto in D Major, Hob. XVIII –11 – I. Vivace.m4a",
       "recording": "Franz Joseph Haydn - Piano Concerto No. 11 In D Major - Mikhail Pletnev - Classical",
       "duration": 46.904,
       "sha256": "e17034cf65e4ce7b3889a7ea3bd4f8b31aa7e4a707323f155b28ffc58db53866"
@@ -2264,17 +2264,17 @@
     {
       "concept": "Romantic",
       "kind": "audio",
-      "src": "./audio/concept-library/02.%20National%204/01.%20Styles/Romantic/03.%20Fr%C3%A9d%C3%A9ric%20Chopin%20-%20Piano.Nocturne%20-%20Romantic.m4a",
-      "libraryPath": "02. National 4/01. Styles/Romantic/03. Frédéric Chopin - Piano.Nocturne - Romantic.m4a",
-      "recording": "Frédéric Chopin - Piano.Nocturne - Romantic",
-      "duration": 18.333,
-      "sha256": "5094fbe26f9ea014d367fc2c1f96d42c7ccddec3372cb2095fa4158c71900318"
+      "src": "./audio/concept-library/excerpts/02.%20National%204/01.%20Styles/Romantic/Franz%20Liszt%20-%20Liebestr%C3%A4ume%2C%20S.%20541%20-%20No.%203%20in%20A-flat%20Major%20(O%20lieb%2C%20so%20lang%20du%20lieben%20kannst).m4a",
+      "libraryPath": "02. National 4/01. Styles/Romantic/Franz Liszt - Liebesträume, S. 541 - No. 3 in A-flat Major (O lieb, so lang du lieben kannst).m4a",
+      "recording": "Franz Liszt - Liebesträume, S. 541 - No. 3 in A-flat Major (O lieb, so lang du lieben kannst)",
+      "duration": 44.284,
+      "sha256": "42c378e8d3653772bf8020c4c4f22fdf11237ce9b5fbf2690fac90fb042819fb"
     },
     {
       "concept": "Impressionist",
       "kind": "audio",
-      "src": "./audio/concept-library/04.%20Higher/01.%20Styles/Impressionist/02.%20Claude%20Debussy%20-%20Images%20-%20Book%202%20-%20mvt.%20I%20Cloches%20%C3%80%20Travers%20Les%20Feuilles%20-%20Impressionist.m4a",
-      "libraryPath": "04. Higher/01. Styles/Impressionist/02. Claude Debussy - Images - Book 2 - mvt. I Cloches À Travers Les Feuilles - Impressionist.m4a",
+      "src": "./audio/concept-library/excerpts/04.%20Higher/01.%20Styles/Impressionist/Claude%20Debussy%20-%20Images%2C%20Book%20II%2C%20L.%20111%20-%20I.%20Cloches%20%C3%A0%20travers%20les%20feuilles.m4a",
+      "libraryPath": "04. Higher/01. Styles/Impressionist/Claude Debussy - Images, Book II, L. 111 - I. Cloches à travers les feuilles.m4a",
       "recording": "Claude Debussy - Images - Book 2 - mvt. I Cloches À Travers Les Feuilles - Impressionist",
       "duration": 50.783,
       "sha256": "5794e2fa32ea2b9ed596d5335ef92862b94df4eada75e0f6ed14340ceab41668"
@@ -2282,8 +2282,8 @@
     {
       "concept": "Renaissance",
       "kind": "audio",
-      "src": "./audio/concept-library/05.%20Advanced%20Higher/01.%20Styles/Renaissance/04.%20Orlando%20Gibbons%20-%20The%20Silver%20Swan%20-%20Renaissance.m4a",
-      "libraryPath": "05. Advanced Higher/01. Styles/Renaissance/04. Orlando Gibbons - The Silver Swan - Renaissance.m4a",
+      "src": "./audio/concept-library/excerpts/05.%20Advanced%20Higher/01.%20Styles/Renaissance/Orlando%20Gibbons%20-%20The%20First%20Set%20of%20Madrigals%20and%20Motets%20for%20Five%20Parts%20%E2%80%93%20The%20Silver%20Swan.m4a",
+      "libraryPath": "05. Advanced Higher/01. Styles/Renaissance/Orlando Gibbons - The First Set of Madrigals and Motets for Five Parts – The Silver Swan.m4a",
       "recording": "Orlando Gibbons - The Silver Swan - Renaissance",
       "duration": 45.001,
       "sha256": "c647febfb58b10fec2677a0b35b37cde72501a7082a0599b4ef570fcc3660301"
@@ -2291,8 +2291,8 @@
     {
       "concept": "Baroque",
       "kind": "audio",
-      "src": "./audio/concept-library/02.%20National%204/01.%20Styles/Baroque/04.%20Johann%20Sebastian%20Bach%20-%20Brandenburg%20Concerto%20No.%203%20-%20Allegro%20-%20Baroque.m4a",
-      "libraryPath": "02. National 4/01. Styles/Baroque/04. Johann Sebastian Bach - Brandenburg Concerto No. 3 - Allegro - Baroque.m4a",
+      "src": "./audio/concept-library/excerpts/02.%20National%204/01.%20Styles/Baroque/Johann%20Sebastian%20Bach%20-%20Brandenburg%20Concerto%20No.%203%20in%20G%20Major%2C%20BWV%201048%20-%20I.%20Allegro.m4a",
+      "libraryPath": "02. National 4/01. Styles/Baroque/Johann Sebastian Bach - Brandenburg Concerto No. 3 in G Major, BWV 1048 - I. Allegro.m4a",
       "recording": "Johann Sebastian Bach - Brandenburg Concerto No. 3 - Allegro - Baroque",
       "duration": 45.012,
       "sha256": "052de2f6db3600ec8aca9e4494c8379b0fa5904d9447646db49f616023b3b81f"
@@ -2300,26 +2300,26 @@
     {
       "concept": "Classical",
       "kind": "audio",
-      "src": "./audio/concept-library/03.%20National%205/01.%20Styles/Classical/04.%20Franz%20Joseph%20Haydn%20-%20Symphony%2094%20Surprise%20-%20Andante%20-%20Classical.m4a",
-      "libraryPath": "03. National 5/01. Styles/Classical/04. Franz Joseph Haydn - Symphony 94 Surprise - Andante - Classical.m4a",
+      "src": "./audio/concept-library/excerpts/03.%20National%205/01.%20Styles/Symphony/Franz%20Joseph%20Haydn%20-%20Symphony%20No.%2094%20in%20G%20Major%2C%20Hob.%20I%20-%2094%20(%E2%80%9CSurprise%E2%80%9D)%20-%20II.%20Andante.m4a",
+      "libraryPath": "03. National 5/01. Styles/Symphony/Franz Joseph Haydn - Symphony No. 94 in G Major, Hob. I - 94 (“Surprise”) - II. Andante.m4a",
       "recording": "Franz Joseph Haydn - Symphony 94 Surprise - Andante - Classical",
-      "duration": 45.011,
-      "sha256": "ffffc4695196ca60c1a6702f59543cc96d9c45ad76b365b55a9d7db07a430e7d"
+      "duration": 43.421,
+      "sha256": "31f2620ab68d23032b552eb15669d27a5ad596d05d27fd767c800ccda231a6ff"
     },
     {
       "concept": "Romantic",
       "kind": "audio",
-      "src": "./audio/concept-library/02.%20National%204/01.%20Styles/Romantic/04.%20Fr%C3%A9d%C3%A9ric%20Chopin%20-%20Waltz%20-%20Romantic.m4a",
-      "libraryPath": "02. National 4/01. Styles/Romantic/04. Frédéric Chopin - Waltz - Romantic.m4a",
-      "recording": "Frédéric Chopin - Waltz - Romantic",
-      "duration": 58.759,
-      "sha256": "854f532ba06dba754d7882fe75a28fea8fb88b1d5ef8a785c61488cd8b8d1ec0"
+      "src": "./audio/concept-library/excerpts/02.%20National%204/01.%20Styles/Romantic/Pyotr%20Ilyich%20Tchaikovsky%20-%20Piano%20Concerto%20No.%201%20in%20B-flat%20Minor%2C%20Op.%2023%20-%20I.%20Allegro%20non%20troppo%20e%20molto%20maestoso%20%E2%80%93%20Allegro%20con%20spirito.m4a",
+      "libraryPath": "02. National 4/01. Styles/Romantic/Pyotr Ilyich Tchaikovsky - Piano Concerto No. 1 in B-flat Minor, Op. 23 - I. Allegro non troppo e molto maestoso – Allegro con spirito.m4a",
+      "recording": "Pyotr Ilyich Tchaikovsky - Piano Concerto No. 1 in B-flat Minor, Op. 23 - I. Allegro non troppo e molto maestoso – Allegro con spirito",
+      "duration": 58.248,
+      "sha256": "c30bfdf4cf9906aba62caab23fed76a4753c47612a4d6aa96adbc58a528baac1"
     },
     {
       "concept": "Impressionist",
       "kind": "audio",
-      "src": "./audio/concept-library/04.%20Higher/01.%20Styles/Impressionist/04.%20Claude%20Debussy%20-%20La%20Mer%20-%20mvt.%20II%20Jeux%20De%20Vagues%20-%20Impressionist.m4a",
-      "libraryPath": "04. Higher/01. Styles/Impressionist/04. Claude Debussy - La Mer - mvt. II Jeux De Vagues - Impressionist.m4a",
+      "src": "./audio/concept-library/excerpts/04.%20Higher/01.%20Styles/Impressionist/Claude%20Debussy%20-%20La%20mer%2C%20L.%20109%20-%20II.%20Jeux%20de%20vagues.m4a",
+      "libraryPath": "04. Higher/01. Styles/Impressionist/Claude Debussy - La mer, L. 109 - II. Jeux de vagues.m4a",
       "recording": "Claude Debussy - La Mer - mvt. II Jeux De Vagues - Impressionist",
       "duration": 56.402,
       "sha256": "5672bb1fd31ee29aeef612f32eca53979f562ecb614c6d8fdb4f06898d3d3d0d"
@@ -2329,7 +2329,7 @@
     {
       "id": "AO-N4-MC0134-ORDER01",
       "from": "35205fd3df856fb9348131383138a32e91e20ab076ce0e7ada69e928dbf73af7",
-      "to": "a3c2f684a7ebfdcd42ea20f75bb8441c9d5dcfb5f300d286455503c2183e6111",
+      "to": "729785f5859a3e791bb3c6f575b87f1e1f483e0e6a8ed377c69bcf702ebe930c",
       "sourceMetadataOnly": true,
       "previous": {},
       "orderRecordingLabels": [
@@ -2337,7 +2337,134 @@
           "id": "clip-0",
           "from": "Reinhold Glière - Concerto For Coloratura Soprano - Soprano"
         }
-      ]
+      ],
+      "orderMediaHashes": {
+        "clip-0": "b97e162ddab06c08e12010b4d76c50b7bd7b0e7e43e3887a40b6c46ee6641e87",
+        "clip-1": "c83c6e642fee80dab46cf45402e78e7c727e20126a85e4bbec7e9c7638c63a04",
+        "clip-2": "3de4f8fe8e31d80222f8c5ef159cac2d23a5983bdcbcf57278d629b8011dd428",
+        "clip-3": "147e57a8a0e48cf4bcd443f3f9f9eaa127e94273190d538e2012e6ca317054d5"
+      }
+    },
+    {
+      "id": "AO-N4-MC0134-ORDER01",
+      "from": "a3c2f684a7ebfdcd42ea20f75bb8441c9d5dcfb5f300d286455503c2183e6111",
+      "previous": {},
+      "orderMediaHashes": {
+        "clip-0": "237d8bafbbe7cc0d57cd7dc3b80f5ecdc2605adae9459c731749000b74cba316",
+        "clip-1": "c83c6e642fee80dab46cf45402e78e7c727e20126a85e4bbec7e9c7638c63a04",
+        "clip-2": "3de4f8fe8e31d80222f8c5ef159cac2d23a5983bdcbcf57278d629b8011dd428",
+        "clip-3": "147e57a8a0e48cf4bcd443f3f9f9eaa127e94273190d538e2012e6ca317054d5"
+      },
+      "userRequestedAudioReplacement": true,
+      "to": "729785f5859a3e791bb3c6f575b87f1e1f483e0e6a8ed377c69bcf702ebe930c"
+    },
+    {
+      "id": "AO-N5-MC0178-ORDER01",
+      "from": "c8497b1155a33d6250078f14fbf706a5e84ec0df79574b694f3c9a1c30798f3c",
+      "previous": {},
+      "orderMediaHashes": {
+        "clip-0": "1dbcecac483933393e52b76de39b050d9ae9f5b6018297e518a047b958fb63bb",
+        "clip-1": "0a337f8fbeee80dd71b0c796fd987719e919fe3a1c6af227e958c9bb71483bfa",
+        "clip-2": "ea47d38b77a12ce1bdc2113b86393c72e09006c7ed551ebc6fdb966e6d7c94f1",
+        "clip-3": "50f1365875f035c1aa820dae4479fb3cbcbc0f015a3b0acf96a947248fc7f96d"
+      },
+      "sourceMetadataOnly": true,
+      "to": "800d7aa444bd3db11c0bd1fcc022e6c46118cc07af23756aa81a8f32432fbbe8"
+    },
+    {
+      "id": "AO-N5-MC0204-ORDER01",
+      "from": "c1aaf5239a56038a870d17d3fda539785b8cb1e9f014ea98a6a2229e2ebbe7a8",
+      "previous": {},
+      "orderMediaHashes": {
+        "clip-0": "e9c36fd98bc7af74cb41582369ff77cffeae1df4021cad6fea40116e3fd1608f",
+        "clip-1": "5d0bbc09b7d27f7ab9411153b86f5b15c642099830faa8462dfa03aae8845537",
+        "clip-2": "637f665ba2c432fffa003bdf183cafb1aea043a3b364b97822caf721421950f1",
+        "clip-3": "5d8370c2ea42c711a40fca69eed1118d5f74b8e9a1af4a96accce22a7e15d551",
+        "clip-4": "8e8e83b741672bdb728e15c51b8e48c825e902e294be766e4c3f0adf4c5bd304",
+        "clip-5": "cad4013dd6d50c962fe13b95b56ec50561b3177e59680da291a3b1fad012a810"
+      },
+      "sourceMetadataOnly": true,
+      "to": "0ed9dc425531692720f7e5648ae35c97cbe20c0514b0393b80a0be24353f4f62"
+    },
+    {
+      "id": "AO-N5-MC0213-ORDER01",
+      "from": "bed967d5aafc88496bf78044b217b4f9ec2e1b0a43983b23f072b6c01163742c",
+      "previous": {},
+      "orderMediaHashes": {
+        "clip-0": "1e5ad77a7cb0db2e078c3d0206e7f2cbb00eea133bf7e5a4389273177f9db2dc",
+        "clip-1": "b5e7e105c74b17699378f1e29f87f516dd85f7e61ce4f388f733828f086f2b75",
+        "clip-2": "ece9b907c0940add3c42afd51572f6c7b58be9f8623a949a9ce38f86332e9ac9",
+        "clip-3": "5ee1e53581bd5b9a6b8829a54912fa07afdb8ffe65fd7c89a4be73692661e764"
+      },
+      "sourceMetadataOnly": true,
+      "to": "749917963af2a08d91adc6b5be4859846af2d8629edd41cac9b5962b35d25d7c"
+    },
+    {
+      "id": "AO-N5-MC0206-ORDER01",
+      "from": "e302d1b5ccaa267994ac08517f308c99d262fd8d20f926578f27b319ba980114",
+      "previous": {},
+      "orderMediaHashes": {
+        "clip-0": "f48a528c77744527092596e82c2784b9644462f1c7cf698b05e1189cddc54b93",
+        "clip-1": "bccf067cfa5565f5d4a7ef9b4a889bdeba0bb38886085bc8fba9633b4d8b4631",
+        "clip-2": "9fd0ff15da935c4c6575876c3d5c4f6a79dabd91c7e51b1d7418b630b0da6260",
+        "clip-3": "6912d7ec1d8997d4c39ef301c78dad9a3b27089445841fcd89bf73504496a59b",
+        "clip-4": "4ad8c1274a1cf53465c900af595916340745c36490dd2c04de6e05e63229c66b"
+      },
+      "sourceMetadataOnly": true,
+      "to": "f7b4ebea4f73952479fa96895ba5d011043cf77230e4d6b97039ab99045b65cb"
+    },
+    {
+      "id": "AO-N5-MC0202-ORDER01",
+      "from": "6698b0cb3e028ceb0794ef4497e91b7d05e534f35f9acbbf93e86db984a85ae4",
+      "previous": {},
+      "orderMediaHashes": {
+        "clip-0": "35beff8e647041104621e498b8eae72ea4a1307651522164a1d1c142ec12988c",
+        "clip-1": "2d38cb38f6dc24089203ad019bf29c95646a96228d5e2c2b51f3c8a1fde63d7d",
+        "clip-2": "cef929876421d5d522e101ed6fa188e0b4f1e95222448991acffee0ce89e18ba",
+        "clip-3": "ab8d86d43cc77dcd333f7e5bb4f20145cd196a6ce697b3d63b56645837c6c1a9"
+      },
+      "userRequestedAudioReplacement": true,
+      "to": "70913f531e9916f8b7d9f2d2bcd1d0b253c7bed0837b0532f1fedd330c8fa0e5"
+    },
+    {
+      "id": "AO-AH-MC0298-ORDER01",
+      "from": "2ec20f54efda9b44caa53abb96a6b8f4f1b315abfed9bc474fa1829ef797e4aa",
+      "previous": {},
+      "orderMediaHashes": {
+        "clip-0": "a49bf5c62b8b5fd21d9fcf66f2a712bd2892e548479c4c6198eb8b7c5ffaa727",
+        "clip-1": "be3997f36a55ee2fc8ecae39084fabb237257fe4750a79fe85732b6d35255e84",
+        "clip-2": "5103910218c61710d837dd50157daea245d934cfbd8ec6057a23d40565056270",
+        "clip-3": "555486f3747943e7a7ed51a40a8cdbf0565a240d6ae386bd690acc0f190063fb"
+      },
+      "userRequestedAudioReplacement": true,
+      "to": "4d8565c6641ecbc606aa88798beae2716df258d5b0219c3c2db642e2530e7459"
+    },
+    {
+      "id": "AO-H-MC0215-ORDER01",
+      "from": "c4b796973abb039b846998fdb03187c1a901d1eef3c32582d67e413e0d14f00e",
+      "previous": {},
+      "orderMediaHashes": {
+        "clip-0": "2ebc27c6c6cefd91adf5c88aa4e7b549fb48dc479d6fbc7439f0877d7f886832",
+        "clip-1": "d5bceb95a9f0dd2de4ea7837de8732be8c26b01a9e155c46ff0a206a839edd8d",
+        "clip-2": "730a2d757e952f80584611c3aaac8d6da381bef3fa2ddc82407c3f0721bf7107",
+        "clip-3": "0fec77ed1394386966a9d2fb858d02d1985873b6db97e356b02cd4070cb43d2e"
+      },
+      "userRequestedAudioReplacement": true,
+      "to": "22884bdbd4781b93a512336f3348c08ef3408cc84c116764c4754a01cf8605ed"
+    },
+    {
+      "id": "AO-AH-MC0274-ORDER01",
+      "from": "e36362bc349456e81f615d317c94bc6b178996ab4acf52890c0e2b7b8c5ca8c1",
+      "previous": {},
+      "orderMediaHashes": {
+        "clip-0": "71f88a024dbe94c0539a95b1113eef2290f888aeff7a62d20fa76fe0fe6cafd6",
+        "clip-1": "0fd197458fe8281f29161eb456a7607de502fa34ccc484c92a71a312b877c684",
+        "clip-2": "8ebd30971e6ab37e1e770ee82b175dc56d5be68ba494983e1d145f062ee240b0",
+        "clip-3": "ea8751ebdca06c60df66bf48f11dc7a777f67d7a51d7c811aff40b88e4877eb7",
+        "clip-4": "19991e2b38d4db2c7558d74af8f16e57ffb12e6364e7ac98a8602fa7a0e1c7f1"
+      },
+      "userRequestedAudioReplacement": true,
+      "to": "61bdf4638d3db75be7e1627ad010cd4dacd32160cf39a1ed126d8b98fde82c26"
     }
   ]
 }

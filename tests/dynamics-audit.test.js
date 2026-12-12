@@ -84,6 +84,11 @@ test('actual playback uses the Sforzando gain and keeps accompaniment at its bas
  const source=fs.readFileSync('dynamics.html','utf8'),start=source.indexOf('  async function playExcerpt()'),end=source.indexOf('  return <div className={window.MLH.shell.pageShellClass}>',start),volumes=[],accompaniment=[];
  class AudioContext{constructor(){this.currentTime=10;this.destination={};}createGain(){return {gain:{value:0},connect(){}};}}
  const c=vm.createContext({window:{AudioContext,MLH:{prepareAudioPlayback:async()=>true,playPianoFrequency:(...args)=>volumes.push(args[5]),naturalPlaybackTailMs:()=>650}},Math,playing:false,audioRef:{current:null},masterRef:{current:null},highlightTimersRef:{current:[]},endTimerRef:{current:null},stopAudio(){},setPlaying(){},setPromptMessage(){},setActiveNoteId(){},question:q,KEY_C:{chords:{I:['C','E','G']}},freqForStep:()=>440,frequencyForLetter:()=>440,chordLetterFrequency:()=>440,metronomeEnabled:false,tempo:'andante',dynamicsGainForNote:a.dynamicsGainForNote,dyn:a.dyn,rhythm:a.rhythm,playAccompaniment:(...args)=>accompaniment.push(args[6]),setTimeout:()=>1});
- vm.runInContext(source.slice(start,end),c);await vm.runInContext('playExcerpt()',c);
+ vm.runInContext(source.slice(start,end),c);
+ c.questionVisible=false;
+ await vm.runInContext('playExcerpt()',c);
+ assert.equal(c.audioRef.current,null,"A skipped question cannot start playback");
+ c.questionVisible=true;
+ await vm.runInContext('playExcerpt()',c);
  assert.equal(volumes.filter(v=>v===a.dyn('sfz').gain).length,1);assert.ok(volumes.every(v=>v===a.dyn('sfz').gain||v===a.dyn('mp').gain));assert.ok(accompaniment.every(v=>v===a.dyn('mp').gain));
 });

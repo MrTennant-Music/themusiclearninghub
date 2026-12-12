@@ -100,17 +100,56 @@
     }, [isFloating, portalHost]);
 
     useLayoutEffect(() => {
-      const trigger = isFloating
-        ? anchorRef.current?.parentElement?.querySelector?.("[data-menu-trigger]")
-        : panelRef.current?.parentElement?.querySelector?.("[data-menu-trigger]");
-      if (!trigger) return undefined;
+      const anchor = isFloating ? anchorRef.current : panelRef.current;
+      const previous = anchor?.previousElementSibling;
+      const trigger = previous?.matches("button") ? previous : anchor?.parentElement?.querySelector?.("[data-menu-trigger]");
+      const panel = panelRef.current;
+      if (!trigger || !panel) return undefined;
       trigger.setAttribute("aria-haspopup", "true");
       trigger.setAttribute("aria-controls", panelId);
       trigger.setAttribute("aria-expanded", "true");
+      function handleMenuKey(event) {
+        if (event.key !== "Escape" && event.key !== "Tab") return;
+        if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey) return;
+        const modals = document.querySelectorAll('dialog[open], [aria-modal="true"]');
+        if (Array.from(modals).some(modal => modal.getClientRects().length && getComputedStyle(modal).visibility !== "hidden")) return;
+
+        if (event.key === "Tab") {
+          // A portal sits at the end of the document. Keep it next to its
+          // button in the tab order, then resume from that button on exit.
+          const inside = panel.contains(event.target);
+          const controls = Array.from(panel.querySelectorAll("button, input, select, textarea, a[href], summary, [tabindex]"))
+            .filter(el => el.tabIndex >= 0 && !el.matches(":disabled") && !el.closest("[inert]") &&
+              el.getClientRects().length && getComputedStyle(el).visibility !== "hidden");
+          if (inside && event.target !== (event.shiftKey ? controls[0] : controls.at(-1))) return;
+          if (!inside && !event.shiftKey && controls.length) {
+            event.preventDefault();
+            controls[0].focus();
+            return;
+          }
+          if (inside && event.shiftKey) event.preventDefault();
+        } else {
+          event.preventDefault();
+        }
+        trigger.focus({ preventScroll: true });
+        if (isFloating && !event.defaultPrevented) {
+          // Removing a select before the native Tab action can cancel the
+          // move. Wait until focus has advanced past the portal's trigger.
+          requestAnimationFrame(() => {
+            if (panel.isConnected && !panel.contains(document.activeElement)) trigger.click();
+          });
+        } else {
+          trigger.click();
+        }
+      }
+      document.addEventListener("keydown", handleMenuKey);
       return () => {
+        document.removeEventListener("keydown", handleMenuKey);
+        // Some activities close on their own Escape or selection handler.
+        if (panel.contains(document.activeElement)) trigger.focus({ preventScroll: true });
         if (trigger.getAttribute("aria-controls") === panelId) trigger.setAttribute("aria-expanded", "false");
       };
-    }, [isFloating, panelId]);
+    }, [isFloating, panelId, portalHost]);
 
     const props = { id: panelId, className: panelClassName, role: "region", "aria-label": title || "Menu" };
     if (dataMenuPanel || isFloating) props["data-menu-panel"] = true;
@@ -236,11 +275,11 @@
     if (!setScore?.persistentScoreState) setScore?.({ correct: 0, attempted: 0, streak: 0, best: 0 });
   }
 
-  function SkipButton({ onClick, icon, resetStreak, disabled = false, classroomAnswered = false }) {
+  function SkipButton({ onClick, icon, resetStreak, disabled = false, classroomAnswered = false, buttonRef }) {
     const advancingRace = classroomAnswered && MLH.classroomActivities?.isStreakRace?.();
     return e(
       "button",
-      { type: "button", disabled, onClick: () => runSkipQuestion({ resetStreak: advancingRace ? undefined : resetStreak, nextQuestion: onClick }), className: `${TOOLBAR_BUTTON_CLASS} shrink-0 disabled:cursor-default disabled:opacity-40` },
+      { type: "button", ref: buttonRef, disabled, onClick: () => runSkipQuestion({ resetStreak: advancingRace ? undefined : resetStreak, nextQuestion: onClick }), className: `${TOOLBAR_BUTTON_CLASS} shrink-0 disabled:cursor-default disabled:opacity-40` },
       e(
         "span",
         { className: "relative left-[4px] flex w-auto items-center justify-center gap-1" },
@@ -357,7 +396,7 @@
     return e(
       "div",
       {
-        className: "px-2 pb-1 pt-3 text-[11px] font-black uppercase tracking-[0.12em] text-stone-400 first:pt-0",
+        className: "px-2 pb-1 pt-3 text-[11px] font-black uppercase tracking-[0.12em] text-stone-600 first:pt-0",
       },
       children,
     );

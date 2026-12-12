@@ -10,7 +10,7 @@ const dictionary = require('../music-dictionary/music-concepts-data.js');
 const {overlaps} = require('../scripts/quiz-distractor-overlap.cjs');
 const collections = require('../music-dictionary/quiz-collections.js');
 const levels = ['N3', 'N4', 'N5', 'H', 'AH'];
-const counts = [[10, 1], [1, 4], [17, 21], [23, 29], [6, 37]];
+const counts = [[10, 1], [1, 4], [17, 21], [22, 29], [6, 36]];
 const byId = new Map(dictionary.concepts.map(concept => [concept.id, concept]));
 const scopeFor = level => new Set(collections.groupsForLevel(level)
   .find(group => group.id === (level === 'N3' ? 'level-n3' : 'levels-n3-' + level.toLowerCase())).conceptIds);
@@ -25,7 +25,7 @@ test('both listening types have level-appropriate, playable excerpts across all 
       assert.equal(question.levelCode, level);
       assert.deepEqual(core.validateQuestion(question), []);
       assert(core.questionInScope(question, scope));
-      assert(fs.statSync(path.join(__dirname, '..', question.media.src)).size > 0);
+      assert(fs.statSync(path.join(__dirname, '..', decodeURIComponent(question.media.src))).size > 0);
       for (const option of question.options) {
         assert(dictionary.levels.indexOf(byId.get(option.conceptId).level) <= index);
         if (!answers.includes(option.id)) assert(answers.every(answer => !overlaps(answer, option.id)));
@@ -67,7 +67,7 @@ test('repeat plays can keep the clip and answers while changing distractors', ()
 test('duplicate audio stays in the appropriate format and keeps known tags out of distractors', () => {
   const retagged = excerpts.filter(excerpt => ['b4c347c8eae02efe9b0a', 'd43cc801b9cffafd4507'].includes(excerpt.id));
   assert.deepEqual(retagged.map(excerpt => [excerpt.level, excerpt.tagCount]), [['H', 5], ['H', 5]]);
-  const danzon = excerpts.filter(excerpt => excerpt.id === 'f86edf58c809d881ad51');
+  const danzon = excerpts.filter(excerpt => excerpt.id === '1d1b0f643836b9209bb9');
   assert.deepEqual(danzon.map(excerpt => [excerpt.level, excerpt.features?.length]), [['AH', 11]]);
   const haydn = excerpts.filter(excerpt => excerpt.id === 'ecb7deabc4304853b575');
   assert.deepEqual(haydn.map(excerpt => [excerpt.level, excerpt.tagCount]), [['H', 9], ['AH',10]]);
@@ -107,7 +107,7 @@ test('the 48 long excerpts produce Musical Features questions with the correct l
       const answers = [...distinctFeatures.values()].slice(0, count);
       assert.deepEqual(core.markQuestion(question, answers.join('\n')), {earned:count, available:count});
       assert.deepEqual(core.markQuestion(question, answers.slice(1).join('\n')), {earned:count-1, available:count});
-      const excerpt=excerpts.find(entry => entry.features && question.media.src === './'+entry.relativeFile && entry.level===level);
+      const excerpt=excerpts.find(entry => entry.features && decodeURIComponent(question.media.src) === './'+entry.relativeFile && entry.level===level);
       assert(excerpt.features.length>10);
       const categories=['Melody/harmony','Rhythm/tempo','Timbre','Texture/structure/form','Styles'];
       const ranked=categories.map(category => {
@@ -116,8 +116,16 @@ test('the 48 long excerpts produce Musical Features questions with the correct l
       }).filter(area => area.count > 0).sort((a,b) => b.count-a.count).slice(0,3);
       assert.deepEqual(question.areas,ranked.map(({category}) =>
         category === 'Timbre' && level === 'N5' ? 'Instruments/voices' : category === 'Styles' ? 'Style' : category));
-      assert.deepEqual(question.answer.features,excerpt.features.filter(feature =>
-        ranked.some(({category}) => byId.get(feature.id).categories.includes(category))));
+      const expected = excerpt.features.filter(feature =>
+        ranked.some(({category}) => byId.get(feature.id).categories.includes(category)));
+      assert.deepEqual(question.answer.features,expected.map(feature => {
+        // A recording in triple time must not accept the general syllabus heading.
+        if (feature.id !== 'MC-0020') return feature;
+        assert.equal(excerpt.beatCountLabel,'3 beats in the bar');
+        return {...feature, name:excerpt.beatCountLabel, variants:[
+          '3 beats in the bar','3 beats per bar','three beats in the bar','three beats per bar'
+        ]};
+      }));
       assert(new Set(question.answer.features.map(feature => core.musicalFeatureIdentity(feature.id))).size>=count);
       assert.equal(question.feedback,undefined);
       assert.equal(question.media.recording,undefined);
@@ -126,7 +134,7 @@ test('the 48 long excerpts produce Musical Features questions with the correct l
       assert(core.questionInScope(question, scope));
       assert(core.eligibleForQuiz(question, {...config,level}));
       assert.deepEqual(core.validateQuestion(question), []);
-      assert(fs.statSync(path.join(__dirname, '..', question.media.src)).size > 0);
+      assert(fs.statSync(path.join(__dirname, '..', decodeURIComponent(question.media.src))).size > 0);
       for (const feature of question.answer.features) {
         assert(feature.variants.includes(feature.name));
         assert(feature.variants.some(variant => variant.toLowerCase() !== feature.name.toLowerCase()));
@@ -216,14 +224,14 @@ test('the five-to-ten-tag excerpts can reroll both counts, answers and distracto
 test('Carmen accepts major and minor and identifies only the features the pupil gave', () => {
   const excerpt=excerpts.find(entry => entry.level==='N5' && entry.features && entry.recording.startsWith('Carmen'));
   const question=multi.questionsForCollection({level:'N5',formats:['musical-features']},scopeFor('N5'))
-    .find(candidate => candidate.media.src === './'+excerpt.relativeFile);
+    .find(candidate => decodeURIComponent(candidate.media.src) === './'+excerpt.relativeFile);
   assert.deepEqual(question.areas,['Melody/harmony','Instruments/voices','Rhythm/tempo']);
   const response='Major\nminor\nCYMBALS\nAllegro\nunknown\nstrings\nmajor key';
   const result=core.markMusicalFeatures(question,response);
   assert.deepEqual(result,{earned:4,available:5,matchedFeatureIds:['MC-0084','MC-0085','MC-0121','MC-0023']});
 });
 
-test('all 181 two-tag entries offer two correct features and four collection-scoped distractors', () => {
+test('all 178 two-tag entries offer two correct features and four collection-scoped distractors', () => {
   const bothTagsByClip = new Map();
   for (const excerpt of excerpts.filter(entry => entry.answerIds?.length === 2)) {
     const known = bothTagsByClip.get(excerpt.relativeFile) || [];
@@ -233,7 +241,7 @@ test('all 181 two-tag entries offer two correct features and four collection-sco
     const config={level,formats:['audio-select-2']};
     const scope=scopeFor(level);
     const questions=multi.questionsForCollection(config,scope);
-    assert.equal(questions.length,[54,50,61,14,2][index]);
+    assert.equal(questions.length,[52,49,61,14,2][index]);
     assert.equal(new Set(questions.map(question=>question.id)).size,questions.length);
     for (const question of questions) {
       const correct=question.answer.correctOptionIds;
@@ -243,8 +251,8 @@ test('all 181 two-tag entries offer two correct features and four collection-sco
       assert.equal(correct.length,2);
       assert.equal(distractors.length,4);
       assert(core.questionInScope(question,scope));
-      assert(fs.statSync(path.join(__dirname,'..',question.media.src)).size>0);
-      const otherTags=bothTagsByClip.get(question.media.src.slice(2));
+      assert(fs.statSync(path.join(__dirname,'..',decodeURIComponent(question.media.src))).size>0);
+      const otherTags=bothTagsByClip.get(decodeURIComponent(question.media.src).slice(2));
       assert(distractors.every(option=>otherTags.every(id=>!overlaps(id,option.id))));
       assert(core.isCorrect(question,[...correct].reverse()));
       assert.deepEqual(core.markQuestion(question,[correct[0],distractors[0].id]), {earned:1,available:2});

@@ -199,7 +199,7 @@ async function rasterNotation(picture){
   notationStyles=new Promise((resolve,reject)=>{
    const style=document.createElement('link');
    style.rel='stylesheet';
-   style.href='./music-dictionary/music-concepts.css?v=e39d09253aa4';
+   style.href='./music-dictionary/music-concepts.css?v=b1b5c51acfdc';
    style.onload=resolve;
    style.onerror=()=>reject(Error('Music Literacy notation styles could not be loaded.'));
    document.head.append(style);

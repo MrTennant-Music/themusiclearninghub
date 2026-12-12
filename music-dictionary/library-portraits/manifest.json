@@ -1,7 +1,57 @@
 {
-  "generatedOn": "2026-11-11",
+  "generatedOn": "2026-12-12",
   "note": "Shared compact artwork. Sources and rights retained per entry. No artwork is inferred for unnamed excerpts.",
   "artists": {
+    "Fisk Jubilee Singers": {
+      "sourceUrl": "https://www.loc.gov/pictures/resource/ppmsca.39589/",
+      "imageUrl": "https://tile.loc.gov/storage-services/service/pnp/ppmsca/39500/39589r.jpg",
+      "credit": "Library of Congress Prints and Photographs Division, LC-DIG-ppmsca-39589",
+      "license": "Historical photograph from the Library of Congress",
+      "src": "./music-dictionary/library-portraits/fisk-jubilee-singers.jpg",
+      "kind": "portrait",
+      "alt": "Historical group portrait of the Fisk Jubilee Singers",
+      "bytes": 5095,
+      "width": 128,
+      "height": 84,
+      "fit": "contain"
+    },
+    "United States Army Chorus": {
+      "sourceUrl": "https://usarmyband.com/ensembles/the-u-s-army-chorus",
+      "imageUrl": "https://usarmyband.com/images/ensembles/_1200x630_crop_center-center_82_none/55464569631_654adf9044_5k.jpg?mtime=1790023569",
+      "credit": "The United States Army Band “Pershing’s Own”",
+      "license": "U.S. Army official photograph",
+      "src": "./music-dictionary/library-portraits/united-states-army-chorus.jpg",
+      "kind": "portrait",
+      "alt": "Members of the United States Army Chorus performing",
+      "bytes": 5843,
+      "width": 128,
+      "height": 67
+    },
+    "Ngartini Huang, Jocelyn Parmita and Ian Anderson": {
+      "sourceUrl": "https://www.youtube.com/watch?v=YyPLnH8lMpM",
+      "imageUrl": "https://i.ytimg.com/vi/YyPLnH8lMpM/2.jpg",
+      "credit": "Music of the Spheres, camera and lighting by Cindy Chaii",
+      "license": "Rights retained by the image rights holder",
+      "src": "./music-dictionary/library-portraits/mo-li-hua-performers.jpg",
+      "kind": "portrait",
+      "alt": "Ngartini Huang, Jocelyn Parmita and Ian Anderson playing guzheng, harp and double bass",
+      "bytes": 4192,
+      "width": 120,
+      "height": 90,
+      "fit": "contain"
+    },
+    "Kasumi Watanabe": {
+      "sourceUrl": "https://www.uncle-jam.jp/live/musician/profile_wa_a-z.html",
+      "imageUrl": "https://www.uncle-jam.jp/live/_src/86055356/img20220721134518509734.jpg?v=1792458301868",
+      "credit": "Artist profile image via Uncle Jam",
+      "license": "Rights retained by the image rights holder",
+      "src": "./music-dictionary/library-portraits/kasumi-watanabe.jpg",
+      "kind": "portrait",
+      "alt": "Kasumi Watanabe playing koto",
+      "bytes": 6574,
+      "width": 128,
+      "height": 128
+    },
     "& Juliet": {
       "sourceUrl": "https://en.wikipedia.org/wiki/%26_Juliet",
       "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e2/%26JulietTheatrePoster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
@@ -848,8 +898,16 @@
       "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review"
     },
     "Andrew Carlisle": {
-      "kind": "placeholder",
-      "reason": "No exact credited artist portrait found"
+      "sourceUrl": "https://www.cmu.edu/cfa/music/people/Bios/carlisle_andrew.html",
+      "imageUrl": "https://www.cmu.edu/cfa/music/images/headshots/carlisle_andrew_800x800.jpg",
+      "credit": "Carnegie Mellon University School of Music",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/2e704b473548bf1e12eb.jpg",
+      "alt": "Andrew Carlisle",
+      "width": 128,
+      "height": 128,
+      "bytes": 5620,
+      "license": "Rights retained by the image rights holder"
     },
     "Andrew Helbig": {
       "kind": "placeholder",
@@ -2479,9 +2537,16 @@
       "faceCrop": true
     },
     "Budhaditya Mukherjee": {
-      "kind": "placeholder",
-      "reason": "Reviewed image was an album cover, logo, unrelated performer or had no usable face",
-      "rejectedImageUrl": "https://cdn-images.dzcdn.net/images/artist/42688ae35d95ca3325e5127de6e7ea8b/250x250-000000-80-0-0.jpg"
+      "sourceUrl": "https://naad.eu/2018-concerts/2018-11-budhaditya-mukherjee/",
+      "imageUrl": "https://naad.eu/wp-content/uploads/2019/11/20181104_BudhadityaMukherjee@Bimhuis-28_1-1024x683.jpg",
+      "credit": "naad.eu",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/2c1d29d207bdd8b5fe37.jpg",
+      "alt": "Budhaditya Mukherjee",
+      "width": 128,
+      "height": 85,
+      "bytes": 5913,
+      "license": "Rights retained by the image rights holder"
     },
     "Buena Vista Social Club": {
       "sourceUrl": "https://www.deezer.com/artist/2799",
@@ -3243,6 +3308,19 @@
       "height": 125,
       "faceCrop": true
     },
+    "Cliff Richard": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cliff_Richard_1962.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Cliff_Richard_1962.jpg",
+      "credit": "Harry Pot / Anefo, Nationaal Archief, 1962",
+      "license": "CC0 1.0 Universal",
+      "subject": "Cliff Richard",
+      "alt": "Portrait of Cliff Richard at Schiphol in April 1962",
+      "src": "./music-dictionary/library-portraits/cliff-richard-1962.jpg",
+      "kind": "portrait",
+      "width": 89,
+      "height": 128,
+      "bytes": 8680
+    },
     "Cliff Richard & The Shadows": {
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cliff_Richard_aankomst_met_zijn_Shadows,_Bestanddeelnr_913-7397.jpg",
       "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/Cliff_Richard_aankomst_met_zijn_Shadows%2C_Bestanddeelnr_913-7397.jpg",
@@ -3810,8 +3888,16 @@
       "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review"
     },
     "David Fanshawe": {
-      "kind": "placeholder",
-      "reason": "No exact credited artist portrait found"
+      "sourceUrl": "https://www.deezer.com/artist/3461111",
+      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/be6ead0c2e7c01558fd5a8c5d924856d/250x250-000000-80-0-0.jpg",
+      "credit": "Artist image supplied by Deezer",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/1ed7edc1e7d8e7c59bfe.jpg",
+      "alt": "David Fanshawe",
+      "width": 128,
+      "height": 128,
+      "bytes": 3412,
+      "license": "Rights retained by the image rights holder"
     },
     "David R. Gillingham": {
       "sourceUrl": "https://banddirector.com/interviews/interview-with-david-gillingham/",
@@ -3827,8 +3913,17 @@
       "reviewedOn": "2026-11-28"
     },
     "David Solley": {
-      "kind": "placeholder",
-      "reason": "No exact credited artist portrait found"
+      "sourceUrl": "https://music.apple.com/gb/album/puirt-a-beul-mouth-music/206066302?i=206067617&uo=4",
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music/93/95/f4/mzi.sfcvovjd.jpg/300x300bb.jpg",
+      "credit": "Album artwork via Apple Music",
+      "album": "David Solley - The Dark Island",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/28909a7b5e54f5b68d7c.jpg",
+      "alt": "Album artwork for David Solley - The Dark Island",
+      "width": 128,
+      "height": 128,
+      "bytes": 4002,
+      "license": "Rights retained by the image rights holder"
     },
     "David Vernon": {
       "sourceUrl": "https://teamemkay.wixsite.com/website/david-vernon-accordionist",
@@ -3857,8 +3952,16 @@
       "changes": "Resized and padded to square for the Hub."
     },
     "Davy Stewart": {
-      "kind": "placeholder",
-      "reason": "No exact credited artist portrait found"
+      "sourceUrl": "https://www.culturalequity.org/album/davie-stewart-go-sing-another-song",
+      "imageUrl": "https://www.culturalequity.org/sites/default/files/2018-07/PortraitDaveiStewart.jpg",
+      "credit": "Association for Cultural Equity",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/0f1b27e874095790d899.jpg",
+      "alt": "Davy Stewart",
+      "width": 128,
+      "height": 124,
+      "bytes": 6673,
+      "license": "Rights retained by the image rights holder"
     },
     "Dawn Upshaw": {
       "sourceUrl": "https://www.deezer.com/artist/8721",
@@ -5202,8 +5305,16 @@
       "reviewedOn": "2026-11-28"
     },
     "Fatala": {
-      "kind": "placeholder",
-      "reason": "No exact credited artist portrait found"
+      "sourceUrl": "https://realworldrecords.com/artists/fatala/",
+      "imageUrl": "https://cdn.realworldrecords.com/wp-content/uploads/2018/04/04113508/PW-RG-92-Fatala-1-e1526931393208-2160x900.jpg",
+      "credit": "realworldrecords.com",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/a069f9975aab3bdc34e2.jpg",
+      "alt": "Fatala",
+      "width": 128,
+      "height": 53,
+      "bytes": 5733,
+      "license": "Rights retained by the image rights holder"
     },
     "Fats Domino": {
       "sourceUrl": "https://www.deezer.com/artist/7204",
@@ -6242,8 +6353,16 @@
       "faceCrop": true
     },
     "Ginger Baker Africa": {
-      "kind": "placeholder",
-      "reason": "No exact credited artist portrait found"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ginger_Baker_in_1984.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Ginger_Baker_in_1984.jpg/330px-Ginger_Baker_in_1984.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+      "credit": "Gorup de Besanez via Wikimedia Commons",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/bdb563839e09db0cc601.jpg",
+      "alt": "Ginger Baker",
+      "width": 128,
+      "height": 127,
+      "bytes": 5882,
+      "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)"
     },
     "Gioachino Rossini": {
       "src": "./music-dictionary/library-portraits/8df6baed90a508f9eea8.jpg",
@@ -6592,8 +6711,16 @@
       "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review"
     },
     "Graham Irvine": {
-      "kind": "placeholder",
-      "reason": "No exact credited artist portrait found"
+      "sourceUrl": "https://www.youtube.com/watch?v=VX1SSNT5oO4",
+      "imageUrl": "https://i.ytimg.com/vi/VX1SSNT5oO4/hqdefault.jpg",
+      "credit": "www.youtube.com",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/ed22ed4f69f3e63939bc.jpg",
+      "alt": "Graham Irvine",
+      "width": 128,
+      "height": 96,
+      "bytes": 3729,
+      "license": "Rights retained by the image rights holder"
     },
     "Grease": {
       "title": "People Entertainment Group™ — Global Live Entertainment Producers",
@@ -8019,9 +8146,17 @@
       "faceCrop": true
     },
     "Jeffery Woodruff": {
-      "kind": "placeholder",
-      "reason": "Reviewed image was an album cover, logo, unrelated performer or had no usable face",
-      "rejectedImageUrl": "https://cdn-images.dzcdn.net/images/artist/80b69119c32f4962f02488b5707345e9/250x250-000000-80-0-0.jpg"
+      "sourceUrl": "https://music.apple.com/gb/album/open-the-circle/115316851?i=115315879&uo=4",
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music/14/ef/2b/mzi.npwysbon.tif/300x300bb.jpg",
+      "credit": "Album artwork via Apple Music",
+      "album": "Jeffery Woodruff - Living Daylights - Music for Drums and Percussion",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/dcf7dd7feaab496fa63b.jpg",
+      "alt": "Album artwork for Jeffery Woodruff - Living Daylights - Music for Drums and Percussion",
+      "width": 128,
+      "height": 128,
+      "bytes": 4871,
+      "license": "Rights retained by the image rights holder"
     },
     "Jennifer & Hazel Wrigley": {
       "sourceUrl": "https://www.birnammusic.com/artists/jennifer-hazel-wrigley/",
@@ -9635,8 +9770,16 @@
       "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review"
     },
     "Kidinda Cultural Group": {
-      "kind": "placeholder",
-      "reason": "No exact credited artist portrait found"
+      "sourceUrl": "https://www.singingwells.org/groups/kidinda-cultural-group/",
+      "imageUrl": "https://www.singingwells.org/wp-content/uploads/2013/11/Kika-Troupe-800x533.jpg",
+      "credit": "www.singingwells.org",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/7e823ff6688088fc5cc8.jpg",
+      "alt": "Kidinda Cultural Group",
+      "width": 128,
+      "height": 85,
+      "bytes": 8232,
+      "license": "Rights retained by the image rights holder"
     },
     "Kirk Franklin": {
       "sourceUrl": "https://www.deezer.com/artist/295",
@@ -9993,6 +10136,19 @@
       "bytes": 1754,
       "width": 128,
       "height": 128
+    },
+    "Leon Jackson": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jacksoninbirgminahm_%28cropped%29.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Jacksoninbirgminahm_%28cropped%29.jpg",
+      "credit": "WERTHEPEOPLE via Wikimedia Commons, cropped by Goodreg3 and resized",
+      "license": "CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)",
+      "subject": "Leon Jackson",
+      "alt": "Leon Jackson performing on tour",
+      "src": "./music-dictionary/library-portraits/leon-jackson.jpg",
+      "kind": "portrait",
+      "width": 91,
+      "height": 128,
+      "bytes": 6168
     },
     "Leona Lewis": {
       "sourceUrl": "https://www.deezer.com/artist/13639",
@@ -10574,9 +10730,17 @@
       "reviewedOn": "2026-11-28"
     },
     "Mac-Talla": {
-      "kind": "placeholder",
-      "reason": "Reviewed image was an album cover, logo, unrelated performer or had no usable face",
-      "rejectedImageUrl": "https://cdn-images.dzcdn.net/images/artist/2b1a0f16b252526aa695111a4491af53/250x250-000000-80-0-0.jpg"
+      "sourceUrl": "https://music.apple.com/gb/album/puirt-a-beul-mouth-music-eadaraibh-a-huinn-o/293559572?i=293559582&uo=4",
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music/c6/a1/54/mzi.cgtunkib.jpg/300x300bb.jpg",
+      "credit": "Album artwork via Apple Music",
+      "album": "Mac-Talla - Mairidh Gaol Is Ceol",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/f55be6040d19fb71f5b3.jpg",
+      "alt": "Album artwork for Mac-Talla - Mairidh Gaol Is Ceol",
+      "width": 128,
+      "height": 128,
+      "bytes": 5749,
+      "license": "Rights retained by the image rights holder"
     },
     "Made In Dagenham": {
       "title": "Gemma Salter Actor Bio and Production | Dress Circle",
@@ -10646,9 +10810,17 @@
       "faceCrop": true
     },
     "Mairi MacInnes": {
-      "kind": "placeholder",
-      "reason": "Reviewed image was an album cover, logo, unrelated performer or had no usable face",
-      "rejectedImageUrl": "https://cdn-images.dzcdn.net/images/artist/f227978643353a7dcb0db9375c71bebf/250x250-000000-80-0-0.jpg"
+      "sourceUrl": "https://music.apple.com/gb/album/eilean-maraich/1828220727?i=1828220744&uo=4",
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e5/fc/e4/e5fce455-a14a-f2b8-a547-154efffd787b/175030.jpg/300x300bb.jpg",
+      "credit": "Album artwork via Apple Music",
+      "album": "Mairi MacInnes - This Feeling Inside",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/6515ed36fe68de80b8a7.jpg",
+      "alt": "Album artwork for Mairi MacInnes - This Feeling Inside",
+      "width": 128,
+      "height": 128,
+      "bytes": 4801,
+      "license": "Rights retained by the image rights holder"
     },
     "Mairi Macinnes And Sophie Stephenson": {
       "kind": "placeholder",
@@ -10825,9 +10997,16 @@
       "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review"
     },
     "Margaret Bennett": {
-      "kind": "placeholder",
-      "reason": "Reviewed image was an album cover, logo, unrelated performer or had no usable face",
-      "rejectedImageUrl": "https://cdn-images.dzcdn.net/images/artist/dd0c2b3ad6b25a0a9527b52a294218f5/250x250-000000-80-0-0.jpg"
+      "sourceUrl": "https://www.deezer.com/artist/127545",
+      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/b425fa8cbaff9b58269374119938620f/250x250-000000-80-0-0.jpg",
+      "credit": "Artist image supplied by Deezer",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/5cb256cb2f77751ae4c0.jpg",
+      "alt": "Margaret Bennett",
+      "width": 128,
+      "height": 128,
+      "bytes": 4769,
+      "license": "Rights retained by the image rights holder"
     },
     "Maria Callas": {
       "sourceUrl": "https://www.deezer.com/artist/6250",
@@ -10859,6 +11038,20 @@
     "Marimba Demonstration": {
       "kind": "placeholder",
       "reason": "Anonymous or demonstration credit"
+    },
+    "Marin Marais": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marin-marais.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Marin-marais.jpg",
+      "credit": "Workshop of André Bouys, 1704",
+      "license": "Public domain",
+      "catalogueArtist": "Marin Marais",
+      "src": "./music-dictionary/library-portraits/marin-marais.jpg",
+      "kind": "portrait",
+      "subject": "Marin Marais",
+      "alt": "Portrait of Marin Marais",
+      "bytes": 5325,
+      "width": 95,
+      "height": 128
     },
     "Marston Smith": {
       "sourceUrl": "https://patch.com/california/malibu/malibuite-moment-marston-smith",
@@ -10969,9 +11162,16 @@
       "faceCrop": true
     },
     "Mary Ann Kennedy": {
-      "kind": "placeholder",
-      "reason": "Reviewed image was an album cover, logo, unrelated performer or had no usable face",
-      "rejectedImageUrl": "https://cdn-images.dzcdn.net/images/artist/859326160f7cf653c187bf00eed5f836/250x250-000000-80-0-0.jpg"
+      "sourceUrl": "https://www.arcmusic.co.uk/artists/mary-ann-kennedy.html",
+      "imageUrl": "https://www.arcmusic.co.uk/9rcg7z9n/images/artists/5MAK2017-SeanPurser.jpg",
+      "credit": "Sean Purser via ARC Music",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/7f763816ec3e77c1baaa.jpg",
+      "alt": "Mary Ann Kennedy, photographed by Sean Purser",
+      "width": 128,
+      "height": 85,
+      "bytes": 2335,
+      "license": "Rights retained by the image rights holder"
     },
     "Mary Ann Kennedy And James Graham": {
       "kind": "placeholder",
@@ -13008,8 +13208,17 @@
       "bytes": 8234
     },
     "Pipe Major William Livingstone": {
-      "kind": "placeholder",
-      "reason": "No exact credited artist portrait found"
+      "sourceUrl": "https://www.deezer.com/artist/1126259",
+      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/38dafb143aa96526739c32616026f0d4/250x250-000000-80-0-0.jpg",
+      "credit": "Artist image supplied by Deezer",
+      "license": "Rights retained by the image rights holder",
+      "position": "50% 35%",
+      "src": "./music-dictionary/library-portraits/fd8678aec0694a9203ba.jpg",
+      "kind": "portrait",
+      "width": 128,
+      "height": 128,
+      "bytes": 7011,
+      "reviewedOn": "2026-11-28"
     },
     "Pipe n’ Beat Music": {
       "sourceUrl": "https://www.youtube.com/watch?v=v0jGSBly5_g",
@@ -13080,8 +13289,16 @@
       "bytes": 4623
     },
     "Purbayan Chatterjee And Rakesh Chaurasia": {
-      "kind": "placeholder",
-      "reason": "No exact credited artist portrait found"
+      "sourceUrl": "https://www.deezer.com/artist/104953",
+      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/d1207915c60250aa7d461027f773fba9/250x250-000000-80-0-0.jpg",
+      "credit": "Artist image supplied by Deezer",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/a75dfca5d811838fc0c2.jpg",
+      "alt": "Purbayan Chatterjee",
+      "width": 128,
+      "height": 128,
+      "bytes": 4467,
+      "license": "Rights retained by the image rights holder"
     },
     "Puttin’ On The Ritz": {
       "title": "Puttin' on the Ritz (1930) - IMDb",
@@ -13702,9 +13919,16 @@
       "faceCrop": true
     },
     "Roderick J Macleod": {
-      "kind": "placeholder",
-      "reason": "Reviewed image was an album cover, logo, unrelated performer or had no usable face",
-      "rejectedImageUrl": "https://cdn-images.dzcdn.net/images/artist/ba11ed95fc74ee952c40b559d11ec337/250x250-000000-80-0-0.jpg"
+      "sourceUrl": "https://roddymacleodbagpipes.com/profile/",
+      "imageUrl": "https://roddymacleodbagpipes.com/wp-content/uploads/2026/03/image.png",
+      "credit": "roddymacleodbagpipes.com",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/29edc1cf51bc2fcb24f0.jpg",
+      "alt": "Roderick J. MacLeod",
+      "width": 128,
+      "height": 72,
+      "bytes": 3728,
+      "license": "Rights retained by the image rights holder"
     },
     "Rodrigo y Gabriela": {
       "sourceUrl": "https://music.apple.com/gb/album/1779424717",
@@ -13858,8 +14082,17 @@
       "faceCrop": true
     },
     "Royal Drummers Of Burundi": {
-      "kind": "placeholder",
-      "reason": "No exact credited artist portrait found"
+      "sourceUrl": "https://music.apple.com/gb/album/live-at-real-world/1653590764?i=1653591047&uo=4",
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/1c/da/ad/1cdaad09-13c5-feee-00d6-b82357f315ef/0884108003138_cover.jpg/300x300bb.jpg",
+      "credit": "Album artwork via Apple Music",
+      "album": "The Drummers of Burundi - Live at Real World",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/99f08a0dbe87a1310663.jpg",
+      "alt": "Album artwork for The Drummers of Burundi - Live at Real World",
+      "width": 128,
+      "height": 128,
+      "bytes": 7438,
+      "license": "Rights retained by the image rights holder"
     },
     "Royal Scots Dragoon Guards": {
       "sourceUrl": "https://www.deezer.com/artist/75133",
@@ -15684,8 +15917,17 @@
       "reviewedOn": "2026-11-28"
     },
     "The Auld Town Pipes": {
-      "kind": "placeholder",
-      "reason": "No exact credited artist portrait found"
+      "sourceUrl": "https://music.apple.com/gb/album/scotland-the-brave/420163090?i=420163091&uo=4",
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music/3a/e9/20/mzi.ffixudok.jpg/300x300bb.jpg",
+      "credit": "Album artwork via Apple Music",
+      "album": "The Auld Town Pipes - The Magnificent Music of the Bagpipes",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/4ee8dc8ceb406a7fb881.jpg",
+      "alt": "Album artwork for The Auld Town Pipes - The Magnificent Music of the Bagpipes",
+      "width": 128,
+      "height": 128,
+      "bytes": 6839,
+      "license": "Rights retained by the image rights holder"
     },
     "The Axis of Awesome": {
       "sourceUrl": "https://www.youtube.com/watch?v=dFpryVMgni0",
@@ -16672,9 +16914,16 @@
       "height": 128
     },
     "The Sitars Of Bombay": {
-      "kind": "placeholder",
-      "reason": "Reviewed image was an album cover, logo, unrelated performer or had no usable face",
-      "rejectedImageUrl": "https://cdn-images.dzcdn.net/images/artist/9dcf0115da45b5943b429be8a6799236/250x250-000000-80-0-0.jpg"
+      "sourceUrl": "https://www.deezer.com/artist/438766",
+      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/9dcf0115da45b5943b429be8a6799236/250x250-000000-80-0-0.jpg",
+      "credit": "Artist image supplied by Deezer",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/a75a580ea247cdff51dd.jpg",
+      "alt": "The Sitars Of Bombay",
+      "width": 128,
+      "height": 128,
+      "bytes": 6727,
+      "license": "Rights retained by the image rights holder"
     },
     "The Skyrockets": {
       "sourceUrl": "https://www.flickr.com/photos/chinacoastjazzmen/10571421695",
@@ -17896,6 +18145,20 @@
       "height": 98,
       "faceCrop": true
     },
+    "Vince Guaraldi Trio": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vince_Guaraldi_Santa_Clara_1967_1_(cropped).jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Vince_Guaraldi_Santa_Clara_1967_1_%28cropped%29.jpg",
+      "credit": "University of Santa Clara, The Redwood (1967)",
+      "license": "Public domain in the United States",
+      "catalogueArtist": "Vince Guaraldi Trio",
+      "src": "./music-dictionary/library-portraits/vince-guaraldi.jpg",
+      "kind": "portrait",
+      "subject": "Vince Guaraldi",
+      "alt": "Vince Guaraldi performing at the Santa Clara Spring Festival in 1967",
+      "bytes": 11009,
+      "width": 96,
+      "height": 128
+    },
     "Vincent Persichetti": {
       "sourceUrl": "https://www.deezer.com/artist/1603670",
       "imageUrl": "https://cdn-images.dzcdn.net/images/artist/cde06c4c23c48f80bd6523b1e5b61927/250x250-000000-80-0-0.jpg",
@@ -18217,9 +18480,16 @@
       "visualReview": "Portrait or credited ensemble photograph retained after contact-sheet review"
     },
     "Willie Hunter": {
-      "kind": "placeholder",
-      "reason": "Reviewed image was an album cover, logo, unrelated performer or had no usable face",
-      "rejectedImageUrl": "https://cdn-images.dzcdn.net/images/artist/2f3851ee0ade633bde3a0d4b57af1ecb/250x250-000000-80-0-0.jpg"
+      "sourceUrl": "https://projects.handsupfortrad.scot/hall-of-fame/willie-hunter/",
+      "imageUrl": "http://projects.handsupfortrad.scot/hall-of-fame/files/2013/09/willie-Hunter-em-239x300.jpg",
+      "credit": "Scottish Traditional Music Hall of Fame, Hands Up for Trad",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/e333b8bb367d9a85a59d.jpg",
+      "alt": "Willie Hunter",
+      "width": 102,
+      "height": 128,
+      "bytes": 3004,
+      "license": "Rights retained by the image rights holder"
     },
     "Willie Nelson": {
       "sourceUrl": "https://www.deezer.com/artist/2947",
@@ -18534,6 +18804,479 @@
       "width": 128,
       "height": 128,
       "bytes": 4547
+    },
+    "Mel Tormé": {
+      "sourceUrl": "https://www.deezer.com/artist/615",
+      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/8a336ec7a1426c6908a1d086f42093cc/250x250-000000-80-0-0.jpg",
+      "credit": "Artist image supplied by Deezer",
+      "license": "Rights retained by the image rights holder",
+      "catalogueArtist": "Mel Tormé",
+      "catalogueId": 615,
+      "src": "./music-dictionary/library-portraits/b0007402d194e4607790.jpg",
+      "kind": "portrait",
+      "bytes": 1424,
+      "width": 104,
+      "height": 104,
+      "faceCrop": true
+    },
+    "Desmond Dekker & The Aces": {
+      "kind": "portrait",
+      "alt": "Desmond Dekker, lead vocalist of Desmond Dekker and the Aces",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Desmond_Dekker_in_2005.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Desmond_Dekker_in_2005.jpg",
+      "credit": "Original photo by sean mason from Austin, Texas, USA. Cropped by Gaaarg .",
+      "license": "CC BY 2.0",
+      "src": "./music-dictionary/library-portraits/a355c27d8ec4ad16836e.webp",
+      "width": 128,
+      "height": 128,
+      "bytes": 4600
+    },
+    "Ailie Robertson": {
+      "src": "./music-dictionary/library-portraits/ailie-robertson.jpg",
+      "kind": "portrait",
+      "alt": "Ailie Robertson",
+      "sourceUrl": "https://www.ailierobertson.com/",
+      "credit": "Ailie Robertson, official website",
+      "license": "Rights retained by the image rights holder",
+      "width": 100,
+      "height": 69,
+      "bytes": 4893,
+      "position": "50% 20%",
+      "fit": "contain"
+    },
+    "The Meters": {
+      "src": "./music-dictionary/library-portraits/the-meters.jpg",
+      "kind": "portrait",
+      "alt": "The Meters",
+      "sourceUrl": "https://music.apple.com/us/artist/the-meters/7314214",
+      "credit": "Apple Music artist image",
+      "license": "Rights retained by the image rights holder",
+      "width": 112,
+      "height": 112,
+      "bytes": 8750,
+      "position": "50% 20%",
+      "fit": "contain"
+    },
+    "Savourna Stevenson": {
+      "src": "./music-dictionary/library-portraits/savourna-stevenson.jpg",
+      "kind": "portrait",
+      "alt": "Savourna Stevenson",
+      "sourceUrl": "https://music.apple.com/us/artist/savourna-stevenson/62487101",
+      "credit": "Apple Music artist image",
+      "license": "Rights retained by the image rights holder",
+      "width": 112,
+      "height": 112,
+      "bytes": 7024,
+      "position": "50% 20%",
+      "fit": "cover"
+    },
+    "Rachel Hair": {
+      "src": "./music-dictionary/library-portraits/rachel-hair.jpg",
+      "kind": "portrait",
+      "alt": "Rachel Hair",
+      "sourceUrl": "https://music.apple.com/us/artist/rachel-hair/254464856",
+      "credit": "Apple Music artist image",
+      "license": "Rights retained by the image rights holder",
+      "width": 112,
+      "height": 112,
+      "bytes": 6707,
+      "position": "50% 20%",
+      "fit": "cover"
+    },
+    "Olov Johansson": {
+      "src": "./music-dictionary/library-portraits/olov-johansson.jpg",
+      "kind": "portrait",
+      "alt": "Olov Johansson",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Olov_Johansson_Bingsj%C3%B6st%C3%A4mman_2022.jpg",
+      "credit": "Arvelius, Wikimedia Commons, resized",
+      "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)",
+      "width": 67,
+      "height": 112,
+      "bytes": 5355,
+      "position": "50% 20%",
+      "fit": "cover"
+    },
+    "Béla Kovács": {
+      "src": "./music-dictionary/library-portraits/bela-kovacs.jpg",
+      "kind": "portrait",
+      "alt": "Béla Kovács",
+      "sourceUrl": "https://info.bmc.hu/en/musicians/516-kovacs-bela",
+      "credit": "Budapest Music Center",
+      "license": "Rights retained by the image rights holder",
+      "width": 104,
+      "height": 112,
+      "bytes": 4264,
+      "position": "50% 20%",
+      "fit": "cover"
+    },
+    "The Knack": {
+      "subject": "The Knack",
+      "src": "./music-dictionary/library-portraits/fe34bc2c7495c81be5e0.jpg",
+      "kind": "portrait",
+      "width": 112,
+      "height": 112,
+      "bytes": 5341,
+      "sourceUrl": "https://music.apple.com/us/artist/the-knack/6545169",
+      "credit": "Apple Music artist image",
+      "license": "Rights retained by the image rights holder",
+      "alt": "The Knack",
+      "position": "50% 65%"
+    },
+    "Snow White and the Seven Dwarfs": {
+      "subject": "Snow White and the Seven Dwarfs",
+      "src": "./music-dictionary/library-portraits/8bd50454bfcc6e28cc77.jpg",
+      "kind": "poster",
+      "width": 85,
+      "height": 128,
+      "bytes": 5685,
+      "sourceUrl": "https://movies.disney.com/snow-white-and-the-seven-dwarfs",
+      "credit": "Disney Movies",
+      "license": "Rights retained by the image rights holder",
+      "alt": "Snow White and the Seven Dwarfs",
+      "position": "50% 65%"
+    },
+    "Eiffel 65": {
+      "subject": "Eiffel 65",
+      "src": "./music-dictionary/library-portraits/e4c72f318c190a1ff11c.jpg",
+      "kind": "portrait",
+      "width": 112,
+      "height": 112,
+      "bytes": 5680,
+      "sourceUrl": "https://music.apple.com/us/artist/eiffel-65/1016230?uo=4",
+      "credit": "Apple Music artist image",
+      "license": "Rights retained by the image rights holder",
+      "alt": "Eiffel 65",
+      "position": "50% 50%"
+    },
+    "Judas Priest": {
+      "subject": "Judas Priest",
+      "src": "./music-dictionary/library-portraits/1a868a30730f2a815702.jpg",
+      "kind": "portrait",
+      "width": 112,
+      "height": 112,
+      "bytes": 7193,
+      "sourceUrl": "https://music.apple.com/us/artist/judas-priest/154707?uo=4",
+      "credit": "Apple Music artist image",
+      "license": "Rights retained by the image rights holder",
+      "alt": "Judas Priest",
+      "position": "50% 50%"
+    },
+    "Wayne Shorter": {
+      "src": "./music-dictionary/library-portraits/wayne-shorter-1980-128.jpg",
+      "kind": "portrait",
+      "position": "50% 0%",
+      "alt": "Wayne Shorter playing saxophone in Amsterdam, 1980",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wayne-Shorter_in_Amsterdam,_1980.jpg",
+      "credit": "Chris Hakkens",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "width": 81,
+      "height": 128,
+      "bytes": 4758,
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Wayne-Shorter_in_Amsterdam%2C_1980.jpg/250px-Wayne-Shorter_in_Amsterdam%2C_1980.jpg"
+    },
+    "King Crimson": {
+      "src": "./music-dictionary/library-portraits/king-crimson-1974-128.jpg",
+      "kind": "portrait",
+      "fit": "contain",
+      "position": "50% 50%",
+      "alt": "King Crimson in 1974",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:King_crimson_1974_press_photo.jpg",
+      "credit": "1974 press photograph distributed by Atlantic Records",
+      "license": "Public domain in the United States",
+      "width": 128,
+      "height": 89,
+      "bytes": 4837,
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/King_crimson_1974_press_photo.jpg/330px-King_crimson_1974_press_photo.jpg"
+    },
+    "Massed": {
+      "sourceUrl": "https://music.apple.com/gb/album/black-bear-scotland-the-brave/457004681?i=457004788&uo=4",
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music/c1/19/a1/mzi.uyxktitt.jpg/300x300bb.jpg",
+      "credit": "Album artwork via Apple Music",
+      "album": "Massed Pipes and Drums - Basel Tattoo 2008 - Live",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/2d7985ba1d4c27fae45d.jpg",
+      "alt": "Album artwork for Massed Pipes and Drums - Basel Tattoo 2008 - Live",
+      "width": 128,
+      "height": 128,
+      "bytes": 5730,
+      "license": "Rights retained by the image rights holder"
+    },
+    "Massed Pipes and Drums": {
+      "sourceUrl": "https://music.apple.com/gb/album/black-bear-scotland-the-brave/457004681?i=457004788&uo=4",
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music/c1/19/a1/mzi.uyxktitt.jpg/300x300bb.jpg",
+      "credit": "Album artwork via Apple Music",
+      "album": "Massed Pipes and Drums - Basel Tattoo 2008 - Live",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/2d7985ba1d4c27fae45d.jpg",
+      "alt": "Album artwork for Massed Pipes and Drums - Basel Tattoo 2008 - Live",
+      "width": 128,
+      "height": 128,
+      "bytes": 5730,
+      "license": "Rights retained by the image rights holder"
+    },
+    "Max Houliston": {
+      "sourceUrl": "https://music.apple.com/gb/album/lassie-wi-the-yellow-coatie-scotland-yet-bluebells/260948517?i=260948889&uo=4",
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music/2e/1b/2b/mzi.bgxgqzdq.jpg/300x300bb.jpg",
+      "credit": "Album artwork via Apple Music",
+      "album": "Max Houliston - Accordion Magic, Vol. 2",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/b261e5856077ed0619d7.jpg",
+      "alt": "Album artwork for Max Houliston - Accordion Magic, Vol. 2",
+      "width": 126,
+      "height": 128,
+      "bytes": 6227,
+      "license": "Rights retained by the image rights holder"
+    },
+    "The Regimental Band": {
+      "sourceUrl": "https://music.apple.com/gb/album/highland-cathedral/1167756600?i=1167756718&uo=4",
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/2e/ed/f0/2eedf088-364c-7625-2f7e-d0d99c0052f4/191018051303.jpg/300x300bb.jpg",
+      "credit": "Album artwork via Apple Music",
+      "album": "The Royal Scots Dragoon Guards - Highland Cathedral",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/dee15a08538057f3f9c4.jpg",
+      "alt": "Album artwork for The Royal Scots Dragoon Guards - Highland Cathedral",
+      "width": 128,
+      "height": 128,
+      "bytes": 7606,
+      "license": "Rights retained by the image rights holder"
+    },
+    "The Regimental Band, Pipes and Drums of the Royal Scots Dragoon Guards": {
+      "sourceUrl": "https://music.apple.com/gb/album/highland-cathedral/1167756600?i=1167756718&uo=4",
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/2e/ed/f0/2eedf088-364c-7625-2f7e-d0d99c0052f4/191018051303.jpg/300x300bb.jpg",
+      "credit": "Album artwork via Apple Music",
+      "album": "The Royal Scots Dragoon Guards - Highland Cathedral",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/dee15a08538057f3f9c4.jpg",
+      "alt": "Album artwork for The Royal Scots Dragoon Guards - Highland Cathedral",
+      "width": 128,
+      "height": 128,
+      "bytes": 7606,
+      "license": "Rights retained by the image rights holder"
+    },
+    "The Haggis Chasers": {
+      "sourceUrl": "https://haggischasersceilidhband.com/about/",
+      "imageUrl": "https://haggischasersceilidhband.com/wp-content/uploads/bb-plugin/cache/thehaggischasersceilidhbandscotlandmay152-300x300@2x-square.jpeg",
+      "credit": "haggischasersceilidhband.com",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/d223767f091ebd669b3f.jpg",
+      "alt": "The Haggis Chasers Ceilidh Band",
+      "width": 128,
+      "height": 128,
+      "bytes": 5408,
+      "license": "Rights retained by the image rights holder"
+    },
+    "Bassidi and Khalifa Kone": {
+      "sourceUrl": "https://www.deezer.com/artist/55186102",
+      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/ae51e34d9da1ae29f5bcf0c4471c0930/250x250-000000-80-0-0.jpg",
+      "credit": "Artist image supplied by Deezer",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/5f5b039412337c5bc888.jpg",
+      "alt": "Bassidi Koné",
+      "width": 128,
+      "height": 128,
+      "bytes": 7099,
+      "license": "Rights retained by the image rights holder"
+    },
+    "Fafali": {
+      "sourceUrl": "https://www.youtube.com/watch?v=PHM6zYI6sEA",
+      "imageUrl": "https://i.ytimg.com/vi/PHM6zYI6sEA/maxresdefault.jpg",
+      "credit": "www.youtube.com",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/565c1717d06c31b49de9.jpg",
+      "alt": "Fafali and Dagbe Cultural Centre",
+      "width": 128,
+      "height": 72,
+      "bytes": 5078,
+      "license": "Rights retained by the image rights holder"
+    },
+    "Fafali and Dagbe Cultural Centre": {
+      "sourceUrl": "https://www.youtube.com/watch?v=PHM6zYI6sEA",
+      "imageUrl": "https://i.ytimg.com/vi/PHM6zYI6sEA/maxresdefault.jpg",
+      "credit": "www.youtube.com",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/565c1717d06c31b49de9.jpg",
+      "alt": "Fafali and Dagbe Cultural Centre",
+      "width": 128,
+      "height": 72,
+      "bytes": 5078,
+      "license": "Rights retained by the image rights holder"
+    },
+    "Koffie Fugah": {
+      "sourceUrl": "https://www.youtube.com/watch?v=JE51NhwsQgs",
+      "imageUrl": "https://i.ytimg.com/vi/JE51NhwsQgs/maxresdefault.jpg",
+      "credit": "www.youtube.com",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/7b07f4f4c3ac74b4504b.jpg",
+      "alt": "Koffie Fugah and Wala Group",
+      "width": 128,
+      "height": 72,
+      "bytes": 4625,
+      "license": "Rights retained by the image rights holder"
+    },
+    "Koffie Fugah and Wala Group": {
+      "sourceUrl": "https://www.youtube.com/watch?v=JE51NhwsQgs",
+      "imageUrl": "https://i.ytimg.com/vi/JE51NhwsQgs/maxresdefault.jpg",
+      "credit": "www.youtube.com",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/7b07f4f4c3ac74b4504b.jpg",
+      "alt": "Koffie Fugah and Wala Group",
+      "width": 128,
+      "height": 72,
+      "bytes": 4625,
+      "license": "Rights retained by the image rights holder"
+    },
+    "Donno drummers of Yeji": {
+      "sourceUrl": "https://music.apple.com/gb/album/donno-drummers-i-yeji/300989912?i=300989927&uo=4",
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music/c4/b2/47/mzi.pewuqsfn.jpg/300x300bb.jpg",
+      "credit": "Album artwork via Apple Music",
+      "album": "Nonesuch Explorer Series - EXPLORER SERIES: AFRICA - Ghana: Ancient Ceremonies / Dance Music & Songs",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/abfae84148b3006372f2.jpg",
+      "alt": "Album artwork for Nonesuch Explorer Series - EXPLORER SERIES: AFRICA - Ghana: Ancient Ceremonies / Dance Music & Songs",
+      "width": 128,
+      "height": 113,
+      "bytes": 6184,
+      "license": "Rights retained by the image rights holder"
+    },
+    "Bongili singers": {
+      "sourceUrl": "https://music.apple.com/gb/album/bongili-work-song-girls-chorus-pestle-sounds/219127607?i=219127820&uo=4",
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music/72/9b/23/mzi.ojardeio.jpg/300x300bb.jpg",
+      "credit": "Album artwork via Apple Music",
+      "album": "Young Bongili women beating out bananas - Music of Equatorial Africa",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/f1d18b17deb5cb6258d4.jpg",
+      "alt": "Album artwork for Young Bongili women beating out bananas - Music of Equatorial Africa",
+      "width": 128,
+      "height": 128,
+      "bytes": 4527,
+      "license": "Rights retained by the image rights holder"
+    },
+    "Allistair McLean": {
+      "sourceUrl": "https://music.apple.com/gb/album/mouth-music/1227968618?i=1227970265&uo=4",
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music111/v4/cb/ca/a1/cbcaa105-e67c-6eac-5780-575bf65b0af8/191018753740.jpg/300x300bb.jpg",
+      "credit": "Album artwork via Apple Music",
+      "album": "Allistair McLean's Ceilidh - Scottish Drinking and Pipe Songs",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/bac568d6d66a663b5a08.jpg",
+      "alt": "Album artwork for Allistair McLean's Ceilidh - Scottish Drinking and Pipe Songs",
+      "width": 128,
+      "height": 128,
+      "bytes": 7827,
+      "license": "Rights retained by the image rights holder"
+    },
+    "Brian Ó hEadhra": {
+      "sourceUrl": "https://music.apple.com/gb/album/taladh-na-beinne-guirme/310961680?i=310961701&uo=4",
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music/aa/76/98/mzi.bchlzawo.jpg/300x300bb.jpg",
+      "credit": "Album artwork via Apple Music",
+      "album": "Brian Ó hEadhra, Bruce MacGregor & Sandy Brechin - Sonas",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/9e393f525c557b9390a7.jpg",
+      "alt": "Album artwork for Brian Ó hEadhra, Bruce MacGregor & Sandy Brechin - Sonas",
+      "width": 128,
+      "height": 124,
+      "bytes": 7611,
+      "license": "Rights retained by the image rights holder"
+    },
+    "The Band of the Royal Corps of Signals": {
+      "sourceUrl": "https://music.apple.com/gb/album/a-scotland-the-brave-b-black-bear-c-highland-laddie/1833137187?i=1833138069&uo=4",
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/33/76/92/33769244-45be-f032-2a52-96a2bb48ad31/641.jpg/300x300bb.jpg",
+      "credit": "Album artwork via Apple Music",
+      "album": "The Band Of The Royal Corps Of Signals & The Pipes And Drums Of The Royal Corps Of Signals - 100 Greatest Military Band Favourites",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/f6b573090bc8d6f227f0.jpg",
+      "alt": "Album artwork for The Band Of The Royal Corps Of Signals & The Pipes And Drums Of The Royal Corps Of Signals - 100 Greatest Military Band Favourites",
+      "width": 128,
+      "height": 128,
+      "bytes": 7382,
+      "license": "Rights retained by the image rights holder"
+    },
+    "Jim Lindsay and His Scottish Dance Band": {
+      "sourceUrl": "https://music.apple.com/gb/album/spootiskerry/427685997?i=427686021&uo=4",
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music/51/7d/2b/mzi.iiexndmv.jpg/300x300bb.jpg",
+      "credit": "Album artwork via Apple Music",
+      "album": "Jim Lindsay and his Scottish Dance Band - BBC: Take the Floor On the Road",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/ae122363a23613dafcc1.jpg",
+      "alt": "Album artwork for Jim Lindsay and his Scottish Dance Band - BBC: Take the Floor On the Road",
+      "width": 128,
+      "height": 128,
+      "bytes": 7581,
+      "license": "Rights retained by the image rights holder"
+    },
+    "Nikhil Banerjee": {
+      "sourceUrl": "https://www.deezer.com/artist/106687",
+      "imageUrl": "https://cdn-images.dzcdn.net/images/artist/ab4c1f94444b53e9dfc3500d2850b11f/250x250-000000-80-0-0.jpg",
+      "credit": "Artist image supplied by Deezer",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/6333924487412257a870.jpg",
+      "alt": "Nikhil Banerjee",
+      "width": 128,
+      "height": 128,
+      "bytes": 4843,
+      "license": "Rights retained by the image rights holder"
+    },
+    "Niladri Kumar": {
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Niladri_Kumar.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Niladri_Kumar.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+      "credit": "President’s Secretariat, Press Information Bureau, Government of India (ID 27816, CNR 30890)",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/38aa4deaf162768dc491.jpg",
+      "alt": "Niladri Kumar",
+      "width": 89,
+      "height": 128,
+      "bytes": 3093,
+      "license": "Government Open Data License – India"
+    },
+    "Shujaat Khan": {
+      "sourceUrl": "https://music.apple.com/gb/album/zindagi-se-badi-sazaa-hi-nahi/1652566536?i=1652566539&uo=4",
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/48/bd/84/48bd8422-9bb5-eb12-e4e4-f2f3b77f2888/859767225641_cover.jpg/300x300bb.jpg",
+      "credit": "Album artwork via Apple Music",
+      "album": "Shujaat Khan - Maestro's Voice - Urdu Poetry",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/0a2e5ccf2bbf1a74c467.jpg",
+      "alt": "Album artwork for Shujaat Khan - Maestro's Voice - Urdu Poetry",
+      "width": 128,
+      "height": 128,
+      "bytes": 6672,
+      "license": "Rights retained by the image rights holder"
+    },
+    "Ustad Rais Khan, Ustad Sultan Khan and Pandit Anindo Chatterjee": {
+      "sourceUrl": "https://music.apple.com/us/album/raga-yaman-kalyan-vilambit-gat-in-teental-sitar-sarangi/1767674244?i=1767674251&uo=4",
+      "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0b/70/89/0b708988-7f3c-6749-3093-eb3b42ca6945/669910684757.jpg/300x300bb.jpg",
+      "credit": "Album artwork via Apple Music",
+      "album": "Ustad Rais Khan, Ustad Sultan Khan & Pt. Anindo Chatterjee - Jugalbandi Series, Vol. 1 (Live in London, 1993)",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/7eef3ebb0220acbb0374.jpg",
+      "alt": "Album artwork for Ustad Rais Khan, Ustad Sultan Khan & Pt. Anindo Chatterjee - Jugalbandi Series, Vol. 1 (Live in London, 1993)",
+      "width": 128,
+      "height": 128,
+      "bytes": 6333,
+      "license": "Rights retained by the image rights holder"
+    },
+    "Roderick J. MacLeod": {
+      "sourceUrl": "https://roddymacleodbagpipes.com/profile/",
+      "imageUrl": "https://roddymacleodbagpipes.com/wp-content/uploads/2026/03/image.png",
+      "credit": "roddymacleodbagpipes.com",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/29edc1cf51bc2fcb24f0.jpg",
+      "alt": "Roderick J. MacLeod",
+      "width": 128,
+      "height": 72,
+      "bytes": 3728,
+      "license": "Rights retained by the image rights holder"
+    },
+    "Kevin Burke": {
+      "sourceUrl": "https://www.kevinburke.com/media",
+      "imageUrl": "https://static.wixstatic.com/media/24143d_f8ee52fa862a483abbbbb29003d25236%7Emv2.jpg/v1/fit/w_128,h_128,al_c/24143d_f8ee52fa862a483abbbbb29003d25236%7Emv2.jpg",
+      "credit": "Kevin Burke, official media gallery",
+      "license": "Rights retained by the image rights holder",
+      "kind": "portrait",
+      "src": "./music-dictionary/library-portraits/659326fc9fc65526ecae.jpg",
+      "alt": "Kevin Burke with his fiddle",
+      "width": 128,
+      "height": 123,
+      "bytes": 7054
     }
   }
 }

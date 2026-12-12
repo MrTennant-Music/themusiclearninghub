@@ -102,24 +102,24 @@ function CreatorDialog({ title, onClose, children, actions, destructive = false,
   const titleId = React.useId();
   const dialogRef = React.useRef(null);
   const previousFocus = React.useRef(document.activeElement);
+  const closeRef = React.useRef(onClose);
+  closeRef.current = onClose;
   React.useEffect(() => {
     const dialog = dialogRef.current;
     const focusable = () => [...dialog.querySelectorAll("button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), a[href], [tabindex]:not([tabindex='-1'])")];
-    window.setTimeout(() => (focusable()[0] || dialog)?.focus(), 0);
+    const focusTimer = window.setTimeout(() => (focusable()[0] || dialog)?.focus(), 0);
     function onKeyDown(event) {
-      if (event.key === "Escape" && !destructive) { event.preventDefault(); onClose?.(); return; }
+      if (event.key === "Escape") { event.preventDefault(); closeRef.current?.(); return; }
       if (event.key !== "Tab") return;
-      const items = focusable();
-      if (!items.length) { event.preventDefault(); return; }
-      if (event.shiftKey && document.activeElement === items[0]) { event.preventDefault(); items.at(-1).focus(); }
-      else if (!event.shiftKey && document.activeElement === items.at(-1)) { event.preventDefault(); items[0].focus(); }
+      window.MLH.cycleDialogFocus(event, focusable());
     }
     document.addEventListener("keydown", onKeyDown);
     return () => {
+      window.clearTimeout(focusTimer);
       document.removeEventListener("keydown", onKeyDown);
       previousFocus.current?.focus?.({ preventScroll: true });
     };
-  }, [onClose, destructive]);
+  }, []);
   const dialog = <div className={`millionaire-dialog-backdrop${mediaLibrary ? " ig-modal-backdrop ig-image-bank-backdrop" : ""}`} onPointerDown={(event) => {
     if (event.target === event.currentTarget && !destructive) onClose?.();
   }}>
@@ -131,6 +131,73 @@ function CreatorDialog({ title, onClose, children, actions, destructive = false,
     </section>
   </div>;
   return mediaLibrary ? ReactDOM.createPortal(dialog, document.fullscreenElement || document.body) : dialog;
+}
+
+function SetDownloadMenu({ disabled, onPlay, onEdit }) {
+  const [open, setOpen] = React.useState(false);
+  const trigger = React.useRef(null);
+  const panel = React.useRef(null);
+  const menuId = React.useId();
+
+  React.useLayoutEffect(() => {
+    if (!open) return;
+    const menu = panel.current;
+    const anchor = trigger.current;
+    const align = () => {
+      const rect = anchor.getBoundingClientRect();
+      const scale = Number.parseFloat(getComputedStyle(document.body).zoom) || 1;
+      const top = rect.bottom / scale + 8;
+      menu.style.left = `${rect.left / scale}px`;
+      menu.style.top = `${top + menu.offsetHeight <= document.documentElement.clientHeight / scale
+        ? top : Math.max(8, rect.top / scale - menu.offsetHeight - 8)}px`;
+    };
+    const dismissDownloadMenu = (event) => {
+      if (!anchor.contains(event.target) && !menu.contains(event.target)) setOpen(false);
+    };
+    align();
+    menu.querySelector("button").focus({ preventScroll: true });
+    document.addEventListener("pointerdown", dismissDownloadMenu);
+    document.addEventListener("focusin", dismissDownloadMenu);
+    document.addEventListener("scroll", align, true);
+    window.addEventListener("resize", align);
+    return () => {
+      document.removeEventListener("pointerdown", dismissDownloadMenu);
+      document.removeEventListener("focusin", dismissDownloadMenu);
+      document.removeEventListener("scroll", align, true);
+      window.removeEventListener("resize", align);
+    };
+  }, [open]);
+
+  function close() {
+    setOpen(false);
+    trigger.current.focus({ preventScroll: true });
+  }
+
+  function navigate(event) {
+    if (event.key === "Tab") { close(); return; }
+    if (event.key === "Escape") { event.preventDefault(); close(); return; }
+    const items = Array.from(panel.current.querySelectorAll("button"));
+    const index = items.indexOf(document.activeElement);
+    const target = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: items.length - 1 }[event.key];
+    if (target == null) return;
+    event.preventDefault();
+    items[(target + items.length) % items.length].focus();
+  }
+
+  return <div className={`millionaire-download-menu${open ? " is-open" : ""}`}>
+    <button ref={trigger} type="button" className="millionaire-secondary millionaire-set-icon-button" aria-label="Download"
+      title={disabled ? "Play-only games cannot be downloaded." : "Download"} disabled={disabled}
+      aria-haspopup="menu" aria-expanded={open} aria-controls={open ? menuId : undefined}
+      onClick={() => setOpen(value => !value)}><img className="millionaire-set-action-icon" src="ui-icons/download.svg" alt="" /></button>
+    {open && ReactDOM.createPortal(
+      <section ref={panel} className="millionaire-download-options" aria-label="Download">
+        <p className="millionaire-download-options-heading" id={menuId + "-title"}>Version:</p>
+        <div role="menu" id={menuId} aria-labelledby={menuId + "-title"} onKeyDown={navigate}>
+          <button type="button" role="menuitem" tabIndex={-1} onClick={() => { close(); onPlay(); }}><span className="hub-playback-glyph is-play" aria-hidden="true"></span>Play</button>
+          <button type="button" className="is-editable" role="menuitem" tabIndex={-1} onClick={() => { close(); onEdit(); }}><img src="ui-icons/rename.svg" alt="" aria-hidden="true" />Play &amp; Edit</button>
+        </div>
+      </section>, document.fullscreenElement || document.body)}
+  </div>;
 }
 
 function CreatorFrame({ title, subtitle, onBack, children, actions = null, popover = false }) {
@@ -155,8 +222,8 @@ function CreatorFrame({ title, subtitle, onBack, children, actions = null, popov
   </section>;
 }
 
-function CreatorStatus({ children, role = "status" }) {
-  return <div className="millionaire-creator-status" role={role}>{children}</div>;
+function questionVersion(set, stage, version) {
+  return set.variants?.[stage]?.[version - 1] || set.questions[stage];
 }
 
 function formatEditedDate(value) {
@@ -325,7 +392,7 @@ function CreatorInlineEditor({
 }) {
   const variants = [set.questions[questionIndex], ...(set.variants?.[questionIndex] || [])];
   const shuffleQuestions = set.shuffleVariants?.every((value) => value === true);
-  const question = variants[variantIndex] || variants[0];
+  const question = questionVersion(set, questionIndex, variantIndex);
   const completedStages = set.questions.slice(0, CUSTOM_SETS.QUESTION_COUNT)
     .flatMap((item, index) => [item, ...(set.variants?.[index] || [])].filter((variant) => CUSTOM_SETS.validateQuestion(variant).length === 0).length >= CUSTOM_SETS.MIN_COMPLETE_VARIANTS ? [index + 1] : []);
   const incompleteStages = set.questions.slice(0, CUSTOM_SETS.QUESTION_COUNT)
@@ -498,6 +565,7 @@ function MillionaireCreator({ onBack, onPlay, PrizeLadderComponent, onEditingCha
   const [sets, setSets] = React.useState([]);
   const [currentSet, setCurrentSet] = React.useState(null);
   const currentSetRef = React.useRef(null);
+  const lastSaved = React.useRef(null);
   const [questionIndex, setQuestionIndex] = React.useState(0);
   const [variantIndex, setVariantIndex] = React.useState(0);
   const [dialog, setDialog] = React.useState(null);
@@ -506,10 +574,14 @@ function MillionaireCreator({ onBack, onPlay, PrizeLadderComponent, onEditingCha
   const [dirtyVersion, setDirtyVersion] = React.useState(0);
   const [imported, setImported] = React.useState(false);
   const [readinessOpenId, setReadinessOpenId] = React.useState(null);
-  const [downloadOpenId, setDownloadOpenId] = React.useState(null);
-  const [downloadMenuPosition, setDownloadMenuPosition] = React.useState(null);
   const importInputRef = React.useRef(null);
   const saveTimerRef = React.useRef(null);
+  const pendingSave = React.useRef(Promise.resolve());
+  function openDraft(set) {
+    lastSaved.current = { draft: set, saved: set };
+    currentSetRef.current = set;
+    setCurrentSet(set);
+  }
   const importConfirmationTimerRef = React.useRef(null);
   const enterEditor = () => {
     onEditingChange?.(true);
@@ -519,22 +591,6 @@ function MillionaireCreator({ onBack, onPlay, PrizeLadderComponent, onEditingCha
   React.useEffect(() => { currentSetRef.current = currentSet; }, [currentSet]);
   React.useEffect(() => { onEditingChange?.(screen === "editor"); }, [screen, onEditingChange]);
   React.useEffect(() => () => onEditingChange?.(false), [onEditingChange]);
-  React.useEffect(() => {
-    if (!downloadOpenId) return undefined;
-    const dismissDownloadMenu = (event) => {
-      if (event.key === "Escape") { setDownloadOpenId(null); return; }
-      if (event.type !== "pointerdown") return;
-      const target = event.target;
-      if (target instanceof Element && (target.closest(".millionaire-download-options") || target.closest(".millionaire-download-menu"))) return;
-      setDownloadOpenId(null);
-    };
-    document.addEventListener("pointerdown", dismissDownloadMenu);
-    document.addEventListener("keydown", dismissDownloadMenu);
-    return () => {
-      document.removeEventListener("pointerdown", dismissDownloadMenu);
-      document.removeEventListener("keydown", dismissDownloadMenu);
-    };
-  }, [downloadOpenId]);
   React.useEffect(() => {
     async function initialiseCreator() {
       try {
@@ -560,10 +616,11 @@ function MillionaireCreator({ onBack, onPlay, PrizeLadderComponent, onEditingCha
           clearCreatorResume();
           return;
         }
-        const restoredQuestionIndex = Math.min(Math.max(Number(resume.questionIndex) || 0, 0), set.questions.length - 1);
-        setCurrentSet(set);
-        currentSetRef.current = set;
+        const restoredQuestionIndex = Number.isInteger(resume.questionIndex) && set.questions[resume.questionIndex] ? resume.questionIndex : 0;
+        const restoredVariant = Number.isInteger(resume.variantIndex) && set.variants?.[restoredQuestionIndex]?.[resume.variantIndex - 1] ? resume.variantIndex : 0;
+        openDraft(set);
         setQuestionIndex(restoredQuestionIndex);
+        setVariantIndex(restoredVariant);
         setDirtyVersion(0);
         setSaveState("Saved.");
         setStatus(`Editing “${set.title}”.`);
@@ -582,26 +639,23 @@ function MillionaireCreator({ onBack, onPlay, PrizeLadderComponent, onEditingCha
   React.useEffect(() => {
     if (screen !== "editor" || !currentSet?.id) return;
     try {
-      localStorage.setItem(CREATOR_RESUME_KEY, JSON.stringify({ setId: currentSet.id, questionIndex }));
+      localStorage.setItem(CREATOR_RESUME_KEY, JSON.stringify({ setId: currentSet.id, questionIndex, variantIndex }));
     } catch {}
-  }, [screen, currentSet?.id, questionIndex]);
+  }, [screen, currentSet?.id, questionIndex, variantIndex]);
   React.useEffect(() => {
     if (!currentSet || screen !== "editor" || !dirtyVersion) return undefined;
     window.clearTimeout(saveTimerRef.current);
     setSaveState("Saving…");
-    saveTimerRef.current = window.setTimeout(async () => {
-      try {
-        const saved = await repositoryRef.current.save(currentSetRef.current);
-        currentSetRef.current = saved;
-        setCurrentSet(saved);
-        setSaveState("Saved.");
-      } catch (error) {
-        handleError(error, "Save failed. Your unsaved changes remain on this screen.");
-        setSaveState("Save failed.");
-      }
-    }, 700);
+    saveTimerRef.current = window.setTimeout(() => saveDraft(currentSetRef.current), 700);
     return () => window.clearTimeout(saveTimerRef.current);
   }, [dirtyVersion, screen]);
+
+  function showCreatorError(message) {
+    setStatus("");
+    setDialog(current => current && current.type !== "error"
+      ? { ...current, error: message }
+      : { type: "error", error: message });
+  }
 
   function handleError(error, message = null) {
     console.error("Millionaire custom-set error.", error);
@@ -610,7 +664,7 @@ function MillionaireCreator({ onBack, onPlay, PrizeLadderComponent, onEditingCha
       : error?.message === "Browser storage is unavailable."
         ? "Browser storage is unavailable. Check that private browsing or browser settings are not blocking storage."
         : message || error?.message || "Something went wrong. Please try again.";
-    setStatus(storageMessage);
+    showCreatorError(storageMessage);
   }
 
   async function refreshLibrary(message = "") {
@@ -646,24 +700,45 @@ function MillionaireCreator({ onBack, onPlay, PrizeLadderComponent, onEditingCha
     updateCurrent((set) => ({ ...set, title }));
   }
 
-  async function flushSave() {
-    window.clearTimeout(saveTimerRef.current);
-    if (!currentSetRef.current) return null;
-    setSaveState("Saving…");
+  async function saveDraft(draft) {
+    if (!draft) return null;
+    // Keep writes in order. A completed save must never replace newer typing.
+    const write = async () => {
+      const previous = lastSaved.current;
+      if (draft === previous?.draft) return previous.saved;
+      const saved = await repositoryRef.current.save(draft, { expectedUpdatedAt: previous?.saved.updatedAt });
+      lastSaved.current = { draft, saved };
+      return saved;
+    };
+    const pending = pendingSave.current.then(write, write);
+    pendingSave.current = pending;
     try {
-      const saved = await repositoryRef.current.save(currentSetRef.current);
-      currentSetRef.current = saved;
-      setCurrentSet(saved);
-      setSaveState("Saved.");
+      const saved = await pending;
+      if (draft === currentSetRef.current) setSaveState("Saved.");
       return saved;
     } catch (error) {
-      handleError(error, "Save failed. Your unsaved changes remain on this screen.");
-      setSaveState("Save failed.");
+      if (draft === currentSetRef.current) {
+        if (error.name === "GameConflictError") setDialog({ type: "conflict" });
+        else handleError(error, "Save failed. Your unsaved changes remain on this screen.");
+        setSaveState("Save failed.");
+      }
       return null;
     }
   }
 
-  function requestCreate() {
+  async function flushSave() {
+    setSaveState("Saving…");
+    while (currentSetRef.current) {
+      window.clearTimeout(saveTimerRef.current);
+      const draft = currentSetRef.current;
+      const saved = await saveDraft(draft);
+      if (draft === currentSetRef.current) return saved;
+    }
+    return null;
+  }
+
+  function requestCreate(event) {
+    event.currentTarget.focus({ preventScroll: true });
     setDialog({ type: "create", name: "" });
   }
 
@@ -675,15 +750,14 @@ function MillionaireCreator({ onBack, onPlay, PrizeLadderComponent, onEditingCha
     }
     try {
       const saved = await repositoryRef.current.save(CUSTOM_SETS.createSet(name), { touch: false });
-      setCurrentSet(saved);
-      currentSetRef.current = saved;
+      openDraft(saved);
       setQuestionIndex(0);
+      setVariantIndex(0);
       setDirtyVersion(0);
       setSaveState("Saved.");
       setStatus(`Editing “${saved.title}”.`);
       setDialog(null);
       enterEditor();
-      localStorage.setItem("mlh-millionaire-last-custom-set", saved.id);
     } catch (error) {
       handleError(error);
     }
@@ -694,14 +768,13 @@ function MillionaireCreator({ onBack, onPlay, PrizeLadderComponent, onEditingCha
       const set = await repositoryRef.current.get(id);
       if (!set) throw new Error("The question set could not be found.");
       if (set.playOnly) throw new Error("This is a play-only game and cannot be edited.");
-      setCurrentSet(set);
-      currentSetRef.current = set;
+      openDraft(set);
       setQuestionIndex(0);
+      setVariantIndex(0);
       setDirtyVersion(0);
       setSaveState("Saved.");
       setStatus(`Editing “${set.title}”.`);
       enterEditor();
-      localStorage.setItem("mlh-millionaire-last-custom-set", set.id);
     } catch (error) {
       handleError(error);
     }
@@ -709,11 +782,16 @@ function MillionaireCreator({ onBack, onPlay, PrizeLadderComponent, onEditingCha
 
   async function deleteSet() {
     try {
-      await repositoryRef.current.delete(dialog.id);
+      await repositoryRef.current.delete(dialog.id, dialog.updatedAt);
       const title = dialog.title;
       setDialog(null);
       await refreshLibrary(`Deleted “${title}” and its stored media.`);
     } catch (error) {
+      if (error.name === "GameConflictError") {
+        await refreshLibrary();
+        setDialog({ type: "error", error: "Another tab changed or deleted this game. Check the updated list before trying again." });
+        return;
+      }
       handleError(error);
     }
   }
@@ -759,7 +837,7 @@ function MillionaireCreator({ onBack, onPlay, PrizeLadderComponent, onEditingCha
       if (!set) throw new Error("The question set could not be found.");
       const validation = CUSTOM_SETS.validateSet(set);
       if (!validation.valid) {
-        setStatus(`“${set.title}” cannot be played until every prize level has two complete questions.`);
+        showCreatorError(`“${set.title}” cannot be played until every prize level has two complete questions.`);
         return;
       }
       await onPlay(set);
@@ -771,7 +849,26 @@ function MillionaireCreator({ onBack, onPlay, PrizeLadderComponent, onEditingCha
   async function saveAndExit() {
     const saved = await flushSave();
     if (!saved) return;
+    await finishEditing(saved);
+  }
+
+  async function saveConflictCopy() {
+    if (dialog.saving) return;
+    window.clearTimeout(saveTimerRef.current);
+    setDialog({ type: "conflict", saving: true });
+    try {
+      const copy = CUSTOM_SETS.duplicateSet(currentSetRef.current);
+      const saved = await repositoryRef.current.save(copy, { touch: false });
+      setDialog(null);
+      await finishEditing(saved);
+    } catch (error) {
+      setDialog({ type: "conflict", error: error.message || "The copy could not be saved. Your edits remain in the editor." });
+    }
+  }
+
+  async function finishEditing(saved) {
     clearCreatorResume();
+    lastSaved.current = null;
     setCurrentSet(null);
     currentSetRef.current = null;
     setScreen("library");
@@ -832,7 +929,7 @@ function MillionaireCreator({ onBack, onPlay, PrizeLadderComponent, onEditingCha
     window.clearTimeout(importConfirmationTimerRef.current);
     setImported(false);
     if (!file.name.toLowerCase().endsWith(".millionaire-set")) {
-      setStatus("Choose a file ending in .millionaire-set.");
+      showCreatorError("Choose a file ending in .millionaire-set.");
       return;
     }
     setStatus("Checking imported question set…");
@@ -858,7 +955,7 @@ function MillionaireCreator({ onBack, onPlay, PrizeLadderComponent, onEditingCha
       <div className="millionaire-creator-library-layout">
         <section className="millionaire-creator-library-panel millionaire-creator-instructions" aria-labelledby="millionaire-creator-instructions-title">
           <h3 id="millionaire-creator-instructions-title">Instructions</h3>
-          <div className="millionaire-creator-instructions-list">
+          <div className="millionaire-creator-instructions-list" tabIndex={0}>
             <p><strong>Create:</strong> Build 15 multiple-choice prize levels. Each prize level needs four answers, one correct answer, and at least two complete questions. You can add up to five questions at each prize level.</p>
             <p><strong>Add media:</strong> Optionally add an image, audio clip or YouTube video to each question.</p>
             <p><strong>Manage:</strong> Use the buttons beside a game to play, edit, copy, download or delete it.</p>
@@ -900,23 +997,8 @@ function MillionaireCreator({ onBack, onPlay, PrizeLadderComponent, onEditingCha
                   <button type="button" className="millionaire-primary millionaire-set-icon-button" disabled={!summary.playable} aria-label="Play" title={!summary.playable ? "Complete two questions for each of the 15 prize levels before playing." : "Play"} onClick={() => playSet(set.id)}><span className="millionaire-set-action-icon hub-playback-glyph is-play" aria-hidden="true"></span></button>
                   <button type="button" className="millionaire-secondary millionaire-set-icon-button" aria-label="Edit" title={set.playOnly ? "Play-only games cannot be edited." : "Edit"} disabled={set.playOnly} onClick={() => editSet(set.id)}><img className="millionaire-set-action-icon" src="ui-icons/rename.svg" alt="" /></button>
                   <button type="button" className="millionaire-secondary millionaire-set-icon-button" aria-label="Duplicate" title={set.playOnly ? "Play-only games cannot be duplicated." : "Duplicate"} disabled={set.playOnly} onClick={() => duplicateSet(set.id)}><img className="millionaire-set-action-icon" src="ui-icons/copy.svg" alt="" /></button>
-                  <div className={`millionaire-download-menu${downloadOpenId === set.id ? " is-open" : ""}`}>
-                    <button type="button" className="millionaire-secondary millionaire-set-icon-button" aria-label="Download" title={set.playOnly ? "Play-only games cannot be downloaded." : "Download"} disabled={set.playOnly} aria-expanded={downloadOpenId === set.id} onClick={(event) => {
-                      if (downloadOpenId === set.id) {
-                        setDownloadOpenId(null);
-                        return;
-                      }
-                      const rect = event.currentTarget.getBoundingClientRect();
-                      setDownloadMenuPosition({ left: rect.left, top: rect.bottom + 8 });
-                      setDownloadOpenId(set.id);
-                    }}><img className="millionaire-set-action-icon" src="ui-icons/download.svg" alt="" /></button>
-                    {!set.playOnly && downloadOpenId === set.id && downloadMenuPosition && ReactDOM.createPortal(<div className="millionaire-download-options" role="menu" style={downloadMenuPosition}>
-                      <p className="millionaire-download-options-heading">Version:</p>
-                      <button type="button" role="menuitem" onClick={() => { setDownloadOpenId(null); downloadPlayOnlySet(set.id); }}><span className="hub-playback-glyph is-play" aria-hidden="true"></span>Play</button>
-                      {!set.playOnly && <button type="button" className="is-editable" role="menuitem" onClick={() => { setDownloadOpenId(null); downloadEditableSet(set.id); }}><img src="ui-icons/rename.svg" alt="" aria-hidden="true" />Play &amp; Edit</button>}
-                    </div>, document.body)}
-                  </div>
-                  <button type="button" className="millionaire-secondary millionaire-set-icon-button is-danger" aria-label="Delete" title="Delete" onClick={() => setDialog({ type: "delete", id: set.id, title: set.title })}><img className="millionaire-set-action-icon" src="ui-icons/bin.svg" alt="" /></button>
+                  <SetDownloadMenu disabled={set.playOnly} onPlay={() => downloadPlayOnlySet(set.id)} onEdit={() => downloadEditableSet(set.id)} />
+                  <button type="button" className="millionaire-secondary millionaire-set-icon-button is-danger" aria-label="Delete" title="Delete" onClick={event => { event.currentTarget.focus({ preventScroll: true }); setDialog({ type: "delete", id: set.id, title: set.title, updatedAt: set.updatedAt }); }}><img className="millionaire-set-action-icon" src="ui-icons/bin.svg" alt="" /></button>
                 </div>
               </article>;
             }) : <p className="millionaire-created-games-empty">Empty</p>}
@@ -942,7 +1024,7 @@ function MillionaireCreator({ onBack, onPlay, PrizeLadderComponent, onEditingCha
     onSave={saveOnly}
     onExit={saveAndExit}
     onEditYoutube={() => setDialog({ type: "youtube" })}
-    onMediaError={setStatus}
+    onMediaError={showCreatorError}
     onAddVariant={addVariant}
     onRemoveVariant={removeVariant}
     onToggleShuffle={toggleShuffleVariants}
@@ -951,15 +1033,27 @@ function MillionaireCreator({ onBack, onPlay, PrizeLadderComponent, onEditingCha
 
   return <>
     {renderedScreen}
+    <div className="millionaire-live-region" role="status">{screen === "editor" ? saveState : status}</div>
+    {dialog?.type === "conflict" && <CreatorDialog title="Game changed" onClose={() => { if (!dialog.saving) setDialog(null); }} actions={<>
+      <button type="button" className="millionaire-secondary" disabled={dialog.saving} onClick={() => setDialog(null)}>Keep editing</button>
+      <button type="button" className="millionaire-primary" disabled={dialog.saving} onClick={saveConflictCopy}>Save a copy</button>
+    </>}>
+      <p className="millionaire-creator-instruction-copy">Another tab changed or deleted this game. Save your edits as a separate copy to keep them.</p>
+      {dialog.error && <p className="millionaire-field-error" role="alert">{dialog.error}</p>}
+    </CreatorDialog>}
+    {dialog?.type === "error" && <CreatorDialog title="Game editor" onClose={() => setDialog(null)} actions={<button type="button" className="millionaire-primary" onClick={() => setDialog(null)}>OK</button>}>
+      <p className="millionaire-field-error" role="alert">{dialog.error}</p>
+    </CreatorDialog>}
     {dialog?.type === "create" && <CreatorDialog title="Create Game" onClose={() => setDialog(null)} actions={<><button type="button" className="millionaire-secondary" onClick={() => setDialog(null)}>Cancel</button><button type="button" className="millionaire-primary" onClick={createNewSet}>Create</button></>}>
       <label className="millionaire-creator-field">Name<input type="text" value={dialog.name} placeholder="For example, S1 Orchestra" onChange={(event) => setDialog({ ...dialog, name: event.target.value, error: "" })} onKeyDown={(event) => { if (event.key === "Enter") createNewSet(); }} /></label>
       {dialog.error && <p className="millionaire-field-error" role="alert">{dialog.error}</p>}
     </CreatorDialog>}
     {dialog?.type === "delete" && <CreatorDialog destructive title={`Delete “${dialog.title}”?`} onClose={() => setDialog(null)} actions={<><button type="button" className="millionaire-secondary" onClick={() => setDialog(null)}>Cancel</button><button type="button" className="millionaire-primary is-danger" onClick={deleteSet}>Delete</button></>}>
       <p className="millionaire-creator-instruction-copy">This cannot be undone unless you have downloaded a copy.</p>
+      {dialog.error && <p className="millionaire-field-error" role="alert">{dialog.error}</p>}
     </CreatorDialog>}
     {dialog?.type === "youtube" && currentSet && (() => {
-      const question = currentSet.questions[questionIndex];
+      const question = questionVersion(currentSet, questionIndex, variantIndex);
       const youtubeInvalid = question.youtubeUrl && !CUSTOM_SETS.youtubeVideoId(question.youtubeUrl);
       return <CreatorDialog title="YouTube" onClose={() => setDialog(null)} actions={<button type="button" className="millionaire-primary" onClick={() => setDialog(null)}>Done</button>}>
         <div className="millionaire-youtube-editor">
@@ -967,6 +1061,7 @@ function MillionaireCreator({ onBack, onPlay, PrizeLadderComponent, onEditingCha
             <input type="url" value={question.youtubeUrl} onChange={(event) => updateQuestion({ type: "youtube", youtubeUrl: event.target.value, image: null, imageAlt: "", audio: null })} placeholder="https://www.youtube.com/watch?v=…" />
           </label>
           {youtubeInvalid && <p className="millionaire-field-error" role="alert">Enter a valid YouTube video link.</p>}
+          {dialog.error && <p className="millionaire-field-error" role="alert">{dialog.error}</p>}
         </div>
       </CreatorDialog>;
     })()}

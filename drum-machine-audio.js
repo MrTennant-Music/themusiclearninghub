@@ -10,7 +10,7 @@
         const response=await fetch('./audio/composition-drums/'+name);
         if(!response.ok)throw Error('Drum sample unavailable: '+name);
         const bytes=await response.arrayBuffer();
-        return await ctx.decodeAudioData(bytes);
+        return await (root.MLH.decodeAudioSample?.(ctx,bytes) ?? ctx.decodeAudioData(bytes));
       } catch(error) {
         if(attempt===1)throw new Error('Could not load the drum sound '+name+'. Try Play again.',{cause:error});
       }

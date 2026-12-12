@@ -39,3 +39,29 @@ test('PDF capture rasterises the worksheet header icon and restores the original
  await context.buildCapturedWorksheetPdf([page]);
  assert.equal(visibleIcon,icon);
 });
+
+test('worksheet PDF captures only the current sheet and releases each completed bitmap', async () => {
+  const sheet=()=>({
+    querySelectorAll:()=>[],
+    classList:{add(){},remove(){},contains:name=>name==='worksheet-page'},
+  });
+  const pages=[sheet(),sheet(),sheet()];
+  const snapshots=[];
+  const context=vm.createContext({
+    document:{fonts:{}},
+    window:{jspdf:{jsPDF:class{addPage(){} addImage(){}}}},
+    html2canvas:async (page,options)=>{
+      assert.ok(snapshots.every(image=>!image.width&&!image.height));
+      assert.ok(pages.every(item=>!options.ignoreElements(item)), 'retain sibling sheets for header positioning');
+      assert.deepEqual(pages.filter(parentElement=>!options.ignoreElements({parentElement})),[page]);
+      assert.equal(options.ignoreElements({parentElement:{}}),false);
+      const bitmap={width:1400,height:1980,toDataURL:()=>''};
+      snapshots.push(bitmap);
+      return bitmap;
+    },
+  });
+  vm.runInContext(captureFunctions.buildCapturedWorksheetPdf,context);
+  await context.buildCapturedWorksheetPdf(pages);
+  assert.equal(snapshots.length,3);
+  assert.ok(snapshots.every(image=>image.width===0&&image.height===0));
+});

@@ -1,10 +1,24 @@
-const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-test('Hub animations remain enabled regardless of device motion preference',()=>{
- const directories=['shared','styles','playnote','music-dictionary','digital-question-papers','familyfortunes','whowantstobemillionaire'];
- const scan=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>{
-  if(e.name.startsWith('.')||['vendor','node_modules','tests','fixtures','audit','dist'].includes(e.name))return[];
-  const p=path.join(dir,e.name);return e.isDirectory()?scan(p):/\.(html|css|js|jsx)$/.test(p)&&!p.endsWith('.test.js')?[p]:[];
- });
- const files=fs.readdirSync('.').filter(f=>/\.(html|js|jsx)$/.test(f));files.push(...directories.flatMap(scan));
- for(const file of files)assert.doesNotMatch(fs.readFileSync(file,'utf8'),/prefers-reduced-motion/,file);
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+
+// Several tools now offer reduced motion. Keep the specific exercises
+// that require uninterrupted animation independent of that preference.
+test('timed activity visuals remain enabled in the randomiser, reading and recall', () => {
+  for (const page of ['namerandomiser.html', 'readingrhythms.html', 'conceptrecall.html']) {
+    assert.doesNotMatch(fs.readFileSync(page, 'utf8'), /prefers-reduced-motion/, page);
+  }
+});
+
+test('paper ticks and written answers share the 8-second cycle and respect reduced motion', () => {
+  const css = fs.readFileSync('digital-question-papers/styles.css', 'utf8');
+  const reduced = css.match(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{([^{}]*\{[^}]*\})/);
+  assert.ok(reduced);
+  for (const selector of ['.answer-option input:checked::after', '.question-card .has-user-answer']) {
+    const rule = css.split(selector + ' {')[1]?.split('}')[0];
+    assert.match(rule, /animation:\s*user-answer-glimmer 8s ease-in-out infinite/);
+    assert.match(rule, /animation-delay:\s*var\(--user-answer-glimmer-delay/);
+    assert.ok(reduced[1].includes(selector));
+  }
+  assert.match(reduced[1], /animation:\s*none/);
 });

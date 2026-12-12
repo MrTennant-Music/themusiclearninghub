@@ -67,6 +67,24 @@ test('the target note, accidental and prompt use the homepage blue without a glo
   assert.match(question.prompt, /<strong style="color: #2563eb;">note<\/strong>/);
   assert.match(renderToStaticMarkup(React.createElement(HighlightedPrompt, { prompt: question.prompt })), /<strong style="color:#2563eb">note<\/strong>/);
 });
+test('the two-note stave is centred in the score viewport', () => {
+  const { makeQuestion, Score } = harness();
+  const question = makeQuestion({ enabledQuestionTypes: ['audio-two'], enabledAccidentals: ['flat'] });
+  const svg = renderToStaticMarkup(React.createElement(Score, { question, placements: [] }));
+  const height = Number(svg.match(/viewBox="0 0 [\d.]+ ([\d.]+)"/)[1]);
+  const [, top, scale] = svg.match(/translate\([\d.]+ ([\d.]+)\) scale\(([\d.]+)\)/);
+  const lines = [...svg.matchAll(/<line [^>]*y1="([\d.]+)"[^>]*stroke="url\(#accidentals-fade-/g)];
+  assert.equal(lines.length, 5);
+  assert.equal(Number(top) + Number(lines[2][1]) * Number(scale), height / 2);
+});
+
+test('the built stylesheet includes the shared answer heights and arrow columns', () => {
+  const css = require('node:fs').readFileSync('vendor/tailwind/site.css', 'utf8');
+  for (const rule of ['.min-h-\\[56px\\]{min-height:56px}', '.grid-cols-\\[1fr_auto\\]{grid-template-columns:1fr auto}']) {
+    assert.ok(css.includes(rule), 'Missing Accidentals style ' + rule);
+  }
+});
+
 test('hosted Accidentals keeps the individual prompt markup and semitone arrow glyphs',()=>{
  const adapter=require('../shared/classroom-accidentals.js');
  const {random}=require('../shared/classroom-activities.js');

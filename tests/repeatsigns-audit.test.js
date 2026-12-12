@@ -26,7 +26,16 @@ test('all levels and question types play the route described by their accepted s
 test('symbol buttons have accessible names and armed state, and scores render finite geometry',()=>{
  for(const type of a.LEVELS.AH.types){const q=a.makeQuestion('AH',[type]);
   const buttons=server.renderToStaticMarkup(React.createElement(a.RepeatAnswers,{question:q,selectedSymbolId:null,setSelectedSymbolId(){},feedback:null}));
-  for(const symbol of a.answerSymbolsForQuestion(q))assert.ok(buttons.includes(`aria-label="${symbol.label}"`));
+  const controls = buttons.match(/<button\b[\s\S]*?<\/button>/g) || [];
+  const symbols = a.answerSymbolsForQuestion(q);
+  assert.equal(controls.length, symbols.length);
+  const armed = server.renderToStaticMarkup(React.createElement(a.RepeatAnswers,{question:q,selectedSymbolId:symbols[0].id,setSelectedSymbolId(){},feedback:null}));
+  assert.equal(armed.match(/aria-pressed="true"/g)?.length, 1);
+  for(const [i, symbol] of symbols.entries()) {
+   assert.ok(controls[i].includes(`<span class="sr-only">${symbol.label}</span>`));
+   assert.match(controls[i], /<span aria-hidden="true"/);
+   assert.match(controls[i], /aria-pressed="false"/);
+  }
   const score=server.renderToStaticMarkup(React.createElement(a.Score,{question:q,selectedSymbolId:'end-repeat',placements:[],wrong:[],missing:[],feedback:null}));
   assert.doesNotMatch(score,/NaN|Infinity/);assert.match(score,/tabindex="0"/);
  }

@@ -5,24 +5,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1280" />
   <script src="./shared/hub-layout-viewport.js?v=4cfa2706b637"></script>
-  <link rel="stylesheet" href="./styles/desktop-layout.css?v=269437dbd21d" />
+  <link rel="stylesheet" href="./styles/desktop-layout.css?v=7a09370b38b6" />
   <title>Reading Rhythms</title>
   <link rel="icon" type="image/svg+xml" href="./app-icons/readingrhythm-icon.svg" />
   <link rel="apple-touch-icon" href="./app-icons/readingrhythm-icon.svg" />
-  <link rel="stylesheet" href="./vendor/tailwind/site.css?v=ffa55bf40757" />
+  <link rel="stylesheet" href="./vendor/tailwind/site.css?v=23c777924c44" />
   <script src="./desktop-layout.js?v=0dc0d18c3cdb"></script>
-  <link rel="stylesheet" href="./styles/hub-ui.css?v=80984190b487" />
+  <link rel="stylesheet" href="./styles/hub-ui.css?v=e0874f805a44" />
   <script src="./vendor/react/react.production.min.js"></script>
   <script src="./vendor/react/react-dom.production.min.js"></script>
   <script src="./bravura-symbols.js?v=20261024-learning-hub"></script>
   <script src="./shared/shared-notation-config.js?v=20260629"></script>
-  <script src="./shared/hub-input.js?v=beee9f4fa7f2"></script>
-  <script src="./shared/hub-audio.js?v=d40eb5d1fa2d"></script>
+  <script src="./shared/hub-input.js?v=298e38675ec9"></script>
+  <script src="./shared/hub-audio.js?v=322f97d6d9ba"></script>
   <script src="./shared/hub-progress.js?v=08221067d46a"></script>
-  <script src="./shared/classroom-activities.js?v=c03cb2f6def6"></script>
+  <script src="./shared/classroom-activities.js?v=a28c9d193f9e"></script>
   <script src="./shared/hub-achievements.js?v=9838eea220e9"></script>
-  <script src="./shared/hub-shell.js?v=1521edc86b5d"></script>
-  <script src="./shared/hub-menu.js?v=a59a33bee51c"></script>
+  <script src="./shared/hub-shell.js?v=f15e5f7349bd"></script>
+  <script src="./shared/hub-menu.js?v=5ac48f2890ec"></script>
   <script src="./reading-rhythms-core.js?v=c1586c27cbbf"></script>
   <style>
     @font-face { font-family: "Bravura"; src: url("./fonts/Bravura.otf") format("opentype"); font-display: block; }
@@ -38,7 +38,7 @@
   </style>
   <script defer src="./shared/hub-menu-fades.js?v=9f732bc82542"></script>
 <link rel="stylesheet" href="./styles/hub-touch.css?v=45815c4bffba" />
-<script src="./shared/hub-touch.js?v=43d579e0d082"></script>
+<script src="./shared/hub-touch.js?v=11d7dac21c9f"></script>
 </head>
 <body data-literacy-activity>
 <div id="root"></div>
@@ -425,7 +425,7 @@ function App() {
       <window.MLH.ScoreStreakPanel achievementLevel={activeLevel} assets={ASSET} correct={correct} attempted={attempted} accuracy={accuracy} streak={streak} bestStreak={bestStreak} resetScore={resetScore} confettiKey={confettiKey} medalThresholdValues={[10,15,20,30]} />
     </window.MLH.AppHeader>
     <div className={window.MLH.shell.pageContentClass}>
-      <main ref={tapAreaRef} tabIndex="0" role="region" aria-label="Reading Rhythms performance area" className={`${window.MLH.shell.mainShellClass} reading-tap-area flex min-h-[620px] flex-col gap-4 pb-5 md:min-h-[520px]`} onPointerDown={handlePointer}>
+      <main ref={tapAreaRef} tabIndex="0" aria-label="Reading Rhythms performance area" className={`${window.MLH.shell.mainShellClass} reading-tap-area flex min-h-[620px] flex-col gap-4 pb-5 md:min-h-[520px]`} onPointerDown={handlePointer}>
         <window.MLH.AppToolbar left={<div className={`flex items-center gap-2 ${activeAttempt ? "opacity-50" : ""}`}><div className="hub-menu-anchor relative" ref={levelRef}><window.MLH.LevelButton icon={<img src={ASSET.levels} alt="" className="h-[26px] w-[26px]" />} activeLevel={activeLevel} activeLabel={CORE.LEVELS[activeLevel].label} onClick={() => { if (activeAttempt) return; setCustomiseOpen(false); setLevelOpen((open) => !open); }} dataMenuTrigger={true} />{levelOpen && <window.MLH.MenuPanel title="Level" position="left-0" dataMenuPanel={true}><window.MLH.LevelMenu activeLevel={activeLevel} onSelect={applyLevel} levels={LEVELS} /></window.MLH.MenuPanel>}</div><div className="hub-menu-anchor relative" ref={customiseRef}><window.MLH.CustomiseButton icon={<img src={ASSET.customise} alt="" className="h-[26px] w-[26px]" />} onClick={() => { if (activeAttempt) return; setLevelOpen(false); setCustomiseOpen((open) => !open); }} dataMenuTrigger={true} />{customiseOpen && <window.MLH.MenuPanel title="Customise" position="-left-[66px] sm:left-0" variant="customise" dataMenuPanel={true}><CustomiseMenu activeLevel={activeLevel} enabledRhythms={enabledRhythms} enabledTimeSignatures={enabledTimeSignatures} restsEnabled={restsEnabled} tiesEnabled={tiesEnabled} toggleRhythm={toggleRhythm} toggleTimeSignature={toggleTimeSignature} toggleRests={toggleRests} toggleTies={toggleTies} disabled={activeAttempt} /></window.MLH.MenuPanel>}</div></div>} feedback={<ToolbarFeedback result={result} />} right={<window.MLH.SkipButton classroomAnswered={Boolean(result)} resetStreak={() => setStreak(0)} onClick={() => makeNewRhythm()} icon={<img src={ASSET.next} alt="" className="h-[27px] w-[27px]" />} />} />
         {activityState === ACTIVITY_STATES.PERFORMING && tapPulse > 0 && <div key={tapPulse} className="pointer-events-none absolute z-30" style={tapFlashPosition.centred ? { left: "50%", top: "92px", transform: "translate(-50%, -50%)" } : { left: `${tapFlashPosition.x}px`, top: `${tapFlashPosition.y}px`, transform: "translate(-50%, -50%)" }}><span className="reading-tap-pulse block h-5 w-5 rounded-full bg-black" /></div>}
         <div className="relative flex min-h-[220px] flex-1 items-center justify-center px-1 sm:px-3">
@@ -435,7 +435,7 @@ function App() {
         <section className="mx-1 h-[305px] overflow-hidden rounded-xl border border-stone-200 bg-stone-50 p-4 shadow-md sm:mx-3 sm:h-[280px]">
           <div className="flex h-full flex-col">
             <div className={`flex min-h-0 flex-1 flex-col gap-2 transition-all duration-300 ${feedbackRevealed ? "pointer-events-none" : ""}`}>
-              <p className={`text-base font-semibold leading-relaxed transition-all duration-300 ${feedbackRevealed ? "opacity-[0.65] grayscale" : "opacity-100"}`}>Perform the rhythm above in time with the beat using one of these methods: <span className="inline-flex items-center gap-1 whitespace-nowrap">tap anywhere<img src={ASSET.tap} alt="" className="inline-block h-4 w-4 object-contain" /></span>, <span className="inline-flex items-center gap-1 whitespace-nowrap">press spacebar<img src={ASSET.spacebar} alt="" className="inline-block h-4 w-4 object-contain" /></span>, or <span className="inline-flex items-center gap-1 whitespace-nowrap">click<img src={ASSET.mouse} alt="" className="inline-block h-4 w-4 object-contain" /></span>. A point will be awarded for an accuracy rate of <strong className="inline-flex min-w-[46px] items-center justify-center rounded-full bg-green-600 px-2 py-0.5 text-sm font-black leading-tight text-white">60%</strong> or above.</p>
+              <p className={`text-base font-semibold leading-relaxed transition-all duration-300 ${feedbackRevealed ? "opacity-[0.65] grayscale" : "opacity-100"}`}>Perform the rhythm above in time with the beat using one of these methods: <span className="inline-flex items-center gap-1 whitespace-nowrap">tap anywhere<img src={ASSET.tap} alt="" className="inline-block h-4 w-4 object-contain" /></span>, <span className="inline-flex items-center gap-1 whitespace-nowrap">press spacebar<img src={ASSET.spacebar} alt="" className="inline-block h-4 w-4 object-contain" /></span>, or <span className="inline-flex items-center gap-1 whitespace-nowrap">click<img src={ASSET.mouse} alt="" className="inline-block h-4 w-4 object-contain" /></span>. A point will be awarded for an accuracy rate of <strong className="inline-flex min-w-[46px] items-center justify-center rounded-full bg-green-700 px-2 py-0.5 text-sm font-black leading-tight text-white">60%</strong> or above.</p>
               <div className="mx-auto flex min-h-0 w-full flex-1 flex-col justify-center overflow-x-auto pb-2"><div className="mx-auto grid w-full min-w-[720px] grid-cols-2 items-start gap-3"><div className="justify-self-end rounded-xl border border-stone-200 bg-stone-100 px-4 py-3 shadow-sm"><div><BeatBoxGroup label="Count in" pulsesPerBar={rhythm.timeSignature.pulsesPerBar} bars={countInBars} currentIndex={activityState === ACTIVITY_STATES.COUNTING && countInNumber ? countInNumber - 1 : null} showNumbers={true} /></div></div><div className="justify-self-start rounded-xl border border-stone-200 bg-white px-4 py-3 text-black opacity-100 shadow-sm"><BeatBoxGroup label="Play" pulsesPerBar={rhythm.timeSignature.pulsesPerBar} currentIndex={activityState === ACTIVITY_STATES.PERFORMING && playBeatNumber ? playBeatNumber - 1 : null} /></div></div><span className="mt-1 block h-5 w-full text-center text-sm font-black leading-5 text-black">{countInCue}</span></div>
             </div>
             <div className="mt-auto border-t border-stone-300 pt-3">
@@ -459,7 +459,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(retiredEscapeClue
         onClick={() => window.parent.location.reload()}>Reload Escape Room</button>
     </main>
   : <App />);
-</script><script src="./generated-runtimes/readingrhythms-1.js?v=18fb870025a0"></script>
-<script src="./footer.js?v=198354610b84"></script>
+</script><script src="./generated-runtimes/readingrhythms-1.js?v=a3e527565b97"></script>
+<script src="./footer.js?v=13a03579d935"></script>
 </body>
 </html>

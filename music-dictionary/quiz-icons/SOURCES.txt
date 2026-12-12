@@ -1,5 +1,5 @@
-Dictionary quiz collection glyphs, restored from the previous quiz interface.
-Existing Hub SVG Repo glyphs retain their source comments: piano, violin, notes,
+Current and former Dictionary quiz collection glyphs.
+The following glyphs came from SVG Repo: piano, violin, notes,
 voice, words, metronome, vinyl, hand, layers and ensemble.
 Horn: wishforge.games, CC Attribution, https://www.svgrepo.com/svg/390000/instrument-french-horn-trumpet-orchestra
 Flute: SVG Repo CC0, https://www.svgrepo.com/svg/109586/flute ; converted to black and white.
@@ -12,7 +12,7 @@ Baroque Period: user-supplied black candelabrum image, supplied 2026-11-07.
 All qualification Styles collections: user-supplied speaker/music-note image, supplied 2026-11-07; intentionally shared across the Styles collections.
 Classical Period: user-supplied grand piano image, supplied 2026-11-07.
 Concerto Grosso: user-supplied string ensemble image, supplied 2026-11-07.
-Ensemble Types: user-supplied musicians image, supplied 2026-11-07; close viewBox crop around the band; original image retained.
+Ensemble Types: user-supplied musicians image, supplied 2026-11-07; close viewBox crop around the band, with the full image embedded in ensemble-cropped.svg.
 Jazz and Popular Music: user-supplied saxophone image, supplied 2026-11-07.
 Modern / 20th Century: user-supplied 20 symbol image, supplied 2026-11-07.
 Orchestra: user-supplied conductor image, supplied 2026-11-07.
@@ -34,4 +34,4 @@ Vocal Music: replacement user-supplied singer image, supplied 2026-11-07; retain
 Vocal Music: latest close singer crop supplied 2026-11-07, edited with the image tool for transparent background and softly feathered crop edges.
 Instruments and Ensembles: user-supplied orchestra silhouette, supplied 2026-11-07; image tool removed the watermark and footer and made the background transparent.
 Articulation: exact note-and-staccato artwork from app-icons/articulation-markings-icon.svg, with the shared app backdrop omitted.
-Cadences: retains the former Harmony cadence glyph (cadence.svg). Harmony: original Hub staff-and-dyad vector glyph (harmony.svg).
+The former Cadences and Harmony glyphs were original Hub drawings. Cadences now uses ui-icons/ear-training/cadences-icon.svg.

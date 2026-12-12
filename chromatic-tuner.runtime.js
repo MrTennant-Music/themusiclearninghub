@@ -456,6 +456,7 @@ function TunerApp() {
   }, [reading]);
   const active = phase === 'listening',
     busy = phase === 'requesting';
+  const micAction = busy ? 'Cancel' : active ? 'Stop' : 'Start';
   const colour = (instrument ? matchedString >= 0 : note?.inTune) ? '#16a34a' : '#111';
   const status = note ? note.inTune ? 'In tune' : note.cents < 0 ? 'Flat — tune up' : 'Sharp — tune down' : busy ? 'Allow microphone access' : active ? 'Listening…' : 'Ready to tune';
   const profile = instrument ? TUNER.INSTRUMENTS[instrument] : null;
@@ -640,11 +641,8 @@ function TunerApp() {
   }, note ? note.frequency.toFixed(1) : '–', " ", React.createElement("span", null, "Hz"))), !profile && React.createElement("button", {
     type: "button",
     className: "tuner-start",
-    "aria-label": active ? 'Stop' : 'Start',
-    disabled: busy,
-    "aria-busy": busy,
-    onClick: active ? stop : start
-  }, React.createElement("span", null, active ? 'Stop' : 'Start')), profile && React.createElement("div", {
+    onClick: active || busy ? () => stop() : start
+  }, React.createElement("span", null, micAction)), profile && React.createElement("div", {
     className: "tuner-instrument-actions"
   }, (active || busy) && React.createElement("button", {
     type: "button",

@@ -31,8 +31,8 @@
     history.replaceState(history.state, '', url);
   }
   if (isConceptSort && requestedSort.get('source') === 'hub' && requestedSort.has('activity') && !C.SEEDS.some(activity => activity.id === requestedSort.get('activity'))) {
-    const target = new URL('./conceptsort.html', document.baseURI);
-    target.searchParams.set('level', C.qualificationLevels.includes(requestedSort.get('level')) ? requestedSort.get('level') : 'N3');
+    const target = window.MLHMusicGames.recoveryUrl(document.baseURI, appConfig, location.search);
+    if (!target.searchParams.has('level')) target.searchParams.set('level', 'N3');
     location.replace(target.href);
     return;
   }
@@ -144,16 +144,7 @@
       if (e.target === e.currentTarget) onClose();
     }}><section ref={ref} className={`ig-modal ${variant === 'qr' ? 'ig-qr-modal' : ''} ${variant === 'delete' ? 'ig-delete-modal' : ''} ${variant === 'folder' ? 'ig-modal-folder' : ''} ${variant === 'image-bank' ? 'ig-image-bank-modal' : ''}`} tabIndex="-1" role="dialog" aria-modal="true" aria-label={title} onKeyDown={e => {
         if (e.key === 'Escape') onClose();
-        if (e.key === 'Tab') {
-          const f = [...ref.current.querySelectorAll('button,input,select,textarea,a[href]')].filter(n => !n.disabled && n.getClientRects().length);
-          if (e.shiftKey && (document.activeElement === f[0] || document.activeElement === ref.current)) {
-            e.preventDefault();
-            f.at(-1)?.focus();
-          } else if (!e.shiftKey && document.activeElement === f.at(-1)) {
-            e.preventDefault();
-            f[0]?.focus();
-          }
-        }
+        if (e.key === 'Tab') window.MLH.cycleDialogFocus(e, ref.current);
       }}>{!inline && <button className="ig-modal-close" aria-label="Close" onClick={onClose}>{"\xD7"}</button>}{!hideTitle && <h2>{title}</h2>}{children}</section></div>;
     return inline ? content : ReactDOM.createPortal(content, document.fullscreenElement || document.body);
   }
@@ -1099,10 +1090,11 @@
       const url = new URL(catalogueHref, document.baseURI);
       url.searchParams.set('level', level);
       if (category === 5) url.searchParams.set('literacy', withBelow ? 'cumulative' : 'level');
-      else {
-        if (category !== null) url.searchParams.set('category', category);
-        if (!withBelow) url.searchParams.set(category === null ? 'selectedLevelOnly' : 'includeBelow', category === null ? '1' : '0');
-      }
+      else if (category !== null) {
+        // Categories default to the current level. Preserve an explicit cumulative selection on restart.
+        url.searchParams.set('category', category);
+        url.searchParams.set('includeBelow', withBelow ? '1' : '0');
+      } else if (!withBelow) url.searchParams.set('selectedLevelOnly', '1');
       return url;
     }
     function selectWordPuzzleLevel(level) {
@@ -1262,7 +1254,10 @@
           if (!reloadingCurrent && initialHash.current && !fixedGame) setNotice('Shared activity opened. Download a copy to keep it.');
         } catch (error) {
           if (!playerPage) setView('library');
-          setError(`Could not open activity: ${error.message || 'The link is invalid.'}`);
+          const brokenShare = /^#(?:playnote|activity)=/.test(initialHash.current) && error.name !== 'Error';
+          setError(brokenShare
+            ? 'This shared activity link is incomplete or damaged. Ask for a new link.'
+            : `Could not open activity: ${error.message || 'The link is invalid.'}`);
         }
       }
     }, []);
@@ -1386,7 +1381,7 @@
           return window.MLHWordPuzzleWorksheet.createConfig(selected, fixedGame, window.IGLearningPuzzles, C.shuffle);
         } : undefined} profileUsesSharedSettings={false} profileShowLabel={false} profileShareUrl={share.url || undefined} classroomActivityUrl={classroomShareUrl} profileShareDisabled={share.key !== shareKey || !share.url}>{fixedGame && view === 'activity' && (selected || appConfig?.id === 'connections') && <div id="ig-header-game-stats" className="ig-header-game-stats" />}</window.MLH.AppHeader><div className={`${window.MLH.shell.pageContentClass} ig-page-content`}><main className={`${window.MLH.shell.mainShellClass} ig-app ig-wordwall ig-view-${view}${fixedGame ? ' ig-dedicated-game' : ''}`}>{playerPage && !selected && (appConfig?.id === 'connections' && loading ? <section className="ig-resource-card ig-panel ig-connection-loading" aria-label="Loading Connections" aria-busy="true" style={{
               minHeight: window.MLHConnectionsRefresh?.placeholderHeight || 760
-            }}><div className="ig-resource-toolbar hub-toolbar"><LibraryLevelPicker level={levelFilter} levels={practiceLevels} onLevel={() => {}} /><span /><div className="ig-toolbar-skip"><window.MLH.SkipButton disabled={true} icon={<img src="./ui-icons/next.svg" alt="" aria-hidden="true" className="h-[27.8px] w-[27.8px] object-contain" />} /></div></div><ConnectionsLoader /></section> : <p role="status">{loading ? 'Loading activity…' : <a href={catalogueHref}>{"Return to activities"}</a>}</p>)}{error && <div className="ig-alert" role="alert">{error}<button aria-label="Dismiss error" onClick={() => setError('')}>{"\xD7"}</button></div>}{share.key === shareKey && share.error && <p className="ig-alert" role="alert">{share.error}</p>}{view==='facts'&&isConceptSort&&window.MLHSort.factsEnabled?<MusicalFactsEditor level={levelFilter} onBack={()=>setView('library')}/>:view === 'collection' && fixedGame ? <CollectionBuilder key={collectionEdit?.id || 'new'} level={levelFilter} initial={collectionEdit} onBack={() => setView('library')} onSave={saveCollection} /> : view === 'library' ? <React.Fragment><section className="ig-library-layout"><div className="ig-library-main ig-panel"><LibraryJourney favourites={favouriteActivities.length ? renderActivityGrid(favouriteActivities) : null} toolbarActions={!isCollectionGame && libraryStage === 'packs' ? <div className="hub-toolbar ig-library-toolbar ig-journey-actions" aria-label="Collection controls"><input type="search" aria-label="Search" placeholder="Search" value={search} onChange={e => setSearch(e.target.value)} /></div> : null} game={gameFilter} level={levelFilter} stage={libraryStage} onStage={stage => navigateLibrary(stage)} onGame={id => navigateLibrary('packs', levelFilter, id)} onLevel={id => navigateLibrary(fixedGame ? 'packs' : 'games', id, fixedGame)} />{libraryStage === 'packs' && <React.Fragment>{loading ? <p>{"Loading your activities\u2026"}</p> : (userActivityCollectionsEnabled ? [{
+            }}><div className="ig-resource-toolbar hub-toolbar"><LibraryLevelPicker level={levelFilter} levels={practiceLevels} onLevel={() => {}} /><span /><div className="ig-toolbar-skip"><window.MLH.SkipButton disabled={true} icon={<img src="./ui-icons/next.svg" alt="" aria-hidden="true" className="h-[27.8px] w-[27.8px] object-contain" />} /></div></div><ConnectionsLoader /></section> : <p role="status">{loading ? 'Loading activity…' : <a href={window.MLHMusicGames.recoveryUrl(document.baseURI, appConfig, location.search).href}>{"Return to activities"}</a>}</p>)}{error && <div className="ig-alert" role="alert">{error}<button aria-label="Dismiss error" onClick={() => setError('')}>{"\xD7"}</button></div>}{share.key === shareKey && share.error && <p className="ig-alert" role="alert">{share.error}</p>}{view==='facts'&&isConceptSort&&window.MLHSort.factsEnabled?<MusicalFactsEditor level={levelFilter} onBack={()=>setView('library')}/>:view === 'collection' && fixedGame ? <CollectionBuilder key={collectionEdit?.id || 'new'} level={levelFilter} initial={collectionEdit} onBack={() => setView('library')} onSave={saveCollection} /> : view === 'library' ? <React.Fragment><section className="ig-library-layout"><div className="ig-library-main ig-panel"><LibraryJourney favourites={favouriteActivities.length ? renderActivityGrid(favouriteActivities) : null} toolbarActions={!isCollectionGame && libraryStage === 'packs' ? <div className="hub-toolbar ig-library-toolbar ig-journey-actions" aria-label="Collection controls"><input type="search" aria-label="Search" placeholder="Search" value={search} onChange={e => setSearch(e.target.value)} /></div> : null} game={gameFilter} level={levelFilter} stage={libraryStage} onStage={stage => navigateLibrary(stage)} onGame={id => navigateLibrary('packs', levelFilter, id)} onLevel={id => navigateLibrary(fixedGame ? 'packs' : 'games', id, fixedGame)} />{libraryStage === 'packs' && <React.Fragment>{loading ? <p>{"Loading your activities\u2026"}</p> : (userActivityCollectionsEnabled ? [{
                       title: 'The Music Learning Hub',
                       items: filteredActivities.filter(a => !activities.some(saved => saved.id === a.id))
                     }, {

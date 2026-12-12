@@ -44,6 +44,11 @@
     if (fallback && typeof fallback === "object") return value && typeof value === "object" && !Array.isArray(value) && Object.entries(fallback).every(([key, item]) => Object.hasOwn(value, key) && validProfileValue(value[key], item));
     return typeof value === typeof fallback && (typeof value !== "number" || Number.isFinite(value));
   }
+  // Privacy settings can throw before a storage object even reaches a reader.
+  MLH.browserStorage = function browserStorage(type = "localStorage") {
+    try { return window[type]; } catch { return null; }
+  };
+
   MLH.profileInitial = function profileInitial(key, initial) {
     const fallback = typeof initial === "function" ? initial() : initial;
     const value = initialSharedSettings.state?.[key];
@@ -171,19 +176,28 @@
     mobileConfirmButtonClass: "hub-confirm-button rounded-xl border border-black bg-black px-[22px] py-[10px] text-sm font-bold text-white disabled:opacity-60",
   };
 
-  function useClickAway(ref, handler) {
+  function useClickAway(ref, handler, open) {
     React.useEffect(() => {
       const ownerDocument = ref.current?.ownerDocument || document;
       const onPointerDown = (event) => {
         if (!ref.current?.contains(event.target)) handler();
       };
-      document.addEventListener("pointerdown", onPointerDown, true);
-      if (ownerDocument !== document) ownerDocument.addEventListener("pointerdown", onPointerDown, true);
-      return () => {
-        document.removeEventListener("pointerdown", onPointerDown, true);
-        if (ownerDocument !== document) ownerDocument.removeEventListener("pointerdown", onPointerDown, true);
+      // A tap can open the panel without moving keyboard focus into it.
+      const onEscape = (event) => {
+        if (event.key === "Escape" && !event.defaultPrevented && !ref.current?.contains(event.target)) handler();
       };
-    }, [ref, handler]);
+      const documents = new Set([document, ownerDocument]);
+      for (const doc of documents) {
+        doc.addEventListener("pointerdown", onPointerDown, true);
+        if (open) doc.addEventListener("keydown", onEscape);
+      }
+      return () => {
+        for (const doc of documents) {
+          doc.removeEventListener("pointerdown", onPointerDown, true);
+          doc.removeEventListener("keydown", onEscape);
+        }
+      };
+    }, [ref, handler, open]);
   }
 
   function advanceFeedbackPointerDown({ feedback, onCorrect, onIncorrect }) {
@@ -219,46 +233,95 @@
     }, React.createElement("img", { src: "ui-icons/worksheet.svg?v=20261103-worksheet-svg-2", alt: "", "aria-hidden": "true", className: "h-4 w-4 object-contain", style: selected ? { filter: "invert(1)" } : !enabled ? { filter: "grayscale(1)", opacity: 0.5 } : undefined }));
   }
 
+  function useShareQr(url) {
+    const [image, setImage] = React.useState(null);
+    React.useEffect(() => {
+      if (!url) return;
+      let active = true;
+      import("./hub-qr.js").then(module => module.qrSource(url)).then(
+        src => { if (active) setImage({ url, src }); },
+        () => { if (active) setImage({ url, src: null }); }
+      );
+      return () => { active = false; };
+    }, [url]);
+    return url && image?.url === url ? image.src : undefined;
+  }
+  MLH.useShareQr = useShareQr;
+
   function ProfileQrOverlay({ title, subtitle, shareUrl, qrImageSrc, onClose }) {
     const [copied, setCopied] = React.useState(false);
     const [copyFailed, setCopyFailed] = React.useState(false);
-    const qrUrl = qrImageSrc === undefined
-      ? `https://api.qrserver.com/v1/create-qr-code/?size=560x560&data=${encodeURIComponent(shareUrl)}`
-      : qrImageSrc;
+    const dialog = React.useRef(null);
+    const copyRequest = React.useRef(0);
+    React.useEffect(() => {
+      const trigger = document.activeElement;
+      dialog.current?.querySelector("button")?.focus({ preventScroll: true });
+      return () => { if (trigger?.isConnected) trigger.focus({ preventScroll: true }); };
+    }, []);
+    function handleDialogKey(event) {
+      // Keep the activity's keyboard shortcuts inactive while sharing.
+      event.stopPropagation();
+      if (event.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const controls = event.currentTarget.querySelectorAll("button:enabled, input:enabled");
+      MLH.cycleDialogFocus(event, controls);
+    }
+    const localQr = useShareQr(qrImageSrc === undefined ? shareUrl : null);
+    const qrUrl = qrImageSrc === undefined ? localQr : qrImageSrc;
     async function copyLink() {
-      let success=false;
+      const request = ++copyRequest.current;
+      const isCurrent = () => dialog.current && request === copyRequest.current;
+      let success = false;
       let clipboardTimeout;
       try {
-        await Promise.race([navigator.clipboard.writeText(shareUrl),new Promise((_,reject)=>{clipboardTimeout=window.setTimeout(()=>reject(new Error('Clipboard unavailable')),500);})]);
-        success=true;
+        await Promise.race([
+          navigator.clipboard.writeText(shareUrl),
+          new Promise((_, reject) => { clipboardTimeout = window.setTimeout(reject, 500); })
+        ]);
+        success = true;
+      } catch {
+        // A late refusal must not change focus or copy an old URL after Close or Retry.
+        if (!isCurrent()) return;
+        const field = document.createElement("textarea");
+        const focused = document.activeElement;
+        field.value = shareUrl;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        try { success = document.execCommand("copy"); } catch {}
+        field.remove();
+        focused?.focus({ preventScroll: true });
+      } finally {
+        window.clearTimeout?.(clipboardTimeout);
       }
-      catch {
-        const field=document.createElement('textarea'),focused=document.activeElement;
-        field.value=shareUrl;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';
-        document.body.appendChild(field);field.select();
-        try { success=document.execCommand('copy'); } catch {}
-        field.remove();focused?.focus();
-      }
-      window.clearTimeout?.(clipboardTimeout);
-      setCopied(success);setCopyFailed(!success);
-      if(success)window.setTimeout(()=>setCopied(false),1800);
+      if (!isCurrent()) return;
+      setCopied(success);
+      setCopyFailed(!success);
+      if (success) window.setTimeout(() => { if (isCurrent()) setCopied(false); }, 1800);
     }
     return React.createElement("div", {
       className: "fixed inset-0 z-[1100] flex items-center justify-center bg-slate-950/70 p-6 backdrop-blur-sm",
       role: "dialog",
       "aria-modal": "true",
       "aria-label": "Share QR code",
+      ref: dialog,
+      onKeyDown: handleDialogKey,
       onPointerDown: (event) => { if (event.target === event.currentTarget) onClose(); },
-    }, React.createElement("div", { className: "relative w-full max-w-2xl rounded-3xl bg-white p-10 text-center shadow-2xl" },
+    }, React.createElement("div", { className: "relative w-full max-w-2xl rounded-3xl bg-white p-10 text-center shadow-2xl", style: { maxHeight: "calc(100dvh / var(--mlh-desktop-layout-scale, 1) - 3rem)", overflowY: "auto" } },
       React.createElement("button", { type: "button", onClick: onClose, className: "absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-stone-100 text-xl font-bold text-stone-700", "aria-label": "Close QR code" }, "×"),
       React.createElement("h2", { className: "text-3xl font-semibold text-stone-900" }, title),
       subtitle && React.createElement("p", { className: "mt-2 text-lg text-stone-600" }, subtitle),
-      qrUrl
+      qrUrl === undefined ? React.createElement("p", { role: "status" }, "Preparing QR code…") : qrUrl
         ? React.createElement("img", { className: "mx-auto mt-6 w-[min(560px,100%)] rounded-2xl border border-stone-200", src: qrUrl, alt: `QR code for ${subtitle || title}` })
-        : React.createElement("p", { className: "mt-6 text-sm text-stone-700" }, "This link is too long for a QR code. Use Copy Link to share it."),
+        : React.createElement("p", { className: "mt-6 text-sm text-stone-700" }, "QR code unavailable. Use Copy Link to share."),
       copyFailed && React.createElement("div", { className:"mt-3" },
         React.createElement("p", { role:"status", className:"text-sm text-stone-700" }, "Select and copy this link:"),
-        React.createElement("input", { "aria-label":"Share link", readOnly:true, value:shareUrl, onFocus:event=>event.target.select(), className:"mt-2 w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" })),
+        React.createElement("input", { "aria-label":"Share link", readOnly:true, autoFocus:true, value:shareUrl, onFocus:event=>event.target.select(), className:"mt-2 w-full rounded-xl border border-stone-300 px-3 py-2 text-sm" })),
       React.createElement("button", { type: "button", onClick: copyLink, className: "mt-5 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-md transition hover:bg-blue-700" },
         React.createElement("img", { src: linkIconUrl, alt: "", "aria-hidden": "true", width: 16, height: 16, style: { filter: "invert(1)" } }),
         copied ? "Copied" : "Copy Link")
@@ -332,8 +395,12 @@
         window.sessionStorage.setItem("worksheetReturnUrl", window.location.href);
         window.location.href = "worksheetgenerator.html";
       } catch (error) {
-        console.error("The worksheet could not be prepared.", error);
-        window.alert("The worksheet could not be prepared. Please try again.");
+        if (error?.name === "SecurityError" || error?.name === "QuotaExceededError") {
+          window.alert("The worksheet needs browser storage to open. Allow storage for this site or free up space, then try again.");
+        } else {
+          console.error("The worksheet could not be prepared.", error);
+          window.alert("The worksheet could not be prepared. Please try again.");
+        }
       } finally {
         setWorksheetOpening(false);
       }
@@ -404,7 +471,7 @@
               React.createElement("div", { className: "flex h-14 flex-col justify-center" },
                 React.createElement("h1", { className: "relative top-[1px] inline-flex items-center gap-2 text-[2.2rem] font-semibold leading-none tracking-tight md:text-3xl" },
                   displayedTitle,
-                  profileShowQr && !classroomPupil && React.createElement(ProfileQrButton, { icon: profileQrIcon, disabled: activeWorksheetMode || profileShareDisabled, onClick: () => setQrOpen(true) }),
+                  profileShowQr && !classroomPupil && React.createElement(ProfileQrButton, { icon: profileQrIcon, disabled: activeWorksheetMode || profileShareDisabled, onClick: event => { event.currentTarget.focus({ preventScroll: true }); setQrOpen(true); } }),
                   (worksheetEnabled || worksheetDisabled) && React.createElement(WorksheetButton, { enabled: !worksheetDisabled && !worksheetOpening, selected: activeWorksheetMode, returnLabel: typeof displayedTitle === "string" ? displayedTitle : "activity", onClick: activeWorksheetMode ? worksheetHeader?.onExit : createWorksheet }),
                   showHostButton && React.createElement("button", {
                     disabled: hostDisabled,
@@ -448,7 +515,7 @@
     const fadeIn = animationPrefix === "note" && !correct && !partial
       ? "hubFeedbackWrong .26s ease-out both"
       : "hubFeedbackIn .18s ease-out both";
-    const colourClass = partial ? "" : correct ? "border-[#16a34a] bg-[#16a34a]" : "border-[#dc2626] bg-[#dc2626]";
+    const colourClass = partial ? "" : correct ? "border-green-700 bg-green-700" : "border-[#dc2626] bg-[#dc2626]";
     const partialStyle = partial ? { backgroundColor: "#b45309", borderColor: "#b45309", color: "#fff", whiteSpace: "nowrap" } : {};
 
     return (
@@ -511,11 +578,12 @@
     const ref = React.useRef(null);
     const achievementAttemptRef = React.useRef(null);
     const [, refreshAchievements] = React.useState(0);
-    useClickAway(ref, () => {
+    const dismissStats = () => {
       setPopover(null);
       setAutoPopoverKey(0);
       setDismissedAutoPopoverKey(confettiKey);
-    });
+    };
+    useClickAway(ref, dismissStats, Boolean(popover));
 
     React.useEffect(() => {
       const updateMedalEligibility = () => {
@@ -532,14 +600,15 @@
     const thresholdValues = Array.isArray(medalThresholdValues) && medalThresholdValues.length === 4 ? medalThresholdValues : [10, 15, 20, 30];
     const autoPopoverDuration = Math.max(360, Number(autoMedalPopoverMs) || 2000);
     const autoPopoverOutDelay = Math.max(0.28, (autoPopoverDuration - 240) / 1000);
-    const thresholdBase = [
-      { tier: "bronze", icon: assets.bronze, className: "text-amber-700" },
-      { tier: "silver", icon: assets.silver, className: "text-slate-500" },
-      { tier: "gold", icon: assets.gold, className: "text-yellow-500" },
-      { tier: "diamond", icon: assets.diamond, className: "text-cyan-500" },
-    ];
-    const thresholds = thresholdBase.map((item, index) => ({
-      ...item,
+    const medalStyles = {
+      bronze: { backgroundColor: "rgba(180, 83, 9, .2)", color: "#b45309" },
+      silver: { backgroundColor: "rgba(203, 213, 225, .3)", color: "#64748b" },
+      gold: { backgroundColor: "rgba(250, 204, 21, .25)", color: "#eab308" },
+      diamond: { backgroundColor: "rgba(34, 211, 238, .25)", color: "#06b6d4" },
+      ...MLH.achievements?.medals,
+    };
+    const thresholds = ["bronze", "silver", "gold", "diamond"].map((tier, index) => ({
+      tier, icon: assets[tier], color: medalStyles[tier].color,
       value: thresholdValues[index],
       active: streak >= thresholdValues[index] && (index === thresholdValues.length - 1 || streak < thresholdValues[index + 1]),
     }));
@@ -599,48 +668,50 @@
     const autoMedalPopover = effectiveMedalEligible && popover !== "streak" && !autoPopoverDismissed && (autoShowMedals || showMedalPopover || autoPopoverKey > 0);
     const shouldShowMedalPopover = popover === "streak" || autoMedalPopover;
     const medalStyle = !effectiveMedalEligible
-      ? { backgroundColor: "#f5f5f4", color: "#a8a29e" }
-      : MLH.achievements?.medals[medal?.tier] || (medal?.tier === "diamond"
-      ? { backgroundColor: "rgba(34, 211, 238, .25)", color: "#06b6d4" }
-      : medal?.tier === "gold"
-        ? { backgroundColor: "rgba(250, 204, 21, .25)", color: "#eab308" }
-        : medal?.tier === "silver"
-          ? { backgroundColor: "rgba(203, 213, 225, .3)", color: "#64748b" }
-          : medal?.tier === "bronze"
-            ? { backgroundColor: "rgba(180, 83, 9, .2)", color: "#b45309" }
-            : { backgroundColor: "#fafaf9", color: "#000000" });
+      ? { backgroundColor: "#f5f5f4", color: "#57534e" }
+      : medalStyles[medal?.tier] || { backgroundColor: "#fafaf9", color: "#000000" };
     const tile = MLH.shell.scoreTileClass;
     const active = MLH.shell.scoreTileActiveClass;
 
     const panel = (
-      React.createElement("div", { ref, className: showScore ? "grid w-full grid-cols-2 gap-2 md:w-auto md:grid-cols-[112px_98px] lg:grid-cols-[124px_108px]" : "grid grid-cols-1" },
-        showScore && React.createElement("section", {
-          role: scoreInteractive ? "button" : undefined,
-          tabIndex: scoreInteractive ? "0" : undefined,
-          onKeyDown: scoreInteractive ? (event) => { if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); event.currentTarget.click(); } } : undefined,
-          onPointerDown: scoreInteractive ? (event) => event.stopPropagation() : undefined,
-          onClick: scoreInteractive ? () => setPopover((value) => value === "score" ? null : "score") : undefined,
-          className: `${tile} ${popover === "score" ? active : ""}`,
+      React.createElement("div", { ref,
+        onKeyDown: (event) => {
+          if (event.key !== "Escape" || (!popover && !autoMedalPopover)) return;
+          event.stopPropagation();
+          if (event.target.classList?.contains("score-reset-button")) event.target.previousElementSibling?.focus();
+          dismissStats();
         },
-          React.createElement(ScoreTileFill, { percent: scoreDisplay?.fillPercent ?? accuracy, color: scoreDisplay?.fillColor }),
-          React.createElement(ScoreTileContent, { label: scoreDisplay?.label ?? "Score",
-            value: scoreDisplay?.value ?? `${correct}/${attempted}`, subtitle: scoreDisplay?.subtitle ?? `Accuracy: ${accuracy}%` }),
+        className: showScore ? "grid w-full grid-cols-2 gap-2 md:w-auto md:grid-cols-[112px_98px] lg:grid-cols-[124px_108px]" : "grid grid-cols-1" },
+        showScore && React.createElement("div", {
+          className: `${tile} ${popover === "score" ? active : ""}`,
+          onPointerDown: scoreInteractive ? (event) => event.stopPropagation() : undefined,
+        },
+          React.createElement(scoreInteractive ? "button" : "div", {
+            type: scoreInteractive ? "button" : undefined,
+            "aria-expanded": scoreInteractive ? popover === "score" : undefined,
+            className: "hub-score-trigger absolute inset-0 h-full w-full rounded-xl",
+            onClick: scoreInteractive ? () => setPopover((value) => value === "score" ? null : "score") : undefined,
+          },
+            React.createElement(ScoreTileFill, { percent: scoreDisplay?.fillPercent ?? accuracy, color: scoreDisplay?.fillColor }),
+            React.createElement(ScoreTileContent, { label: scoreDisplay?.label ?? "Score",
+              value: scoreDisplay?.value ?? `${correct}/${attempted}`, subtitle: scoreDisplay?.subtitle ?? `Accuracy: ${accuracy}%` })
+          ),
           scoreInteractive && popover === "score" && React.createElement("button", {
             type: "button",
             disabled: resetDisabled || MLH.classroomExercise,
-            onClick: (event) => { event.stopPropagation(); resetScore(); setPopover(null); },
+            onClick: (event) => { event.stopPropagation(); event.currentTarget.previousElementSibling?.focus(); resetScore(); setPopover(null); },
             className: "fixed-popover-button score-reset-button absolute left-1/2 top-full z-[120] mt-2 flex min-w-[112px] w-full -translate-x-1/2 items-center justify-center rounded-xl border border-[#dc2626] bg-[#dc2626] px-3 py-2 text-sm font-semibold text-white shadow-[0_14px_34px_rgba(0,0,0,0.28)] sm:w-auto",
             style: { animation: "medalPopupIn .28s cubic-bezier(.22,1.25,.32,1)" },
           }, "Reset")
         ),
-        React.createElement("section", {
-          role: "button",
-          tabIndex: "0",
-          onKeyDown: (event) => { if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); event.currentTarget.click(); } },
+        React.createElement("button", {
+          type: "button",
+          "aria-expanded": shouldShowMedalPopover,
           onPointerDown: (event) => event.stopPropagation(),
           onClick: () => setPopover((value) => value === "streak" ? null : "streak"),
           "aria-label": streakDisplay?.ariaLabel,
-          className: `${tile} overflow-visible ${popover === "streak" ? active : ""}`,
+          "aria-description": streakDisplay?.ariaDescription,
+          className: `hub-streak-trigger ${tile} overflow-visible ${popover === "streak" ? active : ""}`,
           style: { backgroundColor: medalStyle.backgroundColor },
         },
           React.createElement("div", { className: "pointer-events-none absolute inset-0 overflow-hidden rounded-xl" },
@@ -653,7 +724,7 @@
           React.createElement("div", { className: "relative z-10 flex h-full flex-col items-center justify-center pt-[1px] text-center" },
             React.createElement("div", { className: "text-[12px] font-bold uppercase leading-none tracking-[0.08em] text-black sm:text-[11px]" }, streakDisplay?.label ?? "Streak"),
             React.createElement("div", { className: "mt-[3px] text-[20px] font-black leading-none tracking-tight sm:text-[22px]", style: { color: medalStyle.color } }, streakDisplay?.value ?? streak),
-            streakDisplay?.subtitle !== "" && React.createElement("div", { className: "mt-[3px] text-[11px] font-medium leading-none text-stone-500 sm:text-[12px]" }, streakDisplay?.subtitle ?? `Highest: ${highestStreak}`)
+            streakDisplay?.subtitle !== "" && React.createElement("div", { className: "mt-[3px] text-[11px] font-medium leading-none text-stone-600 sm:text-[12px]" }, streakDisplay?.subtitle ?? `Highest: ${highestStreak}`)
           ),
           shouldShowMedalPopover && React.createElement("div", {
             className: "fixed-popover-button absolute left-1/2 top-full z-[120] mt-2 -translate-x-1/2 rounded-xl border border-stone-200 bg-white px-2.5 py-3 text-[12px] leading-none text-stone-700 shadow-lg sm:text-[13px]",
@@ -667,7 +738,7 @@
             effectiveMedalEligible && React.createElement("div", { className: "flex items-end justify-center gap-3" },
               thresholds.map((item, index) => React.createElement("div", { key: item.value, className: `flex flex-col items-center justify-end ${effectiveMedalEligible && item.active ? "medal-threshold-active" : ""}` },
                 React.createElement("img", { src: item.icon, alt: "", "aria-hidden": "true", className: `h-[22.8px] w-[22.8px] object-contain ${effectiveMedalEligible ? "" : "grayscale opacity-35"}` }),
-                React.createElement("span", { className: `mt-1 text-[11px] font-semibold leading-none ${effectiveMedalEligible ? item.className : "text-stone-400"}` },
+                React.createElement("span", { className: "mt-1 text-[11px] font-semibold leading-none", style: { color: item.color } },
                   !medalThresholdLabels && item.value < 10 && React.createElement("span", { "aria-hidden": "true", className: "invisible" }, "0"),
                   medalThresholdLabels?.[index] ?? (item.value < 10
                     ? React.createElement("span", { style: { position: "relative", left: "-4px" } }, item.value)
@@ -689,7 +760,7 @@
     return React.createElement("div", { className: "relative z-10 flex h-full flex-col items-center justify-center pt-[1px] text-center" },
       React.createElement("div", { className: "text-[12px] font-bold uppercase leading-none tracking-[0.08em] text-black sm:text-[11px]" }, label),
       React.createElement("div", { className: "mt-[3px] text-[20px] font-black leading-none tracking-tight text-black sm:text-[22px]" }, value),
-      subtitle != null && React.createElement("div", { className: "mt-[3px] text-[11px] font-medium leading-none text-stone-500 sm:text-[12px]" }, subtitle)
+      subtitle != null && React.createElement("div", { className: "mt-[3px] text-[11px] font-medium leading-none text-stone-600 sm:text-[12px]" }, subtitle)
     );
   }
 
@@ -697,7 +768,7 @@
     const fill = Math.max(0, Math.min(100, percent || 0));
     const background = color ?? (fill < 50 ? "rgba(220,38,38,.38)" : fill < 70 ? "rgba(255,120,0,.42)" : "rgba(22,163,74,.38)");
     return React.createElement("div", { className: "absolute inset-0 overflow-hidden rounded-xl", "aria-hidden": true },
-      React.createElement("div", { className: "hub-score-tile-fill absolute bottom-0 -left-[2px] right-0 rounded-b-xl transition-all duration-700", style: { height: `${fill}%`, background } })
+      React.createElement("div", { className: "hub-score-tile-fill absolute inset-x-0 bottom-0 transition-all duration-700", style: { height: `${fill}%`, background } })
     );
   }
 

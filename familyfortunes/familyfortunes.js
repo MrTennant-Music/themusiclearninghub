@@ -1252,24 +1252,24 @@ function FamilyFortunesGame() {
     [() => setLevelOpen(false), () => setCustomiseOpen(false)],
   );
 
-  const showOverlay = (nextOverlay) => {
+  const showOverlay = (nextOverlay, opener = document.activeElement) => {
     if (!overlay) {
       previouslyFocusedRef.current = customiseOpen
         ? customiseRef.current?.querySelector("[data-menu-trigger]")
-        : document.activeElement;
+        : opener;
     }
     setLevelOpen(false);
     setCustomiseOpen(false);
     setOverlay(nextOverlay);
   };
 
-  const openBuzzers = () => {
+  const openBuzzers = (event) => {
     const [left, right] = shuffledIndexes(BUZZER_SOUNDS.length);
     const pair = [BUZZER_SOUNDS[left], BUZZER_SOUNDS[right]];
     stopBuzzers();
     buzzerPlayerRef.current = createBuzzerPlayer(pair);
     setBuzzerPair(pair);
-    showOverlay("buzzers");
+    showOverlay("buzzers", event.currentTarget);
     // iPad Safari can identify itself as a Mac when requesting desktop sites.
     const isIPad = /iPad/.test(navigator.userAgent)
       || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
@@ -1336,6 +1336,7 @@ function FamilyFortunesGame() {
     const focusFirst = window.requestAnimationFrame(() => {
       const firstFocusable = dialog.querySelector(focusableSelector);
       (firstFocusable || dialog).focus({ preventScroll: true });
+      dialog.scrollIntoView({ block: "nearest", inline: "nearest" });
     });
     const handleDialogKeys = (event) => {
       if (event.key === "Escape" && overlay !== "steal-announcement" && overlay !== "round-win") {
@@ -1358,15 +1359,7 @@ function FamilyFortunesGame() {
         dialog.focus();
         return;
       }
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
+      window.MLH.cycleDialogFocus(event, focusable);
     };
     document.addEventListener("keydown", handleDialogKeys);
     return () => {
@@ -1383,7 +1376,7 @@ function FamilyFortunesGame() {
     };
   }, [overlay, allowOverlayLevelChange]);
 
-  const openRosterSetup = () => {
+  const openRosterSetup = (event) => {
     if (selectedQuestionIds.length < 3) {
       setLevelOpen(false);
       setCustomiseOpen(true);
@@ -1393,13 +1386,25 @@ function FamilyFortunesGame() {
     setTeamNames(savedRoster.teamNames);
     setTeamMembers(savedRoster.teamMembers);
     setRosterError("");
-    showOverlay("roster");
+    showOverlay("roster", event.currentTarget);
   };
 
   const changeTeamName = (team, value) => setTeamNames((names) => names.map((name, index) => index === team ? capitalizeFirstLetter(value) : name));
   const updateTeamMember = (team, member, value) => setTeamMembers((rosters) => rosters.map((roster, index) => index === team ? roster.map((name, item) => item === member ? capitalizeFirstLetter(value) : name) : roster));
-  const addTeamMember = (team) => setTeamMembers((rosters) => rosters.map((roster, index) => index === team ? [...roster, ""] : roster));
-  const removeTeamMember = (team, member) => setTeamMembers((rosters) => rosters.map((roster, index) => index === team && roster.length > 1 ? roster.filter((_, item) => item !== member) : roster));
+  const changeRosterSize = (event, team, removeIndex = null) => {
+    const section = event.currentTarget.closest(".ff-roster-team");
+    setTeamMembers((rosters) => rosters.map((roster, index) => {
+      if (index !== team) return roster;
+      if (removeIndex === null) return [...roster, ""];
+      return roster.length > 1 ? roster.filter((_, item) => item !== removeIndex) : roster;
+    }));
+    window.requestAnimationFrame(() => {
+      const inputs = section?.querySelectorAll(".ff-roster-member input");
+      if (!inputs?.length || !section.isConnected) return;
+      const last = inputs.length - 1;
+      inputs[Math.min(removeIndex ?? last, last)].focus();
+    });
+  };
 
   const prepareGame = (event) => {
     event.preventDefault();
@@ -2218,10 +2223,9 @@ function FamilyFortunesGame() {
                       {orderedRounds.map((question) => {
                         const name = roundName(question);
                         return <li className="ff-round-menu-row" key={question.id}>
-                          <label className="ig-crossword-menu-row ff-round-menu-selection" title={name}>
-                            <input type="checkbox" checked={selectedQuestionIds.includes(question.id)} onChange={() => toggleQuestion(question.id)} />
-                            <span className="ig-crossword-menu-copy"><strong>{name}</strong></span>
-                          </label>
+                          <window.MLH.MenuToggleRow showGlyph={false} profileKey="" labelWidthClass="ff-round-menu-selection"
+                            label={<span title={name}>{name}</span>} checked={selectedQuestionIds.includes(question.id)}
+                            onChange={() => toggleQuestion(question.id)} />
                           <button className="ff-round-menu-action" type="button" aria-label={`Edit ${name}`} title={`Edit ${name}`} onClick={() => openRoundEditor(question)}><img src="./ui-icons/pencil.svg" alt="" /></button>
                           {question.id.startsWith("custom-") && <button className="ff-round-menu-action" type="button" aria-label={`Delete ${name}`} title="Delete custom round" onClick={() => deleteCustomRound(question.id)}><img src="./ui-icons/bin.svg" alt="" /></button>}
                         </li>;
@@ -2252,7 +2256,7 @@ function FamilyFortunesGame() {
         {screen === "setup" && <>
           <div className="ff-logo-shine ff-logo-shine-brand"><img className="ff-brand-logo" src="./familyfortunes/familyfortunes-logo.png?v=20260928-hd-logo" alt="Family Fortunes" /></div>
           <div className="ff-opening-actions">
-            <button className="ff-opening-button ff-opening-secondary" type="button" onClick={() => showOverlay("how-to")}><span>How to Play</span></button>
+            <button className="ff-opening-button ff-opening-secondary" type="button" onClick={(event) => showOverlay("how-to", event.currentTarget)}><span>How to Play</span></button>
             <button className="ff-opening-button ff-opening-primary" type="button" onClick={openRosterSetup}><span>Play</span></button>
           </div>
           <button className="ff-opening-button ff-opening-grey ff-buzzers-opening" type="button" aria-haspopup="dialog" onClick={openBuzzers}><span>Buzzers</span></button>
@@ -2416,9 +2420,9 @@ function FamilyFortunesGame() {
                       {members.map((member, index) => <div className="ff-roster-member" key={`${team}-${index}`}>
                         <span className="ff-roster-member-number">{index + 1}</span>
                         <input className="ff-roster-input" autoCapitalize="sentences" maxLength="32" value={member} onChange={(event) => updateTeamMember(team, index, event.target.value)} aria-label={`${teamNames[team].trim() || `Team ${team + 1}`} member ${index + 1}`} placeholder={`Name ${index + 1}`} />
-                        {members.length > 1 && <button className="ff-roster-remove-member" type="button" aria-label={`Remove member ${index + 1} from Team ${team + 1}`} title={`Remove member ${index + 1}`} onClick={() => removeTeamMember(team, index)}><img src="ui-icons/bin.svg" alt="" aria-hidden="true" /></button>}
+                        {members.length > 1 && <button className="ff-roster-remove-member" type="button" aria-label={`Remove member ${index + 1} from Team ${team + 1}`} title={`Remove member ${index + 1}`} onClick={(event) => changeRosterSize(event, team, index)}><img src="ui-icons/bin.svg" alt="" aria-hidden="true" /></button>}
                       </div>)}
-                      <button className="ff-add-member" type="button" aria-label={`Add member to Team ${team + 1}`} title="Add team member" onClick={() => addTeamMember(team)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></button>
+                      <button className="ff-add-member" type="button" aria-label={`Add member to Team ${team + 1}`} title="Add team member" onClick={(event) => changeRosterSize(event, team)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></button>
                     </section>)}
                   </div>
                   <div className="ff-roster-scroll-fade" aria-hidden="true" />
@@ -2433,7 +2437,7 @@ function FamilyFortunesGame() {
       </section>
       </div>
     </main>
-    <div className="ff-legal-attribution">Unofficial educational classroom resource. Not affiliated with or endorsed by the owners of <em>Family Fortunes</em>.</div>
+    <div className="ff-legal-attribution" role="region" aria-label="Attribution">Unofficial educational classroom resource. Not affiliated with or endorsed by the owners of <em>Family Fortunes</em>.</div>
   </div>;
 }
 
@@ -2519,7 +2523,7 @@ function FamilyFortunesTeacher() {
           </div>}
         </> : <>
           <div className="ff-logo-shine ff-logo-shine-brand"><img className="ff-brand-logo" src={FF_LOGO} alt="Family Fortunes" /></div>
-          <h2 className={view?.screen === "final" ? "ff-display" : "ff-turn-title"} role="status">{status}</h2>
+          <h2 className={view?.screen === "final" ? "ff-display" : "ff-turn-title"} aria-live="polite" aria-atomic="true">{status}</h2>
           {roundActions.length > 0 && <div className="ff-opening-actions">{roundActions.map(actionButton)}</div>}
         </>}
       </section>

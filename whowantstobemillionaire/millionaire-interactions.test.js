@@ -1,11 +1,12 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),Babel=require('@babel/standalone');
 const source=fs.readFileSync(path.join(__dirname,'millionaire.js'),'utf8')+'\n'+fs.readFileSync(path.join(__dirname,'../shared/classroom-literacy-notation.jsx'),'utf8'),ast=Babel.packages.parser.parse(source,{plugins:['jsx']});
-let timerEffect,keyboardHandler,audioClass,restartRace;
+let timerEffect,keyboardHandler,audioClass,retryRaceQuestion,useSwitch;
 const deckDeclarations = [];
 Babel.packages.traverse.default(ast,{
  CallExpression(entry){const n=entry.node;if(n.callee.name==='useEffect'&&n.arguments[0]&&source.slice(n.arguments[0].start,n.arguments[0].end).includes('const canRunTimer ='))timerEffect=source.slice(n.arguments[0].start,n.arguments[0].end);},
  FunctionDeclaration(entry){const n=entry.node;if(n.id?.name==='onKeyDown'&&source.slice(n.start,n.end).includes('selectAnswer(answerMap[key])'))keyboardHandler=source.slice(n.start,n.end);
-  if(n.id?.name==='restartRace')restartRace=source.slice(n.start,n.end);
+  if(n.id?.name==='useSwitch')useSwitch=source.slice(n.start,n.end);
+  if(n.id?.name==='retryRaceQuestion')retryRaceQuestion=source.slice(n.start,n.end);
   if (['createQuestions', 'randomiseTwoBarQuestion'].includes(n.id?.name)) deckDeclarations.push(source.slice(n.start,n.end));
  },
  VariableDeclaration(entry) {
@@ -16,6 +17,29 @@ Babel.packages.traverse.default(ast,{
  },
  ClassDeclaration(entry){if(entry.node.id.name==='AudioDirector')audioClass=source.slice(entry.node.start,entry.node.end);}
 });
+test('Switch replaces the current question even when a custom game always starts with the first variant', () => {
+ const first = { id: 'first' }, other = { id: 'other' };
+ for (const shuffle of [false, true]) {
+  // A custom set includes the original. A collection supplies only spare questions.
+  for (const choices of [[first, other], [other], [first], []]) {
+   let questions = [first], lifelines = { switch: true }, error;
+   const context = {
+    classroomGame: false, locked: false, transitioning: false, currentIndex: 0, question: first, lifelines,
+    activeCustomSet: { variants: [choices], shuffleVariants: [shuffle] },
+    setQuestions: update => { questions = update(questions); },
+    setLifelines: update => { lifelines = update(lifelines); },
+    setDialog: dialog => { error = dialog.type; },
+    resetQuestionState() {}, setAnnouncement() {}, audioDirector: { current: { playLifeline() {} } }
+   };
+   vm.runInNewContext(useSwitch + ';useSwitch()', context);
+   const canSwitch = choices.includes(other);
+   assert.equal(questions[0], canSwitch ? other : first);
+   assert.equal(lifelines.switch, !canSwitch);
+   assert.equal(error, canSwitch ? undefined : 'error');
+  }
+ }
+});
+
 test('a Millionaire room shares all fifteen questions, answer orders and notation across pupils', () => {
  const CORE = require('./millionaire-core.js');
  const literacyBank = require('./millionaire-question-bank.js');
@@ -53,23 +77,27 @@ test('a Millionaire room shares all fifteen questions, answer orders and notatio
   }
  }
 });
-test('restarting a Millionaire race keeps the same fifteen prepared questions', () => {
+test('a Millionaire race retry stays on the same question and resets its timer and answer', () => {
  const questions=Array.from({length:15},(_,index)=>({id:index+1}));
- const startStages=[];
- const reports=[];
- const gameOperation={current:1};
+ const calls=[];
  const context={
-  questions,gameOperation,
-  reportRaceProgress:(correct,reset)=>reports.push([correct,reset]),
-  audioDirector:{current:{stopExcerpt(){},stopEffect(){},stopMusic(){},playQuestion:stage=>startStages.push(stage)}},
-  beginPreparedGame:deck=>assert.equal(deck,questions),
+  questions,question:questions[8],currentIndex:8,revealed:'retry',gameOperation:{current:1},
+  audioDirector:{current:{stopEffect(){},playQuestion:stage=>calls.push(stage)}},
+  answerTimer:{current:null},timerExpired:{current:true},TIMER_DURATION_SECONDS:30,
+  setTimeRemaining:value=>assert.equal(value,30),setSelectedLetter:value=>assert.equal(value,null),
+  setRevealed:value=>{context.revealed=value},setLocked:value=>assert.equal(value,false),
+  setAnnouncement:message=>assert.equal(message,'Try question 9 again.'),
  };
- const restart=vm.runInNewContext('('+restartRace+')',context);
- restart();
- restart();
- assert.deepEqual(reports,[[0,true],[0,true]]);
- assert.deepEqual(startStages,[1,1]);
- assert.equal(gameOperation.current,3);
+ const retry=vm.runInNewContext('('+retryRaceQuestion+')',context);
+ retry();
+ assert.equal(context.questions,questions);
+ assert.equal(context.question,questions[8]);
+ assert.equal(context.revealed,null);
+ assert.deepEqual({...context.answerTimer.current},{questionId:9,remaining:30});
+ assert.equal(context.timerExpired.current,false);
+ retry(); // A second press before a new wrong answer should have no effect.
+ assert.deepEqual(calls,[9]);
+ assert.equal(context.gameOperation.current,2);
 });
 test('audio answer timer waits for a completed clip, pauses on replay, and retains the remaining time',()=>{
  let now=0,tick=null,cleanup,expired=0,shown=30;

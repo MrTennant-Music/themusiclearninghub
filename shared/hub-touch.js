@@ -2,6 +2,32 @@
 (function () {
   if (window.__mlhTouchGestures) return;
   window.__mlhTouchGestures = true;
+  // WebKit may skip buttons and links during native Tab navigation. Walk the
+  // active dialog's own controls so focus cannot move to the page behind it.
+  const hub = window.MLH || (window.MLH = {});
+  hub.cycleDialogFocus = function cycleDialogFocus(event, controls) {
+    if (event.key !== 'Tab' || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    const candidates = controls.querySelectorAll
+      ? controls.querySelectorAll('button, a[href], input, textarea, select, summary, [tabindex], [contenteditable="true"]')
+      : controls;
+    const items = Array.from(candidates).filter(el => el.tabIndex >= 0 && !el.disabled && !el.matches?.(':disabled') &&
+      el.getClientRects().length && !el.closest('[inert], [aria-hidden="true"]') && getComputedStyle(el).visibility !== 'hidden');
+    event.preventDefault();
+    if (!items.length) return;
+    // Escape Room clues may put keyboard focus in an embedded activity.
+    const at = items.indexOf((event.target?.ownerDocument || document).activeElement);
+    const next = event.shiftKey ? (at <= 0 ? items.length - 1 : at - 1) : (at + 1) % items.length;
+    items[next].focus();
+  };
+
+  // Keep native modal dialogs keyboard accessible in browsers that skip
+  // buttons. Non-modal dialogs can still allow navigation to the rest of the page.
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Tab' || event.defaultPrevented) return;
+    const dialog = event.target.closest?.('dialog[open]');
+    if (dialog && CSS.supports('selector(:modal)') && dialog.matches(':modal')) hub.cycleDialogFocus(event, dialog);
+  });
+
   // Inherited by text fields and editable regions, including those added later.
   // Keep native autocorrection independent from inline text predictions.
   document.documentElement.setAttribute('writingsuggestions', 'false');
@@ -13,6 +39,14 @@
   const pointerSurface = node => node?.closest?.('[data-mlh-pointer-surface]');
   const control = node => node?.closest?.('button,a,label,input,select,textarea,summary,[contenteditable]:not([contenteditable="false"]),[role="button"],[role="tab"]');
   const nativeControl = node => control(node) || node?.closest?.('audio,video,[role="slider"],[tabindex]');
+
+  // WebKit can toggle a native tick on secondary or middle button release.
+  // Leave context menus and any links inside a label available.
+  document.addEventListener('auxclick', event => {
+    const target = event.target?.closest?.('input, label, a, button, select, textarea');
+    const field = target?.control || target;
+    if (field?.type === 'checkbox' || field?.type === 'radio') event.preventDefault();
+  }, true);
 
   document.addEventListener('touchstart', event => {
     const previousTap = lastTap;

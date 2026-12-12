@@ -2,11 +2,11 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const portraits=require('../music-dictionary/music-concepts-composer-portraits.json');
 const source=fs.readFileSync('music-dictionary/music-concepts-audio-editor.js','utf8');
 const context={window:{MUSIC_CONCEPT_COMPOSER_PORTRAITS:portraits,MUSIC_CONCEPT_ARTIST_PORTRAITS:require('../music-dictionary/music-concepts-artist-portraits.json')}};
-vm.runInNewContext(source.slice(source.indexOf('  function audioDetails('),source.indexOf('  function AudioControls('))+';this.details=audioDetails;',context);
+vm.runInNewContext(source.slice(source.indexOf('  function audioArtist('),source.indexOf('  function AudioControls('))+';this.details=audioDetails;',context);
 test('composer portrait data agrees in the browser and source, and all portraits are local',()=>{
  assert.deepEqual(require('../music-dictionary/music-concepts-composer-portraits.js'),portraits);
  for(const[name,item]of Object.entries(portraits.composers)){
-  assert.match(item.src,/^\.\/(?:music-dictionary\/composer-portraits\/[\w.-]+\.(?:jpg|png)|ui-icons\/assessment-cover-quavers\.svg)$/i,name);
+  assert.match(item.src,/^\.\/(?:music-dictionary\/(?:composer|artist|library)-portraits\/[\w.-]+\.(?:jpg|png|webp)|ui-icons\/assessment-cover-quavers\.svg)$/i,name);
   assert.ok(fs.statSync(path.resolve(item.src)).size>100,name+' local portrait exists');
   if(item.status==='portrait'){assert.match(item.sourceUrl,/^https:\/\//);assert.ok(item.credit&&item.license);}
   else assert.equal(item.src,'./ui-icons/assessment-cover-quavers.svg');
@@ -21,8 +21,14 @@ test('classical portraits override both saved album artwork and SoundCloud artwo
  }
 });
 test('a composer without a verified likeness uses the supplied quavers placeholder, never album art',()=>{
- const details=context.details({title:'Now Is the Month of Maying',artist:'Thomas Morley',artworkUrl:'album-cover.jpg'});
+ const details=context.details({title:'Canon',artist:'Johann Pachelbel',artworkUrl:'album-cover.jpg'});
  assert.equal(details.artwork,'./ui-icons/assessment-cover-quavers.svg');assert.equal(details.portrait.status,'no-verified-portrait');
+});
+test('a reviewed illustration can stand in for a composer with no verified portrait',()=>{
+ const artist='Thomas Morley';
+ const result=context.details({title:'Now Is the Month of Maying',artist,artworkUrl:'album-cover.jpg'});
+ assert.equal(result.artwork,portraits.composers[artist].illustration.src);
+ assert.ok(fs.statSync(result.artwork).size>100);
 });
 test('popular music uses an artist portrait instead of album artwork',()=>{
  const details=context.details({title:'Dancing Queen',artist:'ABBA',artworkUrl:'arrival.jpg'});

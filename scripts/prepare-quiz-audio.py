@@ -1,13 +1,27 @@
-import json,hashlib,os,shutil,re,collections
+import json,hashlib,re,subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import argparse
-parser=argparse.ArgumentParser(description='Copy three distinct existing library recordings per concept into the Hub.');parser.add_argument('--source',required=True,type=Path);args=parser.parse_args()
-repo=Path(__file__).resolve().parents[1];source=args.source;library=json.loads((repo/'audio-concept-library-data.json').read_text())['concepts'];import subprocess
-D=json.loads(subprocess.check_output(['node','-e',"process.stdout.write(JSON.stringify(require('./music-dictionary/music-concepts-data.js')))"],cwd=repo));out=repo/'audio/concept-library';entries=[];gaps=[];hashes={}
+from audio_file_metadata import LIBRARY
+parser=argparse.ArgumentParser(description='Link up to three distinct Hub library recordings per concept.');parser.add_argument('--source',default=LIBRARY,type=Path);args=parser.parse_args()
+repo=Path(__file__).resolve().parents[1];source=args.source.resolve();library=json.loads((repo/'audio-concept-library-data.json').read_text())['concepts']
+D=json.loads(subprocess.check_output(['node','-e',"process.stdout.write(JSON.stringify(require('./music-dictionary/music-concepts-data.js')))"],cwd=repo));entries=[];gaps=[];hashes={}
+directory=repo/'music-dictionary/quiz-data'
+manifest_path=directory/'audio-library-selection.json'
+previous=json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+bank=directory/'audio-question-bank.json'
+questions=json.loads(bank.read_text())['questions'] if bank.exists() else []
+locked={q['conceptId'] for q in questions if q.get('review',{}).get('finalisedAt')}
 norm=lambda s:re.sub('[^a-z0-9]','',s.lower())
 collections={item['path']:item for item in library}
 def prepare(c):
+ # Numbered question IDs depend on the order of the entire selection, including retired slots.
+ if c['id'] in locked:
+  saved=[e for e in previous.get('entries',[]) if e['conceptId']==c['id']]
+  if not saved or any(repo/e['path']!=LIBRARY/e['libraryPath'] or hashlib.sha256((repo/e['path']).read_bytes()).hexdigest()!=e['sha256'] for e in saved):
+   raise ValueError('Missing or changed recording in locked selection '+c['id'])
+  gaps.extend(g for g in previous.get('shortfalls',[]) if g['conceptId']==c['id'])
+  return saved
  matches=[l for l in library if l['level']==c['level'] and norm(l['concept'])==norm(c['name'])]
  candidates=[]
  for l in matches:
@@ -27,18 +41,18 @@ def prepare(c):
     except OSError:continue
    digest=hashes[rel]
    if digest in seen:continue
-   target=out/rel;target.parent.mkdir(parents=True,exist_ok=True)
-   if not target.exists() or hashlib.sha256(target.read_bytes()).hexdigest()!=digest:shutil.copyfile(p,target)
-   if hashlib.sha256(target.read_bytes()).hexdigest()!=digest:raise Exception('Copy mismatch '+rel)
+   target=LIBRARY/rel
+   if source!=LIBRARY and hashlib.sha256(target.read_bytes()).hexdigest()!=digest:
+    raise ValueError('Source differs from the Hub recording '+rel)
    meta=l.get('fileMeta',{}).get(f,{})
-   chosen.append({'conceptId':c['id'],'concept':c['name'],'level':c['level'],'category':l['category'],'libraryPath':rel,'path':'audio/concept-library/'+rel,'sha256':digest,'bytes':target.stat().st_size,'duration':meta.get('duration'),'recording':re.sub(r'^\d+\.\s*','',f).rsplit('.',1)[0],'taggedConcepts':meta.get('concepts',[])})
+   chosen.append({'conceptId':c['id'],'concept':c['name'],'level':c['level'],'category':l['category'],'libraryPath':rel,'path':target.relative_to(repo).as_posix(),'sha256':digest,'bytes':target.stat().st_size,'duration':meta.get('duration'),'recording':re.sub(r'^\d+\.\s*','',f).rsplit('.',1)[0],'taggedConcepts':meta.get('concepts',[])})
    seen.add(digest);artists.add(artist)
    if len(chosen)==3:break
   if len(chosen)==3:break
- if len(chosen)<3:gaps.append({'conceptId':c['id'],'concept':c['name'],'available':len(chosen),'needed':3,'reason':'Fewer than three distinct recordings in the current synced concept folders.'})
+ if len(chosen)<3:gaps.append({'conceptId':c['id'],'concept':c['name'],'available':len(chosen),'needed':3,'reason':'Fewer than three distinct recordings in the current concept folders.'})
  return chosen
 with ThreadPoolExecutor(max_workers=8) as pool:
  for selected in pool.map(prepare,D['concepts']):entries.extend(selected)
-manifest={'schemaVersion':1,'source':'Concept Audio Library synced OneDrive files','destination':'audio/concept-library','selectionPolicy':'Three byte-distinct recordings per concept; prefer named recordings and different performers. Existing catalogue concept assignments retained; no claim of full listening re-verification.','entries':entries,'shortfalls':gaps}
-p=repo/'music-dictionary/quiz-data/audio-library-selection.json';p.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+manifest={'schemaVersion':1,'source':'Hub Concept Audio Library','destination':LIBRARY.relative_to(repo).as_posix(),'selectionPolicy':'Three byte-distinct recordings per concept where available. Reviewed recordings and their order are retained.','entries':entries,'shortfalls':gaps}
+manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps({'concepts':len(D['concepts']),'clips':len(entries),'uniquePaths':len(set(e['path'] for e in entries)),'bytes':sum((repo/p).stat().st_size for p in set(e['path'] for e in entries)),'shortfalls':gaps}))

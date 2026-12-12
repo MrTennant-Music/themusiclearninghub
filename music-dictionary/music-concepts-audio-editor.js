@@ -20,18 +20,17 @@
   function AudioModal({ title, onClose, children }) {
     const panel = React.useRef(null);
     React.useEffect(() => {
-      const previous = document.activeElement, overflow = document.body.style.overflow;
+      const opener = document.querySelector('.mc-audio-heading .mc-audio-edit-button');
+      const overflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       panel.current.querySelector('input[type="search"]')?.focus();
-      return () => { document.body.style.overflow = overflow; previous?.focus(); };
+      return () => { document.body.style.overflow = overflow; opener?.focus(); };
     }, []);
     function keys(event) {
       if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); onClose(); }
       if (event.key !== 'Tab') return;
-      const items = Array.from(panel.current.querySelectorAll('button:not(:disabled),input:not([hidden]),a[href],audio[controls]')).filter(el => !el.hidden);
-      const first = items[0], last = items[items.length - 1];
-      if (event.shiftKey && (document.activeElement === first || document.activeElement === panel.current)) { event.preventDefault(); last?.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+      const items = Array.from(panel.current.querySelectorAll('button:not(:disabled),input:not([hidden]),select,a[href],audio[controls]')).filter(el => !el.hidden);
+      window.MLH.cycleDialogFocus(event, items);
     }
     return ReactDOM.createPortal(h('div', { className: 'ig-modal-backdrop ig-image-bank-backdrop', onClick: event => { if (event.target === event.currentTarget) onClose(); } },
       h('section', { ref: panel, role: 'dialog', 'aria-modal': true, 'aria-labelledby': 'mc-audio-dialog-title', tabIndex: -1, className: 'ig-modal ig-image-bank-modal mc-audio-editor-modal', onKeyDown: keys },
@@ -150,6 +149,10 @@
   }
   function NativeSectionPlayer({ clip, conceptName }) {
     const player = React.useRef(null), stopped = React.useRef(false);
+    const playRequest = React.useRef(0);
+    const endTimer = React.useRef(null);
+    const [loadAttempt, setLoadAttempt] = React.useState(0);
+    const unavailableMessage = 'This audio is unavailable.';
     const [error, setError] = React.useState(''), [ready, setReady] = React.useState(false);
     const [playing, setPlaying] = React.useState(false), [position, setPosition] = React.useState(0);
     const [duration, setDuration] = React.useState(0);
@@ -162,7 +165,7 @@
       let objectUrl;
       if (local) {
         // Preview servers can ignore byte ranges. A complete clip can seek independently of HTTP.
-        fetch(clip.src, { signal: controller.signal }).then(response => {
+        fetch(clip.src, { signal: controller.signal, cache: loadAttempt ? 'reload' : 'default' }).then(response => {
           if (!response.ok) throw Error('Audio unavailable');
           return response.blob();
         }).then(blob => {
@@ -170,44 +173,87 @@
           objectUrl = URL.createObjectURL(blob);
           setBufferedSource(objectUrl);
         }).catch(() => {
-          if (!controller.signal.aborted) setError('This audio is unavailable.');
+          if (!controller.signal.aborted) setError(unavailableMessage);
         });
       }
       return () => {
+        playRequest.current++;
+        clearTimeout(endTimer.current);
         controller.abort();
         void window.MLH.fadeOutAudio(audio).finally(() => {
           if (objectUrl) URL.revokeObjectURL(objectUrl);
         });
       };
-    }, [clip.src, local]);
+    }, [clip.src, local, loadAttempt]);
+    const retry = () => {
+      setError('');
+      setBufferedSource(null);
+      setPosition(0);
+      setDuration(0);
+      setLoadAttempt(attempt => attempt + 1);
+    };
     const valid = () => {
       const audio = player.current;
       if (!Number.isFinite(audio.duration)) return false;
-      if (start >= audio.duration || end !== null && end > audio.duration) { setError('The selected section goes beyond the end of this track.'); setReady(false); audio.pause(); return false; }
+      // WebKit can report a local AAC file up to two frames short after removing
+      // encoder padding. The editor still validates new times against the file.
+      const tolerance = local ? 0.05 : 0;
+      if (start >= audio.duration || end !== null && end > audio.duration + tolerance) {
+        setError('The selected section goes beyond the end of this track.');
+        setReady(false);
+        audio.pause();
+        return false;
+      }
       return true;
     };
     const reset = () => {
       if (stopped.current) return;
+      clearTimeout(endTimer.current);
       stopped.current = true;
       const audio = player.current;
       void window.MLH.fadeOutAudio(audio).then(() => { if (stopped.current) audio.currentTime = start; });
       setPosition(0);
       setPlaying(false);
     };
+    // timeupdate can be hundreds of milliseconds apart. Start the release
+    // before the cut and check the playhead again after buffering or a seek.
+    const scheduleEnd = () => {
+      clearTimeout(endTimer.current);
+      const audio = player.current;
+      if (!audio || end === null || end >= audio.duration || audio.paused ||
+          stopped.current || audio.seeking || audio.playbackRate <= 0) return;
+      const remaining = (end - audio.currentTime) * 1000 / audio.playbackRate - (Number(window.MLH.audioFadeMs) || 0);
+      if (remaining <= 5) reset();
+      else endTimer.current = setTimeout(scheduleEnd, remaining);
+    };
     const toggle = () => {
       const audio = player.current;
       if (!audio.paused) { void window.MLH.fadeOutAudio(audio); return; }
       if (!valid()) return;
       if (stopped.current || audio.currentTime < start || end !== null && audio.currentTime >= end) audio.currentTime = start;
-      audio.play().catch(() => setError('This audio could not be played. Please try again.'));
+      const request = ++playRequest.current;
+      setError('');
+      audio.play().catch(err => {
+        if (request === playRequest.current && err.name !== 'AbortError' && !audio.error) {
+          setPlaying(false);
+          setError('This audio could not be played. Please try again.');
+        }
+      });
     };
     return h('div', { className: 'mc-audio-player' },
-      h('audio', { ref: player, className: 'mc-native-audio-engine', src: local ? bufferedSource || undefined : clip.src, preload: 'metadata', 'aria-hidden': true,
+      h('audio', { key: loadAttempt, ref: player, className: 'mc-native-audio-engine', src: local ? bufferedSource || undefined : clip.src, preload: 'metadata', 'aria-hidden': true,
         onLoadedMetadata: () => { if (valid()) { setDuration((end ?? player.current.duration) - start); setReady(true); setError(''); player.current.currentTime = start; } },
-        onPlay: () => { const audio = player.current; if (!valid()) return; document.dispatchEvent(new CustomEvent('mc-audio-play')); document.querySelectorAll('audio').forEach(other => { if (other !== audio) void window.MLH.fadeOutAudio(other); }); stopped.current = false; setPlaying(true); },
-        onPause: () => setPlaying(false),
+        onPlay: () => {
+          if (player.current.paused || !valid()) return;
+          document.dispatchEvent(new CustomEvent('mc-audio-play'));
+          stopped.current = false;
+          setError('');
+          setPlaying(true);
+        },
+        onPlaying: scheduleEnd, onSeeked: scheduleEnd, onRateChange: scheduleEnd,
+        onPause: () => { clearTimeout(endTimer.current); playRequest.current++; setPlaying(false); },
         onEnded: reset,
-        onError: () => { setError('This audio is unavailable.'); setReady(false); setPlaying(false); },
+        onError: () => { playRequest.current++; setError(unavailableMessage); setReady(false); setPlaying(false); },
         onTimeUpdate: () => {
           const audio = player.current;
           if (audio.seeking || stopped.current) return;
@@ -221,13 +267,24 @@
           player.current.currentTime = start + Math.min(value, duration);
           setPosition(value);
         } }),
-      error && !audioFallback(clip) && h('p', { className: 'mc-audio-error', role: 'alert' }, error));
+      error && !audioFallback(clip) && h('p', { className: 'mc-audio-error', role: 'alert' }, error,
+        error === unavailableMessage && h('button', {
+          type: 'button', className: 'mc-audio-edit-button ml-2', onClick: retry
+        }, 'Try again')));
   }
   function AudioSectionEditor({clip,busy,onSave}) {
     const [start,setStart]=React.useState(T.format(clip.startSeconds || 0)),[end,setEnd]=React.useState(clip.endSeconds==null?'':T.format(clip.endSeconds));
     const [error,setError]=React.useState('');
     React.useEffect(()=>{setStart(T.format(clip.startSeconds || 0));setEnd(clip.endSeconds==null?'':T.format(clip.endSeconds));},[clip.startSeconds,clip.endSeconds]);
-    const submit=async event=>{event.preventDefault();setError('');try{const section=T.normalize(T.parse(start),T.parse(end,true));await onSave({update:clip.id,...section});}catch(err){setError(err.message);}};
+    const submit = async event => {
+      event.preventDefault();
+      setError('');
+      try {
+        const player = event.currentTarget.closest('.mc-audio-card').querySelector('.mc-native-audio-engine');
+        const section = T.normalize(T.parse(start), T.parse(end, true), player.duration);
+        await onSave({ update: clip.id, ...section });
+      } catch (err) { setError(err.message); }
+    };
     return h('form',{className:'mc-audio-section-editor',onSubmit:submit,'aria-label':'Audio section for '+clip.name},
       h('div',{className:'mc-audio-section-fields'},h('label',null,'Start',h('input',{type:'text',inputMode:'decimal',value:start,placeholder:'0:00','aria-label':'Start time for '+clip.name,disabled:busy,onChange:event=>setStart(event.target.value)})),h('label',null,'End',h('input',{type:'text',inputMode:'decimal',value:end,placeholder:'End of track','aria-label':'End time for '+clip.name,disabled:busy,onChange:event=>setEnd(event.target.value)}))),
       h('p',{className:'mc-audio-section-help'},'Use minutes:seconds, e.g. 0:45. Leave End blank to play to the end.'),
@@ -239,7 +296,7 @@
     const [match, setMatch] = React.useState(null);
     React.useEffect(() => {
       let active = true;
-      if (!libraryCatalogue) libraryCatalogue = fetch('./audio-concept-library-data.json?v=eea04f3a6d66').then(response => {
+      if (!libraryCatalogue) libraryCatalogue = fetch('./audio-concept-library-data.json?v=f9beaef7d89d').then(response => {
         if (!response.ok) throw Error('Library unavailable');
         return response.json();
       }).catch(() => { libraryCatalogue = null; return null; });
@@ -248,7 +305,7 @@
       libraryCatalogue.then(data => {
         const collections = data?.concepts || [];
         const candidates = collections.filter(item => item.level === concept.level && names.has(key(item.concept)) &&
-          (item.sharedExcerptsFrom ? collections.find(source => source.path === item.sharedExcerptsFrom)?.files.length : item.files.length));
+          (item.sharedExcerptsFrom ? collections.find(source => source.path === item.sharedExcerptsFrom)?.files.length : item.files.length || item.linkedExcerpts?.length));
         const item = candidates.find(item => concept.categories.some(category => key(category) === key(item.category))) || candidates[0];
         if (active) setMatch(item ? { id: concept.id, path: item.path } : null);
       });

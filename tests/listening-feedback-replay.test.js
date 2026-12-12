@@ -7,7 +7,10 @@ const {parser, generator} = require('@babel/standalone').packages;
 
 function load(name) {
   const html = fs.readFileSync(path.join(__dirname, '..', name + '.html'), 'utf8');
-  const source = [...html.matchAll(/<script\b[^>]*type="text\/x-mlh-jsx-source"[^>]*>([\s\S]*?)<\/script>/g)].map(match => match[1]).join('\n');
+  const source = [...html.matchAll(/<script\b[^>]*type="text\/x-mlh-jsx-source"[^>]*>([\s\S]*?)<\/script>/g)].map(match => {
+    const file = match[0].match(/data-src="([^"]+)"/)?.[1];
+    return file ? fs.readFileSync(path.join(__dirname, '..', file), 'utf8') : match[1];
+  }).join('\n');
   const ast = parser.parse(source, {sourceType:'script', plugins:['jsx']});
   const nodes = [];
   function walk(node) {
@@ -27,21 +30,21 @@ for (const page of pages) test(`${page}: incorrect feedback keeps every listenin
   const nodes = load(page);
   const buttons = nodes.filter(node => node.type === 'JSXOpeningElement' && node.name.name === 'button').filter(node => {
     const click = node.attributes.find(attr => attr.name?.name === 'onClick');
-    return click && /\bplay(?:QuestionAudio|Question|Excerpt|Aural)?\b/.test(code(click.value.expression));
+    return click && /\b(?:onPlay|play(?:QuestionAudio|Question|Excerpt|Aural)?)\b/.test(code(click.value.expression));
   });
   assert.ok(buttons.length, 'the activity has an audio control');
   for (const button of buttons) {
     const disabled = button.attributes.find(attr => attr.name?.name === 'disabled');
     if (!disabled) continue;
     for (const feedback of [null, {correct:false}]) {
-      assert.equal(Boolean(vm.runInNewContext(code(disabled.value.expression), {feedback, playing:false, questionVisible:true, supportsFeedbackReplay:false})), false);
+      assert.equal(Boolean(vm.runInNewContext(code(disabled.value.expression), {feedback, playing:false, isAudioPlaying:false, questionVisible:true, canPlay:true, hosted:null, supportsFeedbackReplay:false})), false);
     }
   }
 });
 
 for (const page of ['dynamics','articulationmarkings','repeatsigns','accidentals','rhythmicdictation']) test(`${page}: pressing Play does not trigger tap-to-continue`, () => {
   const nodes = load(page);
-  const main = nodes.find(node => node.type === 'JSXOpeningElement' && node.name.name === 'main');
+  const main = nodes.find(node => node.type === 'JSXOpeningElement' && node.name.name === 'main' && node.attributes.some(attr => ['onPointerDown','onPointerDownCapture'].includes(attr.name?.name)));
   const handler = main.attributes.find(attr => ['onPointerDown','onPointerDownCapture'].includes(attr.name?.name));
   let expression = handler.value.expression;
   if (expression.type === 'Identifier') expression = nodes.find(node => node.type === 'FunctionDeclaration' && node.id.name === expression.name);
@@ -61,7 +64,7 @@ for (const page of ['practicequestions','followthescore']) test(`${page}: incorr
   const handler = nodes.find(node => node.type === 'FunctionDeclaration' && node.id.name === 'handlePlayClick');
   let plays=0,spent=0;
   const fn=vm.runInNewContext('('+code(handler)+')',{
-    feedback:{correct:false},isPlaying:false,audioRef:{current:null},limitPlays:true,practiceReviewMode:false,playsRemaining:0,FOLLOW_SCORE_APP:false,
+    feedback:{correct:false},isPlaying:false,audioRef:{current:null},escapeEmbed:false,limitPlays:true,practiceReviewMode:false,playsRemaining:0,FOLLOW_SCORE_APP:false,
     hasScrollablePracticeScore:false,setPlaysRemaining:()=>spent++,setPrompt:()=>assert.fail('feedback replay must not be blocked'),playQuestionAudio:()=>{plays++;return true;}
   });
   await fn();await fn();

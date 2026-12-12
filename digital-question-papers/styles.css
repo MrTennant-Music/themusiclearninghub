@@ -302,6 +302,11 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .answer-option { width: fit-content; max-width: 100%; min-height: 42px; display: flex; align-items: center; justify-self: start; gap: 16px; border: 0; border-radius: 0; background: transparent; padding: 3px 0; cursor: pointer; }
 .answer-option:hover, .answer-option.is-selected { border: 0; background: transparent; box-shadow: none; }
 .answer-option:focus-within { outline: none; }
+/* Use the enclosing label as one tap target. On a fitted paper, touch
+   adjustment can otherwise choose a neighbouring checkbox or radio. */
+@media (pointer: coarse) {
+  .answer-option > input { pointer-events: none; }
+}
 .answer-option input { appearance: none; width: 32px; height: 32px; flex: 0 0 32px; display: grid; place-items: center; margin: 0; border: 1px solid #777; border-radius: 0; background: var(--paper-fill); color: #111; cursor: pointer; }
 .answer-option input::after { content: ""; width: 28px; height: 28px; opacity: 0; background-color: currentColor; -webkit-mask: url("../ui-icons/prtick.svg") center / contain no-repeat; mask: url("../ui-icons/prtick.svg") center / contain no-repeat; transform: translate(.5px, -1px) scale(.8); transition: opacity .1s ease, transform .1s ease; }
 .answer-option input:checked::after { opacity: 1; transform: translate(.5px, -1px) scale(1); animation: user-answer-glimmer 8s ease-in-out infinite; animation-delay: var(--user-answer-glimmer-delay, 0ms); }
@@ -406,6 +411,10 @@ button:disabled { cursor: not-allowed; opacity: .5; }
   background-image: none;
   animation: user-answer-glimmer 8s ease-in-out infinite;
   animation-delay: var(--user-answer-glimmer-delay, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .question-card .has-user-answer,
+  .answer-option input:checked::after { animation: none; text-shadow: none; }
 }
 @keyframes user-answer-glimmer {
   0%, 56%, 82%, 100% { color: #111; text-shadow: none; }
@@ -1113,14 +1122,16 @@ body[data-pdf-feedback="true"] [data-results-paper] .marked-question-card .answe
 /* Overlay */
 .exam-overlay { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; background: rgba(15, 23, 42, .62); padding: 20px; backdrop-filter: blur(5px); }
 .exam-overlay.is-open { display: flex; }
-.exam-modal { position: relative; width: min(500px, 100%); border-radius: 20px; background: #fff; padding: 28px; box-shadow: 0 20px 60px rgba(0, 0, 0, .25); }
+.exam-modal { position: relative; width: min(500px, 100%); max-height: 100%; overflow: auto; border-radius: 20px; background: #fff; padding: 28px; box-shadow: 0 20px 60px rgba(0, 0, 0, .25); }
 .exam-modal h2 { margin: 0 0 10px; text-align: center; }
 .exam-modal p { margin: 0; color: var(--muted); line-height: 1.55; }
 .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 22px; }
 .exam-qr-modal { width: min(620px, 100%); text-align: center; }
 .exam-modal-close { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #f5f5f4; color: #292524; font-size: 1.5rem; }
 .exam-qr-image { display: block; width: min(440px, 100%); margin: 22px auto 0; border: 1px solid #d6d3d1; }
-.exam-qr-modal .modal-actions { justify-content: center; }
+.qr-copy-fallback { margin-top: 16px; }
+.qr-copy-fallback input { display: block; width: 100%; margin-top: 6px; padding: 10px; font: inherit; border: 1px solid #94a3b8; border-radius: 8px; }
+.exam-qr-modal .modal-actions, .empty-state .modal-actions { justify-content: center; }
 .exam-mode-menu-options { margin: 0; }
 .exam-mode-menu-icon { width: 28px; height: 28px; object-fit: contain; }
 .exam-mode-menu-button .exam-menu-tick { opacity: 0; }
@@ -1165,26 +1176,68 @@ body[data-pdf-feedback="true"] [data-results-paper] .marked-question-card .answe
 
 
 @media print {
-  @page { size: A4; margin: 15mm; }
+  @page { size: A4; margin: 8mm; }
   body.exam-site { zoom: 1 !important; }
   html, body { min-width: 0; background: #fff !important; color: #000 !important; }
   body { padding: 0 !important; font-family: var(--ui-font) !important; font-size: 10.5pt; }
   .print-paper { font-family: var(--paper-font); }
   .exam-header, .exam-page-content, .exam-overlay, .exam-legal-attribution, body > footer, .site-footer { display: none !important; }
   .print-paper { display: block !important; width: 100%; }
-  .print-paper-header { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 2px solid #000; margin-bottom: 12mm; padding-bottom: 4mm; }
+  .print-paper-header { min-width: 0; display: flex; align-items: baseline; justify-content: space-between; border-bottom: 2px solid #000; margin-bottom: 5mm; padding-bottom: 3mm; }
   .print-paper-header h1 { margin: 0; font-size: 18pt; }
   .print-paper-header span { font-weight: 700; }
-  .print-question-card { --paper-corner-size: 9mm; --paper-corner-stroke: 1mm; --paper-corner-inset: 0; width: 100%; margin: 0 0 10mm; padding: 10mm 12mm; break-before: page; }
+  .print-question-card { --paper-corner-size: 9mm; --paper-corner-stroke: 1mm; --paper-corner-inset: 0; width: 100%; margin: 0; padding: 6mm; aspect-ratio: auto; min-height: 0; break-before: page; }
   .print-question-card:first-of-type { break-before: auto; }
   .print-question-card .question-header { border-color: #000; }
+  /* Printed cards share the original question layouts. Their grid tracks
+     must be allowed to shrink to the available A4 text area. */
+  .print-question-card:not(.question-layout-music-guide, .question-layout-music-guide-vertical) .subquestions { display: block; }
+  .print-question-card .subquestions > * { min-width: 0; }
+  .print-question-card .subquestions > :last-child { margin-bottom: 0; }
+  .print-question-card .subquestion:last-child:not(.question-layout-music-guide *, .question-layout-music-guide-vertical *) { padding-bottom: 0; }
+  .print-question-card .subquestion:has(.higher-concept-bank, .shared-notation-panel, .ah-rough-work-table) { break-inside: auto; }
+  .print-question-card :is(.higher-concept-bank, .shared-notation-panel, .answer-option, .higher-comparison-grid, .structured-answer) { break-inside: avoid; }
+  .print-question-card.question-layout-music-guide-vertical .subquestions { break-inside: avoid; padding: 0; }
+  .print-question-card.question-layout-music-guide-vertical .subquestion { min-height: 168px; padding-block: 12px; }
+  .print-question-card.question-layout-music-guide-vertical .subquestion-heading { min-height: 142px; gap: 6px; }
+  .print-question-card.paper-level-h.question-layout-higher-guide .subquestions { --higher-guide-box-width: 100%; }
+  .print-question-card .answer-option-with-flow { gap: 16px !important; }
+  .print-question-card .answer-option-flow { grid-template-columns: 112px 66px 112px 66px 112px !important; font-size: 1rem !important; }
+
   .print-question-card .subquestion { break-inside: avoid; }
-  .print-question-card .subquestion { margin-left: 12mm; }
+  .print-question-card :is(.higher-concept-bank, .answer-reference) { max-width: calc(100% - 44px); }
+  .print-question-card .answer-option-score { min-width: 0; max-width: 100%; }
+  .print-question-card .answer-options { grid-template-columns: minmax(0, 1fr); }
+  .print-question-card.paper-level-h.question-q4 .shared-notation-score-wrap { width: 100%; margin-left: 0; }
+  .print-question-card.question-layout-ah2018-literacy [data-subquestion="q2aii"] > .shared-notation-panel { max-width: calc(100% - 44px); }
+  .print-question-card .question-header,
+  .print-question-card .subquestion-heading { break-after: avoid; }
+  .print-question-card .question-outro { break-before: avoid; }
+  .print-question-card .question-outro:empty { display: none; }
+  .print-question-card .q8-end-paper { margin: 28px 0 0; break-before: avoid; }
+  .print-question-card .q8-answer-workspace { display: block; }
+  .print-question-card :is(.q8-final-answer, .q8-final-answer-line, .q8-rough-work) { break-inside: avoid; }
+  .print-question-card .q8-rough-work + .q8-final-answer { margin-top: 24px; }
+  .print-question-card .q8-final-answer-lines { min-height: 0; }
+  .print-question-card .q8-final-answer-line { min-height: 44px; }
+  .print-question-card .q8-final-answer-line input { height: 43px; }
   .print-question-card .notation-controls-only,
   .print-question-card button,
   .print-question-card .answer-hint,
   .print-question-card .score-apply-hint,
   .print-question-card .answer-error { display: none !important; }
+  .print-question-card .print-answer {
+    display: inline-block;
+    vertical-align: bottom;
+    min-width: 0;
+    height: auto;
+    padding: 5px 4px;
+    overflow: visible;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: 700 1rem/1.4 var(--paper-font);
+  }
+  .print-question-card .ah-ruled-rough-work:has(.print-answer) .ah-rough-work-rules { display: none; }
   .print-question-card .answer-option { min-height: 7mm; border: 0; background: transparent !important; padding: 1.5mm 0; }
   .print-question-card input[type="radio"], .print-question-card input[type="checkbox"] { appearance: none; print-color-adjust: exact; }
   .print-question-card .short-answer-line { border-bottom: 1px solid #000; }
@@ -1192,7 +1245,7 @@ body[data-pdf-feedback="true"] [data-results-paper] .marked-question-card .answe
   .print-question-card textarea { min-height: 24mm; border: 1px solid #000; resize: none; }
   .print-question-card .shared-notation-panel { border-color: #777; }
   .print-question-card .shared-notation-score-wrap { overflow: visible; padding: 2mm; }
-  .print-question-card .q3-shared-score { min-width: 0; width: 100%; }
+  .print-question-card .q3-shared-score { min-width: 0; width: 100%; max-height: 260mm; }
   .print-question-card.question-q8 .structured-answer { grid-template-columns: 1fr 1fr; }
 
   body[data-print-feedback="true"] .exam-page-content { display: block !important; }

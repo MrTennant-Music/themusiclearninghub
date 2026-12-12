@@ -324,6 +324,7 @@ class Handler(BaseHTTPRequestHandler):
                 static={'/':'audio-review/index.html','/index.html':'audio-review/index.html','/review.css':'audio-review/review.css','/review.js':'audio-review/review.js',
                         '/styles/desktop-layout.css':'styles/desktop-layout.css','/desktop-layout.js':'desktop-layout.js',
                         '/shared/hub-layout-viewport.js':'shared/hub-layout-viewport.js','/music-concepts-data.js':'music-dictionary/music-concepts-data.js',
+                        '/shared/decode-audio.js':'shared/decode-audio.js',
                         '/shared/hub-touch.js':'shared/hub-touch.js','/styles/hub-touch.css':'styles/hub-touch.css'}
                 if url.path not in static:return self.send_json({'error':'Not found.'},404)
                 p=ROOT/static[url.path]

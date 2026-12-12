@@ -6,14 +6,23 @@ const index = fs.readFileSync("index.html", "utf8");
 assert.doesNotMatch(index, />Generate Worksheets<\/a>/, "The index dropdown should not show a standalone worksheet-generator link");
 const activities = [...index.matchAll(/href: "([^"]+\.html)"[^\n]+audio: (true|false)[^\n]*/g)]
   .map((match) => ({ file: match[1], audio: match[2] === "true", direct: /direct: true/.test(match[0]) }));
-const intentionallyExcluded = new Set(["rhythmidentification.html"]);
+// Collections is a resource. Connections has no generic worksheet. Crosswords
+// and Word Search use a separate worksheet renderer and snapshot format.
+const intentionallyExcluded = new Set(["rhythmidentification.html","mycollections.html","connections.html","crosswords.html","wordsearch.html"]);
+for(const game of ["wordsearch.html","crosswords.html"]){
+  assert.ok(fs.readFileSync(game,"utf8").includes("shared/word-puzzle-worksheet.js"),game+" needs the puzzle worksheet renderer");
+}
+const specialWorksheets = new Set(["rhythmicdictation.html"]);
+const rhythmic = fs.readFileSync("rhythmicdictation.html","utf8");
+assert.match(rhythmic,/activeLevel === "H" && sameSet\(enabledQuestionTypes, \["triplets"\]\)\s*\? .*activityId: "triplets"/);
+assert.match(rhythmic,/worksheetConfig=\{tripletWorksheet\}/);
 const mixedActivityExceptions = new Set(["accidentals.html", "chords.html", "articulationmarkings.html", "dynamics.html", "melodicdictation.html", "practicequestions.html"]);
 const eligible = activities.filter(({ audio, file, direct }) => !direct && (!audio || mixedActivityExceptions.has(file)) && !intentionallyExcluded.has(file));
 
 for (const { file } of eligible) {
   assert.match(fs.readFileSync(file === "music-dictionary/musicdictionary.html" ? "music-dictionary/music-concepts.js" : file, "utf8"), /worksheetConfig/, `${file} should enable worksheet mode`);
 }
-for (const { file } of activities.filter(({ audio, file }) => audio && !mixedActivityExceptions.has(file))) {
+for (const { file } of activities.filter(({ audio, file }) => audio && !mixedActivityExceptions.has(file) && !specialWorksheets.has(file))) {
   assert.doesNotMatch(fs.readFileSync(file, "utf8"), /worksheetConfig/, `${file} requires audio and must remain disabled`);
 }
 assert.doesNotMatch(fs.readFileSync("rhythmidentification.html", "utf8"), /worksheetConfig/, "Rhythm Identification was explicitly excluded");
@@ -165,14 +174,14 @@ assert.match(generic, /answers=\{answers\} content="score"[\s\S]*answers=\{answe
 assert.match(generic, /<footer className="mt-auto flex shrink-0 justify-between pt-1 text-\[9px\] text-stone-400">/, "Practice paper attribution and page numbers should remain anchored to the page footer");
 assert.match(fs.readFileSync("worksheet-generic.jsx", "utf8"), /Array\.from\(\{length:20\}/, "Practice paper quantity should offer one to twenty papers");
 const practiceWorksheetRenderer = fs.readFileSync("worksheet-generic.jsx", "utf8").match(/function PracticeWorksheetApp\(\)[\s\S]*?\n  function GenericApp/)?.[0] ?? "";
-assert.match(practiceWorksheetRenderer, /check\("Gridlines",gridlines,setGridlines\)/, "Practice papers should offer Gridlines and turn them on by default");
+assert.match(practiceWorksheetRenderer, /gridlines:false,numbers:true,marks:true/, "Practice papers keep the fixed score layout and show question letters and marks");
 assert.doesNotMatch(practiceWorksheetRenderer, /check\("Question Letters"/, "Practice papers should always use question letters without offering a control");
 assert.match(practiceWorksheetRenderer, /numbers:true/, "Practice paper question letters should remain permanently enabled");
 assert.doesNotMatch(practiceWorksheetRenderer, /check\("Marks"/, "Practice papers should always show marks without offering a control");
 assert.match(practiceWorksheetRenderer, /marks:true/, "Practice paper marks should remain permanently enabled");
 const worksheetGeneratorSource = fs.readFileSync("worksheetgenerator.html", "utf8");
 assert.doesNotMatch(worksheetGeneratorSource + generic, /QR Code|WorksheetQr|includeQr|setQr|showQr/, "Worksheet options, previews and PDFs must omit worksheet QR codes");
-assert.match(hubShellSource, /worksheetSourceConfig = \{ \.\.\.config, subtitle: typeof subtitle === "string" \? subtitle/, "Worksheets must carry the subtitle from the individual activity");
+assert.match(hubShellSource, /worksheetSourceConfig = \{\s*\.\.\.config,\s*subtitle: typeof subtitle === "string" \? subtitle/, "Worksheets must carry the subtitle from the individual activity");
 assert.match(practiceWorksheetRenderer, /check\("Include Answers",includeAnswers,setAnswersOn,audioOn\)/, "Practice papers must lock Include Answers when Audio is selected");
 assert.match(worksheetGeneratorSource, /\.practice-paper-questions \{[^}]*flex: 1 1 auto;[^}]*justify-content: space-evenly;/, "Practice paper questions should spread through the remaining page height");
 assert.match(worksheetGeneratorSource, /\[data-score-question-source\] > rect \{ stroke: #000 !important; opacity: 1 !important; \}/, "Practice paper answer boxes should be solid black");
@@ -205,7 +214,7 @@ assert.match(worksheetGeneratorSource, /\.practice-paper-score-sixteen \{ transf
 assert.match(worksheetGeneratorSource, /\.practice-paper-page-sixteen \.practice-paper-questions \{[^}]*flex: 1 1 auto;[^}]*justify-content: space-between;[^}]*gap: 3px;/, "Sixteen-bar practice questions should distribute all available space without moving their starting position");
 assert.match(worksheetGeneratorSource, /\.practice-paper-questions-only-page \.practice-paper-questions \{[^}]*justify-content: flex-start;[^}]*gap: 16px;/, "Advanced Higher questions-only pages should use moderately spaced fixed question rows");
 assert.match(worksheetGeneratorSource, /\.practice-paper-score-only-page \.practice-paper-score \{ top: 10px; \}/, "Advanced Higher score-only pages should move their music down ten pixels");
-assert.match(worksheetGeneratorSource, /\.practice-paper-page > footer \{ position: relative; z-index: 3; background: #fff; \}/, "Practice paper footers should remain in front of overflowing sheet music in previews and PDFs");
+assert.match(worksheetGeneratorSource, /\.practice-paper-page > footer \{ position: relative; z-index: 3; (?:padding-top: \d+px; )?background: #fff; \}/, "Practice paper footers should remain in front of overflowing sheet music in previews and PDFs");
 assert.match(worksheetGeneratorSource, /\.practice-paper-questions-only-page \.practice-paper-questions \{ position: relative; top: 10px; \}/, "Advanced Higher questions-only pages should move their questions down ten pixels");
 assert.match(generic, /practice-paper-total-marks mt-1 flex shrink-0 justify-end/, "Practice-paper totals should expose a dedicated row for page-specific positioning");
 assert.match(worksheetGeneratorSource, /\.practice-paper-total-marks \{ position: relative; z-index: 4; \}/, "Practice-paper total marks boxes should render above the footer so their bottom outlines are not clipped");
@@ -350,9 +359,9 @@ assert.match(generic, /key === "sharpInScore" \|\| key === "sharpKeySignature"/,
 assert.match(generic, /symbolKey="timeSig4"/, "Key Signature excerpts must use the Bravura 4/4 outline");
 assert.match(generic, /symbolKey="barlineFinal"/, "Key Signature excerpts must use the Bravura final-barline outline");
 assert.match(generic, /question\.notes\.map/, "Key Signature worksheets must render the four-bar melodic excerpt rather than an empty stave");
-assert.match(generic, /const signatureVisible=!question\.build\|\|completed/, "Create Key questions must leave the key signature blank until the completed example or answer sheet");
+assert.match(generic, /function KeySignatureStaff[\s\S]*?question\.key\.signature\.map\([\s\S]*?"sharpKeySignature":"flatKeySignature"/, "Identification questions must show the key signature in the pupil copy");
 assert.match(generic, /Identify the key signatures shown below\./, "Key Signature worksheets must use the confirmed identification-only subtitle");
-assert.match(generic, /return \{\.\.\.base,key,build:false,notes,prompt:"",answer:key\.label,response:"text"\}/, "Key Signature worksheets must remain identification-only with no repeated question text");
+assert.match(generic, /return \{\.\.\.base,key,notes,prompt:"",answer:key\.label,response:"text"\}/, "Key Signature worksheets must remain identification-only with no repeated question text");
 assert.doesNotMatch(generic, /prompt:build\?`Create the key signature/, "Key Signature worksheets must never generate Create Key questions");
 assert.match(generic, /KEYSIG_LEVEL_KEYS\[level\]/, "Key Signature worksheets must use only keys available at the selected level");
 assert.match(generic, /fullRight=510/, "Key Signature worksheets must retain the activity's full excerpt behind the compact mobile crop");
@@ -495,7 +504,7 @@ assert.equal(filenameContext.result, "Repetition - National 3", "The National 3 
 vm.runInNewContext(`${safePdfTitleSource}; result = safePdfTitle("Sequences • National 4");`, filenameContext);
 assert.equal(filenameContext.result, "Sequences - National 4", "The National 4 Sequences PDF must use the confirmed filename");
 assert.match(intervalWorksheet, /const safeTitle = safePdfTitle\(previewWorksheet\.title/, "Intervals PDFs must use the shared filename cleaner");
-assert.match(generic, /window\.MLH\.safePdfTitle\(title,fallbackTitle\)/, "Generic worksheet PDFs must use the shared filename cleaner");
+assert.match(generic, /window\.MLH\.safePdfTitle\(title\.trim\(\),\s*fallbackTitle\)/, "Generic worksheet PDFs must use the shared filename cleaner");
 assert.match(intervalWorksheet, /outputPdf\("print"\)/, "Intervals Print must use the generated PDF instead of browser HTML printing");
 assert.match(intervalWorksheet, /preparingMode === "download" \? "Preparing…" : "Download"/, "Intervals Download alone must show its preparing label");
 assert.match(intervalWorksheet, /preparingMode === "print" \? "Preparing…" : "Print"/, "Intervals Print alone must show its preparing label");
@@ -519,10 +528,10 @@ assert.match(intervalWorksheet, /const showTotalMarks = previewWorksheet\.includ
 assert.match(generic, /root position\|first inversion\|second inversion/, "Chord positions must be included in worksheet emphasis");
 assert.match(worksheetGeneratorSource, /sessionStorage\.setItem\("worksheetEditorState"/, "Worksheet-only choices should be preserved between worksheet visits");
 assert.doesNotMatch(generic, /WorksheetSourceControls/, "Generic and practice worksheets should use their original layout without embedded activity controls");
-assert.match(generic, /subtitle:CONFIG\.subtitle\|\|DEF\.subtitle/, "Generic worksheets must display the saved pupil-facing subtitle");
-assert.match(generic, /subtitle=\{CONFIG\.subtitle\|\|DEF\.subtitle\}/, "Generic worksheet headers must fall back to their pupil-facing subtitle for an already-open worksheet");
+assert.match(generic, /subtitle:CONFIG\.subtitle\?\?DEF\.subtitle/, "Generic worksheets must display the saved pupil-facing subtitle");
+assert.match(generic, /subtitle=\{CONFIG\.subtitle\?\?DEF\.subtitle\}/, "Generic worksheet headers must fall back to their pupil-facing subtitle for an already-open worksheet");
 assert.doesNotMatch(generic, /Generate a printable worksheet from \$\{DEF\.title\}/, "Generic worksheet mode must not replace pupil-facing subtitles with worksheet text");
-assert.match(intervalWorksheet, /subtitle=\{imported\.subtitle \|\| "Identify and create intervals\."\}/, "The separate Intervals worksheet must preserve its pupil-facing subtitle");
+assert.match(intervalWorksheet, /subtitle=\{imported\.subtitle \?\? "Identify and create intervals\."\}/, "The separate Intervals worksheet must preserve its pupil-facing subtitle");
 assert.match(generic, /setPreviewVisible\(false\)[\s\S]*setTimeout\([\s\S]*setPreviewVisible\(true\)[\s\S]*260/, "Generic worksheet Refresh must use the activity-style 260ms preview transition");
 assert.match(generic, /transition-opacity duration-300 \$\{previewVisible\?"opacity-100":"opacity-0"\}/, "Generic worksheet previews must fade like pupil activity questions");
 assert.match(intervalWorksheet, /setPreviewVisible\(false\)[\s\S]*window\.setTimeout\([\s\S]*setPreviewVisible\(true\)[\s\S]*260/, "Intervals Refresh must use the same activity-style preview transition");
@@ -544,7 +553,7 @@ assert.match(generic, /className="overflow-hidden rounded-lg border border-black
 assert.match(generic, /data\.gridlines \? "border-b border-black last:border-b-0" : ""/, "Concept Recall gridlines should only control the black row separators between answer lines");
 console.log(`Worksheet rollout checks passed for ${eligible.length} activities.`);
 
-assert.deepEqual(noteIdentificationCore.possibleQuestions(noteIdentificationCore.LEVELS.N4.settings).map(note=>note.step),Array.from({length:13},(_,i)=>i-2),"National 4 retains its C4 to A5 range");
+assert.deepEqual(Array.from(noteIdentificationCore.possibleQuestions(noteIdentificationCore.LEVELS.N4.settings),note=>note.step),Array.from({length:13},(_,i)=>i-2),"National 4 retains its C4 to A5 range");
 
 const melodicWorksheetSelection = require("../shared/melodic-dictation-selection.js");
 assert.deepEqual(Object.keys(melodicWorksheetSelection.patterns),["2/4","3/4","4/4"],"Melodic Dictation worksheets keep simple metres");

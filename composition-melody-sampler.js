@@ -22,7 +22,10 @@
             return await response.arrayBuffer();
           }catch(error){if(attempt===1)throw Error('Could not load the '+instrument+' samples. Try again.',{cause:error});}
         })().catch(error=>{downloads.delete(file);throw error;}));
-        if(!decoded.has(file))decoded.set(file,downloads.get(file).then(bytes=>ctx.decodeAudioData(bytes.slice(0))).then(buffer=>{
+        if(!decoded.has(file))decoded.set(file,downloads.get(file).then(bytes=>{
+          const copy=bytes.slice(0);
+          return root.MLH.decodeAudioSample?.(ctx,copy) ?? ctx.decodeAudioData(copy);
+        }).then(buffer=>{
           if(sustained.has(instrument)&&buffer.duration>1.5){
             const count=Math.round(buffer.sampleRate*.01),end=Math.round(buffer.sampleRate*1.5),begin=Math.round(buffer.sampleRate*.5);
             for(let channel=0;channel<buffer.numberOfChannels;channel++){

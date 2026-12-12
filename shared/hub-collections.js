@@ -11,7 +11,7 @@
 
   const key = 'mlh:my-collections:v1';
   const applications = {
-    bingo: ['Bingo', 'conceptbingo.html', 'app-icons/concept-bingo-icon.png'],
+    bingo: ['Bingo', 'conceptbingo.html', 'app-icons/concept-bingo-icon.svg'],
     charades: ['Charades', 'conceptcharades.html', 'app-icons/concept-charades-icon.svg'],
     dice: ['Dice', 'rollthedice.html', 'app-icons/roll-the-dice-icon.svg'],
     snakes: ['Snakes and Ladders', 'snakesandladders.html', 'app-icons/snakes-and-ladders-icon.svg'],
@@ -34,6 +34,9 @@
     const concepts = conceptIds(row?.concepts);
     return validId(row?.id) && name && concepts.length ? { id: row.id, name, concepts } : null;
   }
+  function browserStorage() {
+    try { return window.localStorage; } catch { return null; }
+  }
   function read(storage) {
     try {
       const value = JSON.parse(storage.getItem(key));
@@ -43,9 +46,12 @@
     } catch {}
     return { version: 1, rows: [], imported: [] };
   }
-  function write(storage, value) { storage.setItem(key, JSON.stringify(value)); }
-  function list(storage = window.localStorage) { return read(storage).rows; }
-  function save({ id = globalThis.crypto.randomUUID(), name, concepts }, storage = window.localStorage) {
+  function write(storage, value) {
+    try { storage.setItem(key, JSON.stringify(value)); }
+    catch { throw Error('Could not save the changes. Check that this browser allows storage and has space available.'); }
+  }
+  function list(storage = browserStorage()) { return read(storage).rows; }
+  function save({ id = globalThis.crypto.randomUUID(), name, concepts }, storage = browserStorage()) {
     const row = normalize({ id, name, concepts });
     if (!row) throw Error('Give the collection a name and choose at least one concept.');
     const value = read(storage);
@@ -55,12 +61,12 @@
     write(storage, value);
     return row;
   }
-  function remove(id, storage = window.localStorage) {
+  function remove(id, storage = browserStorage()) {
     const value = read(storage);
     value.rows = value.rows.filter(row => row.id !== id);
     write(storage, value);
   }
-  function updateQuizRows(previous, next, storage = window.localStorage) {
+  function updateQuizRows(previous, next, storage = browserStorage()) {
     const value = read(storage);
     const before = new Map(previous.map(row => [row.sharedId, normalize({ ...row, id: row.sharedId })]));
     const retained = new Set(next.map(row => row.sharedId).filter(Boolean));
@@ -91,18 +97,18 @@
     }
     if (changed) write(storage, { ...value, imported: [...imported] });
   }
-  function importQuizzes(storage = window.localStorage) {
+  function importQuizzes(storage = browserStorage()) {
     let legacy;
     try {
       legacy = JSON.parse(storage.getItem('mlh-dictionary-quiz-groups-v1') ?? storage.getItem('mlh-concept-quiz-groups-v1'));
     } catch {}
     if (Array.isArray(legacy)) importRows(legacy.map((row, index) => ({ ...row, id: 'quiz-' + index })), storage);
   }
-  function importActivities(activities, storage = window.localStorage) {
+  function importActivities(activities, storage = browserStorage()) {
     importRows(activities.filter(row => ['group-sort', 'wordsearch', 'crossword'].includes(row.template) && row.tags?.includes('user-collection'))
       .map(row => ({ id: 'game-' + row.id, name: row.title, concepts: row.sourceConceptIds })), storage);
   }
-  function selected(search = window.location.search, storage = window.localStorage) {
+  function selected(search = window.location.search, storage = browserStorage()) {
     const params = new URLSearchParams(search);
     const id = params.get('myCollection');
     if (id) {
@@ -128,7 +134,7 @@
     return JSON.stringify(concepts.some(value => literacyId.test(value))
       ? { id, name, mixedIds: ids.join('.') } : { id, name, ids: ids.join('-') });
   }
-  function shareUrl(href, storage = window.localStorage) {
+  function shareUrl(href, storage = browserStorage()) {
     const url = new URL(href);
     const id = url.searchParams.get('myCollection') || url.searchParams.get('savedCollection');
     if (!id) return url.toString();
@@ -212,7 +218,7 @@
         ['CONCEPT_RECALL_CORE', 'concept-recall-core.js'],
         ['MusicConceptRevisionGroups', 'music-dictionary/music-concepts-revision-groups.js?v=0ddb26cbd12b'],
         ['MusicDictionaryQuizCollections', 'music-dictionary/quiz-collections.js?v=594ffa371c10'],
-        ['MusicDictionaryQuizzes', 'music-dictionary/music-concepts-quizzes.js?v=82f9c49bea72'],
+        ['MusicDictionaryQuizzes', 'music-dictionary/music-concepts-quizzes.js?v=f5068f3b2cf4'],
       ];
       catalogueRequest = (async () => {
         for (const [global, source] of dependencies) {
@@ -232,7 +238,7 @@
   }
   const levelCodes = ['N3', 'N4', 'N5', 'H', 'AH'];
   const validLevel = level => level === 'ALL' || levelCodes.includes(level);
-  function menuSelection(app, search, level, storage = window.localStorage) {
+  function menuSelection(app, search, level, storage = browserStorage()) {
     const query = new URLSearchParams(search);
     const activeRow = selected(search, storage);
     const catalogueLevel = activeRow && query.get('collectionCatalogueLevel');

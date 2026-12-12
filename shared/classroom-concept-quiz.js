@@ -62,7 +62,10 @@
    .filter(q=>C.eligibleForQuiz(q,settings)&&!C.validateQuestion(q).length);
  }
  function excerpt(media){
-  if(media?.kind==='audio'&&media.src?.startsWith('./audio/concept-library/'))return {kind:'file',src:media.src};
+  if(media?.kind==='audio'&&media.src?.startsWith('./audio/concept-library/')){
+   const {src,startSeconds,endSeconds,fadeIn,fadeOut}=media;
+   return {kind:'file',src,startSeconds,endSeconds,fadeIn,fadeOut};
+  }
   if(media?.kind==='piano')return {kind:'notes',notes:media.events,duration:media.duration};
   return null;
  }

@@ -295,7 +295,7 @@
             {onPick && !fixed ? <button type="button" className="domino-slot-button"
               disabled={Boolean(results)} aria-pressed={picked === index}
               data-drop-target={drag?.target === index && drag.index !== index || undefined}
-              aria-label={`Card ${index}. ${card.term}. ${clip ? 'Audio clue' : card.clue}`}
+              aria-description={`Card ${index}${clip ? '. Audio clue' : ''}`}
               onPointerDown={event => beginDrag(event, index)}
               onClick={event => {
                 if (suppressClick.current && event.detail !== 0) return;
@@ -608,7 +608,8 @@
                   ariaControls="domino-customise-menu" onClick={() => toggleMenu('customise')}/>
                 {menu === 'customise' && <hub.MenuPanel title="Customise" id="domino-customise-menu" position="left-0" variant="customise" dataMenuPanel>
                   {collections.menu('dominoes', <>
-                    <label className="domino-setting-field">Number of Cards
+                    <label className="hub-toggle-row domino-setting-field">
+                      <span className="hub-toggle-label"><span className="hub-toggle-glyph">{glyph('four-squares')}</span>Number of Cards</span>
                       <select value={cardCount} onChange={event => changeCardCount(Number(event.target.value))}>
                         {Array.from({ length: maxCards - minimumCards + 1 }, (_, index) => minimumCards + index).map(count =>
                           <option key={count} value={count}>{count}</option>)}
@@ -617,7 +618,8 @@
                     {!collection && <>
                       <hub.MenuToggleRow glyph={glyph('audio')} label="Audio Mode" profileKey="" checked={audioClues}
                         disabled={!canUseAudio} onChange={toggleAudioClues} describedBy={canUseAudio ? undefined : 'domino-audio-availability'}/>
-                      {audioClues && offersInstruments && <label className="domino-setting-field">Audio Topic
+                      {audioClues && offersInstruments && <label className="hub-toggle-row domino-setting-field">
+                        <span className="hub-toggle-label"><span className="hub-toggle-glyph">{glyph('filter')}</span>Audio Topic</span>
                         <select value={audioTopic} onChange={event => changeAudioTopic(event.target.value)}>
                           <option>Styles</option>
                           <option disabled={!canUseInstruments}>Instruments</option>

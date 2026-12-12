@@ -12,7 +12,7 @@ test('drum sequence replaces automatic style drums and respects score breaks',()
 
 test('drum scope defaults to All with one option per bar and no arrow navigation',()=>{for(const progressionBars of [4,8]){const html=renderToStaticMarkup(React.createElement(window.MLH.DrumMachineView,{project:{...project(),progressionBars},onChange(){},playing:false,beat:-1}));assert.ok(!html.includes('Steps per beat'));assert.ok(!html.includes('Different pattern for each bar'));assert.ok(!html.includes('aria-label="Pattern bars"'));assert.ok(html.includes('aria-label="Drum pattern bars"'));assert.ok(html.includes('value="all" selected="">All'));for(let bar=1;bar<=progressionBars;bar++)assert.ok(html.includes('>Bar '+bar+'</option>'));assert.ok(!html.includes('Pattern bar navigation'));assert.ok(!html.includes('Previous drum bar'));assert.ok(!html.includes('Next drum bar'));assert.equal((html.match(/class="drum-step /g)||[]).length,160);}});
 
-test('playback follows the current drum bar and its custom hits in every metre and wraps on looping',()=>{
+test('live playback keeps the selected pattern editable while the playhead wraps in every metre',()=>{
  for(const signature of ['4/4','3/4','6/8'])for(const bars of [4,8]){
   const beats=signature==='4/4'?4:3;
   let drums=D.studioDrums(D.create(beats),beats,bars);
@@ -20,16 +20,18 @@ test('playback follows the current drum bar and its custom hits in every metre a
   const p={...project(),timeSignature:signature,progressionBars:bars,drums};
   const render=(beat,playing=true)=>renderToStaticMarkup(React.createElement(window.MLH.DrumMachineView,{project:p,onChange(){},playing,beat}));
   const end=render((bars-1)*beats+.01);
-  assert.ok(end.includes('Custom Pattern'));assert.ok(!end.includes('studio-drum-playing-bar'));
-  assert.ok(end.includes(`Snare, bar ${bars}, step 1, strength 110`));
-  assert.ok(end.includes(`value="${bars-1}" selected=""`));
-  assert.ok(!end.includes('Reset to Main Pattern'));
-  assert.equal((end.match(/<button disabled="" class="drum-step /g)||[]).length,beats*4*10);
-  assert.ok(/<button class="row" disabled=""[^>]*>[^]*?Randomise<\/button>/.test(end));
-  assert.ok(/<button disabled="">Clear<\/button>/.test(end));
-  assert.equal((end.match(/ playhead/g)||[]).length,10);
-  const loop=render(bars*beats+.01);assert.ok(loop.includes('value="0" selected=""'));assert.ok(!loop.includes('strength 110'));
-  assert.ok(!render(-1).includes('studio-drum-playing-bar'));
-  const stopped=render(0,false);assert.ok(stopped.includes('value="all" selected=""'));assert.ok(!stopped.includes('studio-drum-playing-bar'));assert.ok(!stopped.includes('<button disabled="" class="drum-step '));
+  assert.match(end,/value="all" selected="">All/);
+  assert.ok(end.includes('Bar '+bars+' •'));
+  assert.ok(!end.includes('strength 110'),'editing All must not copy custom beats into the main pattern');
+  assert.equal((end.match(/<button class="drum-step /g)||[]).length,beats*4*10);
+  assert.ok(/<button class="row"[^>]*>[^]*?Randomise<\/button>/.test(end));
+  assert.ok(end.includes('<button>Clear</button>'),'Clear can remove the custom pattern');
+  const head=markup=>Array.from(markup.matchAll(/class="drum-step [^"]*playhead"[^>]*?aria-label="([^"]+)"/g),match=>match[1]);
+  assert.equal(head(end).length,10);
+  assert.ok(head(end).every(label=>label.includes('main pattern, step 1')));
+  assert.notDeepEqual(head(render((bars-1)*beats+.26)),head(end));
+  assert.deepEqual(head(render(bars*beats+.01)),head(end));
+  assert.deepEqual(head(render(-1)),[]);
+  assert.deepEqual(head(render(0,false)),[]);
  }
 });

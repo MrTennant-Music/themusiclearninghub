@@ -1,0 +1,94 @@
+{
+  "id": "hub-collection-n5-n5-texture-structure-form-wordsearch-2",
+  "level": "N5",
+  "title": "National 5 – Texture/structure/form 2",
+  "instructions": "",
+  "description": "National 5 – Texture/structure/form: current Music Dictionary definitions — set 2 of 2.",
+  "folder": "Music Dictionary",
+  "tags": [
+    "National 5 – Texture/structure/form",
+    "National 5"
+  ],
+  "template": "wordsearch",
+  "items": [
+    {
+      "id": "hub-collection-n5-n5-texture-structure-form-wordsearch-2-MC-0182",
+      "prompt": "Music with two main sections: A, then B.",
+      "answer": "Binary",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0182"
+    },
+    {
+      "id": "hub-collection-n5-n5-texture-structure-form-wordsearch-2-MC-0181",
+      "prompt": "A repeated backing pattern that plays chord notes low-high-middle-high.",
+      "answer": "Alberti bass",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0181"
+    },
+    {
+      "id": "hub-collection-n5-n5-texture-structure-form-wordsearch-2-MC-0186",
+      "prompt": "A low pattern that repeats while the music above it changes.",
+      "answer": "Ground bass",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0186"
+    },
+    {
+      "id": "hub-collection-n5-n5-texture-structure-form-wordsearch-2-MC-0188",
+      "prompt": "Two or more different tunes happening together.",
+      "answer": "Polyphonic",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0188"
+    },
+    {
+      "id": "hub-collection-n5-n5-texture-structure-form-wordsearch-2-MC-0183",
+      "prompt": "An extra ending section that rounds off the music.",
+      "answer": "Coda",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0183"
+    }
+  ],
+  "diagram": null,
+  "options": {
+    "shuffle": true,
+    "timer": 0,
+    "difficulty": "normal",
+    "theme": "blue",
+    "sound": true
+  },
+  "revision": 1,
+  "updatedAt": "2026-11-14T00:00:00.000Z",
+  "collectionId": "n5-texture-structure-form",
+  "sourceConceptIds": [
+    "MC-0182",
+    "MC-0181",
+    "MC-0186",
+    "MC-0188",
+    "MC-0183"
+  ],
+  "editorMode": "with-clues"
+}

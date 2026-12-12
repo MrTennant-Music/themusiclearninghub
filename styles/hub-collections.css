@@ -57,7 +57,7 @@
   min-height: 32px;
   padding: 0 8px;
   border-radius: 8px;
-  color: #a8a29e;
+  color: #57534e;
   font-size: 11px;
   font-weight: 900;
   letter-spacing: .12em;
@@ -277,7 +277,8 @@ html:has(.collections-page) { scrollbar-gutter: stable; }
 .collections-selected-only { display: flex; align-items: center; gap: 8px; font-size: 14px; white-space: nowrap; }
 #collection-editor .mc-quiz-selection-summary > p { margin: 0; }
 #collections-status:empty { margin: 0; }
-#collections-status:not(:empty) { margin: 16px 0 0; }
+#collections-status:not(:empty) { margin: 16px 0; }
+#collections-status.is-error { color: #991b1b; font-weight: 600; }
 #delete-confirm { width: 440px; min-width: 0; padding: 24px; text-align: center; }
 #delete-confirm .collections-actions { justify-content: center; }
 #delete-confirm::backdrop { background: #0f172a80; }

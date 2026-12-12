@@ -10,9 +10,16 @@ const active=new Set(['streak','followStreak','currentStreak']);
 const reset=value=>value&&typeof value==='object'?Object.fromEntries(Object.entries(value).map(([key,item])=>[key,active.has(key)?0:reset(item)])):value;
 const options={level:'N5',scope:'exercise',settings:{questions:['major','minor'],options:{tempo:80,metronome:false}}};
 
-test('refresh resets the active streak across all 24 activities and keeps scores, bests and medals',()=>{
+test('refresh resets the active streak across all score and streak activities and keeps scores, bests and medals',()=>{
   const pages=fs.readdirSync(root).filter(name=>name.endsWith('.html')&&fs.readFileSync(path.join(root,name),'utf8').includes('ScoreStreakPanel'));
-  assert.equal(pages.length,24);
+  assert.deepEqual(pages.sort(), [
+    'accidentals.html', 'articulationmarkings.html', 'auralrecognition.html', 'barlines.html',
+    'cadences.html', 'chords.html', 'dynamics.html', 'enharmonicequivalents.html',
+    'followthescore.html', 'intervals.html', 'keyboardnoteidentification.html', 'keysignatures.html',
+    'melodicdictation.html', 'noteidentification.html', 'readingrhythms.html', 'repeatsigns.html',
+    'rests.html', 'rhythmicdictation.html', 'rhythmsums.html', 'scaledegrees.html',
+    'tempo.html', 'timesignatures.html', 'transposing.html',
+  ]);
   for(const page of pages) {
     const html=fs.readFileSync(path.join(root,page),'utf8');
     const progressHash=require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(root,'shared/hub-progress.js'))).digest('hex').slice(0,12);

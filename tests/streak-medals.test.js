@@ -21,7 +21,12 @@ function declaration(source, name) {
 }
 const pages = fs.readdirSync(require('node:path').resolve(__dirname, '..')).filter(name => name.endsWith('.html') && read(name).includes('ScoreStreakPanel'));
 test('streak activities use the common thresholds or the configured Follow the Score thresholds', () => {
-  assert.equal(pages.length, 24);
+  // Concept Quizzes renders the same panel from its external player script.
+  const quiz = read('music-dictionary/quiz-player.js');
+  assert.match(quiz, /window\.MLH\.ScoreStreakPanel/);
+  assert.match(quiz, /P\.earnedMedal\(next\.streak,medalEligible\)/);
+  assert.deepEqual(require('../music-dictionary/quiz-practice-core.js').thresholds, thresholds);
+  assert.equal([...pages, 'music-dictionary/quiz-player.js'].length, 24);
   for (const page of pages) {
     const source = read(page);
     if (page === 'followthescore.html') {

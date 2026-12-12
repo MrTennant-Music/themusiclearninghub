@@ -38,8 +38,17 @@ test('retired Concept Games links route to relocated apps',()=>{
 
 test('keyboard removal returns placed cards to the bank but cannot alter submitted answers',()=>{
  const Babel=require('@babel/standalone'),source=fs.readFileSync('music-games/learning.jsx','utf8'),ast=Babel.packages.parser.parse(source,{plugins:['jsx']});let handler;Babel.packages.traverse.default(ast,{FunctionDeclaration(path){if(path.node.id.name==='sortRowKey')handler=source.slice(path.node.start,path.node.end);}});
- const moves=[],context={submitted:false,commitDrop:(...args)=>moves.push(args),setSelected:()=>{},clickSortRow:()=>{}};vm.runInNewContext(handler+';this.key=sortRowKey;',context);
- for(const key of ['Backspace','Delete'])context.key({key,preventDefault(){}},'Group',0,3);assert.deepEqual(moves,[[3,'pool'],[3,'pool']]);context.submitted=true;context.key({key:'Delete',preventDefault(){}},'Group',0,3);assert.equal(moves.length,2);
+ const moves=[],context={submitted:false,returnFocusIndex:{current:null},commitDrop:(...args)=>moves.push(args),setSelected:()=>{},clickSortRow:()=>{}};vm.runInNewContext(handler+';this.key=sortRowKey;',context);
+ for(const key of ['Backspace','Delete']){
+  context.key({key,preventDefault(){}},'Group',0,3);
+  assert.equal(context.returnFocusIndex.current,3);
+  context.returnFocusIndex.current=null;
+ }
+ assert.deepEqual(moves,[[3,'pool'],[3,'pool']]);
+ context.submitted=true;
+ context.key({key:'Delete',preventDefault(){}},'Group',0,3);
+ assert.equal(moves.length,2);
+ assert.equal(context.returnFocusIndex.current,null);
 });
 test('saved sorts keep the level picker and clear from the toolbar tag',()=>{
  const Babel=require('@babel/standalone'),React=require('react'),source=fs.readFileSync('music-games/app.jsx','utf8'),ast=Babel.packages.parser.parse(source,{plugins:['jsx']});let toolbar;
@@ -102,4 +111,52 @@ test('identical cards accept every assigned group, including three or more group
  assert.equal(C.gradeSort(a.items,{3:'A'})[3].correct,false);
  const link=await sharing.createUrl('https://hub.test/conceptsort.html',a);assert.deepEqual((await sharing.readHash(new URL(link).hash)).items,a.items);
  const edited=G.make({name:a.title,level:a.level,template:a.template,ids:[],groups,customCards:a.items.map(item=>({text:item.prompt,group:groups.indexOf(item.group)}))});assert.deepEqual(edited.items.map(item=>item.acceptedGroups),a.items.map(item=>item.acceptedGroups));
+});
+
+test('Sort retries a failed clip on the first click and cancels stale switches during a fade',async()=>{
+ const Babel=require('@babel/standalone'),source=fs.readFileSync('music-games/learning.jsx','utf8');
+ const ast=Babel.packages.parser.parse(source,{plugins:['jsx']});
+ const functions={};
+ Babel.packages.traverse.default(ast,{FunctionDeclaration({node}){
+  if(['toggleExcerpt','stopExcerpt','excerptStopped'].includes(node.id.name))functions[node.id.name]=source.slice(node.start,node.end);
+ }});
+ let finish,playing,error,fail=true;
+ const heard=[];
+ const player={
+  src:'',paused:true,getAttribute(name){return this[name];},
+  pause(){this.paused=true;},
+  async play(){
+   this.paused=false;
+   if(fail)throw new Error('Offline'); // WebKit can reject while still reporting paused=false.
+   heard.push(this.src);
+  }
+ };
+ const ctx={
+  window:{MLH:{fadeOutAudio:()=>new Promise(resolve=>{finish=()=>{player.pause();resolve();};})}},
+  excerptPlayer:{current:player},excerptRequest:{current:null},submitted:false,suppressClickUntil:{current:0},
+  items:['a','b','c'].map(src=>({media:{src}})),setSelected(){},setPlayingExcerpt(value){playing=value;},
+  setExcerptError(value){error=ctx.excerptError=value;},excerptError:''
+ };
+ vm.runInNewContext(Object.values(functions).join('\n'),ctx);
+ await ctx.toggleExcerpt(0);
+ assert.match(error,/try again/);
+ assert.equal(playing,null);
+ assert.equal(player.paused,true);
+ fail=false;
+ await ctx.toggleExcerpt(0);
+ assert.equal(error,'');
+ assert.deepEqual(heard,['a']);
+ const first=ctx.toggleExcerpt(1),releaseFirst=finish;
+ const second=ctx.toggleExcerpt(2);
+ assert.equal(player.src,'a');
+ releaseFirst();finish();
+ ctx.excerptStopped({currentTarget:player});
+ await Promise.all([first,second]);
+ assert.equal(playing,2);
+ assert.deepEqual(heard,['a','c']);
+ const pending=ctx.toggleExcerpt(1),release=finish;
+ ctx.stopExcerpt();release();finish();
+ await pending;
+ assert.equal(playing,null);
+ assert.deepEqual(heard,['a','c']);
 });

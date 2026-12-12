@@ -24,3 +24,27 @@ test('SVG table retains both rows of printed chord and inversion information',()
  assert.deepEqual(rows[0].props.children.map(c=>c.props.children),['VI or Bb','I or Dm']);
  assert.deepEqual(rows[1].props.children.map(c=>c.props.children),['2 inv.','Root']);
 });
+
+test('inversion arrows identify their row, chord number and current selection',()=>{
+ const {renderToStaticMarkup}=require('react-dom/server');
+ const code=source.slice(source.indexOf('const AH_POSITION_PICKER_OPTIONS'),source.indexOf('function ahSymbolOrChordLabel('))+
+   source.slice(source.indexOf('function AHInversionCell('),source.indexOf('function AHInversionScore('));
+ const context={React,ahSymbolOrChordLabel:(_,symbol)=>symbol||'Select'};
+ vm.createContext(context);
+ vm.runInContext(Babel.transform(code,{presets:['react']}).code,context);
+ const question={chords:['I','IV','V','I'].map((symbol,index)=>({index,symbol,inversion:0}))};
+ const answers={'ah-inv-1':{symbol:'IV',inversion:1}};
+ const html=renderToStaticMarkup(React.createElement(context.AHInversionTable,{question,answers}));
+ const labels=Array.from(html.matchAll(/<button [^>]*aria-label="([^"]+)"[^>]*aria-describedby="([^"]+)"/g));
+ assert.equal(labels.length,12);
+ for(const [row,current] of [['symbol','IV'],['position','1st inv.']]){
+   for(let number=2;number<=4;number++){
+     const ids=['Previous','Next'].map(direction=>labels.find(m=>m[1]===direction+' '+row+' for chord '+number)?.[2]);
+     assert.ok(ids[0]);
+     assert.equal(ids[0],ids[1]);
+     const content=html.split('id="'+ids[0]+'"')[1].split('</div>')[0];
+     assert.match(content,/aria-live="polite"/);
+     assert.equal(content.split('>').pop(),number===2?current:'Select');
+   }
+ }
+});

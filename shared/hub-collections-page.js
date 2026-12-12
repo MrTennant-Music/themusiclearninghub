@@ -4,8 +4,8 @@
   const get = id => document.getElementById(id);
   const dictionary = window.MUSIC_CONCEPTS;
   const progressStore = window.MusicConceptProgress;
-  let progress = progressStore.read(window.localStorage);
-  let showProgress = progressStore.readViews(window.localStorage).progress === true;
+  let progress = progressStore.read(window.MLH.browserStorage());
+  let showProgress = progressStore.readViews(window.MLH.browserStorage()).progress === true;
   const byId = new Map(dictionary.concepts.map(concept => [concept.id, concept]));
   const selectionColumns = data.categories.map((_, index) =>
     [...new Set(data.levels.flatMap(level => dictionary.tables[level][index]))].filter(id => byId.has(id)));
@@ -68,6 +68,12 @@
   let catalogLevel = Object.hasOwn(catalogLevels, params.get('level')) ? params.get('level') : 'ALL';
   let currentId = null, builtIn = null, shared = null, editing = null;
   let millionaireBank;
+  let closeShare, pendingDelete, displayedVersion;
+
+  // Store rows are normalised to the same id, name and concept order on every read.
+  function savedVersion(id) {
+    return id && JSON.stringify(store.list().find(row => row.id === id));
+  }
 
   function readDraft() {
     try {
@@ -84,6 +90,7 @@
       }
       sessionStorage.setItem(draftKey, JSON.stringify({
         id: editing.id,
+        original: editing.original,
         name: get('collection-name').value,
         concepts: [...editing.concepts],
         selectedOnly: get('concept-selected').checked,
@@ -96,7 +103,12 @@
     if (text) element.textContent = text;
     return element;
   }
-  function status(message) { get('collections-status').textContent = message; }
+  function status(message, error = false) {
+    const text = get('collections-status');
+    text.classList.toggle('is-error', error);
+    text.textContent = message;
+    if (error) text.scrollIntoView({ block: 'nearest' });
+  }
   function collectionUrl() {
     const url = new URL(location.href);
     url.searchParams.delete('hubCollection');
@@ -365,7 +377,7 @@
             checked: enabled,
             onChange() {
               showProgress = !showProgress;
-              progressStore.saveViews(window.localStorage, { progress: showProgress });
+              progressStore.saveViews(window.MLH.browserStorage(), { progress: showProgress });
               refreshProgressMarkers();
               renderEditorCustomise();
             },
@@ -409,6 +421,7 @@
   }
   function render() {
     const rows = store.list(), current = builtIn || rows.find(row => row.id === currentId) || shared?.row;
+    displayedVersion = currentId && JSON.stringify(current);
     const showWorkspace = Boolean(current || editing);
     const showDetail = Boolean(current && !editing);
     get('collections-overview').hidden = showWorkspace;
@@ -668,7 +681,7 @@
   }
   function edit(row, draft) {
     const concepts = (row?.concepts ?? []).filter(id => typeof id === 'string');
-    editing = { id: row?.id, concepts: new Set(concepts) };
+    editing = { id: row?.id, original: draft?.original ?? savedVersion(row?.id), concepts: new Set(concepts) };
     get('collection-name').value = row?.name || '';
     get('concept-selected').checked = draft?.selectedOnly === true;
     status('');
@@ -724,6 +737,7 @@
     const background = [...document.body.children].filter(element =>
       element.matches('header, main, footer, .footer') && !element.inert);
     function close() {
+      closeShare = null;
       window.removeEventListener('keydown', closeOnEscape);
       ReactDOM.flushSync(() => shareRoot.render(null));
       for (const element of background) element.inert = false;
@@ -736,6 +750,7 @@
       title: document.title, subtitle: get('details-heading').textContent,
       shareUrl: href, qrImageSrc, onClose: close,
     })));
+    closeShare = close;
     shareOverlay.querySelector('button').focus();
     for (const element of background) element.inert = true;
     window.addEventListener('keydown', closeOnEscape);
@@ -757,6 +772,13 @@
   get('collection-editor').onsubmit = event => {
     event.preventDefault();
     try {
+      if (editing.id && editing.original !== savedVersion(editing.id)) {
+        editing.id = undefined;
+        editing.original = undefined;
+        persistDraft();
+        status('This collection changed or was deleted in another tab. Select Save again to keep your edits as a new collection.', true);
+        return;
+      }
       const isNew = !editing.id;
       currentId = store.save({ id: editing.id, name: get('collection-name').value, concepts: [...editing.concepts] }).id;
       editing = null;
@@ -765,28 +787,52 @@
       render();
       status('Collection saved.');
       get('details-heading').focus();
-    } catch (error) { status(error.message); }
+    } catch (error) { status(error.message, true); }
   };
   const confirmation = get('delete-confirm');
-  get('delete-collection').onclick = () => { confirmation.returnValue = ''; confirmation.showModal(); };
+  function dismissDialogs() {
+    closeShare?.();
+    pendingDelete = null;
+    if (confirmation.open) confirmation.close();
+  }
+  function refreshChangedCollection() {
+    dismissDialogs();
+    restoreCollectionFromUrl();
+    status(currentId ? 'This collection changed in another tab.' : 'This collection is no longer saved in this browser.');
+    get(currentId || shared ? 'details-heading' : 'new-collection').focus();
+  }
+  get('delete-collection').onclick = () => {
+    pendingDelete = displayedVersion;
+    confirmation.returnValue = '';
+    // Safari does not focus a button clicked with the mouse. Give the dialog a return target.
+    get('delete-collection').focus();
+    confirmation.showModal();
+  };
   confirmation.addEventListener('close', () => {
+    if (confirmation.open || !pendingDelete) return;
+    const target = pendingDelete;
+    pendingDelete = null;
     if (confirmation.returnValue !== 'delete') return;
+    if (target !== savedVersion(currentId)) return refreshChangedCollection();
     try {
       store.remove(currentId);
       showList(currentId, 'Collection deleted.');
-    } catch (error) { status(error.message); }
+    } catch (error) { status(error.message, true); }
   });
   window.addEventListener('storage', event => {
     if (event.key === progressStore.key || event.key === null) {
-      progress = progressStore.read(window.localStorage);
+      progress = progressStore.read(window.MLH.browserStorage());
       refreshProgressMarkers();
     }
     if (event.key === progressStore.viewsKey || event.key === null) {
-      showProgress = progressStore.readViews(window.localStorage).progress === true;
+      showProgress = progressStore.readViews(window.MLH.browserStorage()).progress === true;
       refreshProgressMarkers();
       renderEditorCustomise();
     }
-    if ((event.key === store.key || event.key === null) && !editing) restoreCollectionFromUrl();
+    if ((event.key === store.key || event.key === null) && !editing) {
+      if (currentId && displayedVersion !== savedVersion(currentId)) refreshChangedCollection();
+      else restoreCollectionFromUrl();
+    }
   });
 
   function restoreCollectionFromUrl() {
@@ -810,6 +856,7 @@
     render();
   }
   window.addEventListener('popstate', () => {
+    dismissDialogs();
     editing = null;
     persistDraft();
     status('');

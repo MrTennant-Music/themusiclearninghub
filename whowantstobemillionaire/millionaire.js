@@ -607,6 +607,8 @@ class AudioDirector {
 
   stopExcerpt(resume = true) {
     this.excerptSequence += 1;
+    this.releaseExcerpt?.();
+    this.releaseExcerpt = null;
     window.clearTimeout(this.excerptTimer);
     this.clearExcerptFade();
     this.excerptNodes.forEach((node) => {
@@ -623,7 +625,7 @@ class AudioDirector {
     if (resume) this.resumeMusic();
   }
 
-  playFileExcerpt(src, onEnded) {
+  playFileExcerpt(src, onEnded, excerpt) {
     if (!src) return null;
     this.stopExcerpt(false);
     const audio = this.makeAudio(src, false);
@@ -631,14 +633,20 @@ class AudioDirector {
     this.excerptPlaying = true;
     const finish = (completed) => {
       if (this.excerptAudio !== audio) return;
+      this.releaseExcerpt?.();
+      this.releaseExcerpt = null;
       this.excerptAudio = null;
       this.excerptPlaying = false;
       this.fadeInMusicAfterExcerpt(.5);
       onEnded?.(completed);
     };
+    this.releaseExcerpt = globalThis.MLH?.bindAudioExcerpt?.(audio, excerpt, () => finish(true));
     audio.addEventListener("ended", () => finish(true), { once: true });
     audio.addEventListener("error", () => finish(false), { once: true });
-    this.fadeOutMusicForExcerpt(.5, () => audio.play().catch(() => finish(false)));
+    this.fadeOutMusicForExcerpt(.5, () => {
+      if (this.excerptAudio !== audio) return;
+      (globalThis.MLH?.playAudioExcerpt?.(audio) ?? audio.play()).catch(() => finish(false));
+    });
     return true;
   }
 
@@ -721,12 +729,7 @@ function Dialog({ title, onClose, children, actions, wide = false }) {
     function onKeyDown(event) {
       if (event.key === "Escape") { event.preventDefault(); onClose?.(); return; }
       if (event.key !== "Tab") return;
-      const items = focusable();
-      if (!items.length) { event.preventDefault(); return; }
-      const first = items[0];
-      const last = items.at(-1);
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      window.MLH.cycleDialogFocus(event, focusable());
     }
     document.addEventListener("keydown", onKeyDown);
     return () => {
@@ -1479,10 +1482,10 @@ function App() {
   function useSwitch() {
     if (classroomGame || !lifelines.switch || locked || transitioning || !question) return;
     if (activeCustomSet) {
-      const stageVariants = activeCustomSet.variants?.[currentIndex] || [];
+      const alternatives = (activeCustomSet.variants?.[currentIndex] || []).filter((item) => item.id !== question.id);
       const replacement = activeCustomSet.shuffleVariants?.[currentIndex]
-        ? stageVariants.filter((item) => item.id !== question.id)[Math.floor(Math.random() * Math.max(1, stageVariants.filter((item) => item.id !== question.id).length))]
-        : stageVariants[0];
+        ? alternatives[Math.floor(Math.random() * alternatives.length)]
+        : alternatives[0];
       if (!replacement) {
         setDialog({ type: "error", message: "This prize level needs another complete question before the Switch lifeline can be used." });
         return;
@@ -1517,7 +1520,7 @@ function App() {
 
   function playQuestionExcerpt(targetQuestion, onEnded) {
     if (targetQuestion?.audio?.generator) return audioDirector.current.playGenerated(targetQuestion.audio.generator, onEnded);
-    return audioDirector.current.playFileExcerpt(targetQuestion?.audioSrc || targetQuestion?.audio?.src, onEnded);
+    return audioDirector.current.playFileExcerpt(targetQuestion?.audioSrc || targetQuestion?.audio?.src, onEnded, targetQuestion?.sourceMedia);
   }
 
   function playQuestionAudio(learning = false) {
@@ -1826,7 +1829,7 @@ function App() {
         {openingZooming && <span className="millionaire-opening-flash" aria-hidden="true" />}
       </div></div></div>
     </main></div>
-    <div className="millionaire-legal-attribution">Unofficial educational classroom resource. Not affiliated with or endorsed by the owners of <em>Who Wants to Be a Millionaire?</em></div>
+    <div className="millionaire-legal-attribution" role="region" aria-label="Attribution">Unofficial educational classroom resource. Not affiliated with or endorsed by the owners of <em>Who Wants to Be a Millionaire?</em></div>
     <div className="millionaire-live-region" aria-live="polite" aria-atomic="true">{announcement}</div>
     {correctRevealSkippable && <button type="button" className="millionaire-skip-correct-overlay" aria-label="Skip correct answer animation" onClick={skipCorrectReveal} />}
 

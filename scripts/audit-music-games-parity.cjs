@@ -3,6 +3,7 @@ const fs = require('node:fs'),
   assert = require('node:assert/strict'),
   C = require('../music-games/core'),
   G = require('../music-dictionary/quiz-collections'),
+  {formats} = require('./build-music-games-collections.cjs'),
   S = require('./music-games-dictionary-content.cjs');
 function run() {
   const index = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../music-games/activities/index.json'))),
@@ -43,7 +44,7 @@ function run() {
   }
   for (const level of S.codes) for (const group of G.groupsForLevel(level)) {
     report.collections++;
-    for (const template of ['quiz', 'true-or-false', 'match-up', 'wordsearch', 'crossword']) {
+    for (const template of formats) {
       const puzzle = ['wordsearch', 'crossword'].includes(template),
         requested = group.conceptIds.filter(id => S.byId.has(id)),
         eligible = requested.filter(id => !puzzle || S.word(S.byId.get(id))),

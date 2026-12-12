@@ -202,10 +202,10 @@
       h('thead', null, h('tr', null,
         h('td', { className: 'rd-board-corner' }),
         ...Array.from({ length: boardSize }, (_, index) =>
-          h('th', { key: index, scope: 'col', 'aria-label': 'Column ' + (index + 1) }, h(Die, { value: index + 1, tone: 'rd-column' }))))),
+          h('th', { key: index, scope: 'col' }, h('span', { className: 'sr-only' }, 'Column ' + (index + 1)), h(Die, { value: index + 1, tone: 'rd-column' }))))),
       h('tbody', null, ...Array.from({ length: boardSize }, (_, row) =>
         h('tr', { key: row },
-          h('th', { scope: 'row', 'aria-label': 'Row ' + (row + 1) }, h(Die, { value: row + 1, tone: 'rd-row' })),
+          h('th', { scope: 'row' }, h('span', { className: 'sr-only' }, 'Row ' + (row + 1)), h(Die, { value: row + 1, tone: 'rd-row' })),
           ...cells.slice(row * boardSize, (row + 1) * boardSize).map((cell, column) => {
             const index = row * boardSize + column;
             const selected = index === target;

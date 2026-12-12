@@ -137,3 +137,20 @@ test("invalid or unavailable piano storage falls back safely",()=>{
   assert.deepEqual(storedPianoSettings(null,true),fallback);
   assert.deepEqual(storedPianoSettings(JSON.stringify({version:1,config:{octave:"4",octaves:null,labels:"false",shortcuts:false,extra:1},sustain:"true",guide:true})),{config:{shortcuts:false},sustain:false,guide:true});
 });
+
+test("piano shortcuts work after using buttons and leave Space, fields and dialogs alone", () => {
+  const source = fs.readFileSync("popup-piano.jsx", "utf8");
+  const check = vm.runInNewContext(`(${source.slice(source.indexOf("function canPlayShortcut("), source.indexOf("function App("))})`);
+  const key = (tag, code, extra = {}) => check({ code, target: {
+    closest: selectors => selectors.split(",").includes(tag)
+  }, ...extra });
+  assert.equal(key("button", "KeyA"), true);
+  assert.equal(key("button", "Space"), false);
+  assert.equal(key("main", "Space"), true);
+  for (const tag of ["input", "select", "textarea", "[contenteditable]", "dialog", '[role="dialog"]', ".hub-menu-panel"]) {
+    assert.equal(key(tag, "KeyA"), false, tag);
+  }
+  for (const flag of ["defaultPrevented", "repeat", "isComposing", "ctrlKey", "metaKey", "altKey"]) {
+    assert.equal(key("button", "KeyA", { [flag]: true }), false, flag);
+  }
+});

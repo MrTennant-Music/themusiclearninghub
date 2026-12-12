@@ -3,6 +3,7 @@
   const scrollableStaffSurfaces = new WeakSet();
   // All user-driven audio stops share this short release instead of a hard cut.
   const AUDIO_FADE_MS = 160;
+  MLH.audioFadeMs = AUDIO_FADE_MS;
   const audioOutputs = new WeakMap(), closingAudio = new WeakMap(), fadingMedia = new WeakMap();
   MLH.audioOutput = function audioOutput(context) {
     if (!audioOutputs.has(context)) {

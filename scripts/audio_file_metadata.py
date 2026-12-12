@@ -1,10 +1,14 @@
 """Read audio duration and file size without decoding or copying audio."""
+import argparse
 import json
 import struct
 import sys
 import wave
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
+
+ROOT = Path(__file__).resolve().parents[1]
+LIBRARY = ROOT / 'audio' / 'concept-library' / 'excerpts'
 
 
 def read_metadata(path, allow_online_only=False):
@@ -53,21 +57,27 @@ def read_metadata(path, allow_online_only=False):
 
 
 if __name__ == '__main__':
-    source = Path(sys.argv[1])
-    target = Path(__file__).resolve().parents[1] / 'audio-concept-library-data.json'
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('source', type=Path, nargs='?', default=LIBRARY)
+    parser.add_argument('--download-missing', action='store_true')
+    args = parser.parse_args()
+    source = args.source
+    if not source.is_dir():
+        parser.error('Source folder does not exist')
+    target = ROOT / 'audio-concept-library-data.json'
     data = json.loads(target.read_text())
-    if '--download-missing' in sys.argv[2:]:
+    if args.download_missing:
         jobs = [(concept, filename) for concept in data['concepts']
                 for filename in concept['files']
                 if concept.get('fileMeta', {}).get(filename, {}).get('duration') is None]
-        print(f'Reading {len(jobs)} missing durations from OneDrive…', flush=True)
+        print(f'Reading {len(jobs)} missing durations from {source}…', flush=True)
         with ThreadPoolExecutor(max_workers=8) as pool:
             pending = {pool.submit(read_metadata, source / concept['path'] / filename, True): (concept, filename)
                        for concept, filename in jobs}
             for count, future in enumerate(as_completed(pending), 1):
                 concept, filename = pending[future]
                 try:
-                    concept.setdefault('fileMeta', {})[filename] = future.result()
+                    concept.setdefault('fileMeta', {}).setdefault(filename, {}).update(future.result())
                 except (OSError, ValueError, struct.error) as error:
                     print(f'Could not read {concept["concept"]}: {filename}: {error}', flush=True)
                 if count % 10 == 0 or count == len(jobs):
@@ -76,13 +86,13 @@ if __name__ == '__main__':
         sys.exit(0)
     count = missing = 0
     for concept in data['concepts']:
-        concept['fileMeta'] = {}
+        metadata = concept.setdefault('fileMeta', {})
         for filename in concept['files']:
             path = source / concept['path'] / filename
             if not path.is_file():
                 missing += 1
                 continue
-            concept['fileMeta'][filename] = read_metadata(path)
+            metadata.setdefault(filename, {}).update(read_metadata(path))
             count += 1
     target.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
     print(f'Measured {count} excerpts; {missing} files unavailable locally.')

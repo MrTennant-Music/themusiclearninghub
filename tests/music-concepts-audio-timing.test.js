@@ -7,6 +7,14 @@ test('Section times accept seconds, minutes and hours, with an optional end',()=
  for(const value of ['-1','0:60','1:99:00','abc','Infinity'])assert.throws(()=>T.parse(value));
  for(const [start,end] of [[-1,null],[45,45],[45,40],[Infinity,null],[0,NaN],['45',57]])assert.throws(()=>T.normalize(start,end));
 });
+test('an edited section must fit within the loaded track, including when End is blank',()=>{
+ assert.deepEqual(T.normalize(0,3,3),{startSeconds:0,endSeconds:3});
+ assert.deepEqual(T.normalize(2.125,null,3),{startSeconds:2.125,endSeconds:null});
+ for(const [start,end] of [[3,null],[3.2,null],[0,20],[2.75,3.01]]){
+  assert.throws(()=>T.normalize(start,end,3),/beyond the end/);
+ }
+ assert.throws(()=>T.normalize(0,1,NaN),/Wait for the recording/);
+});
 test('Formatted times round-trip without losing fractional seconds',()=>{
  for(const seconds of [0,45,57,62.125,3723,45.123,1.999])assert.equal(T.parse(T.format(seconds)),seconds);
 });

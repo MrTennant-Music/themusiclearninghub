@@ -17,7 +17,7 @@
    return()=>window.clearTimeout(timer);
   },[medal,celebrationKey]);
   function toggle(){setAutomatic(false);setOpen(value=>!value);}
-  return h('section',{ref:anchor,role:'button',tabIndex:0,'aria-label':'Time. Show medal times','aria-expanded':open,'aria-controls':'ig-medal-times',onPointerDown:event=>event.stopPropagation(),onClick:toggle,onKeyDown:event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();toggle();}},className:`ig-header-stat hub-timed-medal-stat ${MLH.shell.scoreTileClass} ${open?MLH.shell.scoreTileActiveClass:''}`,style:{backgroundColor:details?.backgroundColor||'#fafaf9'}},
+  return h('div',{ref:anchor,role:'button',tabIndex:0,'aria-description':'Show medal times','aria-expanded':open,'aria-controls':'ig-medal-times',onPointerDown:event=>event.stopPropagation(),onClick:toggle,onKeyDown:event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();toggle();}},className:`ig-header-stat hub-timed-medal-stat ${MLH.shell.scoreTileClass} ${open?MLH.shell.scoreTileActiveClass:''}`,style:{backgroundColor:details?.backgroundColor||'#fafaf9'}},
    details&&celebrationKey>0&&h('div',{key:celebrationKey,className:'hub-medal-confetti','aria-hidden':true},Array.from({length:18},(_,index)=>h('span',{key:index,style:{left:`${8+((index*19)%84)}%`,top:'-8px',backgroundColor:['#facc15','#38bdf8','#fb7185','#4ade80','#a78bfa'][index%5],animation:`confettiDrop ${.85+(index%5)*.12}s ease-out forwards`,animationDelay:`${(index%6)*.035}s`}}))),
    h('div',{className:'hub-timed-medal-content',style:details?{color:details.color}:undefined},h('span',{className:'ig-header-stat-label'},'Time'),children,bestTime&&h('span',{className:'hub-medal-best'},'Best: '+bestTime)),
    open&&h('div',{id:'ig-medal-times',role:'region','aria-label':'Medal times',className:'fixed-popover-button hub-medal-times',style:{animation:automatic?'medalPopupIn .28s cubic-bezier(.22,1.25,.32,1), medalPopupOut .24s ease-in 2.36s forwards':'medalPopupIn .28s cubic-bezier(.22,1.25,.32,1)'}},thresholds.map(item=>{
@@ -35,7 +35,7 @@
   },[]);
   return h('section',{ref:anchor,className:`ig-header-stat hub-reset-stat ${open?MLH.shell.scoreTileActiveClass:''}`},
    fillPercent!=null&&h(MLH.ScoreTileFill,{percent:fillPercent}),
-   h('button',{type:'button',className:'hub-stat-trigger relative','aria-label':ariaLabel+'. Show reset','aria-expanded':open,'aria-controls':'ig-stat-reset',onClick:()=>setOpen(value=>!value)},h('span',{className:'ig-header-stat-label'},label),children),
+   h('button',{type:'button',className:'hub-stat-trigger relative','aria-description':ariaLabel+'. Show reset','aria-expanded':open,'aria-controls':'ig-stat-reset',onClick:()=>setOpen(value=>!value)},h('span',{className:'ig-header-stat-label'},label),children),
    open&&h('button',{id:'ig-stat-reset',type:'button',className:'fixed-popover-button score-reset-button hub-stat-reset-action',onClick:()=>{setOpen(false);onReset?.();}},'Reset'));
  }
  MLH.ResetStat=ResetStat;

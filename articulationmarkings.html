@@ -5,22 +5,22 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=1280" />
   <script src="./shared/hub-layout-viewport.js?v=4cfa2706b637"></script>
-  <link rel="stylesheet" href="./styles/desktop-layout.css?v=269437dbd21d" />
+  <link rel="stylesheet" href="./styles/desktop-layout.css?v=7a09370b38b6" />
   <title>Articulation Markings</title>
   <link rel="icon" type="image/svg+xml" href="./app-icons/articulation-markings-icon.svg" />
   <link rel="apple-touch-icon" href="./app-icons/articulation-markings-icon.svg" />
-  <link rel="stylesheet" href="./vendor/tailwind/site.css?v=ffa55bf40757" />
+  <link rel="stylesheet" href="./vendor/tailwind/site.css?v=23c777924c44" />
   <script src="./desktop-layout.js?v=0dc0d18c3cdb"></script>
-  <link rel="stylesheet" href="./styles/hub-ui.css?v=80984190b487" />
+  <link rel="stylesheet" href="./styles/hub-ui.css?v=e0874f805a44" />
   <script src="./vendor/react/react.production.min.js"></script>
   <script src="./vendor/react/react-dom.production.min.js"></script>
-  <script src="./shared/hub-input.js?v=beee9f4fa7f2"></script>
-  <script src="./shared/hub-audio.js?v=d40eb5d1fa2d"></script>
+  <script src="./shared/hub-input.js?v=298e38675ec9"></script>
+  <script src="./shared/hub-audio.js?v=322f97d6d9ba"></script>
   <script src="./shared/hub-progress.js?v=08221067d46a"></script>
   <script src="./shared/hub-achievements.js?v=9838eea220e9"></script>
-  <script src="./shared/hub-shell.js?v=1521edc86b5d"></script>
-<script src="./shared/classroom-activities.js?v=c03cb2f6def6"></script>
-  <script src="./shared/hub-menu.js?v=a59a33bee51c"></script>
+  <script src="./shared/hub-shell.js?v=f15e5f7349bd"></script>
+<script src="./shared/classroom-activities.js?v=a28c9d193f9e"></script>
+  <script src="./shared/hub-menu.js?v=5ac48f2890ec"></script>
   <script src="./bravura-symbols.js?v=20261024-learning-hub"></script>
   <script src="./shared/shared-notation-config.js"></script>
   <style>
@@ -41,7 +41,7 @@
   </style>
   <script defer src="./shared/hub-menu-fades.js?v=9f732bc82542"></script>
 <link rel="stylesheet" href="./styles/hub-touch.css?v=45815c4bffba" />
-<script src="./shared/hub-touch.js?v=43d579e0d082"></script>
+<script src="./shared/hub-touch.js?v=11d7dac21c9f"></script>
   <link rel="stylesheet" href="./styles/escape-literacy-activity.css?v=3d4a547d1869" />
   <script src="./shared/escape-literacy-activity.js?v=1a8b8c9ea278"></script>
 </head>
@@ -745,15 +745,16 @@ function App(){
     newQuestion(nextTypes,nextMarkings);
   }
   function fadeToNext(){ if(!feedback||feedbackFading)return; clearFeedbackTimers(); setFeedbackFading(true); feedbackTimersRef.current.push(setTimeout(()=>newQuestion(),280)); }
-  function score(ok){ clearFeedbackTimers(); const ns=ok?streak+1:0; const medalBefore=getStreakMedal(streak); const medalAfter=getStreakMedal(ns); playFeedbackSound(ok); if(medalEligible&&ok&&medalAfter&&(!medalBefore||medalBefore.sound!==medalAfter.sound)){ setConfettiKey(v=>v+1); setTimeout(()=>playFeedbackSound(true,true,medalAfter.sound),420); } setAttempted(v=>v+1); setCorrect(v=>v+(ok?1:0)); setStreak(ns); setBest(v=>Math.max(v,ns)); setFeedback({correct:ok}); if(ok){ feedbackTimersRef.current.push(setTimeout(()=>setFeedbackFading(true),1700)); feedbackTimersRef.current.push(setTimeout(()=>newQuestion(),2000)); } }
-  function selectAnswer(id){ if(feedback)return; stopAudio(true); setSelectedAnswer(id); score(id===question.marking.id); }
+  function score(ok){ clearFeedbackTimers(); const ns=ok?streak+1:0; const medalBefore=getStreakMedal(streak); const medalAfter=getStreakMedal(ns); playFeedbackSound(ok); if(medalEligible&&ok&&medalAfter&&(!medalBefore||medalBefore.sound!==medalAfter.sound)){ setConfettiKey(v=>v+1); feedbackTimersRef.current.push(setTimeout(()=>playFeedbackSound(true,true,medalAfter.sound),420)); } setAttempted(v=>v+1); setCorrect(v=>v+(ok?1:0)); setStreak(ns); setBest(v=>Math.max(v,ns)); setFeedback({correct:ok}); if(ok){ feedbackTimersRef.current.push(setTimeout(()=>setFeedbackFading(true),1700)); feedbackTimersRef.current.push(setTimeout(()=>newQuestion(),2000)); } }
+  function selectAnswer(id){ if(feedback||!questionVisible)return; stopAudio(true); setSelectedAnswer(id); score(id===question.marking.id); }
   function confirmAnswer(){
-    if(feedback)return;
+    if(feedback||!questionVisible)return;
     if(question.type==="identify-text"){ const ans=clean(typedAnswer); if(!ans)return; stopAudio(true); score(question.marking.accepted.includes(ans)); return; }
     if(question.type==="apply"){ if(!applyCanConfirm)return; stopAudio(true); score(selectedMarking===question.marking.id && sameSet(selectedNotes,question.target.noteIds)); return; }
     if(question.type==="aural-articulation"&&question.marking.id==="accent"){ if(!auralAccentCanConfirm)return; stopAudio(true); score(sameSet(selectedNotes,question.target.noteIds)); }
   }
   function onNoteClick(id){
+    if(!questionVisible)return;
     if(question.type==="aural-articulation"&&question.marking.id==="accent"){ if(!feedback)setSelectedNotes([id]); return; }
     if(question.type!=="apply"||feedback||!selectedMarking)return;
     if(selectedMarking==="slur"||selectedMarking==="phrase"){ const all=question.bars.flatMap(b=>b.notes.map(n=>n.id)); if(!selectedNotes.length){setSelectedNotes([id]);setPromptMessage("Now click the last note to apply the marking.");return;} const a=all.indexOf(selectedNotes[0]), b=all.indexOf(id); setSelectedNotes(all.slice(Math.min(a,b),Math.max(a,b)+1)); setPromptMessage(""); return; }
@@ -761,7 +762,7 @@ function App(){
     setSelectedNotes(cur=>cur.includes(id)?cur.filter(x=>x!==id):[...cur,id]);
   }
   async function playAural(){
-    if(question.type!=="aural-articulation")return;
+    if(!questionVisible||question.type!=="aural-articulation")return;
     if(playing||audioRef.current)return stopAudio(true);
     const AC=window.AudioContext||window.webkitAudioContext;
     if(!AC){setPromptMessage("Audio playback is not supported in this browser.");return;}
@@ -814,14 +815,14 @@ function App(){
         feedback={<FeedbackBanner feedback={feedback} fading={feedbackFading}/>}
         right={<window.MLH.SkipButton classroomAnswered={Boolean(feedback)} resetStreak={()=>setStreak(0)} onClick={()=>newQuestion()} icon={<img src={ASSET.next} alt="" aria-hidden="true" className="h-[27.8px] w-[27.8px] object-contain" />}/>}
       />
-      <div className={`relative top-[18px] transition-opacity duration-300 md:-top-[18px] ${questionVisible?"opacity-100":"opacity-0"}`}><Score question={question} selectedNotes={selectedNotes} selectedMarking={selectedMarking} feedback={feedback} onNoteClick={onNoteClick} activeNoteId={followPlayback ? activeNoteId : null}/></div>
-      <div className="relative z-10 mt-3 overflow-visible rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 shadow-md md:-mt-[190px] md:mx-3">
+      <div inert={questionVisible ? undefined : ""} className={`relative top-[18px] transition-opacity duration-300 md:-top-[18px] ${questionVisible?"opacity-100":"opacity-0"}`}><Score question={question} selectedNotes={selectedNotes} selectedMarking={selectedMarking} feedback={feedback} onNoteClick={onNoteClick} activeNoteId={followPlayback ? activeNoteId : null}/></div>
+      <div inert={questionVisible ? undefined : ""} className="relative z-10 mt-3 overflow-visible rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 shadow-md md:-mt-[190px] md:mx-3">
         <div className="text-stone-900"><p className="text-base font-semibold leading-tight">{question.prompt}</p>{promptMessage&&<p className={`mt-2 text-sm ${isStretchPrompt?"font-normal italic text-stone-950":"font-bold text-red-600"}`}>{promptMessage}</p>}</div>
         <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
           {showMC&&question.type==="aural-articulation"?<div className="flex w-full flex-col gap-3 md:flex-row md:items-center md:justify-between"><MultipleChoice question={question} selected={selectedAnswer} feedback={feedback} onSelect={selectAnswer}/><button onClick={playAural} disabled={feedback?.correct === true} className={`${window.MLH.PlayButtonClass} shrink-0 md:ml-auto`}><span className={`hub-playback-glyph ${playing?"is-stop":"is-play"}`} aria-hidden="true"></span><span>{playing?"Stop":"Play"}</span></button></div>:showMC&&<div className="w-full"><MultipleChoice question={question} selected={selectedAnswer} feedback={feedback} onSelect={selectAnswer}/></div>}
-          {question.type==="aural-articulation"&&question.marking.id==="accent"&&<div className="flex w-full flex-wrap items-center justify-between gap-3"><button onClick={playAural} disabled={feedback?.correct === true} className={window.MLH.PlayButtonClass}><span className={`hub-playback-glyph ${playing?"is-stop":"is-play"}`} aria-hidden="true"></span><span>{playing?"Stop":"Play"}</span></button><div className={window.MLH.ActionButtonGroupClass}><button disabled={Boolean(feedback)||!canClearApply} onClick={()=>{setSelectedNotes([]);setPromptMessage("");}} className={window.MLH.ClearButtonClass}>Clear</button><window.MLH.ConfirmButton disabled={Boolean(feedback)||!auralAccentCanConfirm} onClick={confirmAnswer}>Confirm</window.MLH.ConfirmButton></div></div>}
-          {question.type==="identify-text"&&<div className="mt-auto flex w-full flex-col items-stretch justify-between gap-3 md:flex-row md:items-end"><div className="flex w-full flex-col gap-2 md:flex-row md:items-center"><input className={window.MLH.typedAnswerClass(feedback, "min-h-[48px] md:max-w-[520px]")} value={typedAnswer} disabled={Boolean(feedback)} aria-label="Name of articulation marking" placeholder="Type your answer" onChange={e=>setTypedAnswer(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")confirmAnswer();}}/>{feedback&&!feedback.correct&&<span className="text-sm font-bold text-green-700 md:whitespace-nowrap">{question.marking.label}</span>}</div><window.MLH.ConfirmButton disabled={Boolean(feedback)||!textCanConfirm} onClick={confirmAnswer} className="md:ml-auto">Confirm</window.MLH.ConfirmButton></div>}
-          {question.type==="apply"&&<div className="mt-auto flex w-full flex-col gap-3 md:flex-row md:items-end md:justify-between"><ApplyAnswers enabledMarkings={enabledMarkings} selectedMarking={selectedMarking} setSelectedMarking={setSelectedMarking} setSelectedNotes={setSelectedNotes} setPromptMessage={setPromptMessage} feedback={feedback}/><div className={window.MLH.ActionButtonGroupClass}><button disabled={Boolean(feedback)||!canClearApply} onClick={()=>{setSelectedNotes([]);setPromptMessage("");}} className={window.MLH.ClearButtonClass}>Clear</button><window.MLH.ConfirmButton disabled={Boolean(feedback)||!applyCanConfirm} onClick={confirmAnswer}>Confirm</window.MLH.ConfirmButton></div></div>}
+          {question.type==="aural-articulation"&&question.marking.id==="accent"&&<div className="flex w-full flex-wrap items-center justify-between gap-3"><button onClick={playAural} disabled={feedback?.correct === true} className={window.MLH.PlayButtonClass}><span className={`hub-playback-glyph ${playing?"is-stop":"is-play"}`} aria-hidden="true"></span><span>{playing?"Stop":"Play"}</span></button><div className={window.MLH.ActionButtonGroupClass}><button disabled={Boolean(feedback)||!canClearApply} onClick={()=>{setSelectedNotes([]);setPromptMessage("");}} className={window.MLH.ClearButtonClass}>Clear</button><window.MLH.ConfirmButton disabled={!questionVisible||Boolean(feedback)||!auralAccentCanConfirm} onClick={confirmAnswer}>Confirm</window.MLH.ConfirmButton></div></div>}
+          {question.type==="identify-text"&&<div className="mt-auto flex w-full flex-col items-stretch justify-between gap-3 md:flex-row md:items-end"><div className="flex w-full flex-col gap-2 md:flex-row md:items-center"><input className={window.MLH.typedAnswerClass(feedback, "min-h-[48px] md:max-w-[520px]")} value={typedAnswer} disabled={Boolean(feedback)} aria-label="Name of articulation marking" placeholder="Type your answer" onChange={e=>setTypedAnswer(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")confirmAnswer();}}/>{feedback&&!feedback.correct&&<span className="text-sm font-bold text-green-700 md:whitespace-nowrap">{question.marking.label}</span>}</div><window.MLH.ConfirmButton disabled={!questionVisible||Boolean(feedback)||!textCanConfirm} onClick={confirmAnswer} className="md:ml-auto">Confirm</window.MLH.ConfirmButton></div>}
+          {question.type==="apply"&&<div className="mt-auto flex w-full flex-col gap-3 md:flex-row md:items-end md:justify-between"><ApplyAnswers enabledMarkings={enabledMarkings} selectedMarking={selectedMarking} setSelectedMarking={setSelectedMarking} setSelectedNotes={setSelectedNotes} setPromptMessage={setPromptMessage} feedback={feedback}/><div className={window.MLH.ActionButtonGroupClass}><button disabled={Boolean(feedback)||!canClearApply} onClick={()=>{setSelectedNotes([]);setPromptMessage("");}} className={window.MLH.ClearButtonClass}>Clear</button><window.MLH.ConfirmButton disabled={!questionVisible||Boolean(feedback)||!applyCanConfirm} onClick={confirmAnswer}>Confirm</window.MLH.ConfirmButton></div></div>}
         </div>
       </div>
     </main>
@@ -850,7 +851,7 @@ const escapeActivity = window.MLH.EscapeLiteracyActivity?.request("articulation"
 const root = document.getElementById("root");
 if (ReactDOM.createRoot) ReactDOM.createRoot(root).render(escapeActivity ? <EscapeClue activity={escapeActivity} /> : <App />);
 else ReactDOM.render(escapeActivity ? <EscapeClue activity={escapeActivity} /> : <App />, root);
-  </script><script src="./generated-runtimes/articulationmarkings-1.js?v=e2b669e7ed41"></script>
-<script src="./footer.js?v=198354610b84"></script>
+  </script><script src="./generated-runtimes/articulationmarkings-1.js?v=ffaa3c65237c"></script>
+<script src="./footer.js?v=13a03579d935"></script>
 </body>
 </html>

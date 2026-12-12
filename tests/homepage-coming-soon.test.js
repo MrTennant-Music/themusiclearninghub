@@ -7,8 +7,8 @@ const fs = require("node:fs");
 const source = fs.readFileSync("index.html", "utf8");
 
 test("Ear Training and Family Fortunes are playable at every level", () => {
-  assert.match(source, /href: "auralrecognition\.html", title: "Ear Training", desc: "Piano-led ear training for melody, harmony, rhythm and more\.", keywords: "ear training aural recognition listening chords scales tonality harmonic devices", audio: true, disabled: \[\]/);
-  assert.match(source, /title: "Family Fortunes", desc: "Name the most popular musical answers in this game-show challenge\.", keywords: "family fortunes national 3 national 4 national 5 higher advanced higher game show quiz popular answers teams music concepts", audio: true, disabled: \[\]/);
+  assert.match(source, /href: "auralrecognition\.html", title: "Ear Training", desc: "Piano-led ear training for melody, harmony, rhythm and more\.", keywords: "ear training aural recognition listening chords scales tonality harmonic devices", audio: true, medalEligible: true, disabled: \[\]/);
+  assert.match(source, /title: "Family Fortunes", sectionGroup: "Hosted", desc: "Name the most popular musical answers in this game-show challenge\.", keywords: "family fortunes national 3 national 4 national 5 higher advanced higher game show quiz popular answers teams music concepts", audio: true, disabled: \[\]/);
   assert.match(source, /"Ear Training": "app-icons\/aural-recognition-icon\.svg\?v=20261102-ear"/);
   assert.match(source, /"Family Fortunes": "app-icons\/familyfortunes-icon\.svg"/);
   assert.match(source, /app\.comingSoon \? 'disabled aria-disabled="true"'/);
@@ -29,7 +29,9 @@ test("the Ear Training icon uses the shared app-icon frame", () => {
 
 test("activity cards do not shrink or bounce when pressed", () => {
   assert.match(source, /button\.card-main:not\(\[aria-disabled="true"\]\):active \{\s*transform: none;\s*filter: none;\s*\}/);
-  assert.match(source, /\.card-main \{\s*display: contents;/);
+  // The button needs a layout box to stay in the keyboard tab order.
+  assert.match(source, /\.card-main \{\s*display: grid;\s*grid-column: 1 \/ -1;/);
+  assert.match(source, /\.card-main:focus-visible \{\s*outline:/);
   assert.match(source, /\.arrow \{[\s\S]*?transform: translateY\(-50%\) rotate\(0deg\);[\s\S]*?transition: transform \.18s ease, color \.18s ease;/);
   assert.match(source, /\.card\.open \.arrow \{ transform: translateY\(-50%\) rotate\(90deg\); \}/);
 });

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect data-app-icon-frame="shared" x="6" y="6" width="116" height="116" rx="28" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.5"/>
+  <g transform="rotate(-5 62 61)" fill="#000">
+    <g stroke="#000" fill="none">
+      <rect x="24.5" y="24" width="75" height="74" rx="12" stroke-width="2.7"/>
+      <rect x="28.5" y="28" width="67" height="66" rx="8" stroke-width="1.8"/>
+      <path d="M51 28v66m22-66v66M29 50h66M29 72h66" stroke-width="1.8"/>
+    </g>
+    <circle cx="40" cy="39" r="8.5"/>
+    <circle cx="62" cy="61" r="8.5"/>
+    <circle cx="84" cy="61" r="8.5"/>
+    <circle cx="84" cy="83" r="8.5"/>
+    <g id="notes">
+      <path d="M60 42V32.5l9-2v10h-1.8v-6l-5.4 1.2V42Z"/>
+      <ellipse cx="58.5" cy="42.5" rx="3.3" ry="3.1"/>
+      <ellipse cx="65.7" cy="41" rx="3.3" ry="3.1"/>
+    </g>
+    <use href="#notes" x="-22" y="44"/>
+  </g>
+</svg>

@@ -47,7 +47,7 @@ const literacy=[
  ['N5',1,'Dotted crotchet',/dotted[ -]crotchet/,'rhythmicdictation'],
  ['N5',1,'Dotted quaver',/dotted[ -]quaver/,'rhythmicdictation'],
  ['H',1,'Rests',/\brests?\b/,'rests'],
- ['H',1,'Triplets',/triplet/,'triplets'],
+ ['H',1,'Triplets',/triplet/,'rhythmicdictation','identifyTriplet'],
  ['N5',1,'Scotch snap',/scotch snap/,'rhythmicdictation'],
  ['N3',1,'Barlines',/\bbar[ -]?lines?\b/,'barlines'],
  ['N3',1,'Double barlines',/double bar[ -]?line/,'barlines'],
@@ -134,7 +134,11 @@ function scope(activity){
   kind='literacy';
   const text=activity.items.filter(item=>isLiteracy||/^(DYNAMICS|NOTE LENGTHS|KEYS|ACCIDENTALS|NAMES OF NOTES)/.test(item.group)).map(item=>[isLiteracy&&(activity.template==='complete-the-sentence'||/^(one|two|three|four|five|six|quiet|loud|slow|fast|face|the end of the music|gradually|[0-9])/i.test(item.answer))?(item.clozeText||item.prompt):'',(/^(sharp|flat|natural|#)$/i.test(item.answer)?'Accidental '+item.answer:item.answer),item.group,(/loud|quiet|dynam/i.test([item.clozeText||item.prompt,item.group].join(' '))?(item.clozeGaps||[]).map(g=>({f:'Forte',p:'Piano',ff:'Fortissimo',pp:'Pianissimo',mf:'Mezzo forte',mp:'Mezzo piano',sfz:'Sforzando'}[g.text]||'')).join(' '):''),isLiteracy?item.media?.name:'',isLiteracy?item.answerMedia?.name:''].filter(Boolean).join(' ')).join('\n').toLowerCase();
   if(activity.template==='labelled-diagram'&&activity.items.some(item=>/^[A-G](?: sharp| flat)?$/.test(item.answer)))add({level:activity.level,category:0,name:'Note names on the stave',href:`noteidentification.html?level=${activity.level}`});
-  for(const [level,category,name,pattern,page] of literacy)if(pattern.test(text))add({level,category,name,href:`${page}.html?level=${activity.level}`});
+  for(const [level,category,name,pattern,page,exercise] of literacy)if(pattern.test(text)){
+   const params=new URLSearchParams({level:activity.level});
+   if(exercise)params.set('exercise',exercise);
+   add({level,category,name,href:`${page}.html?${params}`});
+  }
   for(const name of ['C major','G major','F major','A minor','D major','B flat major','E minor','D minor']){
    if(activity.items.some(item=>{const sentence=[item.clozeText||item.prompt,item.answer].join(' ').toLowerCase();return new RegExp('\\b'+name.toLowerCase()+'\\b').test(sentence)&&/key|scale/.test(sentence+' '+item.group);}))add({level:['D major','B flat major','E minor','D minor'].includes(name)?'AH':'N5',category:0,name:`Scales and key signatures — ${name}`,href:`keysignatures.html?level=${activity.level}`});
   }

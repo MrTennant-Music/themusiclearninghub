@@ -110,13 +110,13 @@ function HeaderStats(){
  const resetEnabled=classroomSeed===null&&(active||state.finished);
  const lives=MLHGamePractice.livesDisplay(awaitingPlay?MAX_LIVES:MAX_LIVES-state.mistakes,MAX_LIVES);
  const tileClass=MLH.shell.scoreTileClass+' escape-stat';
- const trigger=(name,label)=>({type:'button',className:tileClass,'aria-label':label,'aria-expanded':popup===name,onClick:()=>{if(popup!==name)dismissMedals(value=>value+1);setPopup(popup===name?null:name);}});
+ const trigger=(name,label)=>({type:'button',className:tileClass,title:label,'aria-expanded':popup===name,onClick:()=>{if(popup!==name)dismissMedals(value=>value+1);setPopup(popup===name?null:name);}});
  return e('div',{className:'escape-stats',ref},
  e('div',{className:'escape-stat-anchor'},
   e(resetEnabled?'button':'section',resetEnabled?{...trigger('Lives','Lives — Show reset'),'aria-describedby':'escape-lives-status'}:{className:tileClass},
    !awaitingPlay&&e('div',{className:'absolute inset-0 overflow-hidden rounded-xl','aria-hidden':true},e('div',{className:'absolute bottom-0 -left-[2px] right-0 rounded-b-xl transition-all duration-700',style:{height:lives.fillPercent+'%',background:lives.fillColor}})),
-   e('small',{className:'relative z-10'},lives.label),
-   e('strong',{className:'relative z-10','aria-hidden':true},lives.value)),
+   e('small',{className:'relative z-10'},lives.label),' ',
+   e('strong',{className:'relative z-10'},lives.value)),
   e('span',{id:'escape-lives-status',className:'sr-only',role:'status'},`${lives.value} of ${MAX_LIVES} lives remaining`),
   resetEnabled&&popup==='Lives'&&e('button',{type:'button',className:'fixed-popover-button score-reset-button absolute left-1/2 top-full z-[120] mt-2 flex min-w-[112px] -translate-x-1/2 items-center justify-center rounded-xl border border-[#dc2626] bg-[#dc2626] px-3 py-2 text-sm font-semibold text-white shadow-[0_14px_34px_rgba(0,0,0,0.28)]',style:{animation:'medalPopupIn .28s cubic-bezier(.22,1.25,.32,1)'},onClick:()=>{setPopup(null);actions['reset-adventure']();}},'Reset')),
  e('div',{className:'escape-room-medals',onClickCapture:()=>setPopup(null)},e(MLH.ScoreStreakPanel,{
@@ -128,7 +128,7 @@ function HeaderStats(){
   medalThresholdValues:C.medalTargets(adventure.length).map(target=>target.room),
   medalThresholdLabels:C.medalTargets(adventure.length).map(target=>String(target.room)),
   confettiKey:awaitingPlay?0:medalCelebrationKey,
-  streakDisplay:{label:awaitingPlay?'Rooms':'Room',value:awaitingPlay?String(adventure.length):`${state.room+1}/${adventure.length}`,subtitle:'',ariaLabel:`${awaitingPlay?'Rooms':'Room'} — Show medals`}
+  streakDisplay:{label:awaitingPlay?'Rooms':'Room',value:awaitingPlay?String(adventure.length):`${state.room+1}/${adventure.length}`,subtitle:'',ariaDescription:'Show medals'}
  })));
 
 }
@@ -205,13 +205,13 @@ function roomObjects(r){
   const unlocked=solved(key);
   const locked=key==='exit'&&!unlocked;
   const exitState=locked
-   ? `<span class="object-state exit-locked" id="exit-lock-state">${padlockGlyph('exit-lock-icon')}Locked</span>`
+   ? `<span class="object-state exit-locked">${padlockGlyph('exit-lock-icon')}Locked</span>`
    : unlocked?'<span class="object-state">Unlocked</span>':'';
   const isClue=codeClueTypes.includes(key);
   const chosen=isClue?selectedClueDigit(key):null;
-  const description=locked?'exit-lock-state':isClue?`escape-digit-${key}`:null;
+  const description=isClue?`escape-digit-${key}`:null;
   const badge=isClue?`<span class="object-state object-digit" id="${description}"${chosen===null?' hidden':''}>${clueDigitLabel(chosen)}</span>`:'';
-  return `<button type="button" class="hotspot object-${key}${unlocked?' solved':''}" data-object="${key}" aria-label="${esc(label)}${unlocked?', unlocked':''}"${description?` aria-describedby="${description}"`:''}>${illustration(key,r,orderObject)}<span>${esc(label)}</span>${badge}${exitState}</button>`;
+  return `<button type="button" class="hotspot object-${key}${unlocked?' solved':''}" data-object="${key}"${description?` aria-label="${esc(label)}" aria-describedby="${description}"`:''}>${illustration(key,r,orderObject)}<span>${esc(label)}</span> ${badge}${exitState}</button>`;
  }).join('');
 }
 
@@ -291,6 +291,13 @@ function mountGameDialog(dialog,opening=false){
  layer.classList.toggle('escape-pause-overlay',opening);
  layer.classList.toggle('escape-opening-overlay',ready);
  if(!dialog.open)dialog.show();
+ // The recording control is added just after the question opens. Position
+ // the finished clue so the player and choices fit below the sticky header.
+ if(!opening)requestAnimationFrame(()=>{
+  if(dialog.open&&dialog.parentElement===layer&&!layer.classList.contains('escape-pause-overlay')){
+   dialog.scrollIntoView({block:'nearest',inline:'nearest'});
+  }
+ });
 }
 function detachGameDialog(dialog){
  const layer=dialog.closest('.escape-dialog-layer');
@@ -386,10 +393,31 @@ const escapeLiteracyActivities={
  barlines:'barlines.html?embed=escape&amp;v=0cf4de5a3bb8',
  earTraining:'auralrecognition.html?embed=escape&amp;v=24a58186c6a7'
 };
+// An embedded activity has its own URL, outside the room's service worker.
+function showEmbeddedClue(key,title,frame){
+ if(navigator.onLine!==false){
+  show(title,frame);
+  const embedded=$('#closeup iframe');
+  // A clue can navigate to another Dictionary page. Attach to its current
+  // document on each load so keyboard users can always get back to Close.
+  embedded?.addEventListener('load',()=>{
+   embedded.contentDocument?.addEventListener('keydown',event=>{
+    if(event.defaultPrevented||!embedded.isConnected)return;
+    if(event.key==='Escape'&&key!=='help'){
+     event.preventDefault();
+     close();
+    }else if(event.key==='Tab')cycleClueFocus(event);
+   });
+  });
+  return;
+ }
+ show(title,'<p>Reconnect to the internet to open this '+(key==='help'?'dictionary':'clue')+'. Your room will stay open.</p>',
+  '<button class="primary" data-action="retry-embed">Try again</button>');
+}
 function inspect(key){const r=room();modalKey=key;audioFailed=false;if(solved(key)){if(key==='exit'&&state.room===adventure.length-1){show('You did it!',`<p>${esc(endingLine())}</p>`,'<button class="primary" data-action="advance">Leave</button>');return;}show(key==='exit'?'Unlocked':'Mechanism unlocked',`<p>${key==='exit'?'The door is unlocked. Continue when you are ready.':'This mechanism has already released its discovery. Your collected clues appear above the room.'}</p>`,key==='exit'?`<button class="primary" data-action="advance">Leave</button>`:'');return;}
 
 if(key==='help'){
- show('Concept Dictionary',`<iframe class="escape-dictionary-frame" title="Concept Dictionary" src="music-dictionary/musicdictionary.html?embed=escape&amp;all=1&amp;level=${state.options.level}"></iframe>`);
+ showEmbeddedClue(key,'Concept Dictionary',`<iframe class="escape-dictionary-frame" title="Concept Dictionary" src="music-dictionary/musicdictionary.html?embed=escape&amp;all=1&amp;level=${state.options.level}"></iframe>`);
  return;
 }
 if(key==='order'){
@@ -408,7 +436,7 @@ if(key==='mechanism'||key==='ear-training'){
  if(!clue)return;
  const activity=escapeLiteracyActivities[clue.kind];
  const title=key==='mechanism'?'Music literacy question':'Ear Training question';
- show(roomClueLabel(key,r),`<iframe class="escape-literacy-frame" title="${title}" src="${activity}&amp;level=${state.options.level}&amp;seed=${r.literacySeed}&amp;token=${encodeURIComponent(token)}"></iframe>`);
+ showEmbeddedClue(key,roomClueLabel(key,r),`<iframe class="escape-literacy-frame" title="${title}" src="${activity}&amp;level=${state.options.level}&amp;seed=${r.literacySeed}&amp;token=${encodeURIComponent(token)}"></iframe>`);
 }
 if(key==='recording')showBankQuestion(r.listening,key);
 if(key==='exit'){
@@ -466,12 +494,11 @@ function showBankQuestion(q,key){
  const audioMarkup=q.src?`<div id="recording-player" class="escape-audio-player" role="group" aria-label="Audio example"></div>`:'';
  show(roomClueLabel(key,r),`${promptMarkup}${audioMarkup}<div class="escape-bank-options">${choices.map(o=>`<button type="button" class="numbered-clue" data-clue-digit="${o.digit}" aria-pressed="${o.digit===selectedClueDigit(key)}"><strong>${o.digit}</strong><span>${esc(o.text)}</span></button>`).join('')}</div>`);
  const host=$('#recording-player');if(!host)return;
- recordingPlayer=ExamAudio.createPlayer(host,{clips:[{file:q.src,label:'Audio example'}],onPlaybackError:()=>feedback('The recording could not load. Close and reopen this object to retry.')});
+ const excerpt={startSeconds:q.start,endSeconds:q.end,fadeIn:q.fadeIn,fadeOut:q.fadeOut};
+ recordingPlayer=ExamAudio.createPlayer(host,{clips:[{file:q.src,label:'Audio example',excerpt}],onPlaybackError:()=>feedback('The recording could not load. Close and reopen this object to retry.')});
  const a=host.querySelector('audio');a.muted=false;
  a.volume=prefs.puzzle/100;
- a.addEventListener('loadedmetadata',()=>{a.currentTime=q.start||0;});
- a.addEventListener('timeupdate',()=>{if(q.end&&a.currentTime>=q.end){a.pause();a.currentTime=q.start||0;}});
- a.addEventListener('play',()=>{stopEffect();if(q.end&&a.currentTime>=q.end)a.currentTime=q.start||0;});
+ a.addEventListener('play',stopEffect);
  a.addEventListener('error',()=>feedback('The recording could not load. Close and reopen this object to retry.'),true);
 }
 const activeClue=()=>modalKey==='mechanism'?room().literacy:modalKey==='ear-training'?room().earTraining:null;
@@ -589,7 +616,10 @@ let tapping=null;
 let offlineRegistration=null;
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('music-escape-sw.js',{scope:'./musicescape.html'}).then(r=>{offlineRegistration=r;}).catch(()=>{});
 async function prepareOffline(){if(!offlineRegistration)return feedback('Offline saving is unavailable here. Use a secure hosted version or localhost.');feedback('Saving this adventure’s recordings and sound effects…');try{const reg=await navigator.serviceWorker.ready;const effects=Object.values(propEffects).flatMap(effect=>typeof effect==='string'?[effect]:Object.values(effect));const urls=[...new Set([...adventure.flatMap(r=>r.collectionQuestions?Object.values(r.collectionQuestions):[r.listening]).map(q=>q.src).filter(Boolean),...[...effects,...doorEffects,'wrong','game-over','final-victory','dial-turn','rain-thunder'].map(effectUrl)])];const midi=[...new Set(adventure.flatMap(r=>r.sequence||[]))];midi.forEach(m=>{const layers=MLH_PIANO_SAMPLE_MAP.notes[String(m)]||[];const layer=layers.find(l=>96>=l.loVel&&96<=l.hiVel)||layers.at(-1);if(layer)urls.push('./audio/piano/'+encodeURIComponent(layer.sample));});const channel=new MessageChannel();channel.port1.onmessage=e=>feedback(e.data.ok?'Ready for offline play on this browser. Keep the saved adventure until you finish.':'Offline preparation was incomplete. '+e.data.message);reg.active.postMessage({type:'prepare',urls},[channel.port2]);}catch{feedback('Could not prepare offline play. Check your connection and try again.');}}
-const actions={'change-question-scope':toggleQuestionScope,'start-again':()=>newGame(false),'regenerate-literacy':regenerateLiteracy,'check-bank':()=>{const answer=$('input[name=bank-answer]:checked')?.value;if(!answer)return feedback('Choose an answer first.');check(answer);},'restart-adventure':()=>confirmAction('Restart','This will clear your current adventure and start again.','replace'),'reset-adventure':()=>{stopSound();state=null;adventure=[];active=false;levelAttempts.delete(attemptKey(prefs.level));newGame();},offline:prepareOffline,close,settings:settingsView,start:newGame,continue:()=>{active=true;last=performance.now();draw();},new:()=>state&&!state.finished?confirmAction('New Adventure','This will replace your current adventure and its saved progress.','replace'):newGame(),replace:newGame,resume:()=>{resumeGame();enterWeather();},'wake-up':()=>{resumeGame();enterWeather();wakeUp();},restart:()=>confirmAction('Restart Current Room','Reset this room’s discoveries, points and attempts to its entry state? Earlier rooms and elapsed time are preserved.','restart-confirm'),'restart-confirm':()=>{C.restart(state);close();draw();},check:()=>check(),reset:()=>{persistDraft([]);tapping=null;inspect(modalKey);},hear:()=>sequence(room().sequence),audition:()=>{stopSound();const values=draft(modalKey,[50,50,50]);room().sequence.slice(0,3).forEach((m,i)=>{const id='mix-'+i;piano.press(id,m).then(()=>{const v=piano.voices.get(id);if(v?.gain)v.gain.gain.setTargetAtTime(values[i]/100*.6,piano.context.currentTime,.01);}).catch(()=>feedback('Audio unavailable. The faders remain usable.'));soundTimers.push(setTimeout(()=>piano.release(id,true),1200));});},advance:advanceRoom,'hear-rhythm':()=>{stopSound();let t=0;room().durations.forEach(v=>{soundTimers.push(setTimeout(()=>tone(67,140),t*750));t+=v;});},'tap-start':()=>{stopSound();tapping=[];feedback('Tap the rhythm. Your first tap starts the clock.');},tap:()=>{if(!tapping)return feedback('Select Start tapping first.');tapping.push(performance.now()/1000);tone(67,100);if(tapping.length===room().durations.length){let b=0;const expected=room().durations.map(v=>{const o={time:b*.75};b+=v;return o;}),result=READING_RHYTHMS_CORE.matchPerformance(expected,tapping.map(t=>t-tapping[0]),80);tapping=null;if(result.percentage>=80){persistDraft([...room().durations]);inspect(modalKey);feedback('The pulse mechanism accepts your rhythm. Activate it when ready.');}else feedback('The pulse drifted. Try again, or use the untimed duration gears.');}}};
+const actions={'retry-embed':()=>{
+ if(navigator.onLine===false){feedback('You are still offline.');return;}
+ const key=modalKey;close();inspect(key);
+},'change-question-scope':toggleQuestionScope,'start-again':()=>newGame(false),'regenerate-literacy':regenerateLiteracy,'check-bank':()=>{const answer=$('input[name=bank-answer]:checked')?.value;if(!answer)return feedback('Choose an answer first.');check(answer);},'restart-adventure':()=>confirmAction('Restart','This will clear your current adventure and start again.','replace'),'reset-adventure':()=>{stopSound();state=null;adventure=[];active=false;levelAttempts.delete(attemptKey(prefs.level));newGame();},offline:prepareOffline,close,settings:settingsView,start:newGame,continue:()=>{active=true;last=performance.now();draw();},new:()=>state&&!state.finished?confirmAction('New Adventure','This will replace your current adventure and its saved progress.','replace'):newGame(),replace:newGame,resume:()=>{resumeGame();enterWeather();},'wake-up':()=>{resumeGame();enterWeather();wakeUp();},restart:()=>confirmAction('Restart Current Room','Reset this room’s discoveries, points and attempts to its entry state? Earlier rooms and elapsed time are preserved.','restart-confirm'),'restart-confirm':()=>{C.restart(state);close();draw();},check:()=>check(),reset:()=>{persistDraft([]);tapping=null;inspect(modalKey);},hear:()=>sequence(room().sequence),audition:()=>{stopSound();const values=draft(modalKey,[50,50,50]);room().sequence.slice(0,3).forEach((m,i)=>{const id='mix-'+i;piano.press(id,m).then(()=>{const v=piano.voices.get(id);if(v?.gain)v.gain.gain.setTargetAtTime(values[i]/100*.6,piano.context.currentTime,.01);}).catch(()=>feedback('Audio unavailable. The faders remain usable.'));soundTimers.push(setTimeout(()=>piano.release(id,true),1200));});},advance:advanceRoom,'hear-rhythm':()=>{stopSound();let t=0;room().durations.forEach(v=>{soundTimers.push(setTimeout(()=>tone(67,140),t*750));t+=v;});},'tap-start':()=>{stopSound();tapping=[];feedback('Tap the rhythm. Your first tap starts the clock.');},tap:()=>{if(!tapping)return feedback('Select Start tapping first.');tapping.push(performance.now()/1000);tone(67,100);if(tapping.length===room().durations.length){let b=0;const expected=room().durations.map(v=>{const o={time:b*.75};b+=v;return o;}),result=READING_RHYTHMS_CORE.matchPerformance(expected,tapping.map(t=>t-tapping[0]),80);tapping=null;if(result.percentage>=80){persistDraft([...room().durations]);inspect(modalKey);feedback('The pulse mechanism accepts your rhythm. Activate it when ready.');}else feedback('The pulse drifted. Try again, or use the untimed duration gears.');}}};
 // Dismiss only when the gesture both starts and ends outside a closable dialog.
 let outsideDialogPress=null;
 document.addEventListener('pointerdown',event=>{
@@ -607,7 +637,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b
  saveClueDigit(modalKey,Number(b.dataset.clueDigit));
  $('#closeup').querySelectorAll('[data-clue-digit]').forEach(choice=>choice.setAttribute('aria-pressed',String(choice===b)));
  return;
-}if(b.dataset.exit!==undefined){stopSound();}if(b.dataset.action){actions[b.dataset.action]?.();return;}if(b.dataset.object){openRoomObject(b.dataset.object);return;}if(b.dataset.item){inspect(b.dataset.item.startsWith('Cylinder')?'mechanism':'recording');return;}if(b.dataset.note||b.dataset.pin){const n=Number(b.dataset.note||b.dataset.pin),a=draft(modalKey,[]);if(a.length<room().sequence.length){a.push(n);persistDraft(a);$('.note-output').textContent=a.map(m=>writtenNote(m)).join(' · ');}tone(n);return;}if(b.dataset.duration){const a=draft(modalKey,[]);if(a.length<12){a.push(Number(b.dataset.duration));persistDraft(a);$('.note-output').textContent=a.join(' + ')+' beats';}return;}if(b.dataset.answer){const option=room().audio.options.find(o=>o.id===b.dataset.answer);check(room().audio.correctOptionIds.includes(option.id)?room().audioConcept.id:'wrong');}});
+}if(b.dataset.exit!==undefined){stopSound();}if(b.dataset.action){actions[b.dataset.action]?.();return;}if(b.dataset.object||b.dataset.item){
+ // Safari does not focus buttons on a click. Keep the triggering prop for close().
+ b.focus({preventScroll:true});
+ if(b.dataset.object)openRoomObject(b.dataset.object);
+ else inspect(b.dataset.item.startsWith('Cylinder')?'mechanism':'recording');
+ return;
+}if(b.dataset.note||b.dataset.pin){const n=Number(b.dataset.note||b.dataset.pin),a=draft(modalKey,[]);if(a.length<room().sequence.length){a.push(n);persistDraft(a);$('.note-output').textContent=a.map(m=>writtenNote(m)).join(' · ');}tone(n);return;}if(b.dataset.duration){const a=draft(modalKey,[]);if(a.length<12){a.push(Number(b.dataset.duration));persistDraft(a);$('.note-output').textContent=a.join(' + ')+' beats';}return;}if(b.dataset.answer){const option=room().audio.options.find(o=>o.id===b.dataset.answer);check(room().audio.correctOptionIds.includes(option.id)?room().audioConcept.id:'wrong');}});
 document.addEventListener('change',e=>{
  const target=e.target;
  if(target.name==='bank-answer')persistDraft([target.value]);
@@ -629,6 +665,16 @@ document.addEventListener('change',e=>{
  }
 });
 document.addEventListener('input',e=>{if(e.target.dataset.mix!==undefined){const a=draft(modalKey,[50,50,50]);a[Number(e.target.dataset.mix)]=Number(e.target.value);persistDraft(a);e.target.nextElementSibling.textContent=(dynamics[e.target.value]||e.target.value);}});
+function cycleClueFocus(event){
+ const dialog=$('#closeup');
+ // The opening screen leaves the level and collection selectors available.
+ if(!dialog.open||!dialog.closest('.escape-dialog-layer:not(.escape-opening-overlay)'))return;
+ const embedded=dialog.querySelector('iframe')?.contentDocument;
+ if(!embedded){window.MLH.cycleDialogFocus(event,dialog);return;}
+ const controls='button, a[href], input, textarea, select, summary, [tabindex]';
+ window.MLH.cycleDialogFocus(event,[...dialog.querySelectorAll(controls),...embedded.querySelectorAll(controls)]);
+}
+$('#closeup').addEventListener('keydown',event=>{if(event.key==='Tab')cycleClueFocus(event);});
 $('#closeup').addEventListener('cancel',e=>{e.preventDefault();if(active||!paused)close();});
 document.addEventListener('keydown',event=>{const dialog=$('#closeup');if(event.key==='Escape'&&dialog.open&&dialog.closest('.escape-dialog-layer:not(.escape-pause-overlay)')){event.preventDefault();if(!dialog.classList.contains('game-over-dialog'))close();}});
 document.addEventListener('fullscreenchange',()=>{draw();last=performance.now();});

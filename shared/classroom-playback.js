@@ -45,19 +45,19 @@
   const encoded=hash.match(/^#playnote=([\w-]{1,2800})$/)?.[1];
   if(!encoded)throw Error('The audio collection could not be opened.');
   const bytes=Uint8Array.from(atob(encoded.replaceAll('-','+').replaceAll('_','/')),value=>value.charCodeAt(0));
-  const reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate')).getReader();
-  const parts=[];
-  let size=0;
+  const reader=new Response(bytes).body.pipeThrough(new DecompressionStream('deflate')).getReader();
+  const decoder=new TextDecoder();
+  let size=0,json='';
   try{
    while(true){
     const {value,done}=await reader.read();
     if(done)break;
     size+=value.length;
     if(size>4*1024*1024)throw Error('This audio collection is too large.');
-    parts.push(value);
+    json+=decoder.decode(value,{stream:true});
    }
   }finally{await reader.cancel().catch(()=>{});}
-  return JSON.parse(await new Blob(parts).text());
+  return JSON.parse(json+decoder.decode());
  }
 
  // Complete only when the media element or the audio clock reaches the end.
@@ -84,22 +84,28 @@
    advance();
    return ()=>{root.clearTimeout(nextClip);stopCurrent?.();};
   }
-  let active=true,media,context;
+  let active=true,media,context,releaseExcerpt;
   const timers=[];
   function stop(){
    if(!active)return;
    active=false;
    timers.forEach(timer=>root.clearTimeout(timer));
-   if(media){media.pause();media.removeAttribute('src');media.load();}
+   if(media){
+    releaseExcerpt?.();
+    const release=()=>{media.pause();media.removeAttribute('src');media.load();};
+    if(root.MLH?.fadeOutAudio)root.MLH.fadeOutAudio(media).then(release);
+    else release();
+   }
    if(context)context.close().catch(()=>{});
   }
   function ended(){if(active){stop();onEnded();}}
   function failed(){if(active){stop();onError();}}
   if(excerpt.kind==='file'){
    media=new Audio(excerpt.src);
+   releaseExcerpt=root.MLH?.bindAudioExcerpt?.(media,excerpt,ended);
    media.addEventListener('ended',ended,{once:true});
    media.addEventListener('error',failed,{once:true});
-   media.play().catch(failed);
+   (root.MLH?.playAudioExcerpt?.(media) ?? media.play()).catch(failed);
   }else{
    const AudioContext=root.AudioContext||root.webkitAudioContext;
    if(!AudioContext){queueMicrotask(failed);return stop;}

@@ -39,15 +39,15 @@ const{useCallback,useEffect,useMemo,useRef,useState}=React;const ASSET={appIcon:
               filter: none !important;
             }
 
-            section[role="button"],
-            section[role="button"]:hover,
-            section[role="button"]:focus {
+            :is(.hub-score-trigger, .hub-streak-trigger),
+            :is(.hub-score-trigger, .hub-streak-trigger):hover,
+            :is(.hub-score-trigger, .hub-streak-trigger):focus {
               transform: none !important;
               filter: none !important;
               box-shadow: none !important;
             }
 
-            section[role="button"]:active {
+            :is(.hub-score-trigger, .hub-streak-trigger):active {
               transform: scale(.96) !important;
               filter: brightness(.96) !important;
               box-shadow: none !important;
@@ -114,7 +114,7 @@ const{useCallback,useEffect,useMemo,useRef,useState}=React;const ASSET={appIcon:
 
           .footer-brand { display: flex; align-items: flex-start; }
           .footer-wordmark { width: 220px; height: auto; display: block; }
-          .footer h4 { margin: 0 0 10px; color: #0f172a; font-size: .92rem; font-weight: 800; }
+          .footer h2 { margin: 0 0 10px; color: #0f172a; font-size: .92rem; font-weight: 800; }
           .footer p { margin: 0; line-height: 1.35; }
           .footer a { color: #475569; text-decoration: none; overflow-wrap: anywhere; }
           .footer a:hover,

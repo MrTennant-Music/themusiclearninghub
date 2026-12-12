@@ -1,0 +1,172 @@
+{
+  "id": "hub-collection-n5-n5-timbre-wordsearch-2",
+  "level": "N5",
+  "title": "National 5 – Timbre 2",
+  "instructions": "",
+  "description": "National 5 – Timbre: current Music Dictionary definitions — set 2 of 2.",
+  "folder": "Music Dictionary",
+  "tags": [
+    "National 5 – Timbre",
+    "National 5"
+  ],
+  "template": "wordsearch",
+  "items": [
+    {
+      "id": "hub-collection-n5-n5-timbre-wordsearch-2-MC-0205",
+      "prompt": "A woodwind instrument with a double reed and a clear, piercing sound.",
+      "answer": "Oboe",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0205"
+    },
+    {
+      "id": "hub-collection-n5-n5-timbre-wordsearch-2-MC-0202",
+      "prompt": "A coiled brass instrument with a round, warm sound and a wide bell.",
+      "answer": "French horn",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0202"
+    },
+    {
+      "id": "hub-collection-n5-n5-timbre-wordsearch-2-MC-0213",
+      "prompt": "A string instrument a little bigger and lower than a violin.",
+      "answer": "Viola",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0213"
+    },
+    {
+      "id": "hub-collection-n5-n5-timbre-wordsearch-2-MC-0203",
+      "prompt": "Two cymbals on a stand that open and close with a foot pedal.",
+      "answer": "Hi-hat cymbals",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0203"
+    },
+    {
+      "id": "hub-collection-n5-n5-timbre-wordsearch-2-MC-0199",
+      "prompt": "A small Scottish harp.",
+      "answer": "Clarsach",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0199"
+    },
+    {
+      "id": "hub-collection-n5-n5-timbre-wordsearch-2-MC-0210",
+      "prompt": "An Indian plucked string instrument with a bright, buzzing sound.",
+      "answer": "Sitar",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0210"
+    },
+    {
+      "id": "hub-collection-n5-n5-timbre-wordsearch-2-MC-0193",
+      "prompt": "Play a string instrument with the bow.",
+      "answer": "Arco",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0193"
+    },
+    {
+      "id": "hub-collection-n5-n5-timbre-wordsearch-2-MC-0200",
+      "prompt": "Play with a mute to soften or change the instrument’s sound.",
+      "answer": "Con sordino",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0200"
+    },
+    {
+      "id": "hub-collection-n5-n5-timbre-wordsearch-2-MC-0209",
+      "prompt": "Very fast repeated hits that make a nearly continuous sound.",
+      "answer": "Rolls",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0209"
+    },
+    {
+      "id": "hub-collection-n5-n5-timbre-wordsearch-2-MC-0204",
+      "prompt": "A female voice between soprano and alto.",
+      "answer": "Mezzo-soprano",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0204"
+    },
+    {
+      "id": "hub-collection-n5-n5-timbre-wordsearch-2-MC-0192",
+      "prompt": "Singing without instruments.",
+      "answer": "A cappella",
+      "distractors": [],
+      "group": "",
+      "media": null,
+      "answerMedia": null,
+      "x": 50,
+      "y": 50,
+      "sourceConceptId": "MC-0192"
+    }
+  ],
+  "diagram": null,
+  "options": {
+    "shuffle": true,
+    "timer": 0,
+    "difficulty": "normal",
+    "theme": "blue",
+    "sound": true
+  },
+  "revision": 1,
+  "updatedAt": "2026-11-14T00:00:00.000Z",
+  "collectionId": "n5-timbre",
+  "sourceConceptIds": [
+    "MC-0205",
+    "MC-0202",
+    "MC-0213",
+    "MC-0203",
+    "MC-0199",
+    "MC-0210",
+    "MC-0193",
+    "MC-0200",
+    "MC-0209",
+    "MC-0204",
+    "MC-0192"
+  ],
+  "editorMode": "with-clues"
+}
